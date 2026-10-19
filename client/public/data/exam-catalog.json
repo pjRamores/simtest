@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "publishedAt": "2026-08-25T03:19:30.241Z",
+  "publishedBy": "admin@simtest.uk",
+  "meta": {
+    "hiddenExams": 8,
+    "hiddenCategories": 0,
+    "comingSoonExams": 5
+  },
+  "exams": {
+    "disabledSlugs": ["cncf-cka", "cncf-ckad", "cncf-cks", "tesda-smaw", "tesda-eim", "tesda-cookery", "tesda-housekeeping", "tesda-css"],
+    "disabledCategories": [],
+    "comingSoonSlugs": ["acet", "dlsucet", "ustet", "pupcet", "dost-sei"],
+    "templates": {
+      "default": "sectioned",
+      "byCategory": {
+        "professional_certification": "certification_linear"
+      },
+      "bySlug": {}
+    }
+  }
+}
