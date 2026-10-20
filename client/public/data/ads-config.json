@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "publishedAt": "2026-08-10T23:14:15.921Z",
+  "publishedBy": "admin@simtest.uk",
+  "meta": {
+    "adsEnabled": true,
+    "configuredSlots": 6
+  },
+  "config": {
+    "enabled": true,
+    "publisherId": "",
+    "requireConsent": true,
+    "premiumExempt": true,
+    "testMode": true,
+    "lazyLoad": true,
+    "slots": {
+      "landing_in_content": {
+        "slot": "",
+        "enabled": true
+      },
+      "practice_sidebar": {
+        "slot": "",
+        "enabled": true
+      },
+      "mock_exam_sidebar": {
+        "slot": "",
+        "enabled": true
+      },
+      "review_answers_sidebar": {
+        "slot": "",
+        "enabled": true
+      },
+      "subject_in_content": {
+        "slot": "",
+        "enabled": true
+      },
+      "blog_in_content": {
+        "slot": "",
+        "enabled": true
+      }
+    }
+  },
+  "video": {
+    "enabled": true,
+    "videoUrl": "",
+    "posterUrl": "",
+    "clickThroughUrl": "",
+    "skipAfterSeconds": 5,
+    "minIntervalSeconds": 0,
+    "frequencyCap": 1,
+    "allowedTriggers": ["start_practice", "review_answers"],
+    "triggerSettings": {}
+  }
+}
