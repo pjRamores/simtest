@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "publishedAt": "2026-05-21T02:11:26.392Z",
+  "publishedBy": "admin@simtest.uk",
+  "meta": {
+    "totalOverrides": 1
+  },
+  "overrides": {
+    "/": {
+      "path": "/",
+      "description": "Realistic, timed mock exams for students and professionals — college admission tests, licensure and board exams, civil service, and professional certifications. Free to start.",
+      "keywords": [],
+      "noIndex": false,
+      "ogImage": null,
+      "title": "SimTest — Realistic Practice Exams for Students & Professionals",
+      "updatedAt": "2026-05-21T02:11:20.118Z",
+      "updatedBy": "6a067618033629566afb61b6"
+    }
+  }
+}
