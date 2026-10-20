@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: simtest-config
+  namespace: simtest
+data:
+  NODE_ENV: 'production'
+  PORT: '3001'
+  # Databases
+  MONGODB_DB_NAME: 'upcat_simulator'
+  MONGODB_CORE_DB: 'me_core'
+  # Auth / URLs
+  JWT_EXPIRY: '7d'
+  FRONTEND_URL: 'https://simtest.example.com'
+  APP_URL: 'https://simtest.example.com'
+  # Email (non-secret)
+  EMAIL_FROM: 'noreply@simtest.uk'
+  DEVELOPER_EMAIL: 'dev@yourdomain.com'
+  # Observability
+  LOG_LEVEL: 'info'
+  LOG_STDOUT: 'true'
+  METRICS_ENABLED: 'true'
+  STATUS_PAGE_ENABLED: 'true'
+  SLOW_REQUEST_THRESHOLD_MS: '3000'
+  DB_SLOW_QUERY_THRESHOLD_MS: '1000'
+  MEMORY_LIMIT_BYTES: '536870912'
+  ALERT_EMAIL_RECIPIENTS: ''
+  # Payments / misc
+  PREMIUM_XP_MULTIPLIER: '1.1'
+  AWS_REGION: 'ap-southeast-1'
+  PAYMENT_SCREENSHOTS_MAX_SIZE: '5242880'
+  # Study plan
+  STUDY_PLAN_MAX_ACTIVE: '1'
+  STUDY_PLAN_REMINDER_TIME: '08:00'
+  ADAPTATION_CHECK_INTERVAL: 'after_assessment'
+  # Question workflow
+  QUESTION_MEDIA_MAX_BYTES: '8388608'
+  QUESTION_IMPORT_BATCH_TTL_HOURS: '48'
+  # Help / onboarding
+  HELP_ARTICLES_CACHE_TTL: '3600'
+  ONBOARDING_NEW_USER_DAYS: '7'
+  HELP_SEARCH_MIN_QUERY_LENGTH: '2'
+  # Web push (public parts)
+  VAPID_PUBLIC_KEY: ''
+  VAPID_SUBJECT: 'mailto:admin@simtest.uk'
+  # Seed job (non-secret)
+  ADMIN_SEED_EMAIL: 'admin@simtest.uk'

@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: simtest
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - api.yaml
+  - client.yaml
+  - ingress.yaml
+  - cron jobs.yaml
+  # secret.example.yaml is excluded -- create secret.yaml from it and apply separately.
+images:
+  - name: REGISTRY/simtest-api
+    newName: your-registry/simtest-api
+    newTag: latest
+  - name: REGISTRY/simtest-client
+    newName: your-registry/simtest-client
+    newTag: latest

@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: simtest
+  namespace: simtest
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: '10m'
+    # Requires cert-manager; remove if you terminate TLS elsewhere.
+    cert-manager.io/cluster-issuer: 'letsencrypt-prod'
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [simtest.example.com]
+      secretName: simtest-tls
+  rules:
+    - host: simtest.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend: { service: { name: simtest-api, port: { number: 3001 } } }
+          - path: /sitemap.xml
+            pathType: Exact
+            backend: { service: { name: simtest-api, port: { number: 3001 } } }
+          - path: /robots.txt
+            pathType: Exact
+            backend: { service: { name: simtest-api, port: { number: 3001 } } }
+          - path: /ads.txt
+            pathType: Exact
+            backend: { service: { name: simtest-api, port: { number: 3001 } } }
+          - path: /app-ads.txt
+            pathType: Exact
+            backend: { service: { name: simtest-api, port: { number: 3001 } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: simtest-client, port: { number: 80 } } }

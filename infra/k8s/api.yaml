@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simtest-api
+  namespace: simtest
+  labels: { app: simtest-api }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: simtest-api } }
+  template:
+    metadata: { labels: { app: simtest-api } }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+        containers:
+        - name: api
+          image: REGISTRY/simtest-api:latest
+          ports: [{ containerPort: 3001, name: http }]
+          envFrom:
+            - configMapRef: { name: simtest-config }
+            - secretRef: { name: simtest-secrets }
+          readinessProbe:
+            httpGet: { path: /api/health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: '1', memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: simtest-api
+  namespace: simtest
+spec:
+  selector: { app: simtest-api }
+  ports:
+    - { name: http, port: 3001, targetPort: http }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: simtest-api
+  namespace: simtest
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: simtest-api }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }

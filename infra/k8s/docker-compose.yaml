@@ -1,0 +1,19 @@
+# Local smoke test for the container images. Run from infra/k8s/.
+#   docker compose up --build
+# client: http://localhost:8080    api: http://localhost:3001/api/health
+services:
+  simtest-api:
+    build:
+      context: ..
+      dockerfile: infra/k8s/api.Dockerfile
+    env_file: ../api/.env
+    environment:
+      PORT: '3001'
+      NODE_ENV: 'production'
+    ports: ['3001:3001']
+  simtest-client:
+    build:
+      context: ..
+      dockerfile: infra/k8s/client.Dockerfile
+    ports: ['8080:8080']
+    depends_on: [simtest-api]

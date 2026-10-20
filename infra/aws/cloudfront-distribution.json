@@ -1,0 +1,84 @@
+{
+  "Comment": "SimTest CloudFront distribution",
+  "Origins": {
+    "Quantity": 1,
+    "Items": [
+      {
+        "Id": "s3-upcat-frontend",
+        "DomainName": "REPLACE_WITH_BUCKET_NAME.s3.REPLACE_WITH_REGION.amazonaws.com",
+        "S3OriginConfig": {
+          "OriginAccessIdentity": ""
+        },
+        "OriginAccessControlId": "REPLACE_WITH_OAC_ID"
+      }
+    ]
+  },
+  "DefaultRootObject": "index.html",
+  "DefaultCacheBehavior": {
+    "TargetOriginId": "s3-upcat-frontend",
+    "ViewerProtocolPolicy": "redirect-to-https",
+    "AllowedMethods": {
+      "Quantity": 2,
+      "Items": ["GET", "HEAD"],
+      "CachedMethods": {
+        "Quantity": 2,
+        "Items": ["GET", "HEAD"]
+      }
+    },
+    "Compress": true,
+    "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
+    "ResponseHeadersPolicyId": "REPLACE_WITH_RESPONSE_HEADERS_POLICY_ID"
+  },
+  "CustomErrorResponses": {
+    "Quantity": 2,
+    "Items": [
+      {
+        "ErrorCode": 403,
+        "ResponseCode": "200",
+        "ResponsePagePath": "/index.html",
+        "ErrorCachingMinTTL": 10
+      },
+      {
+        "ErrorCode": 404,
+        "ResponseCode": "200",
+        "ResponsePagePath": "/index.html",
+        "ErrorCachingMinTTL": 10
+      }
+    ]
+  },
+  "PriceClass": "PriceClass_100",
+  "Enabled": true,
+  "HttpVersion": "http2and3",
+  "IsIPV6Enabled": true,
+  "ViewerCertificate": {
+    "ACMCertificateArn": "REPLACE_WITH_ACM_CERT_ARN",
+    "SSLSupportMethod": "sni-only",
+    "MinimumProtocolVersion": "TLSv1.2_2021"
+  },
+  "_response_headers_policy_inline_doc": {
+    "comment": "Create a CloudFront ResponseHeadersPolicy with these values, then put its ID above.",
+    "securityHeadersConfig": {
+      "strictTransportSecurity": {
+        "accessControlMaxAgeSec": 63072000,
+        "includeSubdomains": true,
+        "preload": true,
+        "override": true
+      },
+      "contentTypeOptions": {
+        "override": true
+      },
+      "frameOptions": {
+        "frameOption": "DENY",
+        "override": true
+      },
+      "referrerPolicy": {
+        "referrerPolicy": "strict-origin-when-cross-origin",
+        "override": true
+      },
+      "contentSecurityPolicy": {
+        "contentSecurityPolicy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https;; connect-src 'self' https://REPLACE_WITH_API_DOMAIN; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "override": true
+      }
+    }
+  }
+}

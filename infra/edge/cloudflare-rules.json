@@ -1,0 +1,65 @@
+{
+  "description": "upcat Phase 15 edge ruleset",
+  "rules": [
+    {
+      "description": "Block known threats (Cloudflare threat score)",
+      "expression": "(cf.threat_score gt 14)",
+      "action": "block"
+    },
+    {
+      "description": "Managed challenge for low bot scores on API routes",
+      "expression": "((starts_with(http.request.uri.path, \"/api/\\)) and cf.bot_management.score lt 30 and not cf.client.bot)",
+      "action": "managed_challenge"
+    },
+    {
+      "description": "Rate limit per IP (2000 req / 5 min, block 10 min)",
+      "expression": "((true)",
+      "action": "block",
+      "ratelimit": {
+        "characteristics": ["ip.src"],
+        "period": 300,
+        "requests_per_period": 2000,
+        "mitigation_timeout": 600
+      }
+    },
+    {
+      "description": "Rate limit auth + captcha endpoints (50 req / 5 min, block 15 min)",
+      "expression": "((starts_with(http.request.uri.path, \"/api/auth/\\)) or starts_with(http.request.uri.path, \"/api/captcha/\\))",
+      "action": "block",
+      "ratelimit": {
+        "characteristics": ["ip.src"],
+        "period": 300,
+        "requests_per_period": 50,
+        "mitigation_timeout": 900
+      }
+    },
+    {
+      "description": "Block scanners / scraping tools by User-Agent",
+      "expression": "((http.user_agent matches \"(?i)(sqlmap|nikto|nmap|masscan|zgrab|acunetix|nessus|qualys|appscan|wpscan|nuclei|burpcollab|gobuster|dirbuster|wfuzz|hydra|metasploit|zaproxy|havij|netsparker|skipfish|w3af|rachni|sslyze|python-requests/|libwww-perl|curl/7|wget/\\))",
+      "action": "block"
+    },
+    {
+      "description": "Allow Vercel internal traffic + cron secret",
+      "expression": "((http.host contains \"vercel.com\") or (http.request.headers[\"x-cron-secret\"][0] eq \"REPLACE_WITH_SECRET\"))",
+      "action": "skip",
+      "action_parameters": {
+        "ruleset": "current",
+        "phases": ["http_ratelimit", "http_request_firewall_managed"]
+      }
+    },
+    {
+      "description": "Block oversized requests (>1 MiB)",
+      "expression": "((http.request.body.size gt 1048576)",
+      "action": "block"
+    }
+  ],
+  "notes": {
+    "geo_block_optional": "Add `(ip.geoip.country in {\"XX\" \"YY\"})` to block specific countries if compliance/abuse requires it.",
+    "additional_settings": [
+      "Enable Bot Fight Mode (or Super Bot Fight Mode on Pro+).",
+      "Enable Browser Integrity Check.",
+      "Set Security Level to High during active incidents.",
+      "Configure Logpush for security events to your SIEM."
+    ]
+  }
+}
