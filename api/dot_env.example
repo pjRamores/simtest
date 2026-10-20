@@ -1,0 +1,77 @@
+# -----------------------------------------------------------------
+# Backend / serverless function environment variables
+# Copy this file to api/.env and fill in the values.
+# Never commit the populated .env file.
+# -----------------------------------------------------------------
+
+# — MongoDB -----------------------------------------------------------------
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+# For local Docker: mongodb://localhost:27017/upcat?directConnection=true
+MONGODB_DB_NAME=upcat_simulator
+
+# — Authentication -----------------------------------------------------------------
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+JWT_SECRET=change-me-to-a-strong-random-256-bit-secret
+JWT_EXPIRY=7d
+
+# — URLs -----------------------------------------------------------------
+# Used for CORS allow-list and verification/reset email links.
+FRONTEND_URL=http://localhost:5173
+# Alias kept for backward compatibility with existing code.
+APP_URL=http://localhost:5173
+
+# — Email -----------------------------------------------------------------
+EMAIL_FROM=noreply@simtest.uk
+EMAIL_SERVICE_API_KEY=re_your_resend_api_key
+# Backward-compatible alias used by the current Resend client.
+RESEND_API_KEY=re_your_resend_api_key
+
+# Inbox that receives Contact-form submissions.
+DEVELOPER_EMAIL=dev@yourdomain.com
+
+# — Runtime -----------------------------------------------------------------
+NODE_ENV=development
+
+# — Monitoring / observability -----------------------------------------------------------------
+LOG_LEVEL=info
+LOG_STDOUT=true
+METRICS_ENABLED=true
+STATUS_PAGE_ENABLED=true
+SLOW_REQUEST_THRESHOLD_MS=3000
+DB_SLOW_QUERY_THRESHOLD_MS=1000
+MEMORY_LIMIT_BYTES=536870912
+ALERT_EMAIL_RECIPIENTS=
+ALERT_WEBHOOK_URL=
+ALERT_WEBHOOK_SECRET=
+
+# — Payments / subscriptions -----------------------------------------------------------------
+# Used to encrypt third-party payment secrets before persistence.
+ENCRYPTION_KEY=replace-with-32-byte-base64-or-hex-key
+# Optional multiplier applied to XP rewards for active premium users.
+PREMIUM_XP_MULTIPLIER=1.1
+
+# Optional object storage for manual payment proof screenshots.
+PAYMENT_SCREENSHOTS_BUCKET=
+PAYMENT_SCREENSHOTS_MAX_SIZE=5242880
+AWS_REGION=ap-southeast-1
+
+# — Seed Script (optional) -----------------------------------------------------------------
+# Used by: npm run seed --workspace=api
+# If ADMIN_SEED_PASSWORD is set, the seed script ensures an admin user exists.
+ADMIN_SEED_EMAIL=admin@simtest.uk
+ADMIN_SEED_PASSWORD=change-me-admin-password
+
+# — Study plan -----------------------------------------------------------------
+STUDY_PLAN_MAX_ACTIVE=1
+STUDY_PLAN_REMINDER_TIME=08:00
+LESSON_CONTENT_CDN=
+ADAPTATION_CHECK_INTERVAL=after_assessment
+
+# — Question management workflow -----------------------------------------------------------------
+QUESTION_MEDIA_MAX_BYTES=8388608
+QUESTION_IMPORT_BATCH_TTL_HOURS=48
+
+# — Help center / onboarding -----------------------------------------------------------------
+HELP_ARTICLES_CACHE_TTL=3600
+ONBOARDING_NEW_USER_DAYS=7
+HELP_SEARCH_MIN_QUERY_LENGTH=2
