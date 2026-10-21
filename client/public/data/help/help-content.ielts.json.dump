@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "examSlug": "ielts",
+  "publishedAt": "2026-08-02T03:45:58.454Z",
+  "publishedBy": "system@simtest.uk",
+  "meta": {
+    "totalArticles": 20,
+    "totalCategories": 8,
+    "lastUpdatedAt": "2026-08-02T03:45:58.454Z"
+  },
+  "categories": [
+    {
+      "category": "getting-started",
+      "name": "Getting Started",
+      "description": "Start here if you are new to the platform.",
+      "icon": "👁️",
+      "articleCount": 3
+    },
+    {
+      "category": "practice-test",
+      "name": "Practice Tests",
+      "description": "Configure and review personalized practice sessions.",
+      "icon": "🔐",
+      "articleCount": 5
+    },
+    {
+      "category": "mock-exam",
+      "name": "Mock Exams",
+      "description": "Realistic exam simulation under stricter rules.",
+      "icon": "🔐",
+      "articleCount": 4
+    },
+    {
+      "category": "gamification",
+      "name": "Gamification & Progress",
+      "description": "XP, levels, streaks, achievements, and rankings.",
+      "icon": "🔐",
+      "articleCount": 4
+    },
+    {
+      "category": "study-plan",
+      "name": "Study Plan",
+      "description": "Your adaptive daily curriculum.",
+      "icon": "👁️",
+      "articleCount": 1
+    },
+    {
+      "category": "account",
+      "name": "Account & Settings",
+      "description": "Profile, security, and help preferences.",
+      "icon": "👁️",
+      "articleCount": 1
+    },
+    {
+      "category": "payment",
+      "name": "Premium & Payments",
+      "description": "Plans, billing, and subscription lifecycle.",
+      "icon": "👁️",
+      "articleCount": 1
+    },
+    {
+      "category": "troubleshooting",
+      "name": "Troubleshooting",
+      "description": "Common issues and quick solutions.",
+      "icon": "👁️",
+      "articleCount": 1
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome",
+      "category": "getting-started",
+      "subcategory": "null",
+      "order": 1,
+      "title": "Welcome to IELTS Academic Simulator",
+      "subtitle": "A beginner-friendly overview of the platform and how to get started.",
+      "content": {
+        "format": "markdown",
+        "body": "## What is IELTS Academic Simulator?\nIELTS Academic Simulator is an online review platform designed to help you prepare for the IELTS through guided study, targeted practice, and realistic exam simulation.\nYou get three study experiences:\n1. **Practice Tests** for flexible learning sessions.\n2. **Mock Exams** for realistic time-pressure assessment.\n3. **Study Plan** for daily, personalized progress.\n\n## What is the IELTS?\nThe **International English Language Testing System (Academic) (IELTS)** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.\n\n## How This Platform Helps You Prepare\n### 1. Build Fundamentals First\nStart with shorter card sessions and focused subject drills to build understanding.\n\n#### 2. Train Speed and Endurance\nOnce your foundation improves, increase card volume and move into full mock simulations.\n\n#### 3. Measure Real Readiness\nMock exams replicate stricter conditions so you can evaluate your performance under pressure.\n\n#### 4. Track Progress Over Time\nYour dashboards and statistics pages show trends, weak areas, and improvements.\n\n#### 5. Feature Overview\nFeature | Best For | Pressure Level | Feedback Timing | \n|[---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+        Practice Test | Learning and skill-building | Low to medium | Immediate or end-of-session | Mock Exam | Readiness checks | High | End-of-exam only | Study Plan | Daily guided progress | Medium | Session and module-based | Gamification | Motivation and consistency | N/A | Real-time XP/achievement updates | \n\n## Your First 5 Minutes\n1. Open your dashboard.\n2. Open Practice Test and choose a mode.\n3. Start a short session (about 15-30 cards).\n4. Rate each card honestly using Again/Hard/Good/Easy.\n5. Review deck statistics and identify 1-2 weak topics.\n\n## Platform Disclaimer\nIELTS Academic Simulator is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.\n\n## Next Steps\n- Read [How Practice Tests Work]/(help/article/how-practice-test-works)\n- Read [Navigating the Dashboard](/help/article/navigating-dashboard)\n- Start your first practice session on
+        </practice](/practice)\n"
+      },
+      "quickFacts": null,
+      "relatedArticles": ["creating-account", "navigating-dashboard", "how-practice-test-works"],
+      "relatedFeaturePages": ["/dashboard", "/practice", "/study-plan"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      {"status": "published",
+        "seoTitle": "Welcome to IELTS Academic Simulator",
+        "seoDescription": "A beginner-friendly overview of the platform and how to get started.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.454Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 305,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "creating-account",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 2,
+        "title": "Creating Your Account",
+        "subtitle": "Complete registration, email verification, social login, and security setup.",
+        "content": {
+          "format": "markdown",
+          "body": "## Registration Steps\n1. Go to the registration page.\n2. Enter your first name, last name, email, and password.\n3. Confirm your password and submit.\n4. Check your email for the verification link.\n\n![Registration Form Placeholder](/help-assets/screenshots/register-form.png)\n\n## Email Verification\nAfter registration:\n1. Open your inbox.\n2. Find the verification email from IELTS Academic Simulator.\n3. Click the verification link.\n4. Return to the app and sign in.\n\n> [!warning]\n> If you do not verify your email, some account recovery and security actions may be limited.\n\n## Social Login Options\nYou can link or sign in with:\n- Google\n- Facebook\n- LinkedIn\n\n### Recommended Setup\nEven if you use social login, set a local password in Settings so you have a backup sign-in method.\n\n### Set Up Your Profile\nAfter your first login, visit Settings and confirm:\n- Full name\n- Contact email\n- Notification preferences\n- Linked accounts\n\n### Account Security Basics\n### Password\nUse a strong password with:\n- At least 8 characters\n- Uppercase and lowercase letters\n- At least one number and symbol\n\n#### Recovery Codes\nGenerate recovery codes and store them safely offline.\n\n### Security Questions\nSet three security questions that you can remember but others cannot guess.\n\n## Quick Checklist\nTask | Recommended | Where |\n|---|---|---||\n| Verify email | Yes | Inbox link |\n| Link social account | Optional | Settings |\n| Set local password | Yes | Settings |\n| Generate recovery codes | Yes | Settings |\n| Configure notifications | Yes | Settings |\n| Troubleshooting\nIf the verification email does not arrive:\n1. Check your spam or junk folders.\n2. Wait 2-5 minutes and request a new link.\n3. Verify that your email address is spelled correctly.\n\n4. Contact support if the issue persists.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["account-settings", "navigating-dashboard"],
+        "relatedFeaturePages": ["/register", "/settings"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Creating Your Account",
+        "seoDescription": "Complete registration, email verification, social login, and security setup.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.454Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 250,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "navigating-dashboard",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 3,
+        "title": "Navigating the Dashboard",
+        "subtitle": "Understand every dashboard section and how to navigate efficiently.",
+        "content": {
+          "format": "markdown",
+          "body": "## Dashboard Layout at a Glance\nThe dashboard is your command center. Start study sessions, view summaries, and navigate quickly to deeper statistics and insights.\n\n![Dashboard Annotated Placeholder]()/help-assets/screenshots/dashboard-annotated.png)\n\n### Main Sections\n#### Practice Test\nUse this for flexible practice sessions with configurable scope and pacing.\n\n### Mock Exam\nUse this when you want stricter simulation and readiness measurement.\n\n### Study Plan\nShows your current personalized plan and today's recommended session.\n\n### Statistics Preview\n displays trends and key metrics to help you decide what to focus on next.\n\n### Gamification Summary\nShows your XP, level, streak, and challenge progress at a glance.\n\n### Quick Actions and Shortcuts\n- **Start Practice**: Begin a learning-focused session.\n- **Resume Session**: Continue unfinished work.\n- **View Statistics**: Inspect weak areas and trends.\n- **Open Profile**: Check achievements and streak status.\n\n## Recommended Dashboard Routine\n1. Check your weak areas.\n2. Run a targeted practice session.\n3. Review your mistakes.\n4. Complete one study plan activity.\n5. Reflect briefly on your session.\n\n## Beginner Tip\nStart small and stay consistent. Daily 30-minute focused sessions usually outperform occasional marathon study sessions.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["how-practice-test-works", "how-mock-exam-works", "personalized-study-plan"],
+        "relatedFeaturePages": ["/dashboard", "/stats", "/profile"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Navigating the Dashboard",
+        "seoDescription": "Understand every dashboard section and how to navigate efficiently.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.454Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 173,
+        "estimatedReadingMinutes": 1
+      },
+      {
+        "slug": "how-practice-test-works",
+        "category": "practice-test",
+        "subcategory": "null",
+        "order": 1,
+        "title": "How Practice Tests Work",
+        "subtitle": "Understand practice test structure and when to use this mode.",
+        "content": {
+          "format": "markdown",
+          "body": "## What Is a Practice Test?\nA Practice Test is a configurable learning session designed for **understanding and improvement**, not pressure-based assessment.\n\n## Practice Test vs. Mock Exam\nAspect | Practice Test | Mock Exam|\n|---|---|---|\n| Configuration | You choose all settings | Admin-defined structure | Answer Flow | Card-by-card with rationale | Full exam sections | Scoring | Deck progress and retention | Readiness assessment score | Purpose | Learning and skill-building | Readiness assessment | Stress level | Low to medium | High | Key Characteristics | You choose mode, subject scope, and card limits. Each card is answered, revealed, then rated using Again/Hard/Good/Easy.\nRatings update the spaced-repetition schedule so weak cards return sooner.\nResults are tracked in deck health, retention, and upcoming due load.\nThe session design encourages consistent practice over irregular cramming.\n\n## When To Use Practice Tests\nDaily review sessions\nWeak-topic drilling\nLearning new material\nConfidence building before mock exams\n\n![tip]\n> Use practice tests to examine your thinking process. The goal is clarity, not just a high score.\n\n## Suggested Frequency\n**Beginners**: 4-5 short sessions per week\n**Intermediate**: 5-6 mixed sessions per week\n**Advanced**: 3-4 targeted sessions plus 1 mock exam per week\n"
+        },
+      }

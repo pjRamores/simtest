@@ -1,0 +1,643 @@
+{
+  "version": 1,
+  "examSlug": "pupcet",
+  "publishedAt": "2026-08-02T03:45:58.473Z",
+  "publishedBy": "system@simtest.uk",
+  "meta": {
+    "totalArticles": 20,
+    "totalCategories": 8,
+    "lastUpdatedAt": "2026-08-02T03:45:58.473Z"
+  },
+  "categories": [
+    {
+      "category": "getting-started",
+      "name": "Getting Started",
+      "description": "Start here if you are new to the platform.",
+      "icon": "",
+      "articleCount": 3
+    },
+    {
+      "category": "practice-test",
+      "name": "Practice Tests",
+      "description": "Configure and review personalized practice sessions.",
+      "icon": "",
+      "articleCount": 5
+    },
+    {
+      "category": "mock-exam",
+      "name": "Mock Exams",
+      "description": "Realistic exam simulation under stricter rules.",
+      "icon": "",
+      "articleCount": 4
+    },
+    {
+      "category": "gamification",
+      "name": "Gamification & Progress",
+      "description": "XP, levels, streaks, achievements, and rankings.",
+      "icon": "",
+      "articleCount": 4
+    },
+    {
+      "category": "study-plan",
+      "name": "Study Plan",
+      "description": "Your adaptive daily curriculum.",
+      "icon": "",
+      "articleCount": 1
+    },
+    {
+      "category": "account",
+      "name": "Account & Settings",
+      "description": "Profile, security, and help preferences.",
+      "icon": "",
+      "articleCount": 1
+    },
+    {
+      "category": "payment",
+      "name": "Premium & Payments",
+      "description": "Plans, billing, and subscription lifecycle.",
+      "icon": "",
+      "articleCount": 1
+    },
+    {
+      "category": "troubleshooting",
+      "name": "Troubleshooting",
+      "description": "Common issues and quick solutions.",
+      "icon": "",
+      "articleCount": 1
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome",
+      "category": "getting-started",
+      "subcategory": "null",
+      "order": 1,
+      "title": "Welcome to PUPCET Simulator",
+      "subtitle": "A beginner-friendly overview of the platform and how to get started.",
+      "content": {
+        "format": "markdown",
+        "body": "## What is PUPCET Simulator?\nPUPCET Simulator is an online review platform designed to help you prepare for the PUPCET through guided study, targeted practice, and realistic exam simulation.\n\nYou get three study experiences:\n1. **Practice Tests** for flexible learning sessions.\n2. **Mock Exams** for realistic time-pressure assessment.\n3. **Study Plan** for daily, personalized progress.\n\n## What is the PUPCET?\nThe **Polytechnic University of the Philippines College Entrance Test (PUPCET)** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.\n\n## How This Platform Helps You Prepare\n### 1. Build Fundamentals First\nStart with shorter card sessions and focused subject drills to build understanding.\n\n### 2. Train Speed and Endurance\nOnce your foundation improves, increase card volume and move into full mock simulations.\n\n### 3. Measure Real Readiness\nMock exams replicate stricter conditions so you can evaluate your performance under pressure.\n\n### 4. Track Progress Over Time\nYour dashboards and statistics pages show trends, weak areas, and improvements.\n\n### 5. Feature Overview\nFeature | Best For | Pressure Level | Feedback Timing | \n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+        Practice Test | Learning and skill-building | Low to medium | Immediate or end-of-session | Mock Exam | Readiness checks | High |
+        End-of-exam only | Study Plan | Daily guided progress | Medium | Session and module-based | Gamification | Motivation and consistency | N/A | Real-time XP/achievement updates | \n\n## Your First 5 Minutes\n1. Open your dashboard.\n2. Open Practice Test and choose a mode.\n3. Start a short session (about 15-30 cards).\n4. Rate each card honestly using Again/Hard/Good/Easy.\n5. Review deck statistics and identify 1-2 weak topics.\n\n## Platform Disclaimer\nPUPCET Simulator is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.\n\n### Next Steps\n- Read [How Practice Tests Work]/(help/article/how-practice-test-works)\n- Read [Navigating the Dashboard](/help/article/navigating-dashboard)\n- Start your first practice session on [/practice](/practice)\n"
+      ],
+      "quickFacts": null,
+      "relatedArticles": ["creating-account", "navigating-dashboard", "how-practice-test-works"],
+      "relatedFeaturePages": [
+        ["/dashboard", "/practice", "/study-plan"],
+        ["contextualHelpIds": [],
+          "faqs": null,
+          "screenshots": null,
+        ]
+      }
+      {"status": "published",
+        "seoTitle": "Welcome to PUPCET Simulator",
+        "seoDescription": "A beginner-friendly overview of the platform and how to get started.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 304,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "creating-account",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 2,
+        "title": "Creating Your Account",
+        "subtitle": "Complete registration, email verification, social login, and security setup.",
+        "content": {
+          "format": "markdown",
+          "body": "## Registration Steps\n1. Go to the registration page.\n2. Enter your first name, last name, email, and password.\n3. Confirm your password and submit.\n4. Check your email for the verification link.\n\n![Registration Form Placeholder](/help-assets/screenshots/register-form.png)\n\n## Email Verification\nAfter registration:\n1. Open your inbox.\n2. Find the verification email from PUPCET Simulator.\n3. Click the verification link.\n4. Return to the app and sign in.\n\n> [!warning]\n> If you do not verify your email, some account recovery and security actions may be limited.\n\n## Social Login Options\nYou can link or sign in with:\n- Google\n- Facebook\n- LinkedIn\n\n### Recommended Setup\nEven if you use social login, set a local password in Settings so you have a backup sign-in method.\n\n## Set Up Your Profile\nAfter your first login, visit Settings and confirm:\n- Full name\n- Contact email\n- Notification preferences\n- Linked accounts\n\n### Account Security Basics\n#### Password\nUse a strong password with:\n- At least 8 characters\n- Uppercase and lowercase letters\n- At least one number and symbol\n\n#### Recovery Codes\nGenerate recovery codes and store them safely offline.\n\n## Security Questions\nSet three security questions that you can remember but others cannot guess.\n\n## Quick Checklist\nTask | Recommended | Where |
+          \n|---|---|---|---|\n| Verify email | Yes | Inbox link |\n| Link social account | Optional | Settings |\n| Set local password | Yes | Settings |\n| Generate recovery codes | Yes | Settings |\n| Configure notifications | Yes | Settings |\n| Troubleshooting\nIf the verification email does not arrive:\n1. Check your spam or junk folders.\n2. Wait 2-5 minutes and request a new link.\n3. Verify that your email address is spelled correctly.\n4. Contact support if the issue persists.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["account-settings", "navigating-dashboard"],
+        "relatedFeaturePages": ["/register", "/settings"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Creating Your Account",
+        "seoDescription": "Complete registration, email verification, social login, and security setup.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 249,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "navigating-dashboard",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 3,
+        "title": "Navigating the Dashboard",
+        "subtitle": "Understand every dashboard section and how to navigate efficiently.",
+        "content": {
+          "format": "markdown",
+          "body": "## Dashboard Layout at a Glance\nThe dashboard is your command center. Start study sessions, view summaries, and navigate quickly to deeper statistics and insights.\n\n![Dashboard Annotated Placeholder](/help-assets/screenshots/dashboard-annotated.png)\n\n## Main Sections\n### Practice Test\nUse this for flexible practice sessions with configurable scope and pacing.\n\n## Mock Exam\nUse this when you want stricter simulation and readiness measurement.\n\n## Study Plan\nShows your current personalized plan and today's recommended session.\n\n## Statistics Preview\nDisplays trends and key metrics to help you decide what to focus on next.\n\n## Gamification Summary\nShows your XP, level, streak, and challenge progress at a glance.\n\n## Quick Actions and Shortcuts\n- **Start Practice**: Begin a learning-focused session.\n- **Resume Session**: Continue unfinished work.\n- **View Statistics**: Inspect weak areas and trends.\n- **Open Profile**: Check achievements and streak status.\n\n## Recommended Dashboard Routine\n1. Check your weak areas.\n2. Run a targeted practice session.\n3. Review your mistakes.\n4. Complete one study plan activity.\n5. Reflect briefly on your session.\n\n## Beginner Tip\nStart small and stay consistent. Daily 30-minute focused sessions usually outperform occasional marathon study sessions.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["how-practice-test-works", "how-mock-exam-works", "personalized-study-plan"],
+        "relatedFeaturePages": ["/dashboard", "/stats", "/profile"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Navigating the Dashboard",
+        "seoDescription": "Understand every dashboard section and how to navigate efficiently.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 173,
+        "estimatedReadingMinutes": 1
+      },
+      {
+        "slug": "how-practice-test-works",
+        "category": "practice-test",
+        "subcategory": "null",
+        "order": 1,
+        "title": "How Practice Tests Work",
+        "subtitle": "Understand practice test structure and when to use this mode.",
+        "content": {
+          "format": "markdown",
+          "body": "## What Is a Practice Test?\nA Practice Test is a configurable learning session designed for **understanding and improvement**, not pressure-based assessment.\n\n## Practice Test vs. Mock Exam\nAspect | Practice Test | Mock Exam\n|---|---|---|\n| Configuration | You choose all settings | Admin-defined structure | Answer Flow | Card-by-card with rationale | Full exam sections | Scoring | Deck progress and retention | Readiness assessment score | Purpose | Learning and skill-building | Readiness assessment | Stress level | Low to medium | High | Key Characteristics | You choose mode, subject scope, and card limits. Each card is answered, revealed, then rated using Again/Hard/Good/Easy.\n-Ratings update the spaced-repetition schedule so weak cards return sooner.\n-Results are tracked in deck health, retention, and upcoming due load.\n-The session design encourages consistent practice over irregular cramming.\n\n## When To Use Practice Tests\n-Daily review sessions\n-Weak-topic drilling\n-Learning new material\n-Confidence building before mock exams\n\n] > [!tip]\n> Use practice tests to examine your thinking process. The goal is clarity, not just a high score.\n\n## Suggested Frequency\n- **Beginners**: 4-5 short sessions per week\n- **Intermediate**: 5-6 mixed sessions per week\n- **Advanced**: 3-4 targeted sessions plus 1 mock exam per week\n"
+        },
+      }
+      {
+        "label": "Session style",
+        "value": "Card-by-card spaced repetition"
+      },
+      {
+        "label": "Card limits",
+        "value": "You control max cards and new cards"
+      },
+      {
+        "label": "Rating",
+        "value": "Again / Hard / Good / Easy"
+      },
+      {
+        "label": "Progress",
+        "value": "Tracked in deck stats and retention"
+      },
+      {
+        "label": "Subjects",
+        "value": "Any combination"
+      }
+    ],
+    "relatedArticles": ["configuring-practice-test", "taking-practice-test", "practice-test-results"],
+    "relatedFeaturePages": ["/practice"],
+    "contextualHelpIds": ["pt_subject_select", "pt_subtopic_select", "pt_question_count", "pt_random_cards", "pt_presetts"],
+    "faqs": null,
+    "screenshots": null,
+    "status": "published",
+    "seoTitle": "How Practice Tests Work",
+    "seoDescription": "Understand practice test structure and when to use this mode.",
+    "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+    "viewCount": 0,
+    "helpfulCount": 0,
+    "notHelpfulCount": 0,
+    "wordCount": 186,
+    "estimatedReadingMinutes": 1
+  },
+  {
+    "slug": "configuring-practice-test",
+    "category": "practice-test",
+    "subcategory": null,
+    "order": 2,
+    "title": "Configuring Your Practice Test",
+    "subtitle": "Configure your session with practical setup recommendations.",
+    "content": {
+      "format": "markdown",
+      "body": "## Step 1: Choose Subjects and Topics\n- Select one or more subjects.\n- Optionally choose specific subtopics for focused drilling.\n- Use a broad selection for variety or a targeted selection to address weak areas.\n\n> [!tip]\n> For best results, focus on 1-2 weak areas per session.\n\n## Step 2: Set Session Limits\nChoose a practical session size based on your available study time.\n\n**Recommended ranges:**\n- Quick review: 10-20 cards (about 10-25 minutes)\n- Standard session: 20-40 cards (about 25-50 minutes)\n- Deep practice: 40-60 cards (about 50-75 minutes)\n\nSet the new-card limit carefully. Too many new cards at once can reduce retention.\n\n## Step 3: Grow Your Deck with Random Cards\nUse **Generate random cards** right below Session sizing help when you want to expand your deck.\n\n- Enter how many cards to add (recommended: 3-10 for most days).\n- Add fewer cards on heavy review days to protect retention.\n- Add more cards when your due load is light and you can absorb new material.\n\n> [!tip]\n> This control is always available, even if your deck is empty.\n\n## Step 4: Choose Mode Intentionally\n- **Review**: Revisit cards that are due for review.\n- **Mixed**: Balance new cards with review cards.\n- **Subject Focus**: Target one specific subject area.\n\n> [!tip]\n> If your retention has dropped, prioritize Review mode for 2-3 sessions.\n\n## Step 5: Start and Rate Honestly\nAfter each card is revealed, rate its difficulty honestly:\n- **Again**: You did not recall the answer.\n- **Hard**: You had partial recall or felt uncertain.\n- **Good**: You answered correctly with manageable effort.\n- **Easy**: You recalled the answer automatically.\n\n## Step 6: Iterate Using Deck Statistics\nAfter your session, check deck status and due load in Practice Deck Statistics.\n\nAdjust your next session by subject focus, card volume, or mode.\n"
+    },
+    "quickFacts": null,
+    "relatedArticles": ["taking-practice-test", "practice-test-results"],
+    "relatedFeaturePages": ["/practice", "/practice/:sessionId"],
+    "contextualHelpIds": [],
+    "faqs": null,
+    "screenshots": null,
+    "status": "published",
+    "seoTitle": "Taking a Practice Test",
+    ["seoDescription": "Understand the interface, controls, and navigation during a session.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 138,
+      "estimatedReadingMinutes": 1},
+    {
+      "slug": "practice-test-results",
+      "category": "practice-test",
+      "subcategory": "null",
+      "order": 4,
+      "title": "Understanding Practice Test Results",
+      "subtitle": "Interpret deck metrics and retention trends to guide your next session.",
+      "content": {
+        "format": "markdown",
+        "body": "### Practice results breakdown\n - Session accuracy and total answered\n - Deck status totals (new/learning/review/mastered)\n - Due today / due this week\n - Subject-level accuracy and card counts\n - Retention trend\n### Score interpretation\n- 90-100%: Excellent\n- 75-89%: Good\n- 60-74%: Fair\n- Below 60%: Needs work\n### What to do after seeing results\n1. Pick your lowest 1-2 subtopics.\n2. Run a focused practice set on those topics.\n3. Compare retention and due load on your next run.\n\n## Next-session options\n- **Review-heavy run****: ideal when due queue is growing.\n- **Subject-focus run****: ideal when one area lags.\n- **Mixed run****: ideal for balance once weak spots stabilize.\n\n## How to read retention signals\n- High accuracy + low retention growth: ratings may be too optimistic.\n- Low accuracy + high due backlog: reduce new cards temporarily.\n- Stable retention + shrinking weak areas: continue current cadence.\n"
+      },
+      "quickFacts": null,
+      "relatedArticles": ["reviewing-practice-answers", "configuring-practice-test"],
+      "relatedFeaturePages": ["/practice/stats", "/practice"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Understanding Practice Test Results",
+      "seoDescription": "Interpret deck metrics and retention trends to guide your next session.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 137,
+      "estimatedReadingMinutes": 1},
+    {
+      "slug": "reviewing-practice-answers",
+      "category": "practice-test",
+      "subcategory": "null",
+      "order": 5,
+      "title": "Reviewing Practice Test Answers",
+      "subtitle": "Turn review sessions into long-term retention and mastery.",
+      "content": {
+        "format": "markdown",
+        "body": "### Where to review in the current flow\n Practice review is distributed across:\n - per-card rationale during sessions\n - deck browser and subject metrics in Practice Deck Stats\n### Useful filters\n- Subject\n- Subtopic\n- Card status\n- Correct/incorrect\n### Per-question details\nEach item usually includes:\n- Prompt preview\n- Subject area\n- Card status and interval\n- Next scheduled review\n### How to read rationales effectively\n1. Restate the question in your own words.\n2. Explain why the correct option is right.\n3. Explain why each distractor is wrong.\n4. Note recurring error patterns.\n### Add to spaced repetition\nCards you miss repeatedly should be rated lower so they return sooner.\n\n### Practice similar questions\nUse subject-focus mode to reinforce the same concept with varied prompts.\n\n> [!tip]\n> Strong review means understanding the decision path, not memorizing letter keys.\n"
+      },
+      "quickFacts": null,
+      "relatedArticles": ["practice-test-results", "how-practice-test-works"],
+      "relatedFeaturePages": ["/practice/stats", "/practice"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Reviewing Practice Test Answers",
+      "seoDescription": "Turn review sessions into long-term retention and mastery.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 127,
+      "estimatedReadingMinutes": 1},
+    {
+      "slug": "how-mock-exam-works",
+      "category": "mock-exam",
+      "subcategory": "null",
+      "order": 1,
+      "title": "How Mock Exams Work",
+      "subtitle": "Understand the strict simulation rules and readiness assessment.",
+      "content": {
+        "format": "markdown",
+        "body": "### What Is a Mock Exam?\nA Mock Exam is a realistic simulation that replicates actual exam pressure and pacing.\n\n### Practice Test vs. Mock Exam Comparison\nFeature | Practice Test | Mock Exam |\n|---|---|---|\n|Configuration | User-defined | Admin-defined |\n|Timer | Optional and pausable | Strict and cannot be paused |\n|Subjects | Flexible selection | Full exam structure |\n|Navigation | Usually flexible | Restricted by subtest |\n|Scoring | Learning-oriented | Readiness-oriented |\n\n### Key Characteristics\n- Fixed structure and rules\n- Subtests with separate time limits\n- Possible negative marking penalties\n- Limited attempt frequency and cooldown periods\n\n### Availability Notes\nMock exam availability may be limited based on your subscription plan, cooldown periods, and scheduling windows.\n"
+      },
+      "quickFacts": [
+        {
+          "label": "Questions",
+          "value": "Set by admin, typically 100-200"
+        },
+        {
+          "label": "Timer",
+          "value": "Strict per subtest, cannot pause"
+        },
+        {
+          "label": "Subtests",
+          "value": "Usually 4"
+        }
+        {
+          "label": "Feedback",
+          "value": "After full submission"
+        },
+        {
+          "label": "Scoring",
+          "value": "Raw, percentage, percentile"
+        }
+      ],
+      "relatedArticles": ["taking-mock-exam", "mock-exam-results", "mock-exam-strategies"],
+      "relatedFeaturePages": ["/mock-exam”, "/dashboard"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "How Mock Exams Work",
+        "seoDescription": "Understand the strict simulation rules and readiness assessment.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 127,
+        "estimatedReadingMinutes": 1
+      },
+        {
+        "slug": "taking-mock-exam",
+        "category": "mock-exam",
+        "subcategory": "null",
+        "order": 2,
+        "title": "Taking a Mock Exam — Step by Step",
+        "subtitle": "Complete a preparation checklist and understand the subtest flow.",
+        "content": {
+        "format": "markdown",
+        "body": "### Before You Start\nEnsure you have:\n- Stable internet connection\n- Uninterrupted time block for the full exam\n- Quiet, distraction-free environment\n- Scratch paper and pencil nearby\n\n## Start Sequence\n1. Open an available mock exam.\n2. Review the total duration and exam rules.\n3. Confirm your readiness.\n4. Click begin; the timer starts immediately.\n\n## Subtest Flow\nMock exams typically consist of multiple subtests, each with its own time limit.\n\n## Timer Warning Colors\n- **White**: Comfortable; plenty of time remaining\n- **Yellow**: Less than 10 minutes remaining\n- **Red**: Less than 5 minutes remaining\n- **Flashing**: Less than 1 minute remaining\n\n## Navigation Rules\n- You can usually navigate within the current subtest.\n- Returning to previous subtests is typically not allowed.\n\n## Finishing Subtests\nWhen you finish a subtest, review any unanswered and flagged items first, because prior sections are usually locked after you proceed.\n\n## Emergency Situations\n- **Connection loss**: Answered items are automatically synced periodically\n- **Browser crash**: Recover your session quickly by reopening it\n- **Power interruption**: The timer usually continues server-side\n\n> [!warning]\n> Treat mock exams like real exam events. Avoid interruptions and multitasking.\n"
+      },
+        "quickFacts": null,
+        "relatedArticles": ["mock-exam-results", "mock-exam-strategies"],
+        "relatedFeaturePages": ["/mock-exam”, "/exam/:id"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Taking a Mock Exam — Step by Step",
+      "seoDescription": "Complete a preparation checklist and understand the subtest flow.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 181,
+      "estimatedReadingMinutes": 1
+    },
+    {
+      "slug": "mock-exam-results",
+      "category": "mock-exam",
+      "subcategory": "null",
+      "order": 3,
+      "title": "Understanding Mock Exam Results",
+      "subtitle": "Interpret raw score, adjusted score, percentile, and readiness bands.",
+      "content": {
+        "format": "markdown",
+        "body": "### Overall Score Components\n- Raw score (total correct)\n- Adjusted score (if negative marking applies)\n- Percentage correct\n- Readiness band or assessment tier\n\n## Adjusted Score Formula\nAdjusted score is often calculated as:\n**Adjusted = Correct - (Incorrect × Penalty)**\n**Example:**\n- Correct: 156\n- Incorrect: 30\n- Penalty: 0.25\n- Adjusted: 156 - (30 × 0.25) = 148.5\n\n## Percentile Explained\nIf you score at the 78th percentile, you scored higher than 78% of test takers in that comparison group.\n\n## Predicted Score\nPredicted score is an estimate based on your performance, not an official result.\n\n> [!warning]\n> Do not over-focus on a single predicted score. Track your trajectory across multiple mock exams.\n\n## Time Analysis Interpretation\n- **Finished very early**: You may have rushed through questions.\n- **Ran out of time**: You may have a pacing issue to address.\n- **Used time effectively**: You demonstrated balanced pacing.\n\n## Action Plan After Results\n1. Identify your weakest subtest.\n2. Run targeted practice on those weak areas.\n3. Retake the mock exam after focused review.\n"
+      },
+      "quickFacts": null,
+      "relatedArticles": ["mock-exam-strategies", "how-mock-exam-works"],
+      "relatedFeaturePages": ["/results/:sessionId", "/stats"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Understanding Mock Exam Results",
+      "seoDescription": "Interpret raw score, adjusted score, percentile, and readiness bands.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 163,
+      "estimatedReadingMinutes": 1
+    },
+    {
+      "slug": "mock-exam-strategies",
+      "category": "mock-exam",
+      "subcategory": "null,
+      "order": 4,
+      "title": "Mock Exam Strategies & Tips",
+      "subtitle": "Practical tactics for pacing, answering strategies, and test discipline.",
+      "content": {
+      "format": "markdown",
+      "body": "### Time Management Rules\n- Calculate an average time budget per question.\n- Avoid spending more than 2 minutes on any single question.\n- Flag uncertain questions and return to them if time permits.\n- Reserve the final minutes for a quick review of unanswered items.\n\n## Answering Strategy\n- Read the complete question stem before reviewing answer choices.\n- Eliminate clearly incorrect options.\n- Use keyword clues in the question and answers.\n- In math and science, estimate the answer first for a sanity check.\n\n## Negative Marking Strategy\n- If you can eliminate 2 or more options, educated guessing may be favorable.\n- If you cannot eliminate any options reliably, skipping may be safer depending on the penalty.\n\n## Preparation Routine Before Mock Day\n- Take 2-3 mock exams before your target date.\n- Simulate real testing conditions as closely as possible.\n- Review error patterns, not just final scores.\n- Rest adequately before high-stakes exam attempts.\n"
+    },
+      "quickFacts": null,
+      "relatedArticles": ["taking-mock-exam", "mock-exam-results"],
+      "relatedFeaturePages": ["/mock-exam", "/exam/:id"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Mock Exam Strategies & Tips",
+      "seoDescription": "Practical tactics for pacing, answering strategies, and test discipline.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 142,
+      "estimatedReadingMinutes": 1
+    },
+      {
+      "slug": "xp-levels-progress",
+      "category": "gamification",
+      "subcategory": "null",
+      "order": 1,
+      "title": "XP, Levels & Your Progress",
+      "subtitle": "Understand XP earning, level progression, and streak multiplier mechanics.",
+      "content": {
+      "format": "markdown",
+      "body": "### What Is XP?\nXP (Experience Points) reflects consistent study effort and progress.\n\n## How To Earn XP\n| Activity | XP |\n|---|---|---|\n| Complete a practice test | 30 XP |\n| Complete a mock exam | 75 XP |\n| Correct answer during practice | 1 XP |\n| Correct answer during mock exam | 3 XP |\n| High score bonuses | Varies by threshold |\n| Daily login | 10 XP |\n| Study plan session completion | 30 XP |\n\n## Streak Multiplier\nLonger active streaks increase your XP rewards.\n\n**Example:**\nIf the base reward is 75 XP and your streak multiplier is 1.75, you earn 131 XP (rounding policy may vary).\n\n## Level System\nEach level requires more XP than the previous level. Level tiers provide milestone recognition and motivation.\n\n## Where To Monitor Progress\n- Dashboard summary\n- Your profile page\n- Post-session reward breakdown\n- Leaderboard comparisons\n"
+    },
+      "quickFacts": null,
+      "relatedArticles": ["achievements-badges", "weekly-challenges", "leaderboard-rankings"],
+      "relatedFeaturePages": ["/profile", "/leaderboard"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "XP, Levels & Your Progress",
+      "seoDescription": "Understand XP earning, level progression, and streak multiplier mechanics.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 123,
+      "estimatedReadingMinutes": 1
+    },
+      {
+      "slug": "achievements-badges",
+      "category": "gamification",
+      "subcategory": "null",
+      "order": 2,
+      "title": "Achievements & Badges",
+      "subtitle": "Understand badge categories, rarity tiers, and unlock notifications.",
+      "content": {
+      "format": "markdown",
+      "body": "### What Are Achievements?\nAchievements are milestone badges that recognize consistency, performance, and mastery.\n\n## Badge Categories\n- **Milestones**: Activity count-based badges\n- **Performance**: High score achievements\n- **Streak**: Consecutive active day recognition\n- **Dedication**: Time and behavior pattern achievements\n- **Mastery**: Subject excellence badges\n- **Hidden Achievements**: Surprise unlocks for discovery\n\n## Rarity Tiers\n- Common\n- Uncommon\n- Rare\n- Epic\n- Legendary\n\n## Tips To Unlock Efficiently\n1. Prioritize consistency above all else.\n2. Balance easy wins with long-term goals.\n3. Review your progress weekly and adjust your focus.\n"
+    },
+      "quickFacts": null,
+      "relatedArticles": ["xp-levels-progress", "weekly-challenges"],
+      "relatedFeaturePages": ["/profile"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Achievements & Badges",
+      "seoDescription": "Understand badge categories, rarity tiers, and unlock notifications.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 84,
+      "estimatedReadingMinutes": 1
+    },
+      {
+      "slug": "weekly-challenges",
+      "category": "gamification",
+      "subcategory": "null",
+      "order": 3,
+      "title": "Weekly Challenges",
+      "subtitle": "Understand weekly objectives and plan your study time effectively.",
+      "content": {
+      "format": "markdown",
+      "body": "### Weekly Challenge Basics\nA new challenge is assigned every Monday.\n\nComplete it before the Sunday cutoff to earn bonus rewards.\n\n## Typical Challenge Examples\n- Complete 3 practice tests\n- Reach a target score in a specific subject\n- Maintain a streak of a certain length\n\n## Planning Advice\n- Check your challenge early Monday morning.\n- Spread your effort across the entire week.\n- Pair challenge tasks with your existing study plan activities.\n"
+    },
+      {
+      "quickFacts": null,
+      "relatedArticles": ["xp-levels-progress", "leaderboard-rankings"],
+      "relatedFeaturePages": ["profile", "/dashboard"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Weekly Challenges",
+      "seoDescription": "Understand weekly objectives and plan your study time effectively.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 66,
+      "estimatedReadingMinutes": 1
+    }
+    {
+    "slug": "leaderboard-rankings",
+    "category": "gamification",
+    "subcategory": null,
+    "order": 4,
+    "title": "Leaderboard & Rankings",
+    "subtitle": "Understand how rankings are calculated and how they relate to your performance.",
+    "content": {
+    "format": "markdown",
+    "body": "## What Leaderboard Shows\nThe leaderboard highlights relative performance within selected comparison scopes.\n\n## Ranking Dimensions\n- XP-based ranking\n- Score-based ranking (where applicable)\n- Level-based ranking\n\n## Time Windows\n- This week\n- This month\n- All time\n\n## Privacy\nDisplay names are partially masked for safety and fairness.\n\n## Important Distinction\n**Mock percentile** and **leaderboard rank** are different metrics and should not be confused or used interchangeably.\n\n"
+  },
+    "quickFacts": null,
+    "relatedArticles": ["mock-exam-results", "xp-levels-progress"],
+    "relatedFeaturePages": ["leaderboard"],
+    "contextualHelpIds": [],
+    "faqs": null,
+    "screenshots": null,
+    "status": "published",
+    "seoTitle": "Leaderboard & Rankings",
+    "seoDescription": "Understand how rankings are calculated and how they relate to your performance.",
+    "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+    "viewCount": 0,
+    "helpfulCount": 0,
+    "notHelpfulCount": 0,
+    "wordCount": 61,
+    "estimatedReadingMinutes": 1
+  }
+  {
+  "slug": "personalized-study-plan",
+  "category": "study-plan",
+  "subcategory": null,
+  "order": 1,
+  "title": "Your Personalized Study Plan",
+  "subtitle": "Understand how diagnosis and adaptation create your learning path.",
+  "content": {
+  "format": "markdown",
+  "body": "## What the Study Plan Does\nIt provides a structured daily curriculum that adapts based on your performance.\n\n## Personalization Inputs\n- Diagnostic baseline assessment\n- Subject-level accuracy trends\n- Time-on-task behavior patterns\n- Assessment outcomes and mastery\n\n## Plan Structure\n- Phases (major study blocks)\n- Modules (topic groups)\n- Daily sessions (learning units)\n- End-of-module assessments (mastery checks)\n\n## If You Fail an Assessment\nYou typically receive review reinforcement before you can retry the progression check.\n\n## Plan Adaptation Behavior\n- **Strong performance**: Increases challenge level and pacing.\n- **Struggle patterns**: Adds targeted review and additional practice.\n\n## Pause, Resume, or Reschedule\nYou can adjust your study timeline without losing any progress history.\n\n"]
+},
+  "quickFacts": null,
+  "relatedArticles": ["taking-practice-test", "mock-exam-strategies"],
+  "relatedFeaturePages": ["/study-plan", "/study-plan/setup"],
+  "contextualHelpIds": [],
+  "faqs": null,
+  "screenshots": null,
+  "status": "published",
+  "seoTitle": "Your Personalized Study Plan",
+  "seoDescription": "Understand how diagnosis and adaptation create your learning path.",
+  "lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+  "viewCount": 0,
+  "helpfulCount": 0,
+  "notHelpfulCount": 0,
+  "wordCount": 121,
+  "estimatedReadingMinutes": 1
+}
+{
+"slug": "account-settings",
+"category": "account",
+"subcategory": null,
+"order": 1,
+"title": "Account Settings & Security",
+"subtitle": "Manage your profile, security options, and help preferences.",
+"content": {
+"format": "markdown",
+"body": "## Profile Management\nIn Settings, review and update your account identity fields and linked login providers.\n\n## Password and Security\n- Change your password\n- Generate and store recovery codes\n- Configure security questions\n\n## Linked Social Accounts\nConnect or disconnect login providers:\n- Google\n- Facebook\n- LinkedIn\n\n## Notification Controls\nManage push reminders and weekly challenge alerts.\n\n## Privacy Controls\nReview settings for analytics sharing and account data requests.\n\n## Help Preferences\nControl your help experience:\n- Contextual help tooltips\n- Onboarding guides\n- Reduced help mode\n"
+},
+"quickFacts": null,
+"relatedArticles": ["creating-account", "common-issues"],
+"relatedFeaturePages": ["/settings"],
+"contextualHelpIds": [],
+"faqs": null,
+"screenshots": null,
+"status": "published",
+"seoTitle": "Account Settings & Security",
+{"seoDescription": "Manage your profile, security options, and help preferences.",
+"lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+"viewCount": 0,
+"helpfulCount": 0,
+"notHelpfulCount": 0,
+"wordCount": 74,
+"estimatedReadingMinutes": 1
+},
+{
+"slug": "premium-features",
+"category": "payment",
+"subcategory": "null",
+"order": 1,
+"title": "Premium Features",
+"subtitle": "Explore premium benefits and manage your subscription.",
+"content": [
+"format": "markdown",
+"body": "### Premium Overview\nPremium membership provides expanded access and convenience features designed for high-frequency learners.\n\n### Free vs. Premium Comparison\n| Capability | Free | Premium |\n|---|---|---|\\n| Mock exam attempts | Limited per period | Expanded quota |\n| Practice session limits | Standard limits | Higher limits |\n| Advertisements | Visible | Reduced or none |\n| Advanced analytics | Limited features | Full feature access |\n\n### How To Upgrade\n1. Open the pricing page.\n2. Select a subscription plan.\n3. Choose your payment method.\n4. Submit your payment; wait for verification if manual review is required.\n\n### Subscription Management\nIn Settings, you can view your plan status, expiration date, and recent payment submissions.\n\n## When Premium Expires\nYour account remains active, but premium-only features may return to free-tier limits.\n"
+],
+"quickFacts": null,
+"relatedArticles": ["account-settings", "common-issues"],
+"relatedFeaturePages": ["/pricing", "/settings/payments", "/payment"],
+"contextualHelpIds": [],
+"faqs": null,
+"screenshots": null,
+"status": "published",
+"seoTitle": "Premium Features",
+"seoDescription": "Explore premium benefits and manage your subscription.",
+"lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+"viewCount": 0,
+"helpfulCount": 0,
+"notHelpfulCount": 0,
+"wordCount": 112,
+"estimatedReadingMinutes": 1
+},
+{
+"slug": "common-issues",
+"category": "troubleshooting",
+"subcategory": "null",
+"order": 1,
+"title": "Common Issues & Solutions",
+"subtitle": "Quick troubleshooting for technical, scoring, and account issues.",
+"content": [
+"format": "markdown",
+"body": "### Timer Ended Before Completion\n##### Why This Happens\n- Spending too much time on a few difficult questions\n- Slow reading pace across the exam\n- Re-checking answers too frequently\n\n##### Fix Plan\n1. Practice with strict time targets per question.\n2. Use the flag-and-return strategy for difficult items.\n3. Review and drill your slowest-performing subtopics.\n\n##### Lost Internet During Exam\n- Reconnect to the internet immediately.\n- Reopen your exam session page.\n- Continue answering if time remains on the timer.\n\n##### Score Seems Wrong\nDouble-check:\n- Negative marking rules for incorrect answers\n- Count of unanswered questions\n- Subtest-specific scoring formulas\n\nIf the discrepancy persists, submit a support ticket with your session ID.\n\n## Cannot Start Mock Exam\nPossible causes:\n- Cooldown period is still active\n- Attempt limit has been reached\n- Scheduling window has closed\n\n## Payment Submitted But Not Yet Approved\nManual review can take time depending on the review queue and payment submission clarity.\n\n## Forgot Password and No Recovery Codes\nUse the account recovery flow first. If needed, contact support for manual verification.\n\n## Blank Page or App Not Loading\n1. Perform a hard refresh (Ctrl+Shift+R or Cmd+Shift+R).\n2. Clear your browser's cached files.\n3. Try a different browser or network connection.\n4. Check our platform status page.\n\n## Question Typo or Content Error\nUse the in-app question flagging feature to report content inaccuracies.\n\n## Contact Support\nOpen a support ticket through the support page and include:\n- Your account email address\n- A brief summary of the issue\n- Steps to reproduce the problem\n- A screenshot if possible\n"
+],
+"quickFacts": null,
+"relatedArticles": ["taking-mock-exam", "account-settings", "premium-features"],
+"relatedFeaturePages": ["/support", "/settings", "/payment"],
+"contextualHelpIds": [],
+"faqs": [
+{
+"question": "My exam timer ran out before I finished. What should I do?",
+"answer": "Review your pacing metrics in the exam results. Then run shorter timed practice drills to build speed before your next full simulation."
+},
+{
+"question": "I lost internet connection during an exam.",
+"answer": "Reconnect to the internet as quickly as possible and reopen your exam session. Your answers are auto-synced periodically."
+},
+{
+"question": "I forgot my password and do not have recovery codes.",
+"answer": "Use the account recovery flow. If needed, contact support with verification details."
+}
+],
+"screenshots": null,
+"status": "published",
+"seoTitle": "Common Issues & Solutions",
+"seoDescription": "Quick troubleshooting for technical, scoring, and account issues.",
+"lastUpdatedAt": "2026-08-02T03:45:58.473Z",
+"viewCount": 0,
+"helpfulCount": 0,
+"notHelpfulCount": 0,
+"wordCount": 252,
+"estimatedReadingMinutes": 2
+}
+]
+}

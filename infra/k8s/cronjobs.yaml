@@ -1,0 +1,462 @@
+# Scheduled maintenance jobs — mirror the Vercel cron schedule.
+# Each job POSTs to the API with the shared Bearer secret (SCHEDULED_FUNCTIONS_SECRET).
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-execute-deletions
+  namespace: simtest
+spec:
+  schedule: '0 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/execute-deletions']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-cleanup-exports
+  namespace: simtest
+spec:
+  schedule: '0 */6 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/cleanup-exports']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-auto-close-tickets
+  namespace: simtest
+spec:
+  schedule: '0 3 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)", 'http://simtest-api:3001/api/cron/auto-close-tickets']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-inactivity-check
+  namespace: simtest
+spec:
+  schedule: '0 4 * * 1'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/inactivity-check']
+            env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-assign-weekly-challenges
+  namespace: simtest
+spec:
+  schedule: '0 4 * * 1'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/assign-weekly-challenges']
+            env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-study-reminders
+  namespace: simtest
+spec:
+  schedule: '0,30 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/study-reminders']
+            env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilege Escalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+{
+  apiVersion: 'batch/v1',
+  kind: 'CronJob',
+  metadata:
+    name: cron-streak-warnings
+    namespace: simtest
+  spec:
+    schedule: '0 19 * * *'
+    concurrencyPolicy: Forbid
+    successfulJobsHistoryLimit: 1
+    failedJobsHistoryLimit: 3
+    jobTemplate:
+      spec:
+        backoffLimit: 2
+        activeDeadlineSeconds: 300
+        template:
+          spec:
+            restartPolicy: OnFailure
+            securityContext: { runAsNonRoot: true }
+            containers:
+              - name: trigger
+                image: curlimages/curl:8.10.1
+                args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/streak-warnings']
+              env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+```
+
+---
+```json
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+    name: cron-threat-score-decay
+    namespace: simtest
+spec:
+    schedule: '0 * * *'
+    concurrencyPolicy: Forbid
+    successfulJobsHistoryLimit: 1
+    failedJobsHistoryLimit: 3
+    jobTemplate:
+      spec:
+        backoffLimit: 2
+        activeDeadlineSeconds: 300
+        template:
+          spec:
+            restartPolicy: OnFailure
+            securityContext: { runAsNonRoot: true }
+            containers:
+              - name: trigger
+                image: curlimages/curl:8.10.1
+                args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/threat-score-decay']
+              env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-security-report
+  namespace: simtest
+spec:
+  schedule: '0 0 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/security-report'] 
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-ip-intelligence-aggregation
+  namespace: simtest
+spec:
+  schedule: '30 0 * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/ip-intelligence-aggregation'] 
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-monitoring-health-checks
+  namespace: simtest
+spec:
+  schedule: '*/5 * * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/monitoring-health-checks'] 
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: [ALL] }
+---
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-monitoring-alert-rules
+  namespace: simtest
+spec:
+  schedule: '*/5 * * * *
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/monitoring-alert-rules']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+         SecurityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-maintenance-auto-start
+  namespace: simtest
+spec:
+  schedule: '* * * * '
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/maintenance-auto-start']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+          SecurityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-maintenance-auto-end
+  namespace: simtest
+spec:
+  schedule: '* * * * '
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)', 'http://simtest-api:3001/api/cron/maintenance-auto-end']
+            env:
+              - name: SECRET
+                valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+          SecurityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cron-sync-queue-cleanup
+  namespace: simtest
+spec:
+  schedule: '*/30 * * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true }
+          containers:
+            - name: trigger
+              image: curlimages/curl:8.10.1
+              args: ['-fsS', '-X', 'POST', '-H', 'Authorization: Bearer $(SECRET)'', 'http://simtest-api:3001/api/cron/sync-queue-cleanup']
+              env:
+                - name: SECRET
+                  valueFrom: { secretKeyRef: { name: simtest-secrets, key: SCHEDULED_FUNCTIONS_SECRET } }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }

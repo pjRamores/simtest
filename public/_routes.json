@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Cloudflare Pages routing configuration for SimTest SPA",
+  "include": [["/*"],
+    "exclude**: [["],"/_worker.js":",/manifest.webmanifest", "/service-worker.js":",/icons/*", "/*.svg":",/*.png","/*.ico":",/*.woff2","/*.woff":"/.ttf","/assets/*":", "    }

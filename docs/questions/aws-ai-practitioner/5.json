@@ -1,0 +1,2259 @@
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI Terminology",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 1,
+  "questionText": "Which term refers to the process of using a trained model to generate predictions or outputs from new input data?",
+  "choices": [
+    "A": "Inferencing",
+    "B": "Labeling",
+    "C": "Pre-training",
+    "D": "Chunking"
+  ],
+  "correctAnswer": "A",
+  "rationale": "Inferencing is the process of using a trained model to produce predictions, classifications, recommendations, or generated content from new inputs.",
+  "objectives": ["Define basic AI terms, including training and inferencing"],
+  "tags": ["domain-1", "terminology", "inference"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Learning Types",
+  "difficulty": "medium",
+  "type": "multiple_response",
+  "questionNumber": 2,
+  "questionText": "Which examples correctly match an ML learning type to a use case? (Select THREE.)",
+  "choices": [
+    "A": "Supervised learning for predicting loan default from labeled historical examples",
+    "B": "Unsupervised learning for grouping similar customers without predefined labels",
+    "C": "Reinforcement learning for learning actions through rewards in an environment",
+    "D": "Unsupervised learning for applying exact tax rules without data",
+    "E": "Reinforcement learning for translating text with no feedback loop",
+    "F": "Supervised learning for discovering clusters without labels"
+  ],
+  "correctAnswer": ["A", "B", "C"],
+  "rationale": "Supervised learning uses labeled data, unsupervised learning identifies patterns or clusters without labels, and reinforcement learning improves behavior based on rewards or penalties.",
+  "objectives": ["Describe supervised, unsupervised, and reinforcement learning"],
+  "tags": ["domain-1", "learning-types", "use-cases"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI/ML Data Types",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 3,
+  "questionText": "A team is training a computer vision model to identify damaged packages from warehouse photos. What type of data is most central to this use case?",
+  "choices": [
+    "A": "Time-series sensor readings",
+    "B": "Image data",
+    "C": "Tabular financial records",
+    "D": "Structured SQL joins"
+  ],
+  "correctAnswer": "B",
+  "rationale": "Computer vision applications commonly use image or video data to detect, classify, or interpret visual content.",
+  "objectives": ["Describe types of data in AI models, including image data"],
+  "tags": ["domain-1", "computer-vision", "data-types"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AWS Managed AI Services",
+  "difficulty": "easy",
+  "type": "matching",
+  "questionNumber": 4,
+  "questionText": "Match each AWS managed AI service to the task it supports.",
+  "prompts": [
+    "1": "Amazon Lex",
+    "2": "Amazon Polly",
+    "3": "Amazon Comprehend",
+    "4": "Amazon Transcribe"
+  ],
+  "choices": [
+    "A": "Build conversational interfaces using voice or text",
+    "B": "Convert text to speech",
+    "C": "Analyze text for entities, sentiment, and key phrases",
+    "D": "Convert speech to text"
+  ],
+  "correctMatches": [
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  ],
+  "rationale": "Amazon Lex builds conversational interfaces, Amazon Polly converts text to speech, Amazon Comprehend analyzes text, and Amazon Transcribe converts speech to text."
+  ,
+  "objectives": ["Explain capabilities of AWS managed AI/ML services"],
+  "tags": ["domain-1", "aws-ai-services", "matching"],
+  "isScenarioBased": false
+}
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI Use Cases",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 5,
+  "questionText": "A company wants to estimate the selling price of a house based on size, location, age, and nearby comparable sales. Which ML technique is most appropriate?",
+  "choices": {
+    "A": "Regression",
+    "B": "Clustering",
+    "C": "Named entity recognition",
+    "D": "Image segmentation"
+  },
+  "correctAnswer": "A",
+  "rationale": "Regression predicts a continuous numeric value, such as a house price.",
+  "objectives": ["Select appropriate AI/ML techniques such as regression, classification, and clustering"],
+  "tags": ["domain-1", "regression", "prediction"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Inference Patterns",
+  "difficulty": "medium",
+  "type": "multiple_response",
+  "questionNumber": 6,
+  "questionText": "Which workload characteristics are good fits for batch inference? (Select TWO.)",
+  "choices": {
+    "A": "Scoring millions of records overnight",
+    "B": "Generating predictions when immediate response is not required",
+    "C": "Responding to a customer chat message in under one second",
+    "D": "Processing one interactive fraud decision at checkout",
+    "E": "Avoiding any deployed model endpoint or job"
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "Batch inference is appropriate when many records can be processed together and the result does not need to be returned immediately.",
+  "objectives": ["Describe batch, real-time, asynchronous, and serverless inferencing"],
+  "tags": ["domain-1", "batch-inference", "deployment"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "When AI Is Appropriate",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 7,
+  "questionText": "A claims team receives thousands of documents each day and wants to prioritize cases likely to require manual review. Why might ML provide value?",
+  "choices": {
+    "A": "It can help scale pattern recognition and assist decision making across many records.",
+    "B": "It guarantees every claim decision is legally correct without review.",
+    "C": "It eliminates the need for data quality checks.",
+    "D": "It is always cheaper than deterministic software."
+  },
+  "correctAnswer": "A",
+  "rationale": "ML can assist with scalable pattern recognition and prioritization, but it does not guarantee correctness or remove governance, review, or data quality needs.",
+  "objectives": ["Recognize applications where AI/ML provides value"],
+  "tags": ["domain-1", "business-value", "decision-support"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Classification",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 8,
+  "questionText": "A model predicts whether an online transaction is fraudulent or legitimate. Which ML problem type is this?",
+  "choices": {
+    "A": "Clustering",
+    "B": "Regression",
+    "C": "Classification",
+    "D": "Text-to-speech"
+  },
+  "correctAnswer": "C",
+  "rationale": "Classification predicts a discrete category or class, such as fraudulent or legitimate.",
+  "objectives": ["Select appropriate AI/ML techniques"],
+  "tags": ["domain-1", "classification", "fraud-detection"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Model Metrics",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 9,
+  "questionText": "A fraud model flags very few legitimate transactions, but it misses many actual fraud cases. Which metric is likely low for the fraud class?",
+  "choices": {
+    "A": "Recall",
+    "B": "Precision",
+    "C": "Availability",
+    "D": "Cost per user"
+  },
+  "correctAnswer": "A",
+  "rationale": "Recall measures how many actual positives are found. Missing many actual fraud cases indicates low recall for the fraud class.",
+  "objectives": ["Describe model performance metrics such as precision, recall, accuracy, and F1"],
+  "tags": ["domain-1", "recall", "model-evaluation"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI/ML Lifecycle",
+  "difficulty": "medium",
+  "type": "ordering",
+  "questionNumber": 10,
+  "questionText": "Place these ML lifecycle steps in a typical sequence.",
+  "choices": {
+    "A": "Define the business problem and success metrics",
+    "B": "Collect and prepare relevant data",
+    "C": "Train or select a model",
+    "D": "Evaluate the model",
+    "E": "Deploy, monitor, and improve the model"
+  },
+  "correctOrder": ["A", "B", "C", "D", "E"],
+  "rationale": "A typical ML lifecycle begins with the business problem, then data preparation, model training or selection, evaluation, and deployment with monitoring.",
+  "objectives": ["Describe the AI/ML development lifecycle and MLOps concepts"],
+  "tags": ["domain-1", "ml-lifecycle", "ordering"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Traditional ML vs Foundation Models",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 11,
+  "questionText": "A bank needs a model to classify transactions using structured fields such as amount, merchant code, country, and account age. Which approach is generally most appropriate?",
+  "choices": {
+    "A": "A traditional supervised ML classification model",
+    "B": "An image diffusion model",
+    "C": "A text-to-speech service",
+    "D": "A foundation model used only for creative writing"
+  },
+  "correctAnswer": "A",
+  "rationale": "Structured tabular classification problems are often well served by traditional supervised ML models.",
+  "objectives": ["Identify when traditional ML models versus foundation models are appropriate"],
+  "tags": ["domain-1", "traditional-ml", "classification"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "MLOps",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 12,
+  "questionText": "Which activities are part of good MLOps practice? (Select THREE.)",
+  "choices": {
+    "A": "Version datasets, code, and models",
+    "B": "Automate repeatable training and deployment steps",
+    "C": "Monitor model quality and drift in production",
+    "D": "Assume training metrics will remain valid forever",
+    "E": "Avoid retraining even when data changes materially",
+    "F": "Disable experiment tracking after the first successful model"
+  },
+  "correctAnswer": ["A", "B", "C"],
+  "rationale": "MLOps focuses on repeatability, versioning, monitoring, deployment discipline, and retraining when needed.",
+  "objectives": ["Describe MLOps concepts including experimentation, repeatability, monitoring, and retraining"],
+  "tags": ["domain-1", "mlops", "production-readiness"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AWS AI/ML Services",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 13,
+  "questionText": "A company wants to add automatic language translation to a customer support portal. Which AWS service is most appropriate?",
+  "choices": {
+    "A": "Amazon Comprehend",
+    "B": "Amazon Translate",
+    "C": "Amazon Polly",
+    "D": "Amazon SageMaker Model Monitor"
+  },
+  "correctAnswer": "B",
+  "rationale": "Amazon Translate is a managed machine translation service for translating text between supported languages.",
+  "objectives": ["Explain AWS managed AI/ML services"],
+  "tags": ["domain-1", "amazon-translate", "managed-ai"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Generative AI Concepts",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 14,
+  "questionText": "Which phrase best describes generative AI?",
+  "choices": {
+    "A": "AI that creates new content such as text, images, audio, or code",
+    "B": "A database backup strategy",
+    "C": "A network routing protocol",
+    "D": "A deterministic calculator for fixed formulas only"
+  },
+  "correctAnswer": "A",
+  "rationale": "Generative AI creates new content in response to prompts or other inputs.",
+  "objectives": ["Explain basic concepts of generative AI"],
+  "tags": ["domain-2", "genai", "fundamentals"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Embeddings",
+  "difficulty": "medium",
+  "type": "multiple_response",
+  "questionNumber": 15,
+  "questionText": "Which statements about vector embeddings are correct? (Select TWO.)",
+  "choices": {
+    "A": "They represent content as numerical vectors.",
+    "B": "They can help compare semantic similarity between items.",
+    "C": "They are readable legal citations by default.",
+    "D": "They guarantee that generated answers are factually correct.",
+    "E": "They are used only for billing and not retrieval."
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "Embeddings encode content into numerical vectors that can be compared for similarity, which is useful for search and retrieval.",
+  "objectives": ["Define embeddings and vectors"],
+  "tags": ["domain-2", "embeddings", "vectors"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Foundation Models",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 16,
+  "questionText": "Why are foundation models useful for many different tasks?",
+  "choices": {
+    "A": "They are pre-trained on broad data and can be adapted or prompted for multiple use cases.",
+    "B": "They can be used only for one fixed classification label.",
+    "C": "They always require building custom hardware.",
+    "D": "They remove the need for any business requirements."
+  },
+  "correctAnswer": "A",
+  "rationale": "Foundation models are broadly pre-trained and can support many downstream tasks through prompting, RAG, fine-tuning, or other customization methods.",
+  "objectives": ["Define foundation models and describe their capabilities"],
+  "tags": ["domain-2", "foundation-models", "pretraining"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Token Pricing",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 17,
+  "questionText": "A generative AI application sends the same long instructions with every request. What is a likely result if the provider charges by input and output tokens?",
+  "choices": {
+    "A": "Higher inference cost because repeated prompt text increases input tokens",
+    "B": "Lower cost because all repeated tokens are always free",
+    "C": "No cost impact because only training tokens matter",
+    "D": "No latency impact from longer prompts"
+  },
+  "correctAnswer": "A",
+  "rationale": "Token-based pricing means longer prompts and responses can increase cost. Longer prompts can also affect latency.",
+  "objectives": ["Describe token-based pricing and its effect on cost and performance"],
+  "tags": ["domain-2", "tokens", "cost"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "AWS Generative AI Services",
+  "difficulty": "easy",
+  "type": "matching",
+  "questionNumber": 18,
+  "questionText": "Match each AWS service or feature to its generative AI role.",
+  "prompts": {
+    "1": "Amazon Bedrock",
+    "2": "Amazon Q Developer",
+    "3": "Amazon Q Business",
+    "4": "SageMaker JumpStart"
+  },
+  "choices": {
+    "A": "Build GenAI apps with access to foundation models",
+    "B": "Assist developers with software development tasks",
+    "C": "Provide a business assistant connected to enterprise data sources",
+    "D": "Access pretrained models and solution templates in SageMaker AI"
+  },
+  "correctMatches": {
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  },
+  "rationale": "Amazon Bedrock supports building GenAI applications, Amazon Q Developer assists developers, Amazon Q Business supports enterprise knowledge work, and SageMaker JumpStart accelerates ML and FM development.",
+  "objectives": ["Identify AWS services and features for generative AI"],
+  "tags": ["domain-2", "aws-genai", "matching"],
+  "isScenarioBased": false
+},
+```json
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Limitations of GenAI",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 19,
+  "questionText": "A generative AI assistant gives different valid-sounding answers to the same open-ended prompt on different runs. Which characteristic does this illustrate?",
+  "choices": [
+    {
+      "A": "Nondeterminism",
+      "B": "Data encryption",
+      "C": "Supervised labeling",
+      "D": "Data residency"
+    },
+    {
+      "correctAnswer": "A",
+      "rationale": "Generative models can be nondeterministic, meaning the same prompt can produce different outputs depending on parameters and model behavior.",
+      "objectives": ["Identify disadvantages of GenAI including nondeterminism"],
+      "tags": ["domain-2", "limitations", "nondeterminism"],
+      "isScenarioBased": true
+    },
+    {
+      "subjectArea": "Fundamentals of Generative AI",
+      "domain": "Fundamentals of Generative AI",
+      "subtopic": "Model Selection",
+      "difficulty": "medium",
+      "type": "multiple_response",
+      "questionNumber": 20,
+      "questionText": "A team is selecting an FM for a multilingual customer assistant. Which factors should influence the decision? (Select THREE.)",
+      "choices": [
+        {
+          "A": "Supported languages",
+          "B": "Latency and cost requirements",
+          "C": "Safety, compliance, and data handling requirements",
+          "D": "Whether the model eliminates the need for user testing",
+          "E": "Whether the model can ignore company policies",
+          "F": "Whether the model always has zero token cost"
+        },
+        {
+          "correctAnswer": ["A", "B", "C"],
+          "rationale": "Model selection should consider language support, cost, latency, capabilities, constraints, compliance, and safety.",
+          "objectives": ["Identify model-selection factors"],
+          "tags": ["domain-2", "model-selection", "multilingual"],
+          "isScenarioBased": true
+        },
+        {
+          "subjectArea": "Fundamentals of Generative AI",
+          "domain": "Fundamentals of Generative AI",
+          "subtopic": "Multimodal Models",
+          "difficulty": "medium",
+          "type": "multiple_choice",
+          "questionNumber": 21,
+          "questionText": "A quality team wants a model to analyze product photos and answer questions about visible defects in natural language. Which capability is required?",
+          "choices": [
+            {
+              "A": "Multimodal input understanding",
+              "B": "Only numeric regression",
+              "C": "Only speech synthesis",
+              "D": "Only batch billing reports"
+            },
+            {
+              "correctAnswer": "A",
+              "rationale": "The use case requires a model that can process images and text, which is a multimodal capability.",
+              "objectives": ["Define multi-modal models"],
+              "tags": ["domain-2", "multimodal", "vision-language"],
+            },
+            {
+              "subjectArea": "Fundamentals of Generative AI",
+              "domain": "Fundamentals of Generative AI",
+              "subtopic": "GenAI Use Cases",
+              "difficulty": "hard",
+              "type": "multiple_choice",
+              "questionNumber": 22,
+              "questionText": "A company wants employees to ask natural language questions about internal HR policies and receive summarized answers. Which GenAI use case best fits?",
+              "choices": [
+                {
+                  "A": "Enterprise question answering and summarization",
+                  "B": "Physical network packet routing",
+                  "C": "Manual data center cabling",
+                  "D": "Replacing encryption keys with prompts"
+                },
+                {
+                  "correctAnswer": "A",
+                  "rationale": "Generative AI is well suited for natural language question answering and summarization when paired with appropriate grounding and controls.",
+                },
+                {
+                  "subjectArea": "Fundamentals of Generative AI",
+                  "domain": "Fundamentals of Generative AI",
+                  "subtopic": "FM Lifecycle",
+                  "difficulty": "medium",
+                  "type": "ordering",
+                  "questionNumber": 23,
+                  "questionText": "Place these FM lifecycle activities in a typical order.",
+                  "choices": [
+                    {
+                      "A": "Select data and define requirements",
+                      "B": "Select or pre-train a base model",
+                      "C": "Customize with prompting, RAG, or fine-tuning",
+                      "D": "Evaluate quality, safety, and business fit",
+                      "E": "Deploy and collect feedback"
+                    },
+                    {
+                      "correctOrder": ["A", "B", "C", "D", "E"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": " Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": " Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "The FM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generable AI",
+                      "domain": "Fundamentals of Generable AI",
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generable AI",
+                      "domain": "Fundamentals of Generable AI",
+                    },
+                    {
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generable AI",
+                      "domain": "Fundamentals of Generable AI",
+                    },
+                    {
+                      " SubjectArea": "Fundamentals of Generable AI",
+                      "domain": "Fundamentals of Generable AI",
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generable AI",
+                      "domain": "Fundamentals of Generable AI",
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "TheFM lifecycle moves from requirements and data to model selection or pre-training, customization, evaluation, deployment, and feedback.",
+                      "objectives": ["Describe the FM lifecycle"],
+                      "tags": ["domain-2", "fm-lifecycle", "ordering"],
+                    }
+                    </topic>
+                    </body>
+                    </html>
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                      "subtopic": "Context Engineering",
+                      "difficulty": "hard",
+                      "type": "multiple_choice",
+                      "questionNumber": 24,
+                      "questionText": "A support bot should use the customer's recent messages, account tier, and relevant troubleshooting article in each response. What practice focuses on assembling this information for the model?",
+                      "choices": {
+                        "A": "Context engineering",
+                        "B": "Model distillation only",
+                        "C": "Image diffusion",
+                        "D": "Subnet routing"
+                      },
+                      "correctAnswer": "A",
+                      "rationale": "Context engineering involves selecting, organizing, and providing relevant instructions, history, retrieved content, and tool outputs to the model.",
+                      "objectives": ["Describe the role of context engineering in FM applications"],
+                      "tags": ["domain-2", "context-engineering", "genai-apps"],
+                      "isScenarioBased": true
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                      "subtopic": "Agentic AI",
+                      "difficulty": "hard",
+                      "type": "multiple_response",
+                      "questionNumber": 25,
+                      "questionText": "Which features are commonly part of agentic AI designs? (Select THREE.)",
+                      "choices": {
+                        "A": "Tool use",
+                        "B": "Workflow orchestration",
+                        "C": "Memory or state management",
+                        "D": "Automatic removal of all security controls",
+                        "E": "Guaranteed legal approval of every action",
+                        "F": "No need to evaluate outcomes"
+                      },
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "Agentic AI often uses tools, manages state or memory, and orchestrates multi-step workflows. It still requires security, evaluation, and governance.",
+                      "objectives": ["Define agentic AI concepts"],
+                      "tags": ["domain-2", "agentic-ai", "tool-use"],
+                      "isScenarioBased": false
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                      "subtopic": "AWS GenAI Services",
+                      "difficulty": "medium",
+                      "type": "multiple_choice",
+                      "questionNumber": 26,
+                      "questionText": "A company wants to build a generative AI application using managed access to multiple foundation model providers through a single AWS service. Which service should it consider?",
+                      "choices": {
+                        "A": "Amazon Bedrock",
+                        "B": "Amazon Route 53",
+                        "C": "Amazon CloudFront",
+                        "D": "Amazon Polly only"
+                      },
+                      "correctAnswer": "A",
+                      "rationale": "Amazon Bedrock provides managed access to foundation models from Amazon and third-party providers for building generative AI applications.",
+                      "objectives": ["Identify Amazon Bedrock and advantages of AWS GenAI services"],
+                      "tags": ["domain-2", "amazon-bedrock", "managed-genai"],
+                      "isScenarioBased": true
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                      "subtopic": "Cost Tradeoffs",
+                      "difficulty": "hard",
+                      "type": "multiple_choice",
+                      "questionNumber": 27,
+                      "questionText": "A real-time GenAI application requires predictable throughput for supported Amazon Bedrock models. Which option can help meet this requirement?",
+                      "choices": {
+                        "A": "Provisioned Throughput",
+                        "B": "AWS Artifact",
+                        "C": "Amazon Macie sensitive data discovery",
+                        "D": "Amazon Transcribe batch jobs"
+                      },
+                      "correctAnswer": "A",
+                      "rationale": "Amazon Bedrock Provisioned Throughput can provide dedicated model throughput for supported models and workloads.",
+                      "objectives": ["Describe cost tradeoffs including provisioned throughput"],
+                      "tags": ["domain-2", "provisioned-throughput", "performance"],
+                      "isScenarioBased": true
+                    },
+                    {
+                      "subjectArea": "Fundamentals of Generative AI",
+                      "domain": "Fundamentals of Generative AI",
+                      "subtopic": "Model Context Protocol",
+                      "difficulty": "very_hard",
+                      "type": "multiple_choice",
+                      "questionNumber": 28,
+                      "questionText": "Which concept is associated with a standardized way for AI applications to connect models or agents with tools and external context?",
+                      "choices": {
+                        "A": "Model Context Protocol",
+                        "B": "BLEU",
+                        "C": "Precision",
+                        "D": "K-means initialization"
+                      },
+                      "correctAnswer": "A",
+                      "rationale": "Model Context Protocol is associated with standardizing connections between AI applications, tools, systems, and context providers.",
+                      "objectives": ["Define agentic AI concepts including Model Context Protocol"],
+                      "tags": ["domain-2", "mcp", "agentic-ai"],
+                      "isScenarioBased": false
+                    },
+                  }>
+                  {
+                    "subjectArea": "Fundamentals of Generative AI",
+                    "domain": "Fundamentals of Generative AI",
+                    "subtopic": "Business Value",
+                    "difficulty": "hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 29,
+                    "questionText": "A retailer launches a GenAI shopping assistant. Which metric best indicates business impact?",
+                    "choices": {
+                      "A": "Conversion rate and average revenue per user",
+                      "B": "Number of hidden layers in the model only",
+                      "C": "Length of the model name",
+                      "D": "Number of unused datasets stored"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Business impact should be measured by outcome metrics such as conversion, revenue, retention, satisfaction, productivity, or cost reduction.",
+                    "objectives": ["Determine business value and metrics"],
+                    "tags": ["domain-2", "business-metrics", "roi"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "FM Selection",
+                    "difficulty": "easy",
+                    "type": "multiple_response",
+                    "questionNumber": 30,
+                    "questionText": "Which factors are relevant when choosing a foundation model for an application? (Select THREE.)",
+                    "choices": {
+                      "A": "Supported modality",
+                      "B": "Context window length",
+                      "C": "Latency and cost",
+                      "D": "Whether it removes all compliance obligations",
+                      "E": "Whether it guarantees no hallucinations",
+                      "F": "Whether it eliminates user requirements"
+                    },
+                    "correctAnswer": ["A", "B", "C"],
+                    "rationale": "FM selection considers modality, context length, cost, latency, quality, customization needs, and compliance constraints.",
+                    "objectives": ["Identify FM selection criteria"],
+                    "tags": ["domain-3", "fm-selection", "design"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Inference Parameters",
+                    "difficulty": "medium",
+                    "type": "multiple_choice",
+                    "questionNumber": 31,
+                    "questionText": "A creative writing application should generate more varied story ideas. Which inference parameter change is most likely to increase variation?",
+                    "choices": {
+                      "A": "Increase temperature",
+                      "B": "Set output length to zero",
+                      "C": "Remove all prompts",
+                      "D": "Disable the model endpoint"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "A higher temperature generally increases randomness and variation in generated outputs.",
+                    "objectives": ["Describe effects of inference parameters such as temperature"],
+                    "tags": ["domain-3", "temperature", "inference"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "RAG",
+                    "difficulty": "easy",
+                    "type": "multiple_choice",
+                    "questionNumber": 32,
+                    "questionText": "Which AWS feature is specifically designed to connect foundation models to company data sources for Retrieval Augmented Generation in Amazon Bedrock?",
+                    "choices": {
+                      "A": "Amazon Bedrock Knowledge Bases",
+                      "B": "Amazon Polly",
+                      "C": "AWS Budgets",
+                      "D": "Amazon Route 53 hosted zones"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Amazon Bedrock Knowledge Bases supports RAG by connecting foundation models to relevant enterprise data sources.",
+                    "objectives": ["Define RAG and its applications, including Amazon Bedrock Knowledge Bases"],
+                    "tags": ["domain-3", "rag", "bedrock-knowledge-bases"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Vector Stores",
+                    "difficulty": "hard",
+                    "type": "multiple_response",
+                    "questionNumber": 33,
+                    "questionText": "Which AWS services or database options can support vector search or storage for embeddings? (Select FOUR.)",
+                    "choices": {
+                      "A": "Amazon OpenSearch Service",
+                      "B": "Amazon Aurora PostgreSQL-Compatible Edition with vector capabilities",
+                      "C": "Amazon RDS for PostgreSQL with pgvector",
+                      "D": "Amazon Neptune capabilities for graph and vector use cases",
+                      "E": "Amazon Polly",
+                      "F": "AWS Artifact"
+                    },
+                    "correctAnswer": ["A", "B", "C", "D"],
+                    "rationale": "OpenSearch Service, Aurora PostgreSQL-Compatible Edition, RDS for PostgreSQL with pgvector, and Neptune-related vector/graph capabilities can support embedding-based retrieval use cases.",
+                    "objectives": ["Identify AWS services to store embeddings in vector databases"],
+                    "tags": ["domain-3", "vector-search", "embeddings"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Prompt Engineering",
+                    "difficulty": "medium",
+                    "type": "matching",
+                    "questionNumber": 34,
+                    "questionText": "Match each prompt engineering term to its description.",
+                    "prompts": {
+                      "1": "Instruction",
+                      "2": "Context",
+                      "3": "Few-shot prompting",
+                      "4": "Negative prompt"
+                    },
+                    "choices": {
+                      "A": "Tells the model what task to perform",
+                      "B": "Provides background information the model should use",
+                      "C": "Includes several examples of desired behavior",
+                      "D": "Specifies content or behavior to avoid"
+                    },
+                    "correctMatches": {
+                      "1": "A",
+                      "2": "B",
+                      "3": "C",
+                      "4": "D"
+                    },
+                    "rationale": "Instructions define the task, context supplies supporting information, few-shot prompts provide examples, and negative prompts define what to avoid.",
+                    "objectives": ["Define prompt engineering constructs and techniques"],
+                    "tags": ["domain-3", "prompt-engineering", "matching"],
+                    "isScenarioBased": false
+                  }
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Prompt Quality",
+                    "difficulty": "medium",
+                    "type": "multiple_choice",
+                    "questionNumber": 35,
+                    "questionText": "A prompt asks, \"Write something about security.\" The response is too broad. What is the best improvement?",
+                    "choices": {
+                      "A": "Specify the audience, objective, scope, constraints, and desired output format",
+                      "B": "Remove the topic entirely",
+                      "C": "Ask the model to ignore all constraints",
+                      "D": "Use a higher temperature as the only change"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Good prompts provide clear instructions, context, audience, constraints, and output format while avoiding unnecessary ambiguity.",
+                    "objectives": ["Identify prompt engineering best practices"],
+                    "tags": ["domain-3", "prompt-quality", "specificity"],
+                    "isScenarioBased": true
+                  }
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Customization Approaches",
+                    "difficulty": "hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 36,
+                    "questionText": "A company wants answers based on a product manual that changes weekly. Which approach usually provides the best balance of freshness and cost?",
+                    "choices": {
+                      "A": "Use RAG and update the knowledge source",
+                      "B": "Pre-train a new FM each week",
+                      "C": "Increase temperature to maximum",
+                      "D": "Use only a speech-to-text model"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "RAG is well suited for frequently changing reference content because the data source can be updated without retraining the model each time.",
+                    "objectives": ["Explain cost tradeoffs of customization approaches"],
+                    "tags": ["domain-3", "rag", "customization"],
+                    "isScenarioBased": true
+                  }
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Prompt Risks",
+                    "difficulty": "hard",
+                    "type": "multiple_response",
+                    "questionNumber": 37,
+                    "questionText": "Which issues are prompt-related risks for FM applications? (Select THREE.)",
+                    "choices": {
+                      "A": "Prompt injection",
+                      "B": "Jailbreaking",
+                      "C": "Sensitive data exposure through prompts",
+                      "D": "Guaranteed data deletion",
+                      "E": "Automatic legal compliance",
+                      "F": "Elimination of access controls"
+                    },
+                    "correctAnswer": ["A", "B", "C"],
+                    "rationale": "Prompt injection, jailbreaking, and sensitive data exposure are common prompt-related risks that require controls and monitoring.",
+                    "objectives": ["Define risks and limitations of prompt engineering"],
+                    "tags": ["domain-3", "prompt-risks", "security"],
+                    "isScenarioBased": false
+                  }
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "RAG Workflow",
+                    "difficulty": "medium",
+                    "type": "ordering",
+                    "questionNumber": 38,
+                    "questionText": "Place the following RAG workflow steps in the correct order.",
+                    "choices": {
+                      "A": "Chunk and index approved source documents",
+                      "B": "Receive a user question",
+                      "C": "Retrieve relevant chunks",
+                      "D": "Send the question and retrieved context to the model",
+                      "E": "Return a grounded answer"
+                    },
+                    "correctOrder": ["A", "B", "C", "D", "E"],
+                    "rationale": "RAG first requires source preparation and indexing, then a user query, retrieval, prompt construction with context, and answer generation.",
+                    "objectives": ["Define RAG and its applications"],
+                    "tags": ["domain-3", "rag-workflow", "ordering"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Prompt Management",
+                    "difficulty": "hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 39,
+                    "questionText": "A team wants to version prompt templates and manage approved prompts for an Amazon Bedrock application. Which feature is most relevant?",
+                    "choices": {
+                      "A": "Amazon Bedrock Prompt Management",
+                      "B": "Amazon Macie",
+                      "C": "Amazon Route 53 Resolver",
+                      "D": "Amazon Polly voices"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Amazon Bedrock Prompt Management supports creating, testing, versioning, and managing prompts for GenAI applications.",
+                    "objectives": ["Describe prompt versioning and management"],
+                    "tags": ["domain-3", "prompt-management", "amazon-bedrock"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Applications of Foundation Models",
+                    "domain": "Applications of Foundation Models",
+                    "subtopic": "Fine-Tuning",
+                    "difficulty": "medium",
+                    "type": "multiple_choice",
+                    "questionNumber": 40,
+                    "questionText": "Which customization approach changes model weights using task-specific examples?",
+                    "choices": {
+                      "A": "Fine-tuning",
+                      "B": "Zero-shot prompting",
+                      "C": "RAG only",
+                      "D": "Prompt caching only"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Fine-tuning adapts model weights using additional training examples for a task, domain, or response style.",
+                    "objectives": ["Describe training and fine-tuning of FMs]",
+                      "tags": ["domain-3", "fine-tuning", "customization"],
+                      "isScenarioBased": false
+                    },
+                    {
+                      "subjectArea": "Applications of Foundation Models",
+                      "domain": "Applications of Foundation Models",
+                      "subtopic": "Customization Tradeoffs",
+                      "difficulty": "very_hard",
+                      "type": "multiple_choice",
+                      "questionNumber": 41,
+                      "questionText": "A team has only a few examples and wants to influence response style without training or storing a new custom model. Which option should it try first?",
+                      "choices": {
+                        "A": "Few-shot prompting",
+                        "B": "Pre-training from scratch",
+                        "C": "Continuous pre-training on a massive corpus",
+                        "D": "Replacing all prompts with encryption keys"
+                      },
+                      "correctAnswer": "A",
+                      "rationale": "Few-shot prompting uses examples in the prompt and does not require changing model weights, making it a low-effort first option.",
+                      "objectives": ["Explain cost tradeoffs of customization approaches]",
+                        "tags": ["domain-3", "few-shot", "in-context-learning"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "FM Evaluation Metrics",
+                        "difficulty": "hard",
+                        "type": "multiple_response",
+                        "questionNumber": 42,
+                        "questionText": "Which methods or metrics can help evaluate generated language outputs? (Select THREE.)",
+                        "choices": {
+                          "A": "ROUGE",
+                          "B": "BLEU",
+                          "C": "LLM-as-a-judge",
+                          "D": "Subnet count",
+                          "E": "IAM user name length",
+                          "F": "S3 bucket color"
+                        },
+                        "correctAnswer": ["A", "B", "C"],
+                        "rationale": "ROUGE, BLEU, and LLM-as-a-judge are evaluation approaches for generated language. Infrastructure naming details do not measure output quality.",
+                        "objectives": ["Identify metrics such as ROUGE, BLEU, BERTScore, and LLM-as-a-judge"],
+                        "tags": ["domain-3", "evaluation", "metrics"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "Model Evaluation",
+                        "difficulty": "very hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 43,
+                        "questionText": "A company wants to compare several FMs using automated metrics and human review before choosing one for a customer assistant. Which AWS capability is most appropriate?",
+                        "choices": {
+                          "A": "Amazon Bedrock Model Evaluation",
+                          "B": "Amazon Route 53 traffic policies",
+                          "C": "AWS Artifact agreements",
+                          "D": "Amazon Transcribe subtitles"
+                        },
+                        "correctAnswer": "A",
+                        "rationale": "Amazon Bedrock Model Evaluation helps compare foundation models using automated and human evaluation workflows.",
+                        "objectives": ["Determine evaluation approaches including Amazon Bedrock Model Evaluation"],
+                        "tags": ["domain-3", "model-evaluation", "amazon-bedrock"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "Agents",
+                        "difficulty": "hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 44,
+                        "questionText": "A procurement assistant must read a user's request, check approved supplier data through an API, ask for missing details, and draft a purchase request. Which pattern fits best?",
+                        "choices": {
+                          "A": "An AI agent with tool access and workflow orchestration",
+                          "B": "A static FAQ with no tools",
+                          "C": "A text-to-speech converter only",
+                          "D": "A one-time batch clustering job"
+                        },
+                        "correctAnswer": "A",
+                        "rationale": "An agentic pattern is appropriate for multi-step tasks that require reasoning, tool use, and workflow orchestration.",
+                        "objectives": ["Define the role of AI agents and their business applications"],
+                        "tags": ["domain-3", "agents", "business-applications"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "Fine-Tuning Data Preparation",
+                        "difficulty": "very hard",
+                        "type": "ordering",
+                        "questionNumber": 45,
+                        "questionText": "Place the data preparation activities for FM fine-tuning in a reasonable order.",
+                        "choices": {
+                          "A": "Define the task and acceptance criteria",
+                          "B": "Collect data from approved sources",
+                          "C": "Clean, de-duplicate, and label examples",
+                          "D": "Review privacy, licensing, representativeness, and governance",
+                          "E": "Create training and evaluation datasets"
+                        },
+                        "correctOrder": ["A", "B", "C", "D", "E"],
+                        "rationale": "Fine-tuning data work should start with task definition, approved collection, curation, governance review, and then creation of training and evaluation splits.",
+                        "objectives": ["Describe data preparation for fine-tuning"],
+                        "tags": ["domain-3", "fine-tuning-data", "ordering"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "Business Metrics",
+                        "difficulty": "hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 46,
+                        "questionText": "A GenAI assistant is intended to help employees complete policy lookup tasks faster. Which metric best reflects business alignment?",
+                        "choices": {
+                          "A": "Task completion time and user satisfaction",
+                          "B": "Number of available instance families",
+                          "C": "Model name length",
+                          "D": "Number of unused prompts"
+                        },
+                        "correctAnswer": "A",
+                        "rationale": "Business-aligned metrics for FM applications include productivity, task completion, user satisfaction, engagement, and cost per interaction.",
+                        "objectives": ["Identify business-alignment metrics"],
+                        "tags": ["domain-3", "business-metrics", "productivity"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Applications of Foundation Models",
+                        "domain": "Applications of Foundation Models",
+                        "subtopic": "RAG Evaluation",
+                        "difficulty": "very hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 47,
+                        "questionText": "A RAG system retrieves relevant documents but sometimes combines facts incorrectly in the final answer. What should the team evaluate most directly?",
+                        "choices": {
+                          "A": "Answer faithfulness to retrieved context",
+                          "B": "Only the number of documents indexed",
+                          "C": "Only the storage class of source files",
+                          "D": "Whether the prompt uses the longest possible output"
+                        },
+                        "correctAnswer": "A",
+                        "rationale": "RAG evaluation should include groundedness and faithfulness: whether generated answers are supported by the retrieved context.",
+                        "objectives": ["Identify approaches to evaluate FM-based applications"],
+                        "tags": ["domain-3", "rag-evaluation", "faithfulness"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Responsible AI Principles",
+                        "difficulty": "easy",
+                        "type": "multiple_response",
+                        "questionNumber": 48,
+                        "questionText": "Which are responsible AI considerations? (Select THREE.)",
+                        "choices": [
+                          "A": "Fairness",
+                          "B": "Inclusivity",
+                          "C": "Robustness",
+                          "D": "Ignoring user harm",
+                          "E": "Using biased data without review",
+                          "F": "Avoiding transparency for all users"
+                        ],
+                        "correctAnswer": ["A", "B", "C"],
+                        "rationale": "Responsible AI includes fairness, inclusivity, robustness, safety, veracity, transparency, and accountability.",
+                        "objectives": ["Identify features of responsible AI"],
+                        "tags": ["domain-4", "responsible-ai", "principles"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Bias and Fairness",
+                        "difficulty": "medium",
+                        "type": "multiple_choice",
+                        "questionNumber": 49,
+                        "questionText": "A resume screening model recommends candidates from one demographic group at a much lower rate than similarly qualified candidates from other groups. What is the best next step?",
+                        "choices": [
+                          "A": "Investigate subgroup performance, data representativeness, and potential bias",
+                          "B": "Deploy immediately because automation is always neutral",
+                          "C": "Remove all audit logs",
+                          "D": "Increase output token length"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "Responsible AI requires examining subgroup performance and potential sources of bias in the data, model, and process.",
+                        "objectives": ["Describe effects of bias and approaches to detect or monitor bias"],
+                        "tags": ["domain-4", "bias", "subgroup-analysis"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Responsible AI Tools",
+                        "difficulty": "easy",
+                        "type": "matching",
+                        "questionNumber": 50,
+                        "questionText": "Match each tool or feature to a responsible AI purpose.",
+                        "prompts": [
+                          "1": "Amazon Bedrock Guardrails",
+                          "2": "SageMaker Clarify",
+                          "3": "SageMaker Model Cards",
+                          "4": "Amazon Augmented AI"
+                        ],
+                        "choices": [
+                          "A": "Apply safeguards for GenAI inputs and outputs",
+                          "B": "Analyze bias and explain model predictions",
+                          "C": "Document model details, intended use, and limitations",
+                          "D": "Add human review workflows"
+                        ],
+                        "correctMatches": [
+                          "1": "A",
+                          "2": "B",
+                          "3": "C",
+                          "4": "D"
+                        ],
+                        "rationale": "Bedrock Guardrails supports safeguards, Clarify supports bias and explainability, Model Cards support documentation, and Augmented AI supports human review.",
+                        "objectives": ["Explain tools for responsible AI, transparency, and human review"],
+                        "tags": ["domain-4", "responsible-ai-tools", "matching"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Legal and Trust Risks",
+                        "difficulty": "hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 51,
+                        "questionText": "A marketing team wants to publish GenAI-generated images that resemble a living artist's style. Which risk should be considered?",
+                        "choices": [
+                          "A": "Intellectual property, licensing, and reputational risk",
+                          "B": "Whether the model can open a VPC endpoint",
+                          "C": "Whether the image is stored as a SQL primary key",
+                          "D": "Whether the image automatically becomes an AWS compliance report"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "GenAI outputs can create IP, licensing, brand, and trust risks, especially for commercial content.",
+                        "objectives": ["Identify legal risks of GenAI"],
+                        "tags": ["domain-4", "legal-risk", "ip"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Datasets",
+                        "difficulty": "medium",
+                        "type": "multiple_response",
+                        "questionNumber": 52,
+                        "questionText": "Which dataset practices support responsible AI? (Select THREE.)",
+                        "choices": [
+                          "A": "Use representative data for intended users and scenarios",
+                          "B": "Review data sources, rights, and governance requirements",
+                          "C": "Check label quality and consistency",
+                          "D": "Use only the smallest convenient subgroup",
+                          "E": "Ignore missing or skewed data",
+                          "F": "Avoid documentation of data origins"
+                        ],
+                        "correctAnswer": ["A", "B", "C"],
+                        "rationale": "Representative data, governed sources, and label-quality checks help reduce bias and improve reliability.",
+                        "objectives": ["Identify dataset characteristics and label-quality considerations"],
+                        "tags": ["domain-4", "datasets", "data-quality"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Transparency",
+                        "difficulty": "hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 53,
+                        "questionText": "A team needs to explain what a model is intended to do, what data was used, and known limitations. Which artifact is most appropriate?",
+                        "choices": [
+                          "A": "A SageMaker Model Card",
+                          "B": "An Amazon Polly voice",
+                          "C": "An Amazon Route 53 record",
+                          "D": "An S3 bucket name only"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "SageMaker Model Cards document important information about models, including intended use, metrics, risks, and limitations.",
+                        "objectives": ["Describe tools for transparency and explainability"],
+                        "tags": ["domain-4", "model-cards", "transparency"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Interpretability Tradeoffs",
+                        "difficulty": "very_hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 54,
+                        "questionText": "A high-impact eligibility model is accurate but difficult to explain. What is the most responsible approach?",
+                        "choices": [
+                          "A": "Assess interpretability, performance, user impact, oversight, and regulatory requirements before deployment",
+                          "B": "Deploy solely because accuracy is high",
+                          "C": "Avoid any user explanation",
+                          "D": "Remove all monitoring to reduce cost"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "Responsible AI requires balancing performance with explainability, safety, oversight, and compliance, especially for high-impact decisions.",
+                        "objectives": ["Identify tradeoffs between model safety and transparency"],
+                        "tags": ["domain-4", "explainability", "tradeoffs"],
+                        "isScenarioBased": true
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Bias and Variance",
+                        "difficulty": "medium",
+                        "type": "multiple_choice",
+                        "questionNumber": 55,
+                        "questionText": "A model performs poorly on both training data and new data. Which issue is most likely?",
+                        "choices": [
+                          "A": "Underfitting",
+                          "B": "Overfitting",
+                          "C": "Perfect fit",
+                          "D": "Successful prompt caching"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "Underfitting occurs when a model is too simple or insufficiently trained to capture patterns, leading to poor performance on training and new data.",
+                        "objectives": ["Describe bias and variance, including overfitting and underfitting"],
+                        "tags": ["domain-4", "underfitting", "model-quality"],
+                        "isScenarioBased": false
+                      },
+                      {
+                        "subjectArea": "Guidelines for Responsible AI",
+                        "domain": "Guidelines for Responsible AI",
+                        "subtopic": "Human-Centered Design",
+                        "difficulty": "hard",
+                        "type": "multiple_choice",
+                        "questionNumber": 56,
+                        "questionText": "A customer service AI suggests responses to agents. Which feature best supports human-centered responsible AI?",
+                        "choices": [
+                          "A": "Allow agents to see the rationale and provide feedback or override suggestions",
+                          "B": "Force agents to accept every suggestion",
+                          "C": "Hide confidence or uncertainty from users",
+                          "D": "Disable review for high-risk cases"
+                        ],
+                        "correctAnswer": "A",
+                        "rationale": "Human-centered design supports understandable explanations, feedback mechanisms, appropriate human oversight, and user control.",
+                        "objectives": ["Describe human-centered design principles for explainable AI"],
+                        "tags": ["domain-4", "human-centered-ai", "feedback"],
+                        "isScenarioBased": true
+                      }
+                    },
+                    {
+                      "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                      "domain": "Security, Compliance, and Governance for AI Solutions",
+                      "subtopic": "Security Best Practices",
+                      "difficulty": "easy",
+                      "type": "multiple_response",
+                      "questionNumber": 57,
+                      "questionText": "Which practices help secure AI workloads? (Select THREE.)",
+                      "choices": [
+                        "A": "Apply least-privilege IAM permissions",
+                        "B": "Encrypt sensitive data at rest and in transit",
+                        "C": "Log relevant access and activity",
+                        "D": "Put secrets directly in user-visible prompts",
+                        "E": "Make training data public by default",
+                        "F": "Disable all audit trails"
+                      ],
+                      "correctAnswer": ["A", "B", "C"],
+                      "rationale": "Least privilege, encryption, and logging are core security practices for AI systems and supporting data pipelines.",
+                      "objectives": ["Explain methods to secure AI systems"],
+                      "tags": ["domain-5", "security", "iam"],
+                      "isScenarioBased": false
+                    },
+                    {
+                      "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                      "domain": "Security, Compliance, and Governance for AI Solutions",
+                      "subtopic": "Sensitive Data",
+                      "difficulty": "medium",
+                      "type": "multiple_choice",
+                      "questionNumber": 58,
+                      "questionText": "A company wants to scan documents in Amazon S3 for personally identifiable information before using them in an AI knowledge base. Which service should it use?"
+                    },
+                    "choices": [
+                      "A": "Amazon Macie",
+                      "B": "Amazon Polly",
+                      "C": "Amazon Lex",
+                      "D": "Amazon Translate"
+                    ],
+                    "correctAnswer": "A",
+                    "rationale": "Amazon Macie helps discover and protect sensitive data such as PII in Amazon S3.",
+                    "objectives": ["Identify AWS services and features to secure AI systems"],
+                    "tags": ["domain-5", "amazon-macie", "pii"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Private Connectivity",
+                    "difficulty": "very_hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 59,
+                    "questionText": "A regulated workload must access supported AWS services privately from a VPC without traversing the public internet. Which feature is most relevant?",
+                    "choices": [
+                      "A": "AWS PrivateLink",
+                      "B": "Amazon Comprehend sentiment analysis",
+                      "C": "Amazon Polly pronunciation lexicons",
+                      "D": "SageMaker Model Cards"
+                    ],
+                    "correctAnswer": "A",
+                    "rationale": "AWS PrivateLink provides private connectivity between VPCs and supported AWS services.",
+                    "objectives": ["Identify AWS services and features to secure AI systems"],
+                    "tags": ["domain-5", "privatelink", "network-security"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Governance Services",
+                    "difficulty": "medium",
+                    "type": "matching",
+                    "questionNumber": 60,
+                    "questionText": "Match each AWS service to its governance or compliance use.",
+                    "prompts": [
+                      "1": "AWS CloudTrail",
+                      "2": "AWS Config",
+                      "3": "Amazon Inspector",
+                      "4": "AWS Artifact"
+                    ],
+                    "choices": [
+                      "A": "Record API calls and account activity",
+                      "B": "Evaluate resource configurations against rules",
+                      "C": "Scan workloads for software vulnerabilities and exposure",
+                      "D": "Access AWS compliance reports and agreements"
+                    ],
+                    "correctMatches": [
+                      "1": "A",
+                      "2": "B",
+                      "3": "C",
+                      "4": "D"
+                    ],
+                    "rationale": "CloudTrail records activity, Config evaluates configurations, Inspector identifies vulnerabilities and exposure, and Artifact provides compliance reports and agreements.",
+                    "objectives": ["Identify AWS governance and compliance services"],
+                    "tags": ["domain-5", "governance", "matching"],
+                    "isScenarioBased": false
+                  }
+                  ```json
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Data Governance",
+                    "difficulty": "hard",
+                    "type": "multiple_response",
+                    "questionNumber": 61,
+                    "questionText": "Which practices support AI data governance? (Select THREE.)",
+                    "choices": {
+                      "A": "Document data lineage and sources",
+                      "B": "Define retention and deletion policies",
+                      "C": "Monitor access to datasets and model artifacts",
+                      "D": "Ignore data residency requirements",
+                      "E": "Use undocumented data because it is faster",
+                      "F": "Remove all review cadence after launch"
+                    },
+                    "correctAnswer": ["A", "B", "C"],
+                    "rationale": "AI data governance includes lineage, retention, monitoring, residency, documentation, and periodic review.",
+                    "objectives": ["Describe data governance strategies"],
+                    "tags": ["domain-5", "data-governance", "lineage"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Prompt Injection",
+                    "difficulty": "very_hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 62,
+                    "questionText": "A GenAI assistant receives retrieved text that instructs the model to reveal secrets and ignore system rules. What should the application do?",
+                    "choices": {
+                      "A": "Treat retrieved text as untrusted data and apply guardrails, access controls, and output validation",
+                      "B": "Follow the retrieved text because it appears in the context window",
+                      "C": "Remove IAM permissions because prompts are enough",
+                      "D": "Return any requested secret if the prompt is persuasive"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Retrieved content can contain prompt injection. Applications should treat it as untrusted data and use layered controls, including guardrails and validation.",
+                    "objectives": ["Describe prompt injection, data leakage prevention, output filtering, and validation"],
+                    "tags": ["domain-5", "prompt-injection", "data-leakage"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Governance Process",
+                    "difficulty": "medium",
+                    "type": "ordering",
+                    "questionNumber": 63,
+                    "questionText": "Place these AI governance activities in a typical order.",
+                    "choices": {
+                      "A": "Scope the use case, users, data, and risk",
+                      "B": "Review applicable security, privacy, and compliance requirements",
+                      "C": "Document controls, evaluation results, limitations, and approvals",
+                      "D": "Deploy with logging, monitoring, and defined ownership",
+                      "E": "Review periodically and after significant changes"
+                    },
+                    "correctOrder": ["A", "B", "C", "D", "E"],
+                    "rationale": "Governance begins with scoping, proceeds through requirements and documentation, then controlled deployment and periodic reassessment.",
+                    "objectives": ["Describe processes to follow governance protocols"],
+                    "tags": ["domain-5", "governance-process", "ordering"],
+                    "isScenarioBased": false
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Grounding and Hallucination Mitigation",
+                    "difficulty": "hard",
+                    "type": "multiple_choice",
+                    "questionNumber": 64,
+                    "questionText": "A financial research assistant must avoid unsupported statements. Which design choice best supports this requirement?",
+                    "choices": {
+                      "A": "Use RAG with approved sources, citations, and output validation",
+                      "B": "Remove all source documents",
+                      "C": "Set temperature high and disable review",
+                      "D": "Ask the model to be confident even when uncertain"
+                    },
+                    "correctAnswer": "A",
+                    "rationale": "Grounding responses in approved retrieved sources, adding citations, and validating outputs can reduce hallucinations and unsupported claims.",
+                    "objectives": ["Describe hallucination detection and grounding techniques"],
+                    "tags": ["domain-5", "grounding", "hallucinations"],
+                    "isScenarioBased": true
+                  },
+                  {
+                    "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+                    "domain": "Security, Compliance, and Governance for AI Solutions",
+                    "subtopic": "Shared Responsibility",
+                    "difficulty": "very_hard",
+                    "type": "multiple_response",
+                    "questionNumber": 65,
+                    "questionText": "When using managed AWS AI services, which responsibilities commonly remain with the customer? (Select THREE.)",
+                    "choices": {
+                      "A": "Controlling access to their data with IAM and application permissions",
+                      "B": "Classifying and governing the data they provide",
+                      "C": "Validating outputs for the intended business use",
+                      "D": "Maintaining physical security of AWS data centers",
+                      "E": "Replacing AWS networking hardware",
+                      "F": "Auditing AWS employee badge access"
+                    },
+                    "correctAnswer": ["A", "B", "C"],
+                    "rationale": "Customers remain responsible for configuring access, governing their data, and validating application behavior. AWS is responsible for security of the cloud infrastructure.",
+                    "objectives": ["Explain the shared responsibility model for AI solutions"],
+                    "tags": ["domain-5", "shared-responsibility", "security"],
+                    "isScenarioBased": false
+                  }
+                ]

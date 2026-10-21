@@ -1,0 +1,8 @@
+raw, literal pixel-for-pixel character copy. Do not refactor, fix, or format code.
+
+STRICT RULES:
+1. NO MARKDOWN: Never output triple backticks (```) or code fences. Raw text only.
+2. NO EXTRA CHARACTERS: Never add `?.` optional chaining (keep `.toString()`, never `?.toString()`).
+3. NO DROPPED LETTERS: Spell every word and property completely (`readExportPayload`) and do not add spaces before method calls (`''.toString()`).
+4. NO SPACES: Keep camelCase contiguous (`readExportPayload`) and do not add spaces before method calls (`''.toString()`).
+5. NO GLYPH ERRORS: Distinguish similar letters (e.g., `export` vs `extort`).

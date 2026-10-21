@@ -1,0 +1,17 @@
+# Frontend environment variables (Vite)
+# Copy this file to client/.env and fill in the values.
+# Only variables prefixed with VITE_ are exposed to the browser.
+#
+
+# Base URL of the API. In local development with `vercel dev`,
+# the API is reverse-proxied under /api, so the default works.
+# In production point this at your deployed API origin.
+VITE_API_BASE_URL=/api
+
+# Legacy alias kept for backward compatibility with existing code.
+VITE_API_URL=/api
+
+# Public app metadata used by the SEO component and footer.
+VITE_APP_NAME=SimTest
+VITE_APP_URL=https://your-frontend-domain.com
+VITE_SITE_URL=https://www.simtest.uk

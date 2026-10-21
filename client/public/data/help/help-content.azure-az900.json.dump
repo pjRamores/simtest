@@ -1,0 +1,77 @@
+[
+  {
+    "category": "getting-started",
+    "name": "Getting Started",
+    "description": "Start here if you are new to the platform.",
+    "icon": "👇",
+    "articleCount": 3
+  },
+  {
+    "category": "practice-test",
+    "name": "Practice Tests",
+    "description": "Configure and review personalized practice sessions.",
+    "icon": "👇",
+    "articleCount": 5
+  },
+  {
+    "category": "mock-exam",
+    "name": "Mock Exams",
+    "description": "Realistic exam simulation under stricter rules.",
+    "icon": "👇",
+    "articleCount": 4
+  },
+  {
+    "category": "gamification",
+    "name": "Gamification & Progress",
+    "description": "XP, levels, streaks, achievements, and rankings.",
+    "icon": "👇",
+    "articleCount": 4
+  },
+  {
+    "category": "study-plan",
+    "name": "Study Plan",
+    "description": "Your adaptive daily curriculum.",
+    "icon": "👇",
+    "articleCount": 1
+  },
+  {
+    "category": "account",
+    "name": "Account & Settings",
+    "description": "Profile, security, and help preferences.",
+    "icon": "💳",
+    "articleCount": 1
+  },
+  {
+    "category": "payment",
+    "name": "Premium & Payments",
+    "description": "Plans, billing, and subscription lifecycle.",
+    "icon": "👇",
+    "articleCount": 1
+  },
+  {
+    "category": "troubleshooting",
+    "name": "Troubleshooting",
+    "description": "Common issues and quick solutions.",
+    "icon": "👇",
+    "articleCount": 1
+  }
+]
+,"articles": [
+  {
+    "slug": "welcome",
+    "category": "getting-started",
+    "subcategory": "null",
+    "order": 1,
+    "title": "Welcome to Azure Fundamentals Simulator",
+    "subtitle": "A beginner-friendly overview of the platform and how to get started.",
+    "content": {
+      "format": "markdown",
+      "body": "## What is Azure Fundamentals Simulator?\nAzure Fundamentals Simulator is an online review platform designed to help you prepare for the AZ-900 through guided study, targeted practice, and realistic exam simulation.\nYou get three study experiences:\n1. **Practice Tests** for flexible learning sessions.\n2. **Mock Exams** for realistic time-pressure assessment.\n3. **Study Plan** for daily, personalized progress.\n\n## What is the AZ-900?\nThe **Microsoft Certified: Azure Fundamentals (AZ-900) (AZ-900)** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.\n\n## How This Platform Helps You Prepare\n\n### 1. Build Fundamentals First\nStart with shorter card sessions and focused subject drills to build understanding.\n\n### 2. Train Speed and Endurance\nOnce your foundation improves, increase card volume and move into full mock simulations.\n\n### 3. Measure Real Readiness\nMock exams replicate stricter conditions so you can evaluate your performance under pressure.\n\n### 4. Track Progress Over Time\nYour dashboards and statistics pages show trends, weak areas, and improvements.\n\n## Feature Overview\nFeature | Best For | Pressure Level | Feedback Timing | \n|---|---|---|---|\n| Practice Test | Learning and skill-building | Low to medium | Immediate or end-of-session | Mock Exam | Readiness checks | High | End-of-exam only | Study Plan | Daily guided progress | Medium | Session and module-based | Gamification | Motivation and consistency | N/A | Real-time XP/achievement updates | \n\n## Your First 5 Minutes\n1. Open your dashboard.\n2. Open Practice Test and choose a mode.\n3. Start a short session (about 15-30 cards).\n4. Rate each card honestly using Again/Hard/Good/Easy.\n5. Review deck statistics and identify 1-2 weak topics.\n\n## Platform Disclaimer\nAzure Fundamentals Simulator is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.\n\n## Next Steps\n- Read [How Practice Tests Work]/(help/article/how-practice-test-works)\n- Read [Navigating the Dashboard]/(help/article/navigating-dashboard)\n- Start your first practice session on [/practice](\/practice)\n"
+    },
+    "quickFacts": null,
+    "relatedArticles": ["creating-account", "navigating-dashboard", "how-practice-test-works"],
+    "relatedFeaturePages": ["/dashboard", "/practice", "/study-plan"],
+    "contextualHelpIds": [],
+    "faqs": null,
+    "screenshots": null,
+  ]

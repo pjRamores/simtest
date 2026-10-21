@@ -1,0 +1,689 @@
+import type { ExamSampleQuestion, ExamSubject } from './types.js';
+
+/**
+ * Sample-question registry for exam subject pages.
+ *
+ * Rather than duplicating questions across ~76 exam definitions, sample
+ * questions are resolved centrally:
+ *
+ * 1. `subject.sampleQuestions` – inline questions on the exam definition
+ *    (e.g. UPCAT) always win.
+ * 2. {@link SAMPLE_TESTIONS_BY_EXAM} – exam-specific overrides keyed by
+ *    `examSlug -> subjectSlug` (certification / licensure domains, and
+ *    non-English language skills like JLPT / HSK / TOPIK).
+ * 3. {@link SAMPLE_TESTIONS_BY_SUBJECT} – shared questions keyed by a
+ *    normalized subject name, reused across every exam that shares an
+ *    academic / aptitude / English-language subject.
+ *
+ * Each entry is a single, static multiple-choice question rendered with the
+ * correct answer highlighted plus a short rationale.
+ */
+
+/** Normalize a subject key/label for {@link SAMPLE_TESTIONS_BY_SUBJECT}. */
+export function normalizeSubjectKey(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+/**
+ * Shared questions keyed by normalized subject name. Covers the academic,
+ * aptitude, and English-language subjects that recur across admission,
+ * civil-service, uniformed-service, graduate, and language exams.
+ */
+export const SAMPLE_QUESTIONS_BY_SUBJECT: Record<string, ExamSampleQuestion> = {
+  english: {
+    question: 'Choose the option that best completes the sentence: "Each of the applicants ___ required to submit a résumé."',
+    options: ['are', 'were', 'is', 'have been'],
+    correctIndex: 2,
+    explanation: "'each" is singular, so it takes the singular verb "is," regardless of the plural noun "applicants" in the prepositional phrase.",
+  },
+}
+'english language': {
+  question: 'Which sentence is free of grammatical error?',
+  options: [
+    'Neither the manager nor the staff was informed of the change.',
+    'Neither the manager nor the staff were informed of the change.',
+    'Neither the manager or the staff was informed of the change.',
+    'Neither the manager nor the staff is informed of the change yesterday.',
+  ],
+  correctIndex: 0,
+  explanation: 'With “neither… nor,” the verb agrees with the nearer subject. “Staff” (treated as singular here) takes “was,” and the past-tense context is consistent.',
+},
+mathematics: {
+  question: 'If 3x - 7 = 2x + 5, what is the value of x?',
+  options: ['2', '6', '12', '-2'],
+  correctIndex: 2,
+  explanation: 'Subtract 2x from both sides to get x - 7 = 5, then add 7: x = 12.',
+},
+'mathematical ability': {
+  question: 'What is 15% of 240?',
+  options: ['24', '36', '30', '45'],
+  correctIndex: 1,
+  explanation: '15% = 0.15, and 0.15 × 240 = 36.',
+},
+'quantitative ability': {
+  question: 'A rectangle is 8 cm long and 5 cm wide. What is its area?',
+  options: ['13 cm²', '26 cm²', '40 cm²', '45 cm²'],
+  correctIndex: 2,
+  explanation: 'Area of a rectangle = length × width = 8 × 5 = 40 cm².',
+},
+'quantitative reasoning': {
+  question: 'If the ratio of boys to girls in a class is 3:2 and there are 30 students, how many are girls?',
+  options: ['10', '12', '15', '18'],
+  correctIndex: 1,
+  explanation: 'The ratio has 3 + 2 = 5 parts; each part is 30 ÷ 5 = 6 students. Girls = 2 parts = 12.',
+},
+'numerical ability': {
+  question: 'A shirt costs ¥450 after a 10% discount. What was its original price?',
+  options: ['¥495', '¥500', '¥460', '¥510'],
+  correctIndex: 1,
+  explanation: '¥450 is 90% of the original price, so the original = 450 ÷ 0.90 = ¥500.',
+},
+'scientific ability': {
+  question: 'Which process do green plants use to convert light energy into chemical energy?',
+  options: ['Respiration', 'Photosynthesis', 'Transpiration', 'Fermentation'],
+  correctIndex: 1,
+  explanation: 'Photosynthesis converts light energy, water, and carbon dioxide into glucose and oxygen in the chloroplasts.',
+},
+science: {
+  question: 'Which cell organelle is primarily responsible for producing ATP through cellular respiration?',
+  options: ['Ribosome', 'Mitochondrion', 'Golgi apparatus', 'Nucleus'],
+  correctIndex: 1,
+  explanation: 'The mitochondrion is the site of aerobic respiration, where most of the cell’s ATP is generated.',
+},
+'reading comprehension': {
+  question: 'A passage states: “Though the reform promised prosperity, its benefits reached only a fortunate few.” The author’s attitude toward the reform is best described as:',
+  options: ['Enthusiastic', 'Skeptical', 'Indifferent', 'Confused'],
+  correctIndex: 1,
+  explanation: 'The contrast word “though” and the phrase “only a fortunate few” signal doubt about the reform’s success — a skeptical tone.',
+},
+reading: {
+  question: "'Coral reefs support roughly a quarter of all marine species, yet they cover less than one percent of the ocean floor.” This sentence mainly emphasizes the reefs'::',
+  options: ['large physical size', 'disproportionate importance to biodiversity', 'distance from the shore', 'resistance to warming'],
+  correctIndex: 1,
+  explanation: 'The contrast between “a quarter of all marine species” and “less than one percent” highlights how important reefs are relative to their small area.'
+},
+listening: {
+  question: 'You hear: “I’m afraid the 9 a.m. session is fully booked, but there are still seats at 2 p.m.” What is the speaker communicating?',
+  options: ['The 9 a.m. session is available.', 'Both sessions are cancelled.', 'Only the afternoon session has seats.', 'The listener must attend at 9 a.m.'],
+  correctIndex: 2,
+  explanation: 'The speaker says the morning session is “fully booked” but seats remain at 2 p.m., so only the afternoon session is available.'
+},
+writing: {
+  question: 'Which sentence would best serve as a clear thesis statement for an academic essay?',
+  options:
+    ['This essay is about social media.',
+    'Social media is very interesting to many people.',
+    'Social media harms adolescent well-being by disrupting sleep, fueling comparison, and shortening attention spans.',
+    'There are many things to say about social media.',
+    ],
+    correctIndex: 2,
+    explanation: 'A strong thesis makes a specific, arguable claim and previews the essay’s supporting points, as option C does.',
+},
+speaking: {
+  question: 'A colleague asks, “Would you mind sending me the report?” Which is the most appropriate polite response if you agree?',
+  options: ['Not at all – I’ll send it right away.', 'Yes, I would mind.', 'No, I don’t send reports.', 'Maybe later, who knows.'],
+  correctIndex: 0,
+  explanation: '"Would you mind…" invites a polite agreement; “Not at all” signals willingness, followed by a helpful commitment to act.',
+},
+vocabulary: {
+  question: 'Choose the word closest in meaning to “meticulous.”',
+  options: ['Careless', 'Thorough', 'Rapid', 'Reluctant'],
+  correctIndex: 1,
+  explanation: '"Meticulous" means showing great attention to detail – i.e., thorough and precise.',
+},
+grammar: {
+  question: 'Choose the correct sentence.',
+  options: ['She don’t have any questions.', 'She doesn’t has any questions.', 'She doesn’t have any questions.', 'She not have any questions.'],
+  correctIndex: 2,
+  explanation: 'With the third-person singular “she,” the auxiliary is “doesn’t,” followed by the base verb “have.”',
+},
+filipino: {
+  question: 'Alin sa mga sumusunod ang wastong pangungusap?',
+  options: ['Ang mga bata ay naglalaro sa parke.', 'Ang mga bata ay naglaro sa parke bukas.', 'Ang mga bata ay naglalaro ang parke.', 'Ang bata ay naglalaro ng parke.'],
+  correctIndex: 0,
+  explanation: 'Tama ang “Ang mga bata ay naglalaro sa parke” – angkop ang aspektong pangkasalukuyan at ang gamit ng pang-ukol na “sa.”',
+},}
+'abstract reasoning': {
+  question: 'Find the next number in the series: 2, 6, 12, 20, 30, ?',
+  options: ['36', '40', '42', '45'],
+  correctIndex: 2,
+  explanation: 'The differences increase by 2 each time (4, 6, 8, 10, 12), so 30 + 12 = 42.',
+}
+'inductive reasoning': {
+  question: 'Which number completes the pattern: 1, 4, 9, 16, 25, ?',
+  options: ['30', '36', '35', '49'],
+  correctIndex: 1,
+  explanation: 'These are perfect squares (1², 2², 3², 4², 5²), so the next is 6² = 36.',
+}
+'perceptual acuity': {
+  question: 'Which option is exactly the same as the sequence: R7K9Q?',
+  options: ['R7K9O', 'R7K9Q', 'R1K9Q', 'R7X9Q'],
+  correctIndex: 1,
+  explanation: 'Only option B matches every character in order; the others each differ by one symbol.',
+}
+'mental ability': {
+  question: 'BOOK is to READING as FORK is to:',
+  options: ['Kitchen', 'Eating', 'Metal', 'Spoon'],
+  correctIndex: 1,
+  explanation: 'A book is a tool used for reading; a fork is a tool used for eating — the relationship is object-to-function.',
+}
+aptitude:
+{
+  question: 'Which word does NOT belong with the others?',
+  options: ['Rose', 'Tulip', 'Oak', 'Daisy'],
+  correctIndex: 2,
+  explanation: 'Rose, tulip, and daisy are flowers, while an oak is a tree — so “Oak” is the odd one out.',
+}
+'verbal ability': {
+  question: 'Choose the word that is most nearly OPPOSITE in meaning to “abundant.”',
+  options: ['Plentiful', 'Scarce', 'Wealthy', 'Generous'],
+  correctIndex: 1,
+  explanation: "'Abundant" means existing in large quantities; its antonym is “scarce,” meaning insufficient or rare.',
+}
+'verbal aptitude': {
+  question: 'Select the word that best completes the analogy: HAPPY is to ELATED as SAD is to:',
+  options: ['Angry', 'Content', 'Despondent', 'Calm'],
+  correctIndex: 2,
+  explanation: "'Elated" is an intense form of “happy”; “despondent” is an intense form of “sad” — the relationship is degree of intensity.',
+}
+'verbal reasoning': {
+  question: 'TREE is to FOREST as SOLDIER is to:',
+  options: ['War', 'Army', 'Weapon', 'Uniform'],
+  correctIndex: 1,
+  explanation: 'A tree is a single unit within a forest; a soldier is a single unit within an army — part-to-whole (group).',
+}
+'logical reasoning': {
+  question: 'All roses are flowers. Some flowers fade quickly. Which conclusion MUST be true?',
+  options: ['All roses fade quickly.', 'Some roses fade quickly.', 'All roses are flowers.', 'No roses are flowers.'],
+  correctIndex: 2,
+  explanation: 'Only “All roses are flowers” is guaranteed. The “some flowers” that fade quickly may or may not include roses, so the others aren’t certain.',
+}
+'reasoning ability': {
+  question: 'If some managers are engineers and all engineers are graduates, which statement must be true?',
+  options: ['All managers are graduates.', 'Some managers are graduates.', 'All graduates are managers.', 'No manager is a graduate.'],
+  correctIndex: 1,
+  explanation: 'The managers who are engineers must be graduates (since all engineers are), so at least “some managers are graduates” is guaranteed.',
+}
+'analytical ability': {
+  question: 'A conclusion states: “We should cancel the outdoor event because it will rain.” This argument most depends on which assumption?',
+  options: ['The event is important.', 'It will actually rain during the event.', 'Indoor venues are available.', 'The organizers dislike rain.'],
+  correctIndex: 1,
+  explanation: 'The recommendation rests on the assumption that rain will in fact occur; without it, the reason for cancelling collapses.',
+}
+'analytical writing': {
+  question: 'An argument concludes a new policy “works” because sales rose after it launched. Which best identifies the reasoning flaw?',
+  options: ['Circular reasoning', 'Assuming correlation proves causation', 'Attacking the person', 'Appealing to authority'],
+  correctIndex: 1,
+  explanation: 'Sales rising after the policy doesn’t prove the policy caused it — other factors could be responsible. This is a correlation-vs-causation flaw.',
+}
+'data insights': {
+  question: 'A store’s revenue grew from ₹200,000 to ₹250,000. What was the percentage increase?',
+  options: ['20%, 25%, 50%, 5%'],
+  correctIndex: 1,
+  explanation: 'Increase = 50,000; percentage = 50,000 ÷ 200,000 = 0.25 = 25%.',
+}
+'clerical ability': {
+  question: 'Arranged in correct alphabetical order for filing, which name comes FIRST?',
+  options: ['Santos, Ana', 'Santos, Alan', 'Santos, Andrea', 'Santos, Alex'],
+  correctIndex: 1,
+  explanation: 'With the same surname, order by first name letter by letter: “Alan” precedes “Alex,” “Ana,” and “Andrea.”',
+}
+'general information': {
+  question: 'Under the 1987 Philippine Constitution, what is the term of office of a Philippine Senator?',
+  options: ['3 years', '4 years', '6 years', '5 years'],
+  correctIndex: 2,
+  explanation: 'Senators serve a six-year term and may serve no more than two consecutive terms.',
+}
+'general knowledge': {
+  question: 'Which body of water lies to the west of the Philippine archipelago?',
+  options: ['Pacific Ocean', 'West Philippine Sea (South China Sea)', 'Celebes Sea', 'Sulu Sea'],
+  correctIndex: 1,
+  explanation: 'The West Philippine Sea (part of the South China Sea) lies to the west; the Pacific Ocean lies to the east.',
+}
+'general ability': {
+  question: 'Choose the pair that best completes the analogy: PEN is to WRITE as SCISSORS is to:',
+  options: ['Paper', 'Cut', 'Sharp', 'Metal'],
+  correctIndex: 1,
+  explanation: 'A pen is used to write; scissors are used to cut — the relationship is tool-to-function.',
+}
+} ;
+/**
+ * Exam-specific overrides keyed by `examSlug` -> `subjectSlug`. Used for
+ * certification / licensure domains and for non-English language skills.
+ */
+export const SAMPLE_QUESTIONS_BY_EXAM: Record<string, Record<string, ExamSampleQuestion>> = {
+  // --- AWS ----------------------------------
+  'aws-ccp': {
+    'cloud-concepts': {
+      question: 'Which AWS Well-Architected pillar is primarily concerned with the ability to recover from failures and meet demand?',
+      options: ['Cost Optimization', 'Reliability', 'Performance Efficiency', 'Security'],
+      correctIndex: 1,
+      explanation: 'The Reliability pillar covers a workload’s ability to recover from disruptions, dynamically acquire resources, and mitigate failures.',
+    },
+    'security-and-compliance': {
+      question: 'Under the AWS shared responsibility model, which task is the customer’s responsibility?',
+      options: [
+        'Patching the hardware of the physical data center',
+        'Configuring security groups and IAM permissions',
+        'Maintaining the hypervisor',
+        'Physical security of Availability Zones',
+      ],
+      correctIndex: 1,
+      explanation: 'AWS secures the cloud infrastructure; customers are responsible for security in the cloud — e.g. IAM, security groups, and data encryption.',
+    },
+    'cloud-technology-and-services': {
+      question: 'Which AWS service provides scalable object storage for files, backups, and static website assets?',
+      options: ['Amazon EBS', 'Amazon S3', 'Amazon EC2', 'Amazon RDS'],
+      correctIndex: 1,
+      explanation: 'Amazon S3 (Simple Storage Service) is object storage; EBS is block storage for EC2, and RDS is a managed relational database.',
+    },
+    'billing-pricing-and-support': {
+      question: 'Which AWS purchasing option offers the largest discount for a steady, predictable workload committed to for 1 or 3 years?',
+      options: ['On-Demand Instances', 'Spot Instances', 'Reserved Instances / Savings Plans', 'Dedicated Hosts'],
+      correctIndex: 2,
+      explanation: 'Reserved Instances and Savings Plans give significant discounts over On-Demand in exchange for a 1- or 3-year usage commitment.',
+    },
+  },
+}
+'aws-saa': {
+  'design-secure-architectures': {
+    question: 'What is the most secure way to grant an EC2 application access to an S3 bucket?',
+    options: ['Embed access keys in the application code', 'Attach an IAM role to the EC2 instance', 'Store the root credentials on the instance', 'Make the bucket public'],
+    correctIndex: 1,
+    explanation: 'IAM roles provide temporary, automatically rotated credentials to EC2, avoiding long-lived embedded keys.'
+  },
+  'design-resilient-architectures': {
+    question: 'Which design provides the highest availability for a web tier?',
+    options: [
+      'A single large EC2 instance',
+      'Instances across multiple Availability Zones behind an Elastic Load Balancer',
+      'Instances in a single AZ with a bigger instance type',
+      'A single instance with a scheduled backup'
+    ],
+    correctIndex: 1,
+    explanation: 'Spreading instances across multiple AZs behind a load balancer removes single points of failure and survives an AZ outage.'
+  },
+  'design-high-performing-architectures': {
+    question: 'Which service caches content at edge locations to reduce latency for global users?',
+    options: ['Amazon CloudFront', 'Amazon EBS', 'AWS Direct Connect', 'Amazon SQS'],
+    correctIndex: 0,
+    explanation: 'Amazon CloudFront is a CDN that caches content at edge locations close to users, lowering latency.'
+  },
+  'design-cost-optimized-architectures': {
+    question: 'For a fault-tolerant batch job that can be interrupted, which compute option minimizes cost?',
+    options: ['On-Demand Instances', 'Spot Instances', 'Reserved Instances', 'Dedicated Hosts'],
+    correctIndex: 1,
+    explanation: 'Spot Instances use spare capacity at steep discounts and are ideal for interruptible, fault-tolerant workloads.'
+  },
+  'aws-dva': {
+    'development-with-aws-services': {
+      question: 'Which service is best suited for running event-driven code without provisioning servers?',
+      options: ['Amazon EC2', 'AWS Lambda', 'Amazon EBS', 'AWS Direct Connect'],
+      correctIndex: 1,
+      explanation: 'AWS Lambda runs code in response to events without managing servers, scaling automatically per request.'
+    },
+    security: {
+      question: 'How should an application developer securely store a database password used by a Lambda function?',
+      options: [
+        'Hard-code it in the function',
+        'Store it in AWS Secrets Manager and retrieve it at runtime',
+        'Put it in an environment variable in plaintext',
+        'Commit it to the code repository'
+      ],
+      correctIndex: 1,
+      explanation: 'AWS Secrets Manager stores and rotates secrets securely; the function retrieves them at runtime via IAM permissions.'
+    },
+    deployment: {
+      question: 'Which AWS service lets you model and provision infrastructure as code using templates?',
+      options: ['AWS CloudFormation', 'Amazon CloudWatch', 'Amazon Athena', 'AWS Config'],
+      correctIndex: 0,
+      explanation: 'AWS CloudFormation provisions and manages AWS resources declaratively from templates (infrastructure as code).'
+    },
+    'troubleshooting-and-optimization': {
+      question: 'Which service provides distributed tracing to analyze and debug latency across microservices?',
+      options: ['AWS X-Ray', 'Amazon S3', 'AWS IAM', 'Amazon SNS'],
+      correctIndex: 0,
+      explanation: 'AWS X-Ray traces requests as they travel through distributed application components, helping identify bottlenecks and errors.'
+    },
+  },
+  'aws-sysops': {
+    'monitoring-logging-and-remediation': {
+      question: 'Which service collects metrics and can trigger alarms and automated actions on threshold breaches?',
+      options: ['Amazon CloudWatch', 'Amazon Route 53', 'AWS KMS', 'Amazon S3'],
+      correctIndex: 0,
+      explanation: 'Amazon CloudWatch collects metrics/logs and triggers alarms and automated remediation actions when thresholds are crossed.'
+    },
+    'reliability-and-business-continuity': {
+      question: 'Which feature automatically replaces unhealthy EC2 instances to maintain desired capacity?',
+      options: ['Auto Scaling group health checks', 'A larger instance type', 'An Elastic IP', 'A NAT gateway'],
+      correctIndex: 0,
+      explanation: 'Auto Scaling groups detect unhealthy instances and launch replacements to maintain the desired capacity.'
+    },
+    'deployment-provisioning-and-automation': {
+      question: 'Which service manages a collection of AWS resources as infrastructure as code with repeatable stacks?',
+      options: ['AWS CloudFormation', 'Amazon Inspector', 'Amazon QuickSight', 'AWS Shield'],
+      correctIndex: 0,
+      explanation: 'CloudFormation provisions repeatable, version-controlled resource stacks, supporting automated deployments.'
+    },
+    'security-and-compliance': {
+      question: 'Which service records API calls across your AWS account for auditing and governance?',
+      options: ['AWS CloudTrail', 'Amazon CloudFront', 'Amazon EFS', 'AWS Batch'],
+      correctIndex: 0,
+      explanation: 'AWS CloudTrail logs account activity and API calls, providing an audit trail for compliance and investigation.'
+    },
+    'networking-and-content-delivery': {
+      question: 'Which component allows instances in a private subnet to reach the internet for updates without being publicly reachable?',
+      options: ['Internet gateway', 'NAT gateway', 'VPC peering', 'Elastic IP on each instance'],
+      correctIndex: 1,
+      explanation: 'A NAT gateway lets private-subnet instances initiate outbound internet traffic while blocking inbound connections.'
+    },
+    'cost-and-performance-optimization': {
+      question: 'Which tool provides recommendations to reduce cost, such as rightsizing and idle-resource detection?',
+      options: ['AWS Cost Explorer / Trusted Advisor', 'Amazon Kinesis', 'AWS Glue', 'Amazon Cognito'],
+      correctIndex: 0,
+      explanation: 'AWS Cost Explorer and Trusted Advisor surface cost-optimization recommendations like rightsizing and removing idle resources.'
+    },
+  }
+}
+'aws-sap': {
+  'design-solutions-for-organizational-complexity': {
+    question: 'Which service centrally manages and governs multiple AWS accounts with consolidated billing and guardrails?',
+    options: ['AWS Organizations', 'Amazon EC2', 'AWS Lambda', 'Amazon SNS'],
+    correctIndex: 0,
+    explanation: 'AWS Organizations centralizes multi-account management, consolidated billing, and Service Control Policies (guardrails).',
+  },
+  'design-for-new-solutions': {
+    question: 'For a decoupled, highly scalable architecture, which service best buffers messages between producers and consumers?',
+    options: ['Amazon SQS', 'Amazon EBS', 'AWS Direct Connect', 'Amazon Route 53'],
+    correctIndex: 0,
+    explanation: 'Amazon SQS decouples components by buffering messages, allowing producers and consumers to scale independently.',
+  },
+  'continuous-improvement-for-existing-solutions': {
+    question: 'Which service helps identify security vulnerabilities and deviations from best practices in running workloads?',
+    options: ['AWS Trusted Advisor', 'Amazon S3', 'Amazon SES', 'AWS Snowball'],
+    correctIndex: 0,
+    explanation: ' trusted Advisor continuously evaluates workloads against best practices for cost, performance, security, and reliability.',
+  },
+  'accelerate-migration-and-modernization': {
+    question: 'Which service helps discover on-premises servers and plan a migration to AWS?',
+    options: ['AWS Application Migration Service / Migration Hub', 'Amazon Comprehend', 'AWS Wavelength', 'Amazon Polly'],
+    correctIndex: 0,
+    explanation: ' AWS Migration Hub and Application Migration Service assist in discovering, planning, and executing server migrations to AWS.',
+  },
+},
+'aws-ai-practitioner': {
+  'fundamentals-of-ai-and-ml': {
+    question: 'Which type of machine learning trains a model on labeled input-output pairs?',
+    options: ['Unsupervised learning', 'Supervised learning', 'Reinforcement learning', 'Clustering'],
+    correctIndex: 1,
+    explanation: 'Supervised learning uses labeled data (known outputs) to train models for tasks like classification and regression.',
+  },
+  'fundamentals-of-generative-ai': {
+    question: 'In generative AI, what is a “token”?',
+    options: ['A security credential for the model', 'A unit of text (word or subword) the model processes', 'A billing unit only', 'A type of neural network layer'],
+    correctIndex: 1,
+    explanation: 'Large language models process text as tokens — words or subword fragments — both when reading input and generating output.',
+  },
+  'applications-of-foundation-models': {
+    question: 'Which technique augments a model’s responses with relevant data retrieved from an external knowledge base?',
+    options: ['Retrieval Augmented Generation (RAG)', 'Batch normalization', 'Dropout', 'One-hot encoding'],
+    correctIndex: 0,
+    explanation: 'RAG retrieves relevant documents (often via a vector database) and supplies them as context to ground the model’s output.',
+  },
+  'guidelines-for-responsible-ai': {
+    question: 'Which AWS capability helps add safety controls that filter harmful content in generative AI applications?',
+    options: ['Guardrails for Amazon Bedrock', 'Amazon Route 53', 'AWS Snowmobile', 'Amazon EBS'],
+    correctIndex: 0,
+    explanation: 'Guardrails for Amazon Bedrock let you define content filters and denied topics to promote safe, responsible AI outputs.',
+  },
+  'security-compliance-and-governance-for-ai-solutions': {
+    question: 'Which service records AWS API activity to support auditing and governance of AI workloads?',
+    options: ['AWS CloudTrail', 'Amazon Polly', 'Amazon Lex', 'AWS Amplify'],
+    correctIndex: 0,
+    explanation: 'AWS CloudTrail logs API calls across the account, providing the audit trail needed for AI governance and compliance.',
+  },
+},
+'aws-ml-engineer': {
+  'data-preparation-for-ml': {
+    question: 'Which AWS service provides a managed feature store to share and reuse ML features?',
+    options: ['Amazon SageMaker Feature Store', 'Amazon Route 53', 'AWS Shield', 'Amazon SNS'],
+    correctIndex: 0,
+    explanation: 'SageMaker Feature Store centrally stores, shares, and serves curated features for training and inference.',
+  },
+  'ml-model-development': {
+    question: 'A model performs well on training data but poorly on new data. This is called:',
+    options: ['Underfitting', 'Overfitting', 'Regularization', 'Normalization'],
+    correctIndex: 1,
+    explanation: 'Overfitting means the model memorized the training data and fails to generalize; techniques like regularization help mitigate it.',
+    },
+  'deployment-and-orchestration': {
+    question: 'Which SageMaker inference option is best for infrequent requests where you want to avoid paying for idle endpoints?',
+    options: ['Real-time endpoint', 'Serverless inference', 'Multi-AZ RDS', 'Provisioned Reserved Instances'],
+    correctIndex: 1,
+    explanation: 'SageMaker Serverless Inference scales to zero between requests, avoiding charges for idle capacity on intermittent workloads.',
+    },
+  'monitoring-security-and-mlops': {
+    question: 'Which SageMaker capability detects data and model quality drift in production?',
+    options: ['SageMaker Model Monitor', 'Amazon CloudFront', 'AWS Direct Connect', 'Amazon SES'],
+    correctIndex: 0,
+    explanation: 'SageMaker Model Monitor continuously checks deployed models for data drift and quality degradation, alerting on deviations.',
+    },
+  },
+}, // Microsoft Azure //
+
+'azure-az900': {
+  'cloud-concepts': {
+    question: 'In which cloud model does the customer manage the operating system while the provider manages the underlying hardware and virtualization?',
+    options: ['SaaS', 'PaaS', 'IaaS', 'FaaS'],
+    correctIndex: 2,
+    explanation: 'With Infrastructure as a Service (IaaS), the provider manages hardware/virtualization while the customer manages the OS, runtime, and apps.',
+    },
+    'azure-architecture-and-services': {
+      question: 'What is the relationship between an Azure region and Availability Zones?',
+      options: [
+        'A region is a single data center',
+        'Availability Zones are physically separate locations within a region',
+        'Zones span multiple regions',
+        'A region has exactly one zone',
+      ],
+      correctIndex: 1,
+      explanation: 'Availability Zones are physically separate data centers within an Azure region, providing high availability against data-center failures.',
+    },
+    'azure-management-and-governance': {
+      question: 'Which Azure service enforces organizational standards and assesses compliance across resources?',
+      options: ['Azure Policy', 'Azure Monitor', 'Azure DevOps', 'Azure CDN'],
+      correctIndex: 0,
+      explanation: 'Azure Policy defines and enforces rules (e.g. allowed regions or required tags) and reports on resource compliance.',
+    },
+  }
+},
+'azure-az104': {
+  'manage-identities-and-governance': {
+    question: 'Which Microsoft Entra ID (Azure AD) feature requires a second form of verification at sign-in?',
+    options: ['Multi-factor authentication (MFA)'', 'Load balancing', 'Availability sets', 'Blob lifecycle policies'],
+    correctIndex: 0,
+    explanation: 'MFA requires an additional verification factor beyond a password, strengthening identity security.',
+  },
+  'implement-and-manage-storage': {
+    question: 'Which access tier is most cost-effective for rarely accessed data that must remain available?',
+    options: ['Hot tier', 'Cool/Archive tier', 'Premium tier', 'Ultra tier'],
+    correctIndex: 1,
+    explanation: 'Cool and Archive tiers offer lower storage cost for infrequently accessed data (with higher access cost/latency).',
+  },
+  'deploy-and-manage-compute-resources': {
+    question: 'Which resource lets you deploy and manage identical VMs that automatically scale with demand?',
+    options: ['Virtual Machine Scale Sets', 'A single VM', 'Azure Files', 'Azure Bastion'],
+    correctIndex: 0,
+    explanation: 'Virtual Machine Scale Sets deploy and manage a group of identical, load-balanced VMs that scale automatically.',
+  },
+  'configure-and-manage-virtual-networking': {
+    question: 'Which resource filters inbound and outbound traffic to Azure subnets and network interfaces?',
+    options: ['Network Security Group (NSG)', 'Availability Zone', 'Resource Group', 'Managed Disk'],
+    correctIndex: 0,
+    explanation: 'A Network Security Group contains rules that allow or deny traffic to/from subnets and NICs.',
+  },
+  'monitor-and-maintain-azure-resources': {
+    question: 'Which service collects and analyzes telemetry to alert on the health and performance of Azure resources?',
+    options: ['Azure Monitor', 'Azure Policy', 'Azure Blueprints', 'Azure Front Door'],
+    correctIndex: 0,
+    explanation: 'Azure Monitor collects metrics and logs and can raise alerts on resource health and performance.',
+  },
+},
+'azure-ai900': {
+  'ai-workloads-and-considerations': {
+    question: 'Which is a core principle of Microsoft’s Responsible AI framework?',
+    options: ['Maximizing model size', 'Fairness', 'Fastest possible inference', 'Lowest cost only'],
+    correctIndex: 1,
+    explanation: 'Fairness is one of Microsoft’s Responsible AI principles, alongside reliability & safety, privacy & security, inclusiveness, transparency, and accountability.',
+  },
+  'machine-learning-fundamentals': {
+    question: 'Predicting a house price from its size and location is an example of which ML task?',
+    options: ['Classification', 'Regression', 'Clustering', 'Anomaly detection'],
+    correctIndex: 1,
+    explanation: 'Regression predicts a continuous numeric value (like price); classification predicts discrete categories.',
+  },
+  'computer-vision-and-nlp': {
+    question: 'Extracting printed or handwritten text from an image is known as:',
+    options: ['Optical Character Recognition (OCR)', 'Sentiment analysis', 'Tokenization', 'Clustering'],
+    correctIndex: 0,
+    explanation: 'OCR detects and extracts text from images and documents — a computer-vision capability in Azure AI Vision.',
+  },
+  'generative-ai-workloads': {
+    question: 'Which Azure service provides access to large language models such as GPT for generative AI apps?',
+    options: ['Azure OpenAI Service', 'Azure Blob Storage', 'Azure DNS', 'Azure Bastion'],
+    correctIndex: 0,
+    explanation: 'Azure OpenAI Service provides managed access to models like GPT for text generation, summarization, and chat.',
+    },
+  },
+  'azure-ai102': {
+    'plan-and-manage-an-azure-ai-solution': {
+      question: 'Which single resource lets you access multiple Azure AI services with one key and endpoint?',
+      options: ['Azure AI services (multi-service) resource', 'A storage account', 'A virtual network', 'An availability set'],
+      correctIndex: 0,
+      explanation: 'A multi-service Azure AI services resource exposes several AI capabilities behind one key and endpoint, simplifying management.',
+    },
+    'generative-ai-and-agentic-solutions': {
+      question: 'To ground an LLM’s answers in your own documents, you would implement:',
+      options: ['Retrieval-augmented generation (RAG)', 'Batch normalization', 'A load balancer', 'A CDN'],
+      correctIndex: 0,
+      explanation: 'RAG retrieves relevant content (e.g. via Azure AI Search) and passes it as context so the model answers from your data.',
+    },
+    'computer-vision-solutions': {
+      question: 'Which Azure service lets you train a model to recognize your own custom object categories in images?',
+      options: ['Custom Vision', 'Azure Monitor', 'Azure Policy', 'Azure Firewall'],
+      correctIndex: 0,
+      explanation: 'Custom Vision lets you train and deploy image classification and object-detection models on your own labeled images.',
+    },
+    'natural-language-and-knowledge-mining': {
+      question: 'Which service creates a searchable index over your content and powers knowledge-mining and RAG scenarios?',
+      options: ['Azure AI Search', 'Azure Bastion', 'Azure DNS', 'Azure Load Balancer'],
+      correctIndex: 0,
+      explanation: 'Azure AI Search indexes content and provides retrieval (including vector search) for knowledge mining and RAG.',
+    },
+  }
+},
+'gcp-digital-leader': {
+  'digital-transformation-with-google-cloud': {
+    question: 'Which best describes “digital transformation” in a cloud context?',
+    options: [
+      'Buying more physical servers',
+      'Using cloud technology to change how a business operates and delivers value',
+      'Disabling all on-premises systems overnight',
+      'Only migrating email to the cloud',
+    ],
+    correctIndex: 1,
+    explanation: 'Digital transformation uses cloud capabilities (data, AI, scalability) to reshape business processes and customer value — not just relocate servers.',
+  },
+  'google-cloud-products-and-services': {
+    question: 'Which Google Cloud service is a fully managed, serverless data warehouse for analytics?',
+    options: ['BigQuery', 'Compute Engine', 'Cloud VPN', 'Persistent Disk'],
+    correctIndex: 0,
+    explanation: 'BigQuery is a serverless, highly scalable data warehouse for fast SQL analytics over large datasets.',
+  },
+  'data-and-ai-in-the-cloud': {
+    question: 'Which Google Cloud platform is used to build, train, and deploy machine learning models?',
+    options: ['Vertex AI', 'Cloud CDN', 'Cloud DNS', 'Cloud NAT'],
+    correctIndex: 0,
+    explanation: 'Vertex AI is Google Cloud’s unified platform for building, training, and deploying ML and generative-AI models.',
+  },
+  'infrastructure-and-application-modernization': {
+    question: 'Which service runs containerized applications using managed Kubernetes on Google Cloud?',
+    options: ['Google Kubernetes Engine (GKE)]', 'Cloud SQL', 'Cloud Storage', 'Cloud DNS'],
+    correctIndex: 0,
+    explanation: 'GKE is Google Cloud’s managed Kubernetes service for deploying and scaling containerized apps.',
+  },
+  'security-and-operations': {
+    question: 'Which Google Cloud service manages who can do what on which resources?',
+    options：['Identity and Access Management (IAM)]，'Cloud CDN'，'Cloud Load Balancing'，'Cloud Scheduler'],
+    correctIndex：0，
+    explanation：'IAM controls access by granting roles (permissions) to identities on specific resources.',
+  },
+},
+'gcp-ace': {
+  'setting-up-a-cloud-environment': {
+    question: 'What is the correct hierarchy for organizing Google Cloud resources?',
+    options：['Project → Folder → Organization'，'Organization → Folder → Project → Resources'，'Resources → Project → Billing'，'Billing → Region → Zone']},
+    correctIndex：1,
+    explanation：'Google Cloud’s hierarchy is Organization → Folders → Projects → Resources, enabling structured policy inheritance.',
+  },
+  'planning-and-configuring-a-solution': {
+    question: 'Which tool estimates the monthly cost of a proposed Google Cloud architecture before deployment?',
+    options：['Google Cloud Pricing Calculator'，'Cloud Shell'，'Cloud DNS'，'Cloud NAT']},
+    correctIndex：0,
+    explanation：'The Pricing Calculator estimates costs for a configuration so you can plan and budget before provisioning.',
+  },
+  'deploying-and-implementing-a-solution': {
+    question: 'Which command-line tool is used to manage most Google Cloud resources?',
+    options：['gcloud'，'kubeadm'，'terraform destroy'，'aws cli']},
+    correctIndex：0,
+    explanation：'The `gcloud` CLI is the primary command-line tool for creating and managing Google Cloud resources.'
+    },
+  'ensuring-successful-operation': {
+    question: 'Which suite provides monitoring, logging, and alerting for Google Cloud workloads?',
+    options：['Cloud Operations (formerly Stackdriver)'，'Cloud CDN'，'Cloud Armor'，'Cloud VPN']},
+    correctIndex：0,
+    explanation：'Cloud Operations (Cloud Monitoring and Cloud Logging) provides observability and alerting for GCP resources.'
+    },
+  'configuring-access-and-security': {
+    question: 'What is the recommended identity for granting a Compute Engine VM access to Google Cloud APIs?',
+    options：['A user’s personal password'，'A service account'，'The organization admin account'，'A public API key']},
+    correctIndex：1,
+    explanation：'Service accounts provide identities for workloads (like VMs) to authenticate to Google Cloud APIs securely.'
+    },
+},
+'gcp-architect': {
+  'designing-and-planning-solutions': {
+    question: 'For a globally distributed web app needing a single anycast IP and low latency, which is most appropriate?',
+    options：['Global external HTTP(S) Load Balancer'，'A single zonal VM'，'Local persistent disk'，'Cloud DNS only''],
+    correctIndex：0,
+    explanation：'Google Cloud’s global HTTP(S) Load Balancer uses a single anycast IP and routes users to the nearest healthy backend.'
+    },
+  'managing-and-provisioning-infrastructure': {
+    question: 'Which approach provisions Google Cloud infrastructure declaratively as code?',
+    options：['Terraform / Infrastructure Manager'，'Manual console clicks only'，'SSH scripts on each VM'，'Editing DNS records''],
+    correctIndex：0,
+    explanation：'Infrastructure as code (e.g. Terraform or Infrastructure Manager) provisions resources declaratively and repeatably.'
+    },
+  'security-and-compliance': {
+    question: 'Which principle should guide IAM role assignment in a well-architected solution?',
+    options：['Grant Owner to everyone'，'Least privilege'，'Use only primitive roles'，'Share one service account key widely'],
+    correctIndex：1,
+    explanation：'Least privilege grants only the permissions needed for a task, reducing the blast radius of compromised identities.'
+    },
+  'analyzing-and-optimizing-processes': {
+    question: 'Which practice helps continuously reduce cost for a production workload?',
+    options：[
+      'Rightsizing resources and using committed-use discounts',
+      'Always provisioning the largest machine types',
+      'Disabling monitoring',
+      'Running everything on-demand at peak size',
+    ],
+    correctIndex：0,
+    explanation：'Rightsizing and committed-use discounts align capacity and pricing with actual demand, optimizing cost.'
+    },
+  },
+}

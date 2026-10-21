@@ -1,0 +1,1334 @@
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI vs ML vs Deep Learning",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 1,
+  "questionText": "Which statement best describes the relationship between artificial intelligence (AI), machine learning (ML), and deep learning?",
+  "choices": [
+    "A": "Deep learning is the broadest field, and AI is a narrow subset of it.",
+    "B": "ML is a subset of AI, and deep learning is a subset of ML that uses multi-layered neural networks.",
+    "C": "AI and ML are unrelated fields that occasionally overlap in deep learning.",
+    "D": "ML is a subset of deep learning, and AI is a subset of ML."
+  ],
+  "correctAnswer": "B",
+  "rationale": "AI is the broadest discipline. **Machine learning** is a subset of AI, and **deep learning** is a further subset of ML that relies on multi-layered (deep) neural networks.",
+  "objectives": ["Describe the similarities and differences between AI, ML, GenAI, deep learning, and agentic AI"],
+  "tags": ["domain-1", "fundamentals", "definitions"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Inference Types",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionNumber": 2,
+  "questionText": "A model must return predictions immediately as each individual request arrives, with the lowest possible response latency for an interactive application. Which type of inferencing is most appropriate?",
+  "choices": [
+    "A": "Batch inference",
+    "B": "Real-time inference",
+    "C": "Asynchronous inference",
+    "D": "Scheduled inference"
+  ],
+  "correctAnswer": "B",
+  "rationale": "**Real-time inference** returns a prediction for each request with low latency, which is required for interactive applications. Batch and asynchronous inference are designed for larger, latency-tolerant workloads.",
+  "objectives": ["Describe the different types of inferencing (batch, real-time, asynchronous, serverless)"],
+  "tags": ["domain-1", "inference", "fundamentals"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AI/ML Development Lifecycle",
+  "difficulty": "medium",
+  "type": "ordering",
+  "questionNumber": 3,
+  "questionText": "Place the following stages of a traditional supervised ML development pipeline in the correct order, from earliest to latest.",
+  "choices": [
+    "A": "Data collection and preparation",
+    "B": "Model training",
+    "C": "Model evaluation",
+    "D": "Deployment and monitoring"
+  ],
+  "correctAnswer": ["A", "B", "C", "D"],
+  "rationale": "A typical ML pipeline proceeds from **data collection and preparation**, to **model training**, then **model evaluation**, and finally **deployment and monitoring** in production.",
+  "objectives": ["Differentiate the components of an AI/ML pipeline"],
+  "tags": ["domain-1", "ml-lifecycle", "ordering"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Types of Data",
+  "difficulty": "medium",
+  "type": "multiple_response",
+  "questionNumber": 4,
+  "questionText": "Which of the following are examples of **unstructured** data commonly used in AI models? (Select TWO.)",
+  "choices": [
+    "A": "Free-form customer support emails",
+    "B": "A relational table of transaction amounts and dates",
+    "C": "Raw product photographs",
+    "D": "A spreadsheet of labeled numeric sensor readings",
+    "E": "A normalized SQL database of customer records"
+  ],
+  "correctAnswer": ["A", "C"],
+  "rationale": "**Free-form text** (emails) and **images** (photographs) are unstructured data. Relational tables, spreadsheets of numeric values, and normalized SQL databases are structured/tabular data.",
+  "objectives": ["Describe the different types of data in AI models (labeled/unlabeled, tabular, time-series, image, text, structured/unstructured)"],
+  "tags": ["domain-1", "data-types", "fundamentals"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "ML Technique Selection",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 5,
+  "questionText": "A retailer wants to group its customers into segments based on purchasing behavior. No predefined segment labels exist, and the business does not know in advance how many meaningful groups there are. Which ML technique is most appropriate?",
+  "choices": {
+    "A": "Linear regression",
+    "B": "Binary classification",
+    "C": "Clustering",
+    "D": "Time-series forecasting"
+  },
+  "correctAnswer": "C",
+  "rationale": "**Clustering** is an unsupervised technique that groups similar records without predefined labels, making it ideal for discovering customer segments. Regression and classification require labeled targets, and forecasting predicts future values over time.",
+  "objectives": ["Identify how to select the appropriate ML techniques (regression, classification, clustering)"],
+  "tags": ["domain-1", "ml-techniques", "clustering"],
+  "isScenarioBased": true
+},
+```
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AWS Managed AI Services",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 6,
+  "questionText": "A company receives thousands of customer reviews in multiple languages and wants to automatically determine the sentiment and extract key entities from the text, without building or training its own model. Which AWS service best meets this need?",
+  "choices": {
+    "A": "Amazon Polly",
+    "B": "Amazon Comprehend",
+    "C": "Amazon Lex",
+    "D": "Amazon Transcribe"
+  },
+  "correctAnswer": "B",
+  "rationale": "**Amazon Comprehend** is a managed NLP service that performs sentiment analysis and entity extraction on text. Polly is text-to-speech, Lex builds conversational bots, and Transcribe is speech-to-text.",
+  "objectives": [
+    "Explain the capabilities of AWS managed AI/ML services (Amazon SageMaker AI, Amazon Transcribe, Amazon Translate, Amazon Comprehend, Amazon Lex, Amazon Polly)"
+  ],
+  "tags": ["domain-1", "aws-ai-services", "nlp"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "AWS Managed AI Services",
+  "difficulty": "easy",
+  "type": "matching",
+  "questionNumber": 7,
+  "questionText": "Match each AWS managed AI service to the primary task it performs.",
+  "prompts": [
+    "1": "Amazon Lex",
+    "2": "Amazon Translate",
+    "3": "Amazon Transcribe",
+    "4": "Amazon Polly"
+  ],
+  "choices": {
+    "A": "Build conversational chatbots and voice interfaces",
+    "B": "Translate text between languages",
+    "C": "Convert speech audio into text",
+    "D": "Convert text into lifelike speech"
+  },
+  "correctMatches": [
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  ],
+  "rationale": "**Amazon Lex** builds conversational interfaces, **Amazon Translate** performs language translation, **Amazon Transcribe** converts speech to text, and **Amazon Polly** converts text to speech.",
+  "objectives": [
+    "Explain the capabilities of AWS managed AI/ML services (Amazon SageMaker AI, Amazon Transcribe, Amazon Translate, Amazon Comprehend, Amazon Lex, Amazon Polly)"
+  ],
+  "tags": ["domain-1", "aws-ai-services", "matching"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Model Performance Metrics",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 8,
+  "questionText": "A fraud-detection team is concerned about **missing** actual fraud cases (false negatives) because undetected fraud is very costly. Which single metric should they prioritize maximizing?",
+  "choices": {
+    "A": "Precision",
+    "B": "Recall",
+    "C": "Specificity of the training data",
+    "D": "Mean squared error"
+  },
+  "correctAnswer": "B",
+  "rationale": "**Recall** measures the proportion of actual positives (fraud cases) correctly identified. Prioritizing recall minimizes false negatives. Precision focuses on false positives, and mean squared error is a regression metric.",
+  "objectives": ["Describe the model performance metrics (accuracy, precision, recall, F1)"],
+  "tags": ["domain-1", "metrics", "evaluation"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "When AI/ML Is Not Appropriate",
+  "difficulty": "very hard",
+  "type": "multiple_choice",
+  "questionNumber": 9,
+  "questionText": "A finance team must calculate quarterly interest owed on loans using a fixed, legally mandated formula that must produce the exact same result every time for a given input. Why is a machine learning model a poor fit for this task?",
+  "choices": {
+    "A": "ML models cannot process numeric inputs at all.",
+    "B": "The task requires a deterministic, exact rule-based calculation, which is better solved with conventional programmed logic rather than a probabilistic model.",
+    "C": "ML models are always more expensive than any alternative, regardless of scale.",
+    "D": "Financial data can never be used to train ML models for compliance reasons."
+  },
+  "correctAnswer": "B",
+  "rationale": "When a **deterministic, exact outcome** is required and defined by a fixed rule, conventional rule-based programming is the correct choice. ML produces probabilistic outputs and adds unnecessary complexity where a precise formula already exists.",
+  "objectives": ["Determine when AI/ML is not appropriate (cost-benefit analyses, situations when a specific outcome is needed)"],
+  "tags": ["domain-1", "use-case-fit", "cost-benefit"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "MLOps Concepts",
+  "difficulty": "hard",
+  "questionText": "In an MLOps practice, a deployed model's accuracy gradually declines over months as real-world data patterns shift. Which practice most directly addresses this problem?",
+  "choices": {
+    "A": "Increasing the inference instance size",
+    "B": "Continuous model monitoring paired with periodic re-training",
+    "C": "Reducing the number of model features at inference time",
+    "D": "Switching from JSON to CSV input formatting"
+  },
+  "correctAnswer": "B",
+  "rationale": "Performance decline from shifting data (drift) is addressed by **monitoring** the model in production and **re-training** it on fresh data as needed. Instance sizing and input formats do not correct drift.",
+  "objectives": ["Describe MLOps concepts (model monitoring, re-training, production readiness)"],
+  "tags": ["domain-1", "mlops", "monitoring"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Real-World AI Applications",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 11,
+  "questionText": "Which of the following are appropriate real-world applications of AI/ML? (Select TWO.)",
+  "choices": {
+    "A": "Recommending products based on a user's past behavior",
+    "B": "Storing the definitive legal text of a signed contract without alteration",
+    "C": "Detecting fraudulent transactions from historical patterns",
+    "D": "Guaranteeing bit-for-bit reproducible file backups",
+    "E": "Serving as the authoritative ledger of account balances"
+  },
+  "correctAnswer": ["A", "C"],
+  "rationale": "**Recommendation systems** and **fraud detection** are classic AI/ML applications that benefit from pattern learning. The other options require deterministic, exact-storage systems, not probabilistic models.",
+  "objectives": ["Identify examples of real-world AI applications (recommendation systems, fraud detection, forecasting)"],
+  "tags": ["domain-1", "use-cases", "applications"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Traditional ML vs Foundation Models",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 12,
+  "questionText": "A startup needs to add natural-language summarization, drafting, and open-ended question answering to its app quickly, without collecting a large labeled dataset. Which approach is generally most appropriate?",
+  "choices": {
+    "A": "Train a small custom classification model from scratch on a labeled dataset",
+    "B": "Use a pre-trained foundation model (FM) accessed through a managed service",
+    "C": "Build a rules-based expert system with hand-written grammar rules",
+    "D": "Deploy a linear regression model on tabular features"
+  },
+  "correctAnswer": "B",
+  "rationale": "Broad, open-ended language tasks with no large labeled dataset are well suited to **pre-trained foundation models**", which already generalize across many language tasks. Custom classification, rule systems, and regression are too narrow or data-intensive for this need.",
+  "objectives": ["Identify when traditional ML models vs. foundation models (FMs) are appropriate"],
+  "tags": ["domain-1", "foundation-models", "model-selection"],
+  "isScenarioBased": true
+},
+  {
+  "subjectArea": "Fundamentals of AI and ML",
+  "domain": "Fundamentals of AI and ML",
+  "subtopic": "Learning Types",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 13,
+  "questionText": "Which of the following scenarios are examples of **supervised learning**? (Select TWO.)",
+  "choices": {
+  "A": "Training a model on emails already labeled as \"spam\" or \"not spam\"",
+  "B": "Grouping unlabeled news articles into topics discovered automatically",
+  "C": "Predicting house prices from historical records that include the actual sale price",
+  "D": "An agent learning to play a game purely through trial-and-error rewards",
+  "E": "Reducing the dimensionality of an unlabeled dataset"
+},
+"correctAnswer": ["A", "C"],
+"rationale": "**Supervised learning** trains on labeled examples with known outputs — spam labels and known sale prices. Topic grouping and dimensionality reduction are unsupervised, and reward-based trial-and-error is reinforcement learning.",
+"objectives": ["Describe different types of AI/ML learning (supervised, unsupervised, reinforcement)"],
+"tags": ["domain-1", "supervised-learning", "fundamentals"],
+"isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Core GenAI Concepts",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 14,
+  "questionText": "In generative AI, what best describes an **embedding**?",
+  "choices": {
+    "A": "A plain-text copy of the original document stored for backup",
+    "B": "A numeric vector representation that captures the semantic meaning of text or other data",
+    "C": "The maximum number of tokens a model can process in one request",
+    "D": "A billing unit used to price API calls"
+  },
+  "correctAnswer": "B",
+  "rationale": "An **embedding** is a numeric **vector** that represents the semantic meaning of content, enabling similarity search and retrieval. Token limits and billing units are unrelated concepts.",
+  "objectives": ["Define generative AI concepts (tokens, chunking, embeddings, vectors, prompt engineering, transformer-based LLMs)"],
+  "tags": ["domain-2", "embeddings", "concepts"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Token-Based Pricing",
+  "difficulty": "hard",
+  "questionText": "A team using a token-priced foundation model wants to reduce inference cost without changing the model. Which action most directly lowers token-based charges?",
+  "choices": [
+    "A": "Increasing the temperature parameter",
+    "B": "Writing more concise prompts and limiting the maximum output length",
+    "C": "Adding more redundant context to every prompt",
+    "D": "Requesting responses in a rarely used language"
+  ],
+  "correctAnswer": "B",
+  "rationale": "Token-based pricing charges for input and output tokens, so **shorter prompts and capped output length** reduce cost. Adding redundant context increases tokens, and temperature does not affect token count.",
+  "objectives": ["Describe token-based pricing and its effect on the cost and performance of inference"],
+  "tags": ["domain-2", "pricing", "tokens"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Model Architectures",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 16,
+  "questionText": "Which statement best characterizes a **diffusion model**?",
+  "choices": [
+    "A": "It is primarily used to translate text between spoken languages token-by-token.",
+    "B": "It generates images by iteratively removing noise from a random starting point until a coherent image emerges.",
+    "C": "It stores embeddings in a vector database for retrieval.",
+    "D": "It enforces deterministic outputs by disabling randomness."
+  ],
+  "correctAnswer": "B",
+  "rationale": "Diffusion models** generate content (commonly images) by starting from random noise and iteratively **denoising** it into a coherent output. The other options describe unrelated components or capabilities.",
+  "objectives": ["Define generative AI concepts (multi-modal models, diffusion models)"],
+  "tags": ["domain-2", "diffusion", "architectures"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "GenAI Use Cases",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 17,
+  "questionText": "Which of the following are common and appropriate use cases for generative AI? (Select THREE.)",
+  "choices": [
+    "A": "Summarizing long documents into short briefs",
+    "B": "Generating draft marketing copy and images",
+    "C": "Serving as the system of record for exact account balances",
+    "D": "Powering a conversational customer-service assistant",
+    "E": "Guaranteeing legally exact, unchanging contract text"
+  ],
+  "correctAnswer": ["A", "B", "D"],
+  "rationale": "Summarization**, **content/image generation**, and **conversational assistants** are core GenAI use cases. Systems of record and legally exact text require deterministic storage, not generative models.",
+  "objectives": ["Identify generative AI use cases (summarization, AI assistants, content generation)"],
+  "tags": ["domain-2", "use-cases", "genai"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Agentic AI",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 18,
+  "questionText": "An enterprise is designing an agentic AI application in which a language model must call external tools and connect to multiple data sources through a standardized interface. Which concept describes an open standard for connecting models to external tools and data sources?",
+  "choices": [
+    "A": "Model Context Protocol (MCP)",
+    "B": "Retrieval Augmented Generation (RAG)",
+    "C": "Reinforcement learning from human feedback (RLHF)",
+    "D": "Provisioned throughput"
+  ],
+  "correctAnswer": "A",
+  "rationale": "The **Model Context Protocol (MCP)** provides a standardized way for models/agents to connect to external tools and data sources. RAG augments prompts with retrieved context, RLHF is a training technique, and provisioned throughput is a capacity option.",
+  "objectives": ["Define agentic AI concepts (Model Context Protocol [MCP], tool usage, workflow orchestration)"],
+  "tags": ["domain-2", "agentic-ai", "mcp"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Model Selection Factors",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 19,
+  "questionText": "A team must choose a foundation model for a latency-sensitive chat feature that will run at very high request volume. Beyond raw output quality, which pair of factors is MOST important to weigh together?",
+  "choices": [
+    "A": "Model logo and marketing name",
+    "B": "Inference latency and per-token cost at scale",
+    "C": "The color scheme of the console",
+    "D": "The number of pages in the documentation"
+  ],
+  "correctAnswer": "B",
+  "rationale": "For a high-volume, latency-sensitive feature, **latency** and **per-token cost at scale** are the decisive practical factors alongside quality. The other options are irrelevant to model selection.",
+  "objectives": ["Identify model selection factors (performance, capabilities, constraints, cost, latency)"],
+  "tags": ["domain-2", "model-selection", "cost-latency"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "Foundation Model Lifecycle",
+  "difficulty": "medium",
+  "type": "ordering",
+  "questionNumber": 20,
+  "questionText": "Place the following stages of the foundation model (FM) lifecycle in the correct order, from earliest to latest.",
+  "choices": {
+    "A": "Data selection",
+    "B": "Pre-training",
+    "C": "Fine-tuning",
+    "D": "Evaluation",
+    "E": "Deployment"
+  },
+  "correctOrder": ["A", "B", "C", "D", "E"],
+  "rationale": "The FM lifecycle flows from **data selection** to **pre-training**, then **fine-tuning**, followed by **evaluation**, and finally **deployment** for inference.",
+  "objectives": ["Describe the FM lifecycle (data selection, pre-training, fine-tuning, evaluation, deployment, feedback)]",
+    "tags": ["domain-2", "fm-lifecycle", "ordering"],
+    "isScenarioBased": false
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Context Engineering",
+    "difficulty": "very_hard",
+    "type": "multiple_choice",
+    "questionNumber": 21,
+    "questionText": "In the context of foundation model applications, what does **context engineering** primarily involve?",
+    "choices": {
+      "A": "Permanently changing the model's internal weights during inference",
+      "B": "Curating and structuring the information supplied to the model at inference time so it can produce more relevant, grounded responses",
+      "C": "Encrypting the network traffic between the client and the API endpoint",
+      "D": "Physically provisioning GPU hardware in a data center"
+    },
+    "correctAnswer": "B",
+    "rationale": "**Context engineering** is about assembling and structuring the right information (instructions, retrieved data, examples, memory) that the model receives at inference time. It does not change model weights or manage hardware.",
+    "objectives": ["Describe the role of context engineering in FM applications"],
+    "tags": ["domain-2", "context-engineering", "inference"],
+    "isScenarioBased": false
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Advantages of GenAI",
+    "difficulty": "hard",
+    "type": "multiple_response",
+    "questionNumber": 22,
+    "questionText": "Which of the following are genuine advantages of generative AI solutions? (Select TWO.)",
+    "choices": {
+      "A": "Ability to generate original content such as text and images",
+      "B": "Guaranteed factual accuracy on every response",
+      "C": "Adaptability and conversational responsiveness across many tasks",
+      "D": "Fully deterministic, identical outputs for identical prompts",
+      "E": "Elimination of the need for any data governance"
+    },
+    "correctAnswer": ["A", "C"],
+    "rationale": "Key GenAI advantages include **content generation** and **adaptable, conversational responsiveness**. GenAI does not guarantee accuracy, is nondeterministic, and still requires data governance.",
+    "objectives": ["Describe the advantages of generative AI (adaptability, responsiveness, conversational ability, content generation)"],
+    "tags": ["domain-2", "advantages", "genai"],
+    "isScenarioBased": false
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "AWS GenAI Services",
+    "difficulty": "hard",
+    "type": "multiple_choice",
+    "questionNumber": 23,
+    "questionText": "A company wants a fully managed service that offers a choice of foundation models from multiple providers through a single API, so developers can build generative AI applications without managing infrastructure. Which AWS service is the best fit?",
+    "choices": {
+      "A": "Amazon Bedrock",
+      "B": "Amazon Rekognition",
+      "C": "Amazon Kendra",
+      "D": "Amazon Athena"
+    },
+    "correctAnswer": "A",
+    "rationale": "**Amazon Bedrock** provides access to multiple foundation models from various providers through a single managed API. Rekognition (vision), Kendra (enterprise search), and Athena (query service) do not serve this purpose.",
+    "objectives": ["Identify AWS services and features to develop generative AI applications (Amazon Bedrock, Amazon Q)"],
+    "tags": ["domain-2", "bedrock", "aws-services"],
+    "isScenarioBased": true
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Cost Tradeoffs",
+    "difficulty": "very_hard",
+    "type": "multiple_choice",
+    "questionNumber": 24,
+    "questionText": "A company runs a predictable, high-volume generative AI workload on Amazon Bedrock and wants guaranteed model throughput with consistent performance. Which purchasing option is designed for this need?",
+    "choices": {
+      "A": "On-demand (token-based) inference only",
+      "B": "Provisioned Throughput",
+      "C": "Spot capacity for foundation models",
+      "D": "Reserved data-transfer credits"
+    },
+    "correctAnswer": "B",
+    "rationale": "**Provisioned Throughput** reserves dedicated model capacity for consistent, high-volume performance. On-demand token pricing suits variable workloads, and the other options are not Bedrock capacity models.",
+    "objectives": ["Describe the cost tradeoffs of AWS generative AI services (token-based pricing, provisioned throughput)"],
+    "tags": ["domain-2", "cost", "provisioned-throughput"],
+    "isScenarioBased": true
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "GenAI Concept Definitions",
+    "difficulty": "medium",
+    "type": "matching",
+    "questionNumber": 25,
+    "questionText": "Match each generative AI term to its correct definition.",
+    "prompts": {
+      "1": "Token",
+      "2": "Chunking",
+      "3": "Prompt engineering",
+      "4": "Multi-modal model"
+    },
+    "choices": {
+      "A": "A basic unit of text (such as a word fragment) that a model processes",
+      "B": "Splitting large documents into smaller segments for embedding and retrieval",
+      "C": "Crafting and refining inputs to guide a model toward better outputs",
+      "D": "A model that can process and/or generate more than one data type, such as text and images"
+    },
+    "correctMatches": {
+      "1": "A",
+      "2": "B",
+      "3": "C",
+      "4": "D"
+    },
+    "rationale": "A **token** is a basic text unit, **chunking** splits documents for retrieval, **prompt engineering** refines inputs, and a **multi-modal model** handles multiple data types.",
+    "objectives": ["Define generative AI concepts (tokens, chunking, prompt engineering, multi-modal models)"],
+    "tags": ["domain-2", "concepts", "matching"],
+    "isScenarioBased": false
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Business Value and Metrics",
+    "difficulty": "very_hard",
+    "type": "multiple_choice",
+    "questionNumber": 26,
+    "questionText": "A subscription business deploys a generative AI assistant and wants a business metric that reflects the average revenue generated per user. Which metric should it track?",
+    "choices": {
+      "A": "ROUGE score",
+      "B": "Average revenue per user (ARPU)",
+      "C": "F1 score",
+      "D": "Token count per request"
+    },
+    "correctAnswer": "B",
+    "rationale": "Average revenue per user (ARPU)** is a business metric measuring revenue generated per user. ROUGE and F1 are model-quality metrics, and token count is a cost/usage measure, not a revenue metric.",
+    "objectives": ["Determine business value and metrics (ROI, conversion rate, ARPU, customer lifetime value)"],
+    "tags": ["domain-2", "business-metrics", "arpu"],
+    "isScenarioBased": true
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Multi-Modal Models",
+    "difficulty": "very_hard",
+    "type": "multiple_choice",
+    "questionNumber": 27,
+    "questionText": "A media company wants an application where a user can upload a photograph and receive a written description of the image, and can also type a description and receive a generated image. Which capability best supports both directions?",
+    "choices": {
+      "A": "A text-only large language model",
+      "B": "A multi-modal foundation model",
+      "C": "A tabular regression model",
+      "D": "A speech-to-text model"
+    },
+    "correctAnswer": "B",
+    "rationale": "Handling both image-to-text and text-to-image requires a **multi-modal foundation model** that works across data types. A text-only LLM, regression model, or speech model cannot cover both directions.",
+    "objectives": ["Define generative AI concepts (multi-modal models)"],
+    "tags": ["domain-2", "multi-modal", "use-cases"],
+    "isScenarioBased": true
+  },
+  {
+    "subjectArea": "Fundamentals of Generative AI",
+    "domain": "Fundamentals of Generative AI",
+    "subtopic": "Limitations of GenAI",
+    "difficulty": "hard",
+    "type": "multiple_response",
+    "questionNumber": 28,
+    "questionText": "Which of the following are recognized limitations or disadvantages of generative AI? (Select TWO.)",
+    "choices": {
+      "A": "Hallucinations that appear confident but are factually incorrect",
+      "B": "Perfect interpretability of every internal decision",
+      "C": "Nondeterministic outputs that can vary between runs",
+      "D": "Automatic compliance with all data-privacy regulations",
+      "E": "Guaranteed elimination of bias"
+    },
+    "correctAnswer": ["A", "C"],
+    "rationale": "GenAI can produce **hallucinations** and **nondeterministic** outputs. It does not offer perfect interpretability, automatic regulatory compliance, or guaranteed bias elimination.",
+    "objectives": ["Identify the disadvantages of generative AI solutions (hallucinations, interpretability, nondeterminism)"],
+    "tags": ["domain-2", "limitations", "genai"],
+    "isScenarioBased": false
+  },
+}
+{
+  "subjectArea": "Fundamentals of Generative AI",
+  "domain": "Fundamentals of Generative AI",
+  "subtopic": "AWS GenAI Services",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 29,
+  "questionText": "A development team wants to quickly discover, evaluate, and deploy pre-built foundation models and ML solutions, including one-click deployment and example notebooks, within the Amazon SageMaker environment. Which capability best supports this?",
+  "choices": {
+    "A": "Amazon SageMaker JumpStart",
+    "B": "Amazon Macie",
+    "C": "AWS Artifact",
+    "D": "Amazon CloudWatch"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon SageMaker JumpStart** provides a hub of pre-built models and solutions with quick deployment and sample notebooks. Macie is data-security, Artifact provides compliance reports, and CloudWatch is monitoring.",
+  "objectives": ["Identify AWS services and features to develop generative AI applications (SageMaker JumpStart)"],
+  "tags": ["domain-2", "jumpstart", "aws-services"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Retrieval Augmented Generation (RAG)",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 30,
+  "questionText": "A company wants a foundation model to answer questions using its own internal knowledge documents, without fine-tuning the model. Which AWS capability is purpose-built to implement Retrieval Augmented Generation (RAG)?",
+  "choices": {
+    "A": "Amazon Bedrock Knowledge Bases",
+    "B": "Amazon Polly",
+    "C": "AWS CloudTrail",
+    "D": "Amazon Comprehend Medical"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon Bedrock Knowledge Bases** implements RAG by retrieving relevant internal content and supplying it to the model as context—no fine-tuning required. The other services serve unrelated functions.",
+  "objectives": ["Define Retrieval Augmented Generation (RAG) and its business applications (Amazon Bedrock Knowledge Bases)"],
+  "tags": ["domain-3", "rag", "knowledge-bases"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Vector Databases",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 31,
+  "questionText": "A team building a RAG solution needs to store and perform similarity search over embeddings at scale using a managed AWS search service. Which service is most commonly used for this vector store role?",
+  "choices": {
+    "A": "Amazon OpenSearch Service",
+    "B": "Amazon QuickSight",
+    "C": "AWS Glue",
+    "D": "Amazon Connect"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon OpenSearch Service** supports vector storage and k-NN similarity search, making it a common vector store for RAG. QuickSight (BI), Glue (ETL), and Connect (contact center) are not vector databases.",
+  "objectives": ["Identify AWS services that store embeddings within vector databases (Amazon OpenSearch Service, Amazon Aurora, Amazon RDS for PostgreSQL)"],
+  "tags": ["domain-3", "vector-database", "embeddings"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Inference Parameters",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 33,
+  "questionText": "A team wants a foundation model to produce more focused, predictable, and less random text output for a compliance-sensitive summarization task. How should they adjust the **temperature** parameter?",
+  "choices": {
+    "A": "Set temperature to a higher value to increase randomness",
+    "B": "Set temperature to a lower value to reduce randomness",
+    "C": "Temperature has no effect on output variability",
+    "D": "Disable the token limit entirely"
+  },
+  "correctAnswer": "B",
+  "rationale": "**Lower temperature** reduces randomness and produces more deterministic, focused output—appropriate for compliance-sensitive tasks. Higher temperature increases variability.",
+  "objectives": ["Describe the effect of inference parameters on model responses (temperature, input/output length)"],
+  "tags": ["domain-3", "inference-parameters", "temperature"},
+  "isScenarioBased": false
+},
+}
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Customization Cost Tradeoffs",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 34,
+  "questionText": "A company needs a foundation model to reference frequently changing internal policy documents and always cite the latest version, while keeping ongoing costs low and avoiding retraining. Which customization approach best fits?",
+  "choices": {
+    "A": "Full pre-training of a new model from scratch",
+    "B": "Retrieval Augmented Generation (RAG)",
+    "C": "Continuous full fine-tuning after every document change",
+    "D": "Model distillation into a smaller model"
+  },
+  "correctAnswer": "B",
+  "rationale": "**RAG** dynamically retrieves the latest documents at inference time, avoiding retraining and keeping the model current at low ongoing cost. Pre-training and frequent fine-tuning are expensive, and distillation does not keep content current.",
+  "objectives": ["Explain the cost tradeoffs of various customization approaches (pre-training, fine-tuning, in-context learning, RAG)"],
+  "tags": ["domain-3", "customization", "rag"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "RAG Workflow",
+  "difficulty": "hard",
+  "type": "ordering",
+  "questionNumber": 35,
+  "questionText": "Place the steps of a typical Retrieval Augmented Generation (RAG) query flow in the correct order, from first to last.",
+  "choices": {
+    "A": "Convert the user's query into an embedding",
+    "B": "Retrieve the most relevant chunks from the vector store",
+    "C": "Add the retrieved context to the prompt sent to the model",
+    "D": "The model generates a grounded response"
+  },
+  "correctOrder": ["A", "B", "C", "D"],
+  "rationale": "RAG first **embeds the query**, **retrieves relevant chunks**, **augments the prompt** with that context, and then the model **generates a grounded response**.",
+  "objectives": ["Define Retrieval Augmented Generation (RAG) and its business applications"],
+  "tags": ["domain-3", "rag", "ordering"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Prompt Engineering Techniques",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 36,
+  "questionText": "A developer includes several labeled input-output examples directly in the prompt so the model can infer the desired pattern before answering a new input. Which prompt engineering technique is this?",
+  "choices": {
+    "A": "Zero-shot prompting",
+    "B": "Few-shot prompting",
+    "C": "Negative prompting",
+    "D": "Continuous pre-training"
+  },
+  "correctAnswer": "B",
+  "rationale": "Providing multiple in-prompt examples is **few-shot prompting**. Zero-shot gives no examples, negative prompting specifies what to avoid, and continuous pre-training is a training method, not a prompting technique.",
+  "objectives": ["Define prompt engineering techniques (chain-of-thought, zero-shot, single-shot, few-shot, prompt templates)"],
+  "tags": ["domain-3", "prompt-engineering", "few-shot"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Prompt Engineering Risks",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 37,
+  "questionText": "Which of the following are recognized risks associated with prompts and prompt engineering? (Select TWO.)",
+  "choices": {
+    "A": "Prompt injection / hijacking",
+    "B": "Jailbreaking to bypass safety controls",
+    "C": "Reduced electricity cost of inference",
+    "D": "Automatic elimination of hallucinations",
+    "E": "Guaranteed regulatory compliance"
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "**Prompt injection/hijacking** and **jailbreaking** are known prompt-related security risks. The other options are not risks and are not guaranteed by prompting.",
+  "objectives": ["Define potential risks and limitations of prompt engineering (exposure, poisoning, hijacking, jailbreaking)"],
+  "tags": ["domain-3", "prompt-risks", "security"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Prompt Engineering Techniques",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 38,
+  "questionText": "A team wants a model to solve multi-step reasoning problems more reliably by encouraging it to show intermediate reasoning steps before giving a final answer. Which technique should they use?",
+  "choices": {
+    "A": "Chain-of-thought prompting",
+    "B": "Reducing the maximum output length to one token",
+    "C": "Increasing temperature to the maximum",
+    "D": "Removing all instructions from the prompt"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Chain-of-thought prompting** guides the model to produce intermediate reasoning steps, improving multi-step problem solving. The other options would hinder reasoning quality.",
+  "objectives": ["Define prompt engineering techniques (chain-of-thought)"],
+  "tags": ["domain-3", "chain-of-thought", "reasoning"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Fine-Tuning Methods",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 39,
+  "questionText": "A company fine-tunes a general foundation model using a large corpus of legal documents so it better understands legal terminology and style. Which fine-tuning method does this best describe?",
+  "choices": {
+    "A": "Domain adaptation",
+    "B": "Reinforcement learning from human feedback (RLHF)",
+    "C": "Prompt caching",
+    "D": "In-context learning"
+  },
+  "correctAnswer": "A",
+  "rationale": "Adapting a model to a specialized field such as law using domain-specific data is **domain adaptation**. RLHF aligns to human preferences, prompt caching is a cost feature, and in-context learning happens at inference without training.",
+  "objectives": ["Define fine-tuning methods (instruction tuning, domain adaptation, transfer learning)"],
+  "tags": ["domain-3", "fine-tuning", "domain-adaptation"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Customization Approaches",
+  "difficulty": "hard",
+  "type": "matching",
+  "questionNumber": 40,
+  "questionText": "Match each foundation model customization approach to its correct description.",
+  "prompts": {
+    "1": "In-context learning",
+    "2": "Fine-tuning",
+    "3": "RAG",
+    "4": "Model distillation"
+  },
+  "choices": {
+    "A": "Guiding the model at inference time using examples in the prompt, without changing weights",
+    "B": "Updating a model's weights by training on task- or domain-specific labeled data",
+    "C": "Injecting externally retrieved, up-to-date context into the prompt at query time",
+    "D": "Transferring knowledge from a larger model into a smaller, cheaper model"
+  },
+  "correctMatches": {
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  },
+  "rationale": "**In-context learning** uses prompt examples, **fine-tuning** updates weights, **RAG** injects retrieved context, and **distillation** compresses a large model into a smaller one.",
+  "objectives": ["Explain the cost tradeoffs of various customization approaches (pre-training, fine-tuning, in-context learning, RAG, model distillation)"],
+  "tags": ["domain-3", "customization", "matching"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Data Preparation for Fine-Tuning",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 41,
+  "questionText": "A team wants to align a foundation model's responses more closely with human preferences by using human ratings of model outputs to guide training. Which technique are they applying?",
+  "choices": {
+    "A": "Reinforcement learning from human feedback (RLHF)",
+    "B": "Clustering",
+    "C": "Batch inference",
+    "D": "Dimensionality reduction"
+  },
+  "correctAnswer": "A",
+  "rationale": "**RLHF** uses human preference judgments to steer the model toward preferred behavior. The other options are unrelated ML techniques or inference modes.",
+  "objectives": ["Describe how to prepare data to fine-tune foundation models (RLHF, labeling, representativeness)"],
+  "tags": ["domain-3", "rlhf", "fine-tuning"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "FM Selection Criteria",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 42,
+  "questionText": "When selecting a foundation model for a global, cost-conscious application, which of the following are legitimate selection criteria? (Select THREE.)",
+  "choices": {
+    "A": "Multi-lingual capability",
+    "B": "Per-token inference cost",
+    "C": "Maximum input/output context length",
+    "D": "The number of employees at the model provider",
+    "E": "The provider's office location"
+  },
+  "correctAnswer": ["A", "B", "C"],
+  "rationale": "**Multi-lingual support**, **cost**, and **context length** are genuine selection criteria. The provider's headcount and office location do not affect model suitability.",
+  "objectives": ["Identify selection criteria to choose pre-trained models (cost, modality, latency, multi-lingual, input/output length)"],
+  "tags": ["domain-3", "model-selection", "criteria"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "FM Evaluation Metrics",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 43,
+  "questionText": "A team is evaluating the quality of machine-generated **text summaries** by measuring the overlap of n-grams between the model output and human reference summaries. Which metric is designed for this?",
+  "choices": {
+    "A": "ROUGE",
+    "B": "Recall on a fraud dataset",
+    "C": "Root mean squared error",
+    "D": "Provisioned throughput"
+  },
+  "correctAnswer": "A",
+  "rationale": "**ROUGE** measures n-gram overlap between generated and reference text, commonly used for summarization evaluation. The other options are unrelated metrics or capacity terms.",
+  "objectives": ["Identify relevant metrics to assess FM performance (ROUGE, BLEU, BERTScore)"],
+  "tags": ["domain-3", "evaluation", "rouge"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "FM Evaluation Approaches",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 44,
+  "questionText": "A team wants a managed way to evaluate and compare foundation models using both automatic metrics and human review within a single AWS service. Which capability should they use?",
+  "choices": {
+    "A": "Amazon Bedrock Model Evaluation",
+    "B": "AWS Trusted Advisor",
+    "C": "Amazon Inspector",
+    "D": "AWS Config"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon Bedrock Model Evaluation** supports automatic and human-based evaluation of foundation models. Trusted Advisor, Inspector, and Config are operational, security, and configuration tools.",
+  "objectives": ["Determine approaches to evaluate FM performance (human-in-the-loop, Amazon Bedrock Model Evaluation)"],
+  "tags": ["domain-3", "evaluation", "bedrock"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Fine-Tuning Workflow",
+  "difficulty": "hard",
+  "type": "ordering",
+  "questionNumber": 45,
+  "questionText": "Place the steps of a typical foundation model fine-tuning workflow in the correct order, from first to last.",
+  "choices": {
+    "A": "Curate and label a task-specific dataset",
+    "B": "Run the fine-tuning training job on the base model",
+    "C": "Evaluate the fine-tuned model against benchmarks",
+    "D": "Deploy the fine-tuned model for inference"
+  },
+  "correctOrder": ["A", "B", "C", "D"],
+  "rationale": "Fine-tuning begins by **curating/labeling data**, then **running the training job**, followed by **evaluation****, and finally **deployment**.",
+  "objectives": ["Describe how to prepare data to fine-tune foundation models; describe key elements of training and fine-tuning"],
+  "tags": ["domain-3", "fine-tuning", "ordering"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Applications of Foundation Models",
+  "domain": "Applications of Foundation Models",
+  "subtopic": "Prompt Management and Caching",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 47,
+  "questionText": "Which of the following statements about prompt management and prompt caching are accurate? (Select TWO.)",
+  "choices": {
+    "A": "Amazon Bedrock Prompt Management helps version and manage reusable prompts.",
+    "B": "Prompt caching can reduce cost and latency by reusing repeated portions of prompts.",
+    "C": "Prompt caching permanently retrains the model's weights on each request.",
+    "D": "Prompt management requires deleting all previous prompt versions.",
+    "E": "Prompt caching eliminates the need for any foundation model."
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "**Amazon Bedrock Prompt Management** versions and manages prompts, and **prompt caching** reuses repeated prompt segments to cut cost and latency. The other options misstate how these features work.",
+  "objectives": ["Describe prompt versioning/management (Amazon Bedrock Prompt Management); identify FM selection criteria (prompt caching)"],
+  "tags": ["domain-3", "prompt-management", "caching"],
+  "isScenarioBased": false
+}
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Responsible AI Features",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionNumber": 48,
+  "questionText": "Which of the following best describes the responsible AI principle of **fairness***?",
+  "choices": {
+    "A": "Ensuring the model runs on the cheapest possible hardware",
+    "B": "Ensuring the model does not produce systematically biased or discriminatory outcomes across groups",
+    "C": "Ensuring the model always returns the fastest possible response",
+    "D": "Ensuring the model uses the largest available dataset regardless of quality"
+  },
+  "correctAnswer": "B",
+  "rationale": "**Fairness** focuses on avoiding systematic bias or discrimination across groups. Cost, latency, and dataset size are not the definition of fairness.",
+  "objectives": ["Identify the features of responsible AI (bias, fairness, inclusivity, robustness, safety, veracity)"],
+  "tags": ["domain-4", "responsible-ai", "fairness"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Responsible AI Tools",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 49,
+  "questionText": "Which AWS capabilities help implement responsible AI by detecting bias or filtering harmful content? (Select TWO.)",
+  "choices": {
+    "A": "Amazon SageMaker Clarify",
+    "B": "Amazon Bedrock Guardrails",
+    "C": "Amazon Route 53",
+    "D": "AWS Global Accelerator",
+    "E": "Amazon Simple Queue Service (SQS)"
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "**SageMaker Clarify** detects bias and aids explainability, while **Bedrock Guardrails** filter harmful or undesirable content. Route 53, Global Accelerator, and SQS are networking/messaging services.",
+  "objectives": ["Explain how to use tools to identify features of responsible AI (Amazon Bedrock Guardrails, SageMaker Clarify)"],
+  "tags": ["domain-4", "responsible-ai", "tools"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Bias Detection",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 50,
+  "questionText": "A bank trained a loan-approval model and is concerned that it may treat certain demographic subgroups unfairly. Which AWS capability is specifically designed to analyze the model and data for bias across subgroups?",
+  "choices": {
+    "A": "Amazon SageMaker Clarify",
+    "B": "Amazon Polly",
+    "C": "AWS Artifact",
+    "D": "Amazon CloudFront"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon SageMaker Clarify** measures bias across subgroups in data and model predictions and supports explainability. Polly, Artifact, and CloudFront serve unrelated purposes.",
+  "objectives": ["Describe tools to detect and monitor bias (Amazon SageMaker Clarify, subgroup analysis)"],
+  "tags": ["domain-4", "bias", "clarify"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Bias and Variance",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 51,
+  "questionText": "A model performs extremely well on its training data but poorly on new, unseen data. Which problem does this most likely indicate?",
+  "choices": {
+    "A": "Underfitting",
+    "B": "Overfitting",
+    "C": "Perfect generalization",
+    "D": "Insufficient inference latency"
+  },
+  "correctAnswer": "B",
+  "rationale": "Strong training performance with weak performance on new data indicates **overfitting**—the model memorized training data rather than learning generalizable patterns. Underfitting shows poor performance even on training data.",
+  "objectives": ["Describe the effects of bias and variance (overfitting, underfitting)"],
+  "tags": ["domain-4", "overfitting", "bias-variance"],
+  "isScenarioBased": false
+},
+}
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Transparency and Explainability Tools",
+  "difficulty": "hard",
+  "type": "matching",
+  "questionNumber": 52,
+  "questionText": "Match each AWS capability to its role in responsible, transparent AI.",
+  "prompts": [
+    "1": "Amazon SageMaker Model Cards",
+    "2": "Amazon SageMaker Clarify",
+    "3": "Amazon Bedrock Guardrails",
+    "4": "Amazon Augmented AI (A2I)"
+  ],
+  "choices": [
+    "A": "Document model details, intended use, and performance for transparency",
+    "B": "Detect bias and provide feature-importance explanations",
+    "C": "Filter harmful content and block undesirable topics",
+    "D": "Add human review of ML predictions"
+  ],
+  "correctMatches": [
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  ],
+  "rationale": "**Model Cards** document models, **Clarify** detects bias and explains predictions, **Guardrails** filter harmful content, and **A2I** adds human review to ML workflows.",
+  "objectives": ["Describe tools for transparency and explainability (SageMaker Model Cards, SageMaker Clarify); detect/monitor with Amazon A2I"],
+  "tags": ["domain-4", "transparency", "matching"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Transparent vs Opaque Models",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 53,
+  "questionText": "A regulated healthcare organization must be able to explain and document how each deployed model works, its intended use, and its limitations for auditors. Which AWS capability best supports this documentation and transparency need?",
+  "choices": [
+    "A": "Amazon SageMaker Model Cards",
+    "B": "Amazon Polly",
+    "C": "AWS Global Accelerator",
+    "D": "Amazon SQS"
+  ],
+  "correctAnswer": "A",
+  "rationale": "**Amazon SageMaker Model Cards** capture model purpose, intended use, performance, and limitations to support transparency and auditing. The other services are unrelated to model documentation.",
+  "objectives": ["Describe tools to identify transparency and explainability (Amazon SageMaker Model Cards)"],
+  "tags": ["domain-4", "transparency", "model-cards"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Legal Risks of GenAI",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 54,
+  "questionText": "Which of the following are legal or reputational risks that organizations should consider when deploying generative AI? (Select TWO.)",
+  "choices": [
+    "A": "Intellectual property infringement in generated content",
+    "B": "Loss of customer trust due to biased or inaccurate outputs",
+    "C": "Automatic exemption from all data-protection laws",
+    "D": "Guaranteed prevention of all hallucinations",
+    "E": "Elimination of the need for legal review"
+  ],
+  "correctAnswer": ["A", "B"],
+  "rationale": "**IP infringement** and **loss of customer trust** from biased or inaccurate outputs are real GenAI risks. GenAI does not exempt organizations from laws, prevent hallucinations, or remove the need for legal review.",
+  "objectives": ["Identify legal risks of generative AI (IP infringement, biased outputs, loss of customer trust)"],
+  "tags": ["domain-4", "legal-risk", "genai"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Content Safety Controls",
+  "difficulty": "very_hard",
+  "type": "multiple_choice",
+  "questionNumber": 55,
+  "questionText": "A company deploying a customer-facing chatbot on Amazon Bedrock must block toxic language, prevent the bot from discussing certain restricted topics, and redact personally identifiable information (PII) from responses. Which capability is purpose-built for these controls?",
+  "choices": [
+    "A": "Amazon Bedrock Guardrails",
+    "B": "Amazon Athena",
+    "C": "AWS Trusted Advisor",
+    "D": "Amazon EventBridge"
+  ],
+  "correctAnswer": "A",
+  "rationale": "**Amazon Bedrock Guardrails** enforce content filters, denied topics, and PII redaction for generative AI applications. Athena, Trusted Advisor, and EventBridge do not provide these safety controls.",
+  "objectives": ["Explain how to use tools to identify features of responsible AI (Amazon Bedrock Guardrails)"],
+  "tags": ["domain-4", "guardrails", "safety"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Guidelines for Responsible AI",
+  "domain": "Guidelines for Responsible AI",
+  "subtopic": "Human Oversight",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 56,
+  "questionText": "A company wants a managed way to route low-confidence model predictions to human reviewers before they are finalized. Which AWS service enables this human-in-the-loop review?",
+  "choices": {
+    "A": "Amazon Augmented AI (A2I)",
+    "B": "Amazon Polly",
+    "C": "AWS Config",
+    "D": "Amazon Neptune"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon Augmented AI (A2I)** provides managed human review workflows for ML predictions, including routing low-confidence results to reviewers. The other services do not offer human-in-the-loop review.",
+  "objectives": ["Describe tools to detect and monitor bias, quality (human audits, Amazon A2I)"],
+  "tags": ["domain-4", "human-in-the-loop", "a2i"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Securing AI Systems",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 57,
+  "questionText": "Which AWS service is used to control which users and applications are permitted to invoke a foundation model or access AI resources, by granting least-privilege permissions?",
+  "choices": {
+    "A": "AWS Identity and Access Management (IAM)",
+    "B": "Amazon Polly",
+    "C": "Amazon Comprehend",
+    "D": "Amazon Lex"
+  },
+  "correctAnswer": "A",
+  "rationale": "**AWS IAM** manages authentication and least-privilege authorization for access to AWS resources, including AI services and model invocation. The other options are AI application services, not access-control services.",
+  "objectives": ["Identify AWS services and features to secure AI systems (IAM roles, policies, permissions)"],
+  "tags": ["domain-5", "iam", "security"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Secure Data Engineering",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 58,
+  "questionText": "Which of the following are best practices for secure data engineering in AI solutions? (Select TWO.)",
+  "choices": {
+    "A": "Enforcing fine-grained data access control",
+    "B": "Encrypting data at rest and in transit",
+    "C": "Granting all users full administrator access for convenience",
+    "D": "Disabling all logging to save storage",
+    "E": "Storing credentials in plain text within prompts"
+  },
+  "correctAnswer": ["A", "B"],
+  "rationale": "**Access control** and **encryption at rest/in transit** are core secure data-engineering practices. Broad admin access, disabling logging, and plaintext credentials are insecure anti-patterns.",
+  "objectives": ["Describe best practices for secure data engineering (data access control, data integrity, encryption)"],
+  "tags": ["domain-5", "data-security", "best-practices"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Prompt Injection",
+  "difficulty": "very-hard",
+  "type": "multiple_choice",
+  "questionNumber": 59,
+  "questionText": "A generative AI application allows users to submit free-text that is combined with system instructions. An attacker crafts input designed to override the system instructions and make the model reveal restricted content. What is this attack called, and what mitigation is most appropriate?",
+  "choices": {
+    "A": "Prompt injection; mitigate with input/output validation and guardrails",
+    "B": "Data drift; mitigate by re-training the model weekly",
+    "C": "Overfitting; mitigate by reducing model size",
+    "D": "Latency spike; mitigate with provisioned throughput"
+  },
+  "correctAnswer": "A",
+  "rationale": "Overriding system instructions through crafted input is **prompt injection**. Appropriate mitigations include **input/output validation** and **guardrails**. The other options describe unrelated ML issues.",
+  "objectives": ["Describe security and privacy considerations (prompt injection, output filtering/validation)"],
+  "tags": ["domain-5", "prompt-injection", "security"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Systems",
+  "subtopic": "Data Governance Lifecycle",
+  "difficulty": "hard",
+  "type": "ordering",
+  "questionNumber": 60,
+  "questionText": "Place the following data governance activities for an AI project in a logical order, from earliest to latest.",
+  "choices": {
+    "A": "Define data classification and residency policies",
+    "B": "Catalog data sources and capture data lineage",
+    "C": "Apply access controls and encryption",
+    "D": "Monitor, audit, and enforce retention over the data lifecycle"
+  },
+  "correctOrder": ["A", "B", "C", "D"],
+  "rationale": "Governance typically starts by **defining policies**, then **cataloging data and lineage**, applying **access controls/encryption**, and finally **monitoring, auditing, and enforcing retention**.",
+  "objectives": ["Describe data governance strategies (data lifecycles, residency, monitoring, retention)"],
+  "tags": ["domain-5", "data-governance", "ordering"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Governance and Compliance Services",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 61,
+  "questionText": "Which AWS services support governance, auditing, or compliance for AI solutions? (Select THREE.)",
+  "choices": {
+    "A": "AWS CloudTrail",
+    "B": "AWS Audit Manager",
+    "C": "AWS Artifact",
+    "D": "Amazon Polly",
+    "E": "Amazon Lex"
+  },
+  "correctAnswer": ["A", "B", "C"],
+  "rationale": "**CloudTrail** logs API activity, **Audit Manager** helps assess compliance, and **Artifact** provides compliance reports. Polly and Lex are AI application services, not governance tools.",
+  "objectives": ["Identify AWS services and features to assist with governance and compliance (AWS CloudTrail, AWS Audit Manager, AWS Artifact)"],
+  "tags": ["domain-5", "governance", "compliance"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Governance and Compliance Services",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 62,
+  "questionText": "A company must scan its Amazon S3 data used for AI training to automatically discover and classify sensitive data such as personally identifiable information (PII). Which AWS service is purpose-built for this?",
+  "choices": {
+    "A": "Amazon Macie",
+    "B": "Amazon Polly",
+    "C": "AWS Global Accelerator",
+    "D": "Amazon Kinesis"
+  },
+  "correctAnswer": "A",
+  "rationale": "**Amazon Macie** uses ML to discover and classify sensitive data such as PII in Amazon S3. Polly, Global Accelerator, and Kinesis do not perform sensitive-data discovery.",
+  "objectives": ["Identify AWS services and features to secure AI systems (Amazon Macie)"],
+  "tags": ["domain-5", "macie", "pii"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Governance and Compliance Services",
+  "difficulty": "hard",
+  "type": "matching",
+  "questionNumber": 63,
+  "questionText": "Match each AWS service to its primary governance or compliance function.",
+  "prompts": {
+    "1": "AWS CloudTrail",
+    "2": "AWS Config",
+    "3": "AWS Artifact",
+    "4": "Amazon Inspector"
+  },
+  "choices": {
+    "A": "Records API calls and user activity for auditing",
+    "B": "Tracks and evaluates resource configuration changes for compliance",
+    "C": "Provides on-demand access to AWS compliance reports and agreements",
+    "D": "Automatically scans workloads for software vulnerabilities"
+  },
+  "correctMatches": {
+    "1": "A",
+    "2": "B",
+    "3": "C",
+    "4": "D"
+  },
+  "rationale": "**CloudTrail** logs API activity, **Config** tracks configuration compliance, **Artifact** provides compliance reports, and **Inspector** scans for vulnerabilities.",
+  "objectives": ["Identify AWS services and features to assist with governance and compliance (AWS Config, Amazon Inspector, AWS Artifact, AWS CloudTrail)"],
+  "tags": ["domain-5", "governance", "matching"],
+  "isScenarioBased": false
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Governance and Compliance Services",
+  "difficulty": "hard",
+  "type": "multiple_choice",
+  "questionNumber": 64,
+  "questionText": "During a security review, an auditor asks the team to prove exactly which user or role invoked a foundation model API and when, over the past 90 days. Which AWS service provides this record?",
+  "choices": {
+    "A": "AWS CloudTrail",
+    "B": "Amazon Polly",
+    "C": "Amazon Translate",
+    "D": "Amazon SageMaker JumpStart"
+  },
+  "correctAnswer": "A",
+  "rationale": "**AWS CloudTrail** records API calls, including who invoked them and when, supporting audit trails. The other services do not provide account-level API activity logs.",
+  "objectives": ["Describe security and privacy considerations (audit trails and logging); governance services (AWS CloudTrail)"],
+  "tags": ["domain-5", "cloudtrail", "audit"],
+  "isScenarioBased": true
+},
+{
+  "subjectArea": "Security, Compliance, and Governance for AI Solutions",
+  "domain": "Security, Compliance, and Governance for AI Solutions",
+  "subtopic": "Hallucination Detection and Grounding",
+  "difficulty": "hard",
+  "type": "multiple_response",
+  "questionNumber": 65,
+  "questionText": "Which techniques help reduce or detect hallucinations and improve the trustworthiness of generative AI outputs? (Select TWO.)",
+  "choices": [
+    "A": "Grounding responses in retrieved source data using RAG",
+    "B": "Output validation against authoritative sources",
+    "C": "Maximizing temperature to encourage creative answers",
+    "D": "Removing all reference data from the system",
+    "E": "Disabling logging of model responses"
+  ],
+  "correctAnswer": ["A", "B"],
+  "rationale": "***RAG grounding** and **output validation** against trusted sources reduce and help detect hallucinations. Raising temperature, removing reference data, and disabling logging would worsen reliability and oversight.",
+  "objectives": ["Describe techniques to detect and reduce hallucinations (RAG grounding, output validation, confidence scoring)"],
+  "tags": ["domain-5", "hallucination", "grounding"],
+  "isScenarioBased": false
+}

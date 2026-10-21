@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "examSlug": "tesda-bookkeeping",
+  "publishedAt": "2026-08-02T03:45:58.434Z",
+  "publishedBy": "system@simtest.uk",
+  "meta": {
+    "totalArticles": 20,
+    "totalCategories": 8,
+    "lastUpdatedAt": "2026-08-02T03:45:58.434Z"
+  },
+  "categories": [
+    {
+      "category": "getting-started",
+      "name": "Getting Started",
+      "description": "Start here if you are new to the platform.",
+      "icon": "icon",
+      "articleCount": 3
+    },
+    {
+      "category": "practice-test",
+      "name": "Practice Tests",
+      "description": "Configure and review personalized practice sessions.",
+      "icon": "icon",
+      "articleCount": 5
+    },
+    {
+      "category": "mock-exam",
+      "name": "Mock Exams",
+      "description": "Realistic exam simulation under stricter rules.",
+      "icon": "icon",
+      "articleCount": 4
+    },
+    {
+      "category": "gamification",
+      "name": "Gamification & Progress",
+      "description": "XP, levels, streaks, achievements, and rankings.",
+      "icon": "icon",
+      "articleCount": 4
+    },
+    {
+      "category": "study-plan",
+      "name": "Study Plan",
+      "description": "Your adaptive daily curriculum.",
+      "icon": "icon",
+      "articleCount": 1
+    },
+    {
+      "category": "account",
+      "name": "Account & Settings",
+      "description": "Profile, security, and help preferences.",
+      "icon": "icon",
+      "articleCount": 1
+    },
+    {
+      "category": "payment",
+      "name": "Premium & Payments",
+      "description": "Plans, billing, and subscription lifecycle.",
+      "icon": "icon",
+      "articleCount": 1
+    },
+    {
+      "category": "troubleshooting",
+      "name": "Troubleshooting",
+      "description": "Common issues and quick solutions.",
+      "icon": "icon",
+      "articleCount": 1
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome",
+      "category": "getting-started",
+      "subcategory": "null",
+      "order": 1,
+      "title": "Welcome to Bookkeeping NC III Simulator",
+      "subtitle": "A beginner-friendly overview of the platform and how to get started.",
+      "content": {
+        "format": "markdown",
+        "body": "## What is Bookkeeping NC III Simulator?\nBookkeeping NC III Simulator is an online review platform designed to help you prepare for the Bookkeeping NC III through guided study, targeted practice, and realistic exam simulation.\nYou get three study experiences:\n1. **Practice Tests** for flexible learning sessions.\n2. **Mock Exams** for realistic time-pressure assessment.\n3. **Study Plan** for daily, personalized progress.\n\n## What is the Bookkeeping NC III?\nThe **TESDA Bookkeeping NC III Assessment (Bookkeeping NC III)** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.\n\nNext platform focuses on skill-building and exam readiness. It is not a replacement for school learning, but a structured companion.\n\n## How This Platform Helps You Prepare\n\n### 1. Build Fundamentals First\nStart with shorter card sessions and focused subject drills to build understanding.\n\n### 2. Train Speed and Endurance\nOnce your foundation improves, increase card volume and move into full mock simulations.\n\n### 3. Measure Real Readiness\nMock exams replicate stricter conditions so you can evaluate your performance under pressure.\n\n### 4. Track Progress Over Time\nYour dashboards and statistics pages show trends, weak areas, and improvements.\n\n### 5. Review deck statistics and identify 1-2 weak topics.\n\n### 6. Platform Disclaimer\nBookkeeping NC III Simulator is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.\n\n### 7. Next Steps\nRead [How Practice Tests Work]/(help/article/how-practice-test-works)\n- Read [Navigating the Dashboard](/help/article/havigating-dashboard)\n- Start your first practice session on [/practice](/practice)\n"
+      }
+    },
+    "quickFacts": null,
+    "relatedArticles": ["creating-account", "navigating-dashboard", "how-practice-test-works"],
+    "relatedFeaturePages": ["/dashboard", "/practice", "/study-plan"],
+    "contextualHelpIds": [],
+    "faqs": null,
+    "screenshots": null,

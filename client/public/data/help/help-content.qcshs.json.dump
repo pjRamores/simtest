@@ -1,0 +1,346 @@
+{
+  "version": "1",
+  "examSlug": "qcshs",
+  "publishedAt": "2026-08-02T03:45:58.485Z",
+  "publishedBy": "system@simtest.uk",
+  "meta": {
+    "totalArticles": "20",
+    "totalCategories": "8",
+    "lastUpdatedAt": "2026-08-02T03:45:58.485Z"
+  },
+  "categories": [
+    {
+      "category": "getting-started",
+      "name": "Getting Started",
+      "description": "Start here if you are new to the platform.",
+      "icon": "💡",
+      "articleCount": 3
+    },
+    {
+      "category": "practice-test",
+      "name": "Practice Tests",
+      "description": "Configure and review personalized practice sessions.",
+      "icon": "💡",
+      "articleCount": 5
+    },
+    {
+      "category": "mock-exam",
+      "name": "Mock Exams",
+      "description": "Realistic exam simulation under stricter rules.",
+      "icon": "💡",
+      "articleCount": 4
+    },
+    {
+      "category": "gamification",
+      "name": "Gamification & Progress",
+      "description": "XP, levels, streaks, achievements, and rankings.",
+      "icon": "👑",
+      "articleCount": 4
+    },
+    {
+      "category": "study-plan",
+      "name": "Study Plan",
+      "description": "Your adaptive daily curriculum.",
+      "icon": "👑",
+      "articleCount": 1
+    },
+    {
+      "category": "account",
+      "name": "Account & Settings",
+      "description": "Profile, security, and help preferences.",
+      "icon": "👑",
+      "articleCount": 1
+    },
+    {
+      "category": "payment",
+      "name": "Premium & Payments",
+      "description": "Plans, billing, and subscription lifecycle.",
+      "icon": "👑",
+      "articleCount": 1
+    },
+    {
+      "category": "troubleshooting",
+      "name": "Troubleshooting",
+      "description": "Common issues and quick solutions.",
+      "icon": "👑",
+      "articleCount": 1
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome",
+      "category": "getting-started",
+      "subcategory": "null",
+      "order": 1,
+      "title": "Welcome to QC Science HS Simulator",
+      "subtitle": "A beginner-friendly overview of the platform and how to get started.",
+      "content": {
+        "format": "markdown",
+        "body": "## What is QC Science HS Simulator?\nQC Science HS Simulator is an online review platform designed to help you prepare for the QCSHS through guided study, targeted practice, and realistic exam simulation.\nYou get three study experiences:\n1. **Practice Tests** for flexible learning sessions.\n2. **Mock Exams** for realistic time-pressure assessment.\n3. **Study Plan** for daily, personalized progress.\n\n## What is the QCSHS?\nThe **Quezon City Science High School Entrance Test (QCSHS)** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.\n\n> [!info]\n> The platform focuses on skill-building and exam readiness. It is not a replacement for school learning, but a structured companion.\n\n## How This Platform Helps You Prepare\n### 1. Build Fundamentals First\nStart with shorter card sessions and focused subject drills to build understanding.\n\n### 2. Train Speed and Endurance\nOnce your foundation improves, increase card volume and move into full mock simulations.\n\n### 3. Measure Real Readiness\nMock exams replicate stricter conditions so you can evaluate your performance under pressure.\n\n### 4. Track Progress Over Time\nYour dashboards and statistics pages show trends, weak areas, and improvements.\n\n### 5. Feature Overview\nFeature | Best For | Pressure Level | Feedback Timing | \n|---|---|---|---|---|
+        Practice Test | Learning and skill-building | Low to medium | Immediate or end-of-session | Mock Exam | Readiness checks | High | End-of-exam only | Study Plan | Daily guided progress | Medium | Session and module-based | Gamification | Motivation and consistency | N/A | Real-time XP/achievement updates | \n\n## Your First 5 Minutes\n1. Open your dashboard.\n2. Open Practice Test and choose a mode.\n3. Start a short session (about 15-30 cards).\n4. Rate each card honestly using Again/Hard/Good/Easy.\n5. Review deck statistics and identify 1-2 weak topics.\n\n## Platform Disclaimer\nQC Science HS Simulator is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.\n\n## Next Steps\n- Read [How Practice Tests Work](/help/article/how-practice-test-works)\n- Read [Navigating the Dashboard](/help/article/navigating-dashboard)\n- Start your first practice session on [/practice](/practice)\n"
+      },
+      "quickFacts": null,
+      "relatedArticles": ["creating-account", "navigating-dashboard", "how-practice-test-works"],
+      "relatedFeaturePages": ["/dashboard", "/practice", "/study-plan"],
+      "contextualHelpIds": [],
+      "faqs": null,
+      "screenshots": null,
+      {"status": "published",
+        "seoTitle": "Welcome to QC Science HS Simulator",
+        "seoDescription": "A beginner-friendly overview of the platform and how to get started.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 309,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "creating-account",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 2,
+        "title": "Creating Your Account",
+        "subtitle": "Complete registration, email verification, social login, and security setup.",
+        "content": {
+          "format": "markdown",
+          "body": "### Registration Steps\n1. Go to the registration page.\n2. Enter your first name, last name, email, and password.\n3. Confirm your password and submit.\n4. Check your email for the verification link.\n\n![Registration Form Placeholder](/help-assets/screenshots/register-form.png)\n\n### Email Verification\nAfter registration:\n1. Open your inbox.\n2. Find the verification email from QC Science HS Simulator.\n3. Click the verification link.\n4. Return to the app and sign in.\n\n> [!warning]\n> If you do not verify your email, some account recovery and security actions may be limited.\n\n### Social Login Options\nYou can link or sign in with:\n- Google\n- Facebook\n- LinkedIn\n\n### Recommended Setup\nEven if you use social login, set a local password in Settings so you have a backup sign-in method.\n\n### Set Up Your Profile\nAfter your first login, visit Settings and confirm:\n- Full name\n- Contact email\n- Notification preferences\n- Linked accounts\n\n### Account Security Basics\n### Password\nUse a strong password with:\n- At least 8 characters\n- Uppercase and lowercase letters\n- At least one number and symbol\n\n### Recovery Codes\nGenerate recovery codes and store them safely offline.\n\n### Security Questions\nSet three security questions that you can remember but others cannot guess.\n\n### Quick Checklist\nTask | Recommended | Where |
+          \n|---|---|---|---|\n|Verify email | Yes | Inbox link |Link social account | Optional | Settings |Set local password |Yes | Settings |Generate recovery codes |Yes |Settings |Configure notifications |Yes |Settings |Troubleshooting|If the verification email does not arrive:\n1. Check your spam or junk folders.\n2. Wait 2-5 minutes and request a new link.\n3. Verify that your email address is spelled correctly.\n4. Contact support if the issue persists.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["account-settings", "navigating-dashboard"],
+        "relatedFeaturePages": ["/register", "/settings"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Creating Your Account",
+        "seoDescription": "Complete registration, email verification, social login, and security setup.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 251,
+        "estimatedReadingMinutes": 2
+      },
+      {
+        "slug": "navigating-dashboard",
+        "category": "getting-started",
+        "subcategory": "null",
+        "order": 3,
+        "title": "Navigating the Dashboard",
+        "subtitle": "Understand every dashboard section and how to navigate efficiently.",
+        "content": {
+          "format": "markdown",
+          "body": "### Dashboard Layout at a Glance\nThe dashboard is your command center. Start study sessions, view summaries, and navigate quickly to deeper statistics and insights.\n\n![Dashboard Annotated Placeholder](/help-assets/screenshots/dashboard-annotated.png)\n\n### Main Sections\n### Practice Test\nUse this for flexible practice sessions with configurable scope and pacing.\n\n### Mock Exam\nUse this when you want stricter simulation and readiness measurement.\n\n### Study Plan\nShows your current personalized plan and today's recommended session.\n\n### Statistics Preview\nDisplays trends and key metrics to help you decide what to focus on next.\n\n### Gamification Summary\nShows your XP, level, streak, and challenge progress at a glance.\n\n### Quick Actions and Shortcuts\n- **Start Practice**: Begin a learning-focused session.\n- **Resume Session**: Continue unfinished work.\n- **View Statistics**: Inspect weak areas and trends.\n- **Open Profile**: Check achievements and streak status.\n\n## Recommended Dashboard Routine\n1. Check your weak areas.\n2. Run a targeted practice session.\n3. Review your mistakes.\n4. Complete one study plan activity.\n5. Reflect briefly on your session.\n\n## Beginner Tip\nStart small and stay consistent. Daily 30-minute focused sessions usually outperform occasional marathon study sessions.\n"
+        },
+        "quickFacts": null,
+        "relatedArticles": ["how-practice-test-works", "how-mock-exam-works", "personalized-study-plan"],
+        "relatedFeaturePages": ["/dashboard", "/stats", "/profile"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Navigating the Dashboard",
+        "seoDescription": "Understand every dashboard section and how to navigate efficiently.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 173,
+        "estimatedReadingMinutes": 1
+      },
+      {
+        "slug": "how-practice-test-works",
+        "category": "practice-test",
+        "subcategory": "null",
+        "order": 1,
+        "title": "How Practice Tests Work",
+        "subtitle": "Understand practice test structure and when to use this mode.",
+        "content": {
+          "format": "markdown",
+          "body": "### What Is a Practice Test?\nA Practice Test is a configurable learning session designed for **understanding and improvement**, not pressure-based assessment.\n\n## Practice Test vs. Mock Exam\nAspect | Practice Test | Mock Exam |\n---|---|---|---|\nConfiguration | You choose all settings | Admin-defined structure |\nAnswer Flow | Card-by-card with rationale | Full exam sections |\nScoring | Deck progress and retention | Readiness assessment score |\nPurpose | Learning and skill-building | Readiness assessment |\nStress level | Low to medium | High |\n## Key Characteristics\n- You choose mode, subject scope, and card limits.\n- Each card is answered, revealed, then rated using Again/Hard/Good/Easy.\n- Ratings update the spaced-repetition schedule so weak cards return sooner.\n- Results are tracked in deck health, retention, and upcoming due load.\n- The session design encourages consistent practice over irregular cramming.\n\n## When To Use Practice Tests\n- Daily review sessions\n- Weak-topic drilling\n- Learning new material\n- Confidence building before mock exams\n\n[!tip]\n> Use practice tests to examine your thinking process. The goal is clarity, not just a high score.\n\n## Suggested Frequency\n- **Beginners**: 4-5 short sessions per week\n- **Intermediate**: 5-6 mixed sessions per week\n- **Advanced**: 3-4 targeted sessions plus 1 mock exam per week\n"}
+      },
+      {"quickFacts": [
+          {
+            "label": "Session style",
+            "value": "Card-by-card spaced repetition"
+          },
+          {
+            "label": "Card limits",
+            "value": "You control max cards and new cards"
+          },
+          {
+            "label": "Rating",
+            "value": "Again / Hard / Good / Easy"
+          },
+          {
+            "label": "Progress",
+            "value": "Tracked in deck stats and retention"
+          },
+          {
+            "label": "Subjects",
+            "value": "Any combination"
+          }
+        ],
+        "relatedArticles": ["configuring-practice-test", "taking-practice-test", "practice-test-results"],
+        "relatedFeaturePages": ["/practice"],
+        "contextualHelpIds": ["pt_subject_select", "pt_subtopic_select", "pt_question_count", "pt_random_cards", "pt_presets"],
+        "faqs": [],
+        "screenshots": [],
+        "status": "published",
+        "seoTitle": "How Practice Tests Work",
+        "seoDescription": "Understand practice test structure and when to use this mode.",
+        "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+        "viewCount": 0,
+        "helpfulCount": 0,
+        "notHelpfulCount": 0,
+        "wordCount": 186,
+        "estimatedReadingMinutes": 1
+      },
+      {
+        "slug": "configuring-practice-test",
+        "category": "practice-test",
+        "subcategory": "null",
+        "order": 2,
+        "title": "Configuring Your Practice Test",
+        "subtitle": "Configure your session with practical setup recommendations.",
+        "content": {
+          "format": "markdown",
+          "body": "## Step 1: Choose Subjects and Topics\n- Select one or more subjects.\n- Optionally choose specific subtopics for focused drilling.\n- Use a broad selection for variety or a targeted selection to address weak areas.\n\n> [!tip]\n> For best results, focus on 1-2 weak areas per session.\n\n## Step 2: Set Session Limits\nChoose a practical session size based on your available study time.\n\n**Recommended ranges:****\n- Quick review: 10-20 cards (about 10-25 minutes)\n- Standard session: 20-40 cards (about 25-50 minutes)\n- Deep practice: 40-60 cards (about 50-75 minutes)\n\nSet the new-card limit carefully. Too many new cards at once can reduce retention.\n\n## Step 3: Grow Your Deck with Random Cards\nUse **Generate random cards** right below Session sizing help when you want to expand your deck.\n\n- Enter how many cards to add (recommended: 3-10 for most days).\n- Add fewer cards on heavy review days to protect retention.\n- Add more cards when your due load is light and you can absorb new material.\n\n> [! tip]\n> This control is always available, even if your deck is empty.\n\n## Step 4: Choose Mode Intentionally\n- **Review**: Revisit cards that are due for review.\n- **Mixed**: Balance new cards with review cards.\n- **Subject Focus**: Target one specific subject area.\n\n> [! tip]\n> If your retention has dropped, prioritize Review mode for 2-3 sessions.\n\n## Step 5: Start and Rate Honestly\nAfter each card is revealed, rate its difficulty honestly:\n- **Again**: You did not recall the answer.\n- **Hard**: You had partial recall or felt uncertain.\n- **Good**: You answered correctly with manageable effort.\n- **Easy**: You recalled the answer automatically.\n\n## Step 6: Iterate Using Deck Statistics\nAfter your session, check deck status and due load in Practice Deck Statistics.\nAdjust your next session by subject focus, card volume, or mode.\n"
+        },
+        {
+          "slug": "taking-practice-test",
+          "category": "practice-test",
+          "subcategory": "null",
+          "order": 3,
+          "title": "Taking a Practice Test",
+          "subtitle": "Understand the interface, controls, and navigation during a session.",
+          "content": {
+            "format": "markdown",
+            "body": "## Interface overview\n - Progress indicator\n - Card question and answer choices\n - Rationale panel after submission\n - Rating controls\n (Again/Hard/Good/Easy)\n\n## Per-card flow\n 1. Read the card and choose an answer.\n 2. Submit to reveal correct answer and rationale.\n 3. Rate recall quality.\n 4. Move to the next card.\n\n## Why ratings matter\n Your rating updates the spaced-repetition schedule:\n - Lower ratings return sooner.\n - Higher ratings space cards out further.\n This is the main mechanism that improves long-term retention.\n\n## Common pacing strategy\n - If you are unsure, submit anyway and learn from rationale.\n - Avoid rushing ratings; they directly affect future review quality.\n - Keep sessions short and consistent rather than very long and irregular.\n\n## Session completion\n At the end of a session, you get a summary and your deck stats update automatically.\n\n> [! tip]\n> Accuracy and honest ratings together are more valuable than speed alone.\n"
+          },
+          {
+            "slug": "taking-practice-test",
+            "category": "practice-test",
+            "subcategory": "null",
+            "order": 288,
+            "title": "EstimatedReadingMinutes": 2
+          },
+          {
+            "slug": "taking-practice-test",
+            "category": "practice-test",
+            "subcategory": "null",
+            "order": 288,
+            "title": "EstimatedReadingMinutes": 2
+          },
+          {
+            "slug": "taking-practice-test",
+            "category": "practice-test",
+            "subcategory": "null",
+            "order": 288,
+            "title": "EstimatedReadingMinutes": 2
+          },
+          {
+            "slug": "taking-practice-test",
+            "category": "practice-test",
+            "subcategory": "null",
+            "order": 288,
+            "title": "EstimatedReadingMinutes": 2
+        }],
+        "relatedArticles": ["configuring-practice-test", "taking-practice-test", "practice-test-results"],
+        "relatedFeaturePages": ["/practice", "/practice/:", "sessionId"],
+        "contextualHelpIds": [],
+        "faqs": null,
+        "screenshots": null,
+        "status": "published",
+        "seoTitle": "Taking a Practice Test",
+    }])
+    {"seoDescription": "Understand the interface, controls, and navigation during a session.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 138,
+      "estimatedReadingMinutes": 1
+    },
+    {
+      "slug": "practice-test-results",
+      "category": "practice-test",
+      "subcategory": "null",
+      "order": 4,
+      "title": "Understanding Practice Test Results",
+      "subtitle": "Interpret deck metrics and retention trends to guide your next session.",
+      "content": [
+        "format": "markdown",
+        "body": "### Practice results breakdown\n - Session accuracy and total answered\n - Deck status totals (new/learning/review/mastered)\n - Due today / due this week\n - Subject-level accuracy and card counts\n - Retention trend\n## Score interpretation\n- 90-100%: Excellent\n- 75-89%: Good\n- 60-74%: Fair\n- Below 60%: Needs work\n## What to do after seeing results\n1. Pick your lowest 1-2 subtopics.\n2. Run a focused practice set on those topics.\n3. Compare retention and due load on your next run.\n\n## Next-session options\n- **Review-heavy run**: ideal when due queue is growing.\n- **Subject-focus run**: ideal when one area lags.\n- **Mixed run**: ideal for balance once weak spots stabilize.\n\n## How to read retention signals\n- High accuracy + low retention growth: ratings may be too optimistic.\n- Low accuracy + high due backlog: reduce new cards temporarily.\n- Stable retention + shrinking weak areas: continue current cadence.\n"
+      ],
+      "quickFacts": null,
+      "relatedArticles": ["reviewing-practice-answers", "configuring-practice-test"],
+      "relatedFeaturePages": ["/practice/stats", "/practice"],
+      "contextualHelpIds": [],
+      "fargs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Understanding Practice Test Results",
+      "seoDescription": "Interpret deck metrics and retention trends to guide your next session.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 137,
+      "estimatedReadingMinutes": 1
+    },
+    {
+      "slug": "reviewing-practice-answers",
+      "category": "practice-test",
+      "subcategory": "null",
+      "order": 5,
+      "title": "Reviewing Practice Test Answers",
+      "subtitle": "Turn review sessions into long-term retention and mastery.",
+      "content": [
+        "format": "markdown",
+        "body": "### Where to review in the current flow\n Practice review is distributed across:\n - per-card rationale during sessions\n - deck browser and subject metrics in Practice Deck Stats\n## Useful filters\n- Subject\n- Subtopic\n- Card status\n- Correct/incorrect\n\n## Per-question details\nEach item usually includes:\n- Prompt preview\n- Subject area\n- Card status and interval\n- Next scheduled review\n\n## How to read rationales effectively\n1. Restate the question in your own words.\n2. Explain why the correct option is right.\n3. Explain why each distractor is wrong.\n4. Note recurring error patterns.\n\n## Add to spaced repetition\nCards you miss repeatedly should be rated lower so they return sooner.\n\n## Practice similar questions\nUse subject-focus mode to reinforce the same concept with varied prompts.\n\n> [!tip]\n> Strong review means understanding the decision path, not memorizing letter keys.\n"
+      ],
+      "quickFacts": null,
+      "relatedArticles": ["practice-test-results", "how-practice-test-works"],
+      "relatedFeaturePages": ["/practice/stats", "/practice"],
+      "contextualHelpIds": [],
+      "fargs": null,
+      "screenshots": null,
+      "status": "published",
+      "seoTitle": "Reviewing Practice Test Answers",
+      "seoDescription": "Turn review sessions into long-term retention and mastery.",
+      "lastUpdatedAt": "2026-08-02T03:45:58.485Z",
+      "viewCount": 0,
+      "helpfulCount": 0,
+      "notHelpfulCount": 0,
+      "wordCount": 127,
+      "estimatedReadingMinutes": 1
+    },
+    {
+      "slug": "how-mock-exam-works",
+      "category": "mock-exam",
+      "subcategory": "null",
+      "order": 1,
+      "title": "How Mock Exams Work",
+      "subtitle": "Understand the strict simulation rules and readiness assessment.",
+      "content": [
+        "format": "markdown",
+        "body": "### What Is a Mock Exam?\nA Mock Exam is a realistic simulation that replicates actual exam pressure and pacing.\n\n## Practice Test vs. Mock Exam Comparison\nFeature | Practice Test | Mock Exam | n|---|---|---|n| Configuration | User-defined | Admin-defined |n| Timer | Optional and pausable | Strict and cannot be paused |\n| Subjects | Flexible selection | Full exam structure | n| Navigation | Usually flexible | Restricted by subtest |\n| Scoring | Learning-oriented | Readiness-oriented |\n\n## Key Characteristics\n- Fixed structure and rules\n- Subtests with separate time limits\n- Possible negative marking penalties\n- Limited attempt frequency and cooldown periods\n\n## Best Time To Take Mock Exams\n- After at least 2 weeks of steady practice\n- After completing key study plan modules\n- 1-2 weeks before your target exam date\n\n## Availability Notes\nMock exam availability may be limited based on your subscription plan, cooldown periods, and scheduling windows.\n"
+      ],
+      "quickFacts": [
+        {
+          "label": "Questions",
+          "value": "Set by admin, typically 100-200"
+        },
+        {
+          "label": "Timer",
+          "value": "Strict per subtest, cannot pause"
+        },
+        {
+          "label": "Subtests",
+          "value": "Usually 4"
+        }
+      ]
+    }
