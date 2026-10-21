@@ -1,0 +1,135 @@
+{
+  "_note": "Compound import fixture for beta set. Passages is empty by design.",
+  "passages": [],
+  "questions": [
+    {
+      "subjectArea": "Language Proficiency",
+      "subtopic": "Pronoun Reference",
+      "difficulty": "easy",
+      "type": "multiple_choice",
+      "questionText": "Choose the sentence with clear pronoun reference.",
+      "choices": [
+        "A": "When Ana met Bea, she was late.",
+        "B": "Ana met Bea after Ana finished class.",
+        "C": "When Ana met Bea, Bea was late.",
+        "D": "Because she was late, Ana met Bea."
+      ],
+      "correctAnswer": "C",
+      "rationale": "Option C clearly identifies who was late.",
+      "tags": ["grammar", "pronoun", "lp-beta"]
+    }
+  ]
+}
+{
+  "subjectArea": "Language Proficiency",
+  "subtopic": "Parallel Structure",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionText": "Which sentence uses parallel structure correctly?",
+  "choices": [
+    "A": "She likes reading, to jog, and painting.",
+    "B": "She likes reading, jogging, and painting.",
+    "C": "She likes to read, jogging, and to paint.",
+    "D": "She likes read, jog, and painting."
+  ],
+  "correctAnswer": "B",
+  "rationale": "All listed items are in the same gerund form.",
+  "tags": ["grammar", "parallelism", "lp-beta"]
+}
+{
+  "subjectArea": "Mathematics",
+  "subtopic": "Ratios",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionText": "If the ratio of boys to girls is 3:2 and there are 30 boys, how many girls are there?",
+  "choices": [
+    "A": "18",
+    "B": "20",
+    "C": "22",
+    "D": "25"
+  ],
+  "correctAnswer": "B",
+  "rationale": "3 parts correspond to 30, so 1 part is 10; girls are 2 parts = 20.",
+  "tags": ["ratio", "proportion", "math-beta"]
+}
+{
+  "subjectArea": "Mathematics",
+  "subtopic": "Geometry",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionText": "What is the area of a triangle with base 12 cm and height 9 cm?",
+  "choices": [
+    "A": "42 cm^2",
+    "B": "48 cm^2",
+    "C": "54 cm^2",
+    "D": "108 cm^2"
+  ],
+  "correctAnswer": "C",
+  "rationale": "Area = 1/2 x base x height = 1/2 x 12 x 9 = 54 cm^2.",
+  "tags": ["geometry", "area", "math-beta"]
+}
+{
+  "subjectArea": "Science",
+  "subtopic": "Chemistry Basics",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionText": "What is the chemical symbol for sodium?",
+  "choices": [
+    "A": "S",
+    "B": "So",
+    "C": "Na",
+    "D": "N"
+  ],
+  "correctAnswer": "C",
+  "rationale": "The symbol for sodium is Na.",
+  "tags": ["chemistry", "elements", "science-beta"]
+}
+{
+  "subjectArea": "Science",
+  "subtopic": "Earth Science",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionText": "Which process directly causes most day-to-day weather changes in the atmosphere?",
+  "choices": [
+    "A": "Plate tectonics",
+    "B": "Water cycle",
+    "C": "Radioactive decay",
+    "D": "Magnetic reversal"
+  ],
+  "correctAnswer": "B",
+  "rationale": "Evaporation, condensation, and precipitation drive daily weather patterns.",
+  "tags": ["earth-science", "weather", "science-beta"]
+}
+{
+  "subjectArea": "Reading Comprehension",
+  "subtopic": "Author's Purpose",
+  "difficulty": "easy",
+  "type": "multiple_choice",
+  "questionText": "Passage: The article lists steps to reduce household electricity use. What is the author's main purpose?",
+  "choices": [
+    "A": "To entertain with a fictional story",
+    "B": "To persuade readers to buy appliances",
+    "C": "To inform readers with practical advice",
+    "D": "To criticize urban planning policies"
+  ],
+  "correctAnswer": "C",
+  "rationale": "The passage is instructional and informative.",
+  "tags": ["reading", "purpose", "rc-beta"]
+}
+{
+  "subjectArea": "Reading Comprehension",
+  "subtopic": "Vocabulary in Context",
+  "difficulty": "medium",
+  "type": "multiple_choice",
+  "questionText": "Passage: 'The startup remained resilient despite repeated setbacks.' In context, resilient most nearly means:",
+
+  "choices": [
+    "A": "Unable to change",
+    "B": "Quick to recover",
+    "C": "Highly profitable",
+    "D": "Poorly managed"
+  ],
+  "correctAnswer": "B",
+  "rationale": "Resilient means able to recover quickly from difficulties.",
+  "tags": ["reading", "context-vocab", "rc-beta"]
+}
