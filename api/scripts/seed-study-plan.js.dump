@@ -46,7 +46,7 @@ lessonBase({
       type: 'definition',
       title: 'What is a Linear Equation?',
       content:
-        'A linear equation is an equation where the highest exponent of the variable is 1. In one variable, it has the form ax + b = c. In two variables, it can be written as y = m'
+        'A linear equation is an equation where the highest exponent of the variable is 1. In one variable, it has the form ax + b = c. In two variables, it can be written as y = mx'
       formula: 'ax + b = c',
       example: 'null',
     },
@@ -99,8 +99,8 @@ lessonBase({
     { label: 'Balance Rule', value: 'Do the same operation on both sides' },
   ],
   relatedQuestionTags: ['linear-equations', 'algebra', 'graphing'],
-}),
-lessonBase({
+})
+lessonBase([
   subjectArea: 'Mathematics',
   subtopic: 'Quadratic Equations',
   title: 'Quadratic Equations & the Quadratic Formula',
@@ -140,12 +140,12 @@ lessonBase({
       example: {
         problem: '2x^2 + 3x - 2 = 0',
         solution: 'x = 1/2 or x = -2',
-        explanation: 'Substitute a=2, b=3, c=-2 into the formula and simplify.',
+        explanation: 'Substitute a=2, b=3, c=-2 into the formula and simplify.",
       },
     },
   ],
   keyTakeaways: [
-    'Quadratics can have two, one, or no real solutions.',
+    'Quadrats can have two, one, or no real solutions.',
     'Try factoring first for speed.',
     'Use the quadratic formula for non-factorable expressions.',
     'The discriminant b^2 - 4ac tells the nature of roots.',
@@ -156,8 +156,8 @@ lessonBase({
     { label: 'Quadratic Formula', value: 'x = (-b ± √D)/(2a)' },
   ],
   relatedQuestionTags: ['quadratic-equations', 'factoring', 'quadratic-formula'],
-}),
-lessonBase({
+])
+lessonBase([
   subjectArea: 'Mathematics',
   subtopic: 'Trigonometry',
   title: 'Introduction to Trigonometry',
@@ -168,44 +168,44 @@ lessonBase({
       type: 'text',
       title: 'Core Idea',
       content: 'Trigonometry connects angles and side lengths in triangles. The basic ratios are sine, cosine, and tangent.',
-      formula: 'null',
-      example: 'null',
+      formula: null,
+      example: null,
     },
     {
       type: 'formula',
       title: 'SOH-CAH-TOA',
       content: 'Memorize the three fundamental ratios.',
       formula: 'sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent',
-      example: 'null',
+      example: null,
     },
     {
       type: 'example',
       title: 'Example 1',
       content: 'Find sin θ from side lengths.',
-      formula: 'null',
+      formula: null,
       example: {
         problem: 'Right triangle with opposite=3 and hypotenuse=5. Find sin θ.',
         solution: 'sin θ = 3/5 = 0.6',
-        explanation: 'Use sine ratio: opposite over hypotenuse.',
+        explanation: 'Use sine ratio: opposite over hypotenuse.'
       },
     },
     {
       type: 'example',
       title: 'Example 2',
       content: 'Use special-angle values.',
-      formula: 'null',
+      formula: null,
       example: {
         problem: 'Find cos 60°.',
         solution: 'cos 60° = 1/2',
-        explanation: 'From standard special-angle values.',
+        explanation: 'From standard special-angle values.'
       },
-    },
+    }
   ],
   keyTakeaways: [
     'Use SOH-CAH-TOA for right triangles.',
     'Know common angle values: 30°, 45°, 60°.',
     'Draw and label triangles carefully.',
-    'Match the ratio to the required side lengths.',
+    'Match the ratio to the required side lengths.'
   ],
   quickReference: [
     { label: 'sin 30°', value: '1/2' },
@@ -213,7 +213,7 @@ lessonBase({
     { label: 'tan 60°', value: '√3' },
   ],
   relatedQuestionTags: ['trigonometry', 'special-angles', 'right-triangles'],
-})
+}),
 lessonBase([
   subjectArea: 'Science',
   subtopic: 'Cell Biology',
@@ -224,7 +224,7 @@ lessonBase([
     {
       type: 'definition',
       title: 'Cell Theory',
-      content: 'All living things are made of cells. Cells are the basic unit of life, and new cells come from pre-existing cells.',
+      content: 'All living things are made of cells. Cells are the basic unit of life, and new cells come from pre-existing cells.",
       formula: null,
       example: null,
     },
@@ -238,24 +238,24 @@ lessonBase([
     {
       type: 'example',
       title: 'Example 1',
-      content: 'Function matching.',
+      content: 'Function matching.",
       formula: null,
       example: {
         problem: 'Which organelle is responsible for ATP production?',
         solution: 'Mitochondrion',
         explanation: "Mitochondria are the cell's energy factories via cellular respiration.",
-      },
+      }
     },
     {
       type: 'example',
       title: 'Example 2',
-      content: 'Cell transport scenario.',
+      content: 'Cell transport scenario.",
       formula: null,
       example: {
         problem: 'Why does water move into a hypertonic solution from a cell?',
-        solution: 'Osmosis drives water toward higher solute concentration.',
+        solution: 'Osmosis drives water toward higher solute concentration.",
         explanation: 'Water movement across the membrane balances concentration differences.',
-      },
+      }
     },
   ],
   keyTakeaways: [
@@ -270,65 +270,65 @@ lessonBase([
     { label: 'Ribosomes', value: 'Protein synthesis' },
   ],
   relatedQuestionTags: ['cell-biology', 'organelles', 'osmosis'],
-}}),
+])
 lessonBase({
- subjectArea: 'Science',
- subtopic: 'Chemical Bonding',
- title: 'Chemical Bonding',
- difficulty: 'medium',
- estimatedReadingMinutes: 16,
- sections: [
-  {
-   type: 'text',
-   title: 'Bond Types',
-   content: 'Ionic bonds involve electron transfer, covalent bonds involve sharing electrons, and metallic bonds involve delocalized electron clouds.',
-   formula: null,
-   example: null,
-  },
-  {
-   type: 'definition',
-   title: 'Electronegativity',
-   content: "Electronegativity is an atom's ability to attract bonding electrons. Greater difference generally increases ionic character.",
-   formula: null,
-   example: null,
-  },
-  {
-   type: 'example',
-   title: 'Example 1',
-   content: 'Bond identification.",
-   formula: null,
-   example: {
-     problem: 'Classify NaCl bonding.',
-     solution: 'Ionic bond',
-     explanation: 'Metal sodium transfers an electron to nonmetal chlorine.'
-   },
-   },
-  {
-   type: 'example',
-   title: 'Example 2',
-   content: 'Polarity reasoning.",
-   formula: null,
-   example: {
-     problem: 'Why is H2O polar?',
-     solution: 'Unequal electron sharing and bent geometry create net dipole.',
-     explanation: 'Oxygen pulls electrons more strongly than hydrogen.'
-   },
-   },
+  subjectArea: 'Science',
+  subtopic: 'Chemical Bonding',
+  title: 'Chemical Bonding',
+  difficulty: 'medium',
+  estimatedReadingMinutes: 16,
+  sections: [
+    {
+      type: 'text',
+      title: 'Bond Types',
+      content: 'Ionic bonds involve electron transfer, covalent bonds involve sharing electrons, and metallic bonds involve delocalized electron clouds.',
+      formula: null,
+      example: null,
+    },
+    {
+      type: 'definition',
+      title: 'Electronegativity',
+      content: "Electronegativity is an atom's ability to attract bonding electrons. Greater difference generally increases ionic character.",
+      formula: null,
+      example: null,
+    },
+    {
+      type: 'example',
+      title: 'Example 1',
+      content: 'Bond identification.',
+      formula: null,
+      example: {
+        problem: 'Classify NaCl bonding.',
+        solution: 'Ionic bond',
+        explanation: 'Metal sodium transfers an electron to nonmetal chlorine.'
+      },
+    },
+    {
+      type: 'example',
+      title: 'Example 2',
+      content: 'Polarity reasoning.',
+      formula: null,
+      example: {
+        problem: 'Why is H2O polar?',
+        solution: 'Unequal electron sharing and bent geometry create net dipole.',
+        explanation: 'Oxygen pulls electrons more strongly than hydrogen.'
+      },
+    },
   ],
- keyTakeaways: [
-   'Ionic = transfer, covalent = share.',
-   'Electronegativity difference predicts bond behavior.',
-   'Molecular shape affects polarity.',
-   'Bonding explains many physical properties.',
+  keyTakeaways: [
+    'Ionic = transfer, covalent = share.',
+    'Electronegativity difference predicts bond behavior.',
+    'Molecular shape affects polarity.',
+    'Bonding explains many physical properties.'
   ],
- quickReference: [
-   { label: 'Ionic', value: 'Metal + nonmetal' },
-   { label: 'Covalent', value: 'Nonmetal + nonmetal' },
-   { label: 'Metallic', value: 'Metal lattice + electron sea' },
+  quickReference: [
+    { label: 'Ionic', value: 'Metal + nonmetal' },
+    { label: 'Covalent', value: 'Nonmetal + nonmetal' },
+    { label: 'Metallic', value: 'Metal lattice + electron sea' },
   ],
- relatedQuestionTags: ['chemical-bonding', 'electronegativity', 'polarity'],
- })
-lessonBase({
+  relatedQuestionTags: ['chemical-bonding', 'electronegativity', 'polarity'],
+})
+lessonBase([
   subjectArea: 'Science',
   subtopic: "Newton's Laws",
   title: "Newton's Laws of Motion",
@@ -357,7 +357,7 @@ lessonBase({
       example: {
         problem: 'A 2 kg object accelerates at 3 m/s^2. Find net force.',
         solution: 'F = 6 N',
-        explanation: 'Apply F = ma = 2 × 3.'
+        explanation: 'Apply F = ma = 2 \times 3.',
       },
     },
     {
@@ -384,104 +384,4 @@ lessonBase({
     { label: '3rd Law', value: 'Action = -Reaction' },
   ],
   relatedQuestionTags: ['newtons-laws', 'forces', 'kinematics'],
-})
-lessonBase({
-  subjectArea: 'Language Proficiency',
-  subtopic: 'Grammar',
-  title: 'Subject-Verb Agreement Rules',
-  difficulty: 'easy',
-  estimatedReadingMinutes: 12,
-  sections: [
-    {
-      type: 'text',
-      title: 'Core Rule',
-      content: 'Singular subjects take singular verbs; plural subjects take plural verbs. Ignore interrupting phrases.',
-      formula: null,
-      example: null
-    },
-    {
-      type: 'tip',
-      title: 'Tricky Cases',
-      content: 'Watch collective nouns, compound subjects, indefinite pronouns, and words between subject and verb.',
-      formula: null,
-      example: null
-    },
-    {
-      type: 'example',
-      title: 'Example',
-      content: 'Agreement with interrupting phrase.',
-      formula: null,
-      example: {
-        problem: 'The list of items (is/are) on the desk.',
-        solution: 'is',
-        explanation: 'The true subject is singular: list.',
-      }
-    },
-  ],
-  keyTakeaways: [
-    'Match verbs to the true subject.',
-    'Ignore prepositional phrases for agreement.',
-    'Indefinite pronouns often take singular verbs.',
-    'Read sentences aloud to catch mismatches.',
-  ],
-  quickReference: [
-    {
-      label: 'Each / Every', value: 'Usually singular' },
-      {
-        label: 'Either/Neither', value: 'Singular unless paired with plural near verb' },
-      {
-        label: 'As well as', value: 'Does not make subject plural' },
-    ],
-    relatedQuestionTags: ['subject-verb-agreement', 'grammar'],
-  ),
-  lessonBase({
-    subjectArea: 'Language Proficiency',
-    subtopic: 'Vocabulary',
-    title: 'Common Vocabulary for Academic Texts',
-    difficulty: 'medium',
-    estimatedReadingMinutes: 13,
-    sections:
-      {
-        type: 'text',
-        title: 'Context Clues',
-        content: 'Infer word meaning by reading nearby clues: definition, contrast, example, or cause-and-effect context.',
-        formula: null,
-        example: null
-      },
-      {
-        type: 'text',
-        title: 'Word Parts',
-        content: "Prefixes, roots, and suffixes reveal meaning. For example, 'bio' means life, and '-logy' means study.",
-        formula: null,
-        example: {
-          problem: 'Though his brother was verbose, Carlo was succinct.",
-          solution: 'succinct means brief',
-          explanation: 'The contrast with verbose (wordy) implies brevity.'
-        },
-      },
-      {
-        type: 'example',
-        title: 'Example',
-        content: 'Use contrast clue.",
-        formula: null,
-        example: {
-          problem: 'Though his brother was verbose, Carlo was succinct.",
-          solution: 'succinct means brief',
-          explanation: 'The contrast with verbose (wordy) implies brevity.'
-        },
-      }
-    ],
-    keyTakeaways: [
-      'Use sentence context before guessing.',
-      'Learn common prefixes and suffixes.',
-      'Track new words in a personal list.',
-      'Review in spaced intervals for retention.',
-    ],
-    quickReference:
-      {
-        label: 'Prefix: anti-', value: 'against' },
-        label: 'Suffix: -ology', value: 'study of' },
-        label: 'Root: dict', value: 'say/speak' },
-      ],
-    relatedQuestionTags: ['vocabulary', 'context-clues', 'word-roots'],
-  }),
+])
