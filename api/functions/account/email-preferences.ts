@@ -45,7 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const fresh = await users.findOne({ _id: user._id }, { projection: { emailPreferences: 1 } });
   const prefs = {
     ...DEFAULT_PREFERENCES,
-    ...(fresh?.emailPreferences??{}),
+    ...(fresh?.emailPreferences ?? {}),
   };
 
   return res.status(200).json({ success: true, data: { emailPreferences: prefs } });
