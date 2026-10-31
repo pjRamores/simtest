@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from './../../src/db.js';
-import { getPublicAdsConfig } from './../../src/ads.js';
+import { getDb } from '../../src/db.js';
+import { getPublicAdsConfig } from '../../src/ads.js';
 
 /**
  * GET /api/ads/config
