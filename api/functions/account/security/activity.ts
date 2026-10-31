@@ -49,5 +49,5 @@ export default withSecurity({ endpoint: 'GET /api/account/security/activity' })(
         details: e.details,
       })),
     },
-  }));
+  });
 });

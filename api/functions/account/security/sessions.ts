@@ -34,7 +34,7 @@ export default withSecurity({ endpoint: 'ACCOUNT /api/account/security/sessions'
 
   const revokeMatch = url.match(/\/sessions\/([a-f0-9]{24})\/revoke/i);
   if (revokeMatch && req.method === 'POST') {
-    const session = await db.collection('user_sessions').findOne({ _id: new ObjectId(revokeMatch[1])}, userId: user._id });
+    const session = await db.collection('user_sessions').findOne({ _id: new ObjectId(revokeMatch[1]), userId: user._id });
     if (!session) {
       res.status(404).json({ success: false, error: 'Session not found' });
       return;
@@ -79,7 +79,7 @@ export default withSecurity({ endpoint: 'ACCOUNT /api/account/security/sessions'
   res.status(200).json({
     success: true,
     data: {
-      sessions: deduped.map((s) => (({
+      sessions: deduped.map((s) => ({
         _id: s._id,
         jti: s.jti,
         ip: s.ip,

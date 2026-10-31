@@ -62,7 +62,7 @@ async function current(req: VercelRequest, res: VercelResponse) {
                     cancelledBy: doc.deletion?.cancelledBy === 'admin' || doc.deletion?.cancelledBy === 'user' ? doc.deletion.cancelledBy : null,
                 },
                 requestedAt: toIso(doc.requestedAt),
-                updatedAt: toIso(doc.updateAt),
+                updatedAt: toIso(doc.updatedAt),
                 processedBy: doc.processedBy ? String(doc.processedBy) : null,
             },
         },
@@ -169,6 +169,7 @@ return res.status(202).json({
     message: 'Check your email to confirm. Deletion will execute 7 days after confirmation.',
   },
 });
+}
 async function confirm(req: VercelRequest, res: VercelResponse, id: string) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });

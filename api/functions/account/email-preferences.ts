@@ -24,7 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const users = db.collection('users');
 
   if (req.method === 'PATCH') {
-    const { marketing } = (req.body??{}) as { marketing?: unknown };
+    const { marketing } = (req.body ?? {}) as { marketing?: unknown };
 
     if (typeof marketing !== 'boolean') {
       return res.status(400).json({ success: false, error: 'marketing must be a boolean' });
