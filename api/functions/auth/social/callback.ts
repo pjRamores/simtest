@@ -69,236 +69,236 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
-}
-const rl = rateLimit({
+
+  const rl = rateLimit({
     bucket: 'social-callback',
     key: clientIp(req),
     limit: 10,
     windowMs: 60_000,
-});
-if (!rl.allowed) {
+  });
+  if (!rl.allowed) {
     res.setHeader('Retry-After', String(rl.retryAfterSec));
     return res.status(429).json({ success: false, error: 'Too many requests.' });
-}
+  }
 
-const provider = (req.query.provider as string | undefined)?.toLowerCase();
-if (!isSupportedProvider(provider)) {
+  const provider = (req.query.provider as string | undefined)?.toLowerCase();
+  if (!isSupportedProvider(provider)) {
     return res.status(400).json({ success: false, error: 'Unsupported provider.' });
-}
+  }
 
-const { code, state } = (req.body ?? {}) as { code?: string; state?: string };
-if (!code || !state) {
+  const { code, state } = (req.body ?? {}) as { code?: string; state?: string };
+  if (!code || !state) {
     return res.status(400).json({ success: false, error: 'Missing code or state.' });
-}
+  }
 
-const db = await getDb();
+  const db = await getDb();
 
-// — — Validate state (atomic claim) —————————
-const stateDoc = await consumeOAuthState(db, state, provider);
-if (!stateDoc) {
+  // — — Validate state (atomic claim) —————————
+  const stateDoc = await consumeOAuthState(db, state, provider);
+  if (!stateDoc) {
     return res.status(400).json({ success: false, error: 'This sign-in session has expired. Please try again.' });
-}
-
-// — — Provider must still be enabled —————————
-const cfg = await getProviderConfig(db, provider);
-if (!cfg.enabled) {
-    return res.status(403).json({ success: false, error: 'Sign-in with ${provider} is currently disabled.' });
-}
-
-const clientSecret = getClientSecret(cfg);
-if (!clientSecret || !cfg.clientId || !cfg.redirectUri) {
-    return res.status(500).json({ success: false, error: 'Provider ${provider} is misconfigured.' });
-}
-
-// — — Exchange code -> tokens —————————
-let tokens;
-try {
-    tokens = await exchangeCode({
-        provider,
-        code,
-        codeVerifier: stateDoc.codeVerifier,
-        clientId: cfg.clientId,
-        clientSecret,
-        redirectUri: cfg.redirectUri,
-    });
-} catch (err) {
-    return res.status(400).json({ success: false, error: (err as Error).message || 'Token exchange failed.' });
-}
-
-// — — Verify id_token (OIDC) —————————
-let idClaims: IdTokenClaims | null = null;
-if (PROVIDER_ENDPOINTS[provider].oidc) {
-    if (!tokens.id_token) {
-        return res.status(400).json({ success: false, error: `${provider}] missing id_token in response.' });
-    }
-    try {
-        idClaims = await verifyIdToken({
-            provider,
-            idToken: tokens.id_token,
-            clientId: cfg.clientId,
-            expectedNonce: stateDoc.nonce,
-        });
-    } catch (err) {
-        return res.status(400).json({ success: false, error: `${provider}] id_token validation failed.' });
-        void err;
-    }
-}
-
-// — — Normalize profile —————————
-let profile;
-try {
-    profile = await normalizeProfile({
-        provider,
-        accessToken: tokens.access_token,
-        idClaims,
-    });
-} catch (err) {
-    return res.status(400).json({ success: false, error: (err as Error).message || 'Could not load profile.' });
-}
-
-const users = db.collection<UserDoc>('users');
-// ----------------------------------------------------------------------------
-// Link Flow
-// ----------------------------------------------------------------------------
-
-if (stateDoc.purpose === 'link') {
-  if (!stateDoc.userId) {
-    return res.status(400).json({ success: false, error: 'Link flow is missing the target user.' });
   }
-  // If this identity already belongs to *another* user -> conflict.
-  const existing = await findIdentityByProvider(db, provider, profile.providerUserId);
-  if (existing && !existing.userId.equals(stateDoc.userId)) {
-    return res.status(409).json({
-      success: false,
-      error: 'This social account is already linked to a different user.',
-    });
+
+  // — — Provider must still be enabled —————————
+  const cfg = await getProviderConfig(db, provider);
+  if (!cfg.enabled) {
+    return res.status(403).json({ success: false, error: `Sign-in with ${provider} is currently disabled.` });
   }
-  const me = await users.findOne({ _id: stateDoc.userId });
-  if (!me) return res.status(404).json({ success: false, error: 'User not found.' });
 
-  await upsertIdentity({
-    db,
-    userId: me._id,
-    profile,
-    tokens,
-    isNewLink: !existing,
-  });
-
-  await logActivity(db, {
-    actorId: me._id,
-    actorRole: me.role ?? 'reviewee',
-    action: 'auth.social_account_linked',
-    targetType: 'user',
-    targetId: me._id,
-    metadata: { provider, providerUserId: profile.providerUserId },
-  });
-
-  return res.status(200).json({ success: true, data: { linked: true, provider } });
-}
-
-// ----------------------------------------------------------------------------
-// Login Flow
-// ----------------------------------------------------------------------------
-
-let user: UserDoc | null = null;
-let createdNew = false;
-
-// 1. Find by existing identity (provider, sub).
-const linkedExisting = await findIdentityByProvider(db, provider, profile.providerUserId);
-if (linkedExisting) {
-  user = await users.findOne({ _id: linkedExisting.userId });
-  if (!user) {
-    // Orphaned identity - clean it up.
-    await db.collection('user_identities').deleteOne({ _id: linkedExisting._id });
+  const clientSecret = getClientSecret(cfg);
+  if (!clientSecret || !cfg.clientId || !cfg.redirectUri) {
+    return res.status(500).json({ success: false, error: `Provider ${provider} is misconfigured.` });
   }
-}
 
-// 2. Else try to match by verified email.
-if (!user && profile.email) {
-  const candidate = await users.findOne({ email: profile.email.toLowerCase() });
-  if (candidate) {
-    if (candidate.isActive === false) {
-      return res.status(403).json({ success: false, error: 'Your account has been deactivated.' });
+  // — — Exchange code -> tokens —————————
+  let tokens;
+  try {
+      tokens = await exchangeCode({
+          provider,
+          code,
+          codeVerifier: stateDoc.codeVerifier,
+          clientId: cfg.clientId,
+          clientSecret,
+          redirectUri: cfg.redirectUri,
+      });
+  } catch (err) {
+      return res.status(400).json({ success: false, error: (err as Error).message || 'Token exchange failed.' });
+  }
+
+  // — — Verify id_token (OIDC) —————————
+  let idClaims: IdTokenClaims | null = null;
+  if (PROVIDER_ENDPOINTS[provider].oidc) {
+      if (!tokens.id_token) {
+          return res.status(400).json({ success: false, error: `${provider} missing id_token in response.` });
+      }
+      try {
+          idClaims = await verifyIdToken({
+              provider,
+              idToken: tokens.id_token,
+              clientId: cfg.clientId,
+              expectedNonce: stateDoc.nonce,
+          });
+      } catch (err) {
+          return res.status(400).json({ success: false, error: `${provider} id_token validation failed.` });
+          void err;
+      }
+  }
+
+  // — — Normalize profile —————————
+  let profile;
+  try {
+      profile = await normalizeProfile({
+          provider,
+          accessToken: tokens.access_token,
+          idClaims,
+      });
+  } catch (err) {
+      return res.status(400).json({ success: false, error: (err as Error).message || 'Could not load profile.' });
+  }
+
+  const users = db.collection<UserDoc>('users');
+  // ----------------------------------------------------------------------------
+  // Link Flow
+  // ----------------------------------------------------------------------------
+
+  if (stateDoc.purpose === 'link') {
+    if (!stateDoc.userId) {
+      return res.status(400).json({ success: false, error: 'Link flow is missing the target user.' });
     }
-    if (!candidate.isVerified || !profile.emailVerified) {
+    // If this identity already belongs to *another* user -> conflict.
+    const existing = await findIdentityByProvider(db, provider, profile.providerUserId);
+    if (existing && !existing.userId.equals(stateDoc.userId)) {
       return res.status(409).json({
         success: false,
-        error:
-          'An account with this email already exists but is unverified. ' +
-          'Please sign in with your password and verify your email first, ' +
-          'then link this provider from Settings.',
+        error: 'This social account is already linked to a different user.',
       });
     }
-    user = candidate;
+    const me = await users.findOne({ _id: stateDoc.userId });
+    if (!me) return res.status(404).json({ success: false, error: 'User not found.' });
+
+    await upsertIdentity({
+      db,
+      userId: me._id,
+      profile,
+      tokens,
+      isNewLink: !existing,
+    });
+
+    await logActivity(db, {
+      actorId: me._id,
+      actorRole: me.role ?? 'reviewee',
+      action: 'auth.social_account_linked',
+      targetType: 'user',
+      targetId: me._id,
+      metadata: { provider, providerUserId: profile.providerUserId },
+    });
+
+    return res.status(200).json({ success: true, data: { linked: true, provider } });
   }
-}
 
-// 3. Else create a brand-new user.
-if (!user) {
-  const email = profile.email?.toLowerCase() ?? `social-${provider}-${profile.providerUserId}@no-email.local`;
-  const { first, last } = deriveNames(profile.name, profile.email);
+  // ----------------------------------------------------------------------------
+  // Login Flow
+  // ----------------------------------------------------------------------------
+
+  let user: UserDoc | null = null;
+  let createdNew = false;
+
+  // 1. Find by existing identity (provider, sub).
+  const linkedExisting = await findIdentityByProvider(db, provider, profile.providerUserId);
+  if (linkedExisting) {
+    user = await users.findOne({ _id: linkedExisting.userId });
+    if (!user) {
+      // Orphaned identity - clean it up.
+      await db.collection('user_identities').deleteOne({ _id: linkedExisting._id });
+    }
+  }
+
+  // 2. Else try to match by verified email.
+  if (!user && profile.email) {
+    const candidate = await users.findOne({ email: profile.email.toLowerCase() });
+    if (candidate) {
+      if (candidate.isActive === false) {
+        return res.status(403).json({ success: false, error: 'Your account has been deactivated.' });
+      }
+      if (!candidate.isVerified || !profile.emailVerified) {
+        return res.status(409).json({
+          success: false,
+          error:
+            'An account with this email already exists but is unverified. ' +
+            'Please sign in with your password and verify your email first, ' +
+            'then link this provider from Settings.',
+        });
+      }
+      user = candidate;
+    }
+  }
+
+  // 3. Else create a brand-new user.
+  if (!user) {
+    const email = profile.email?.toLowerCase() ?? `social-${provider}-${profile.providerUserId}@no-email.local`;
+    const { first, last } = deriveNames(profile.name, profile.email);
+    const now = new Date();
+    const insert = await users.insertOne({
+      _id: new ObjectId(),
+      email,
+      firstName: first,
+      lastName: last,
+      isVerified: profile.emailVerified === true,
+      isActive: true,
+      role: 'reviewee',
+      loginCount: 0,
+      createdAt: now,
+      updatedAt: now,
+      auth: { hasPassword: false, passwordHash: null, tokenInvalidatedAt: null },
+    } as UserDoc);
+    user = await users.findOne({ _id: insert.insertedId });
+    createdNew = true;
+  }
+  if (!user) {
+    return res.status(500).json({ success: false, error: 'Could not establish account.' });
+  }
+
+  // 4. Upsert identity row.
+  await upsertIdentity({ db, userId: user._id, profile, tokens, isNewLink: !linkedExisting });
+
+  // 5. Update login bookkeeping.
   const now = new Date();
-  const insert = await users.insertOne({
-    _id: new ObjectId(),
-    email,
-    firstName: first,
-    lastName: last,
-    isVerified: profile.emailVerified === true,
-    isActive: true,
-    role: 'reviewee',
-    loginCount: 0,
-    createdAt: now,
-    updatedAt: now,
-    auth: { hasPassword: false, passwordHash: null, tokenInvalidatedAt: null },
-  } as UserDoc);
-  user = await users.findOne({ _id: insert.insertedId });
-  createdNew = true;
-}
-if (!user) {
-  return res.status(500).json({ success: false, error: 'Could not establish account.' });
-}
+  await users.updateOne(
+    { _id: user._id },
+    {
+      $set: { lastLoginAt: now, updatedAt: now },
+      $inc: { loginCount: 1 },
+    },
+  );
 
-// 4. Upsert identity row.
-await upsertIdentity({ db, userId: user._id, profile, tokens, isNewLink: !linkedExisting });
+  await logActivity(db, {
+    actorId: user._id,
+    actorRole: user.role ?? 'reviewee',
+    action: createdNew ? 'auth.social_signup_completed' : 'auth.social_login_completed',
+    targetType: 'user',
+    targetId: user._id,
+    metadata: { provider, email: user.email },
+  });
 
-// 5. Update login bookkeeping.
-const now = new Date();
-await users.updateOne(
-  { _id: user._id },
-  {
-    $set: { lastLoginAt: now, updatedAt: now },
-    $inc: { loginCount: 1 },
-  },
-);
+  const role = user.role ?? 'reviewee';
+  const { token } = await signTokenWithSession({
+    userId: user._id,
+    email: user.email,
+    role,
+    ip: extractClientIp(req),
+    userAgent: (req.headers['user-agent']) as string | undefined) ?? null,
+    fingerprint: (req.headers['x-device-fingerprint']) as string | undefined) ?? null,
+  });
+  const hasPassword = !!(user.auth?.hasPassword || user.auth?.passwordHash || user.passwordHash);
 
-await logActivity(db, {
-  actorId: user._id,
-  actorRole: user.role ?? 'reviwee',
-  action: createdNew ? 'auth.social_signup_completed' : 'auth.social_login_completed',
-  targetType: 'user',
-  targetId: user._id,
-  metadata: { provider, email: user.email },
-});
-
-const role = user.role ?? 'reviwee';
-const { token } = await signTokenWithSession({
-  userId: user._id,
-  email: user.email,
-  role,
-  ip: extractClientIp(req),
-  userAgent: (req.headers['user-agent']) as string | undefined) ?? null,
-  fingerprint: (req.headers['x-device-fingerprint']) as string | undefined) ?? null,
-});
-const hasPassword = !!(user.auth?.hasPassword || user.auth?.passwordHash || user.passwordHash);
-
-return res.status(200).json({
-  success: true,
-  data: {
-    token,
-    user: userToDto({ ...user, role, lastLoginAt: now } as UserDoc, hasPassword),
-    linkedProvider: provider,
-    newAccount: createdNew,
-    redirectPath: stateDoc.redirectPath,
-  },
-});
+  return res.status(200).json({
+    success: true,
+    data: {
+      token,
+      user: userToDto({ ...user, role, lastLoginAt: now } as UserDoc, hasPassword),
+      linkedProvider: provider,
+      newAccount: createdNew,
+      redirectPath: stateDoc.redirectPath,
+    },
+  });
 }

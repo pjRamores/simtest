@@ -11,7 +11,7 @@ import { requireUser } from '../../src/auth.js';
 import { logActivity } from '../../src/activityLog.js';
 import { clientIp, rateLimit } from '../../src/oidc/rateLimit.js';
 import { hashSecurityAnswers, signRecoveryToken, type StoredSecurityQuestion, verifySecurityAnswers } from '../../../src/recovery.js';
-import { RECOVERY_TOKEN_TTL_SECONDS, SECURITY_REQUEST_BANK, SECURITY_REQUESTS_REQUIRED } from '@simtest/shared';
+import { RECOVERY_TOKEN_TTL_SECONDS, SECURITY_QUESTION_BANK, SECURITY_REQUESTS_REQUIRED } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const action = (req.query.action ?? '')?.toString();
@@ -41,14 +41,14 @@ async function set(req: VercelRequest, res: VercelResponse) {
     if (!q || typeof q.question !== 'string' || typeof q.answer !== 'string') {
       return res.status(400).json({ success: false, error: 'Each entry must include question and answer.' });
     }
-    if (!SECURITY QUESTION BANK.includes(q.question as (typeof SECURITY QUESTION BANK) [number])) {
+    if (!SECURITY_QUESTION_BANK.includes(q.question as (typeof SECURITY_QUESTION_BANK)[number])) {
       return res.status(400).json({
         success: false,
         error: 'Question must be one of the predefined options.',
       });
     }
     if (q.answer.trim().length < 2) {
-      return res.status(400).json({ success: false, error: 'Anwers must be at least 2 characters.' });
+      return res.status(400).json({ success: false, error: 'Answers must be at least 2 characters.' });
     }
   }
 
@@ -97,8 +97,8 @@ async function lookup(req: VercelRequest, res: VercelResponse) {
   const db = await getDb();
   const user = await db.collection('users').findOne({ email });
   // Always return a 200 envelope to avoid revealing whether the email exists.
-  const sec = (user?.security??()) as { securityQuestions?: StoredSecurityQuestion[] };
-  const questions = (sec.securityQuestions??()).map((q) => q.question);
+  const sec = user?.security as { securityQuestions?: StoredSecurityQuestion[] };
+  const questions = sec.securityQuestions?.map((q) => q.question);
   return res.status(200).json({ success: true, data: { questions } });
 }
 
@@ -129,7 +129,7 @@ async function verify(req: VercelRequest, res: VercelResponse) {
   if (!user) {
     return res.status(401).json({ success: false, error: 'Verification failed.' });
   }
-  const stored = (user.security?.securityQuestions??[]) as StoredSecurityQuestion[];
+  const stored = (user.security?.securityQuestions ?? []) as StoredSecurityQuestion[];
   if (stored.length !== SECURITY_REQUESTS_REQUIRED) {
     return res.status(400).json({ success: false, error: 'No security questions on file.' });
   }
@@ -146,15 +146,14 @@ async function verify(req: VercelRequest, res: VercelResponse) {
   }
   const token = signRecoveryToken({ _id: user._id, email: user.email });
   await logActivity(db, {
-      actorId: user._id,
-      actorRole: 'system',
-      action: 'auth.security Questions verified',
-      targetType: 'user',
-      targetId: user._id,
-    });
-    return res.status(200).json({
-      success: true,
-      data: { recoveryToken: token, expiresInSeconds: RECOVERY_TOKEN_TTL_SECONDS },
-    });
-  }
+    actorId: user._id,
+    actorRole: 'system',
+    action: 'auth.security Questions verified',
+    targetType: 'user',
+    targetId: user._id,
+  });
+  return res.status(200).json({
+    success: true,
+    data: { recoveryToken: token, expiresInSeconds: RECOVERY_TOKEN_TTL_SECONDS },
+  });
 }

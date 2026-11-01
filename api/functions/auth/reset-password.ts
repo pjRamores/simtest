@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!pwCheck.isValid) {
     return res.status(400).json({
       success: false,
-      error: `${password requirements not met: ${pwCheck.errors.join(', ')}.`,
+      error: `Password requirements not met: ${pwCheck.errors.join(', ')}.`,
     });
   }
 

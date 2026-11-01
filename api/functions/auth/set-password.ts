@@ -63,7 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   await db.collection('users').updateOne(
     { _id: user._id },
     {
-      $set: [
+      $set: {
         'auth.passwordHash': passwordHash,
         'auth.hasPassword': true,
         // Keep legacy field in sync for backward-compat readers.
@@ -78,7 +78,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       actorRole: user.role ?? 'reviewee',
       action: hasPassword ? 'auth.password_changed' : 'auth.password_set',
       targetType: 'user',
-      targetId: user._id,
+      targetId: user._id
     });
 
   return res.status(200).json({ success: true, data: { ok: true } });
