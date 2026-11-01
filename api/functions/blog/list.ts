@@ -19,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-  const page = Number.parseInt(String(req.query.page ?'1'), 10);
+  const page = Number.parseInt(String(req.query.page), 10) || 1;
   const tag = typeof req.query.tag === 'string' ? req.query.tag : undefined;
   const search = typeof req.query.search === 'string' ? req.query.search.slice(0, 80) : undefined;
   try {
