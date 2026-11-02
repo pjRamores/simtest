@@ -78,7 +78,7 @@ export async function createOAuthState(
  * Returns the document with codeVerifier already decrypted, or null if
  * not found / expired / already consumed.
  */
-export async function consumeOAuthState(db: Db, state: string, provider: SocialProvider): Promise<{ OAuthStateDoc & { codeVerifier: string } | null} {
+export async function consumeOAuthState(db: Db, state: string, provider: SocialProvider): Promise<{ OAuthStateDoc & { codeVerifier: string } | null }> {
     const col = db.collection<OAuthStateDoc>('oauth_state');
     const doc = await col.findOneAndDelete({ state, provider });
     if (!doc) return null;

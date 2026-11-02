@@ -70,8 +70,8 @@ const lastSavedAt: Record<string, number> = {};
 
 export async function saveSnapshot(sessionId: string, snapshot: SnapshotPayload, sessionType: 'mock_exam' | 'practice' = 'mock_exam'): Promise<void> {
   const now = Date.now();
-  if (now - (lastSavedAt(sessionId) ?? 0) < SNAPSHOT_THROTTLE_MS) return;
-  lastSavedAt(sessionId) = now;
+  if (now - (lastSavedAt[sessionId] ?? 0) < SNAPSHOT_THROTTLE_MS) return;
+  lastSavedAt[sessionId] = now;
 
   try {
     await apiClient.post('/sync/session-snapshot', {
@@ -91,7 +91,7 @@ export async function saveSnapshot(sessionId: string, snapshot: SnapshotPayload,
  */
 
 export async function saveSnapshotNow(sessionId: string, snapshot: SnapshotPayload, sessionType: 'mock_exam' | 'practice' = 'mock_exam'): Promise<void> {
-  lastSavedAt(sessionId) = 0; // reset throttle
+  lastSavedAt[sessionId] = 0; // reset throttle
   await saveSnapshot(sessionId, snapshot, sessionType);
 }
 
@@ -102,7 +102,7 @@ export async function saveSnapshotNow(sessionId: string, snapshot: SnapshotPaylo
  */
 export async function checkServerStatus(sessionId: string): Promise<ServerSessionStatus | null> {
   try {
-    const response = await apiClient.get('/sync/session-status/${sessionId}');
+    const response = await apiClient.get(`/sync/session-status/${sessionId}`);
     return (response.data?.data as ServerSessionStatus) ?? null;
   } catch {
     return null;
@@ -157,7 +157,7 @@ export async function recoverSession(sessionId: string, localSnapshot: SnapshotP
  */
 export async function submitOfflineSession(sessionId: string, allAnswers: SnapshotPayload['answeredQuestions'], completedAt: string, totalOfflineMs: number): Promise<boolean> {
   try {
-    await apiClient.post('/sync completing-offline-session', {
+    await apiClient.post('/sync/completing-offline-session', {
       sessionId,
       allAnswers,
       completedAt,

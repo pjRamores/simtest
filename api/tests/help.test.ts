@@ -9,19 +9,19 @@ import helpArticlesHandler from '../functions/help/articles.js';
 import helpArticleDetailHandler from '../functions/help/article-detail.js';
 import helpSearchHandler from '../functions/help/search.js';
 import helpContextualHandler from '../functions/help/contextual.js';
-import helpOnboardingHandler from '../functions/help/onboarding.js';
+import helpOnboardingHandler from '../functions//help/onboarding.js';
 import helpOnboardingCheckHandler from '../functions/help/onboarding-check.js';
 
 vi.mock('../src/db.js', () => ({ getDb: vi.fn() }));
 vi.mock('../src/examRequest.js', () => ({
   getExamDbForRequest: vi.fn(),
   getExamSlug: vi.fn(),
-})));
+}));
 vi.mock('../src/auth.js', () => ({
   requireUser: vi.fn(),
   requireAdmin: vi.fn(),
   extractToken: vi.fn(),
-})));
+}));
 vi.mock('../src/gamification.js', () => ({ applyRewards: vi.fn() }));
 
 const mockGetDb = vi.mocked(getDb);
@@ -49,7 +49,7 @@ it('lists published help articles with pagination', async () => {
         category: 'getting-started',
         content: { body: '## Intro\nhello world' },
       },
-    ])),
+    ]),
   });
   const countDocuments = vi.fn().mockResolvedValue(1);
   mockGetDb.mockResolvedValue(
@@ -96,7 +96,7 @@ it('gets article detail with related articles', async () => {
         subtitle: 'Start your session',
         category: 'practice-test',
       },
-    ])),
+    ]),
   });
   const updateOne = vi.fn().mockResolvedValue({});
 
@@ -149,112 +149,112 @@ it('search returns highlighted excerpts', async () => {
   expect(body.data.items[0]?.excerpt).toContain('<mark>');
   expect(updateOne).toHaveBeenCalledTimes(1);
 });
-{} ;
-▷describe('contextual help and onboarding checks', () => {
-beforeEach(() => {
-  vi.clearAllMocks();
-  mockGetExamDbForRequest.mockImplementation(() => mockGetDb());
-  mockGetExamSlug.mockReturnValue('upcat');
-  mockRequireUser.mockResolvedValue({
-    _id: new ObjectId(),
-    createdAt: new Date(),
-    role: 'reviewee',
-    isActive: true,
-    help: {
-      dismissedHelp: ['pt_shuffle'],
-      helpPreferences: { showTooltips: true, showOnboarding: true, reducedHelp: false },
-      onboardingCompleted: {},
-    },
-    gamification: { xp: 0 },
-  } as never);
 });
-
-it('filters dismissed contextual help ids', async () => {
-  const find = vi.fn().mockReturnValue({
-    sort: vi.fn().mockReturnThis(),
-    toArray: vi.fn().mockResolvedValue([
-      {
-        _id: 'pt_shuffle',
-        page: '/practice-test/configure',
-        elementRef: "[data-help='pt_shuffle']",
-        type: 'tooltip',
-        title: 'Randomization',
-        shortDescription: 'desc',
-        showForNewUsers: false,
-        showIcon: true,
-        triggerOnHover: true,
-        dismissable: true,
-        isActive: true,
-        order: 1,
+describe('contextual help and onboarding checks', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGetExamDbForRequest.mockImplementation(() => mockGetDb());
+    mockGetExamSlug.mockReturnValue('upcat');
+    mockRequireUser.mockResolvedValue({
+      _id: new ObjectId(),
+      createdAt: new Date(),
+      role: 'reviewee',
+      isActive: true,
+      help: {
+        dismissedHelp: ['pt_shuffle'],
+        helpPreferences: { showTooltips: true, showOnboarding: true, reducedHelp: false },
+        onboardingCompleted: {},
       },
-      {
-        _id: 'pt questions_count',
-        page: '/practice-test/configure',
-        elementRef: "[data-help='pt question_count']",
-        type: 'tooltip',
-        title: 'Questions',
-        shortDescription: 'desc',
-        showForNewUsers: false,
-        showIcon: true,
-        triggerOnHover: true,
-        dismissable: true,
-        isActive: true,
-        order: 2,
-      },
-    ]),
+      gamification: { xp: 0 },
+    } as never);
   });
 
-  mockGetDb.mockResolvedValue(
-    makeMockDb({
-      contextual_help: makeCollection({ find }),
-    }) as never,
-  );
+  it('filters dismissed contextual help ids', async () => {
+    const find = vi.fn().mockReturnValue({
+      sort: vi.fn().mockReturnThis(),
+      toArray: vi.fn().mockResolvedValue([
+        {
+          _id: 'pt_shuffle',
+          page: '/practice-test/configure',
+          elementRef: "[data-help='pt_shuffle']",
+          type: 'tooltip',
+          title: 'Randomization',
+          shortDescription: 'desc',
+          showForNewUsers: false,
+          showIcon: true,
+          triggerOnHover: true,
+          dismissable: true,
+          isActive: true,
+          order: 1,
+        },
+        {
+          _id: 'pt questions_count',
+          page: '/practice-test/configure',
+          elementRef: "[data-help='pt question_count']",
+          type: 'tooltip',
+          title: 'Questions',
+          shortDescription: 'desc',
+          showForNewUsers: false,
+          showIcon: true,
+          triggerOnHover: true,
+          dismissable: true,
+          isActive: true,
+          order: 2,
+        },
+      ]),
+    });
 
-  const req = makeMockRequest({ method: 'GET', query: { page: '/practice-test/configure' } });
-  const res = makeMockResponse();
-  await helpContextualHandler(req, res);
+    mockGetDb.mockResolvedValue(
+      makeMockDb({
+        contextual_help: makeCollection({ find }),
+      }) as never,
+    );
 
-  expect(res.statusCode).toBe(200);
-  const body = res.body as { data: { items: Array<{ id: string }} } };
-  expect(body.data.items).toHaveLength(1);
-  expect(body.data.items[0]?.id).toBe('pt question_count');
+    const req = makeMockRequest({ method: 'GET', query: { page: '/practice-test/configure' } });
+    const res = makeMockResponse();
+    await helpContextualHandler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    const body = res.body as { data: { items: Array<{ id: string }> } };
+    expect(body.data.items).toHaveLength(1);
+    expect(body.data.items[0]?.id).toBe('pt question_count');
+  });
+
+  it('suggests new_user_tour on onboarding check', async () => {
+    const find = vi.fn().mockReturnValue({
+      project: vi.fn().mockReturnThis(),
+      toArray: vi.fn().mockResolvedValue([{ _id: 'new_user_tour', triggerCondition: 'first_login', canBeReplayed: true }]),
+    });
+    mockGetDb.mockResolvedValue(makeMockDb({ onboarding_flows: makeCollection({ find }) }) as never);
+
+    const req = makeMockRequest({ method: 'GET', query: { page: '/dashboard' } });
+    const res = makeMockResponse();
+    await helpOnboardingCheckHandler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    const body = res.body as { data: { items: Array<{ flowId: string }> } };
+    expect(body.data.items.some((item) => item.flowId === 'new_user_tour')).toBe(true);
+  });
+  it('serves replayable onboarding flow by id even when page trigger does not match', async () => {
+    const findOne = vi.fn().mockResolvedValue({
+      _id: 'gamification_intro',
+      triggerCondition: 'first_xp_earned',
+      canBeReplayed: true,
+      isActive: true,
+      steps: [],
+    });
+    mockGetDb.mockResolvedValue(makeMockDb({ onboarding_flows: makeCollection({ findOne }) }) as never);
+
+    const req = makeMockRequest({
+      method: 'GET',
+      query: { flowId: 'gamification_intro', page: '/practice-test/configure' },
+    });
+
+    const res = makeMockResponse();
+    await helpOnboardingHandler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    const body = res.body as { data: { flow: { _id: string } } };
+    expect(body.data.flow._id).toBe('gamification_intro');
+  });
 });
-
-it('suggests new_user_tour on onboarding check', async () => {
-  const find = vi.fn().mockReturnValue({
-    project: vi.fn().mockReturnThis(),
-    toArray: vi.fn().mockResolvedValue([{ _id: 'new_user_tour', triggerCondition: 'first_login', canBeReplayed: true }]),
-  });
-  mockGetDb.mockResolvedValue(makeMockDb({ onboarding_flows: makeCollection({ find }) }) as never);
-
-  const req = makeMockRequest({ method: 'GET', query: { page: '/dashboard' } });
-  const res = makeMockResponse();
-  await helpOnboardingCheckHandler(req, res);
-
-  expect(res.statusCode).toBe(200);
-  const body = res.body as { data: { items: Array<{ flowId: string }} } };
-  expect(body.data.items.some((item) => item.flowId === 'new_user_tour')).toBe(true);
-});
-it('serves replayable onboarding flow by id even when page trigger does not match', async () => {
-  const findOne = vi.fn().mockResolvedValue({
-    _id: 'gamification_intro',
-    triggerCondition: 'first_xp_earned',
-    canBeReplayed: true,
-    isActive: true,
-    steps: [],
-  });
-  mockGetDb.mockResolvedValue(makeMockDb({ onboarding_flows: makeCollection({ findOne }) }) as never);
-
-  const req = makeMockRequest({
-    method: 'GET',
-    query: { flowId: 'gamification_intro', page: '/practice-test/configure' },
-  });
-
-  const res = makeMockResponse();
-  await helpOnboardingHandler(req, res);
-
-  expect(res.statusCode).to Be(200);
-  const body = res.body as { data: { flow: { _id: string } } };
-  expect(body.data.flow._id).to Be('gamification_intro');
-});
-}}) ;

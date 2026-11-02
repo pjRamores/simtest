@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { isAxisError } from 'axios';
+import { isAxiosError } from 'axios';
 import { adminApi } from '@/lib/adminApi';
 import { useAdminExamStore } from '@/stores/adminExamStore';
 import { useToastStore } from '@/stores/toastStore';
@@ -23,7 +23,7 @@ function toPercent(helpful: number, notHelpful: number): string {
 export default function AdminHelpArticlesPage() {
   const addToast = useToastStore((s) => s.addToast);
   const adminExamSlug = useAdminExamStore((s) => s.slug);
-  const targetHelpFile = `help/help-content.{adminExamSlug}.json`;
+  const targetHelpFile = `help/help-content.${adminExamSlug}.json`;
   const [rows, setRows] = useState<ArticleRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [publishing, setPublishing] = useState(false);
@@ -63,7 +63,7 @@ async function publishStaticContent() {
     if (data?.payload) {
       // Every exam has its own file under client/public/data/help/
       const slug = (data.payload as { examSlug?: string }).examSlug ?? adminExamSlug;
-      const downloadName = `help-content.${slug}.json$$`
+      const downloadName = `help-content.${slug}.json`
 
       // Create a blob and download the JSON
       const json = JSON.stringify(data.payload, null, 2);
@@ -129,7 +129,7 @@ return (
   <select
     className="rounded border border-slate-300 px-3 py-2 text-sm"
     value={String(form.category ?? 'getting-started')}
-    onChange={(e => setForm((prev) => ({ ...prev, category: e.target.value })))}
+    onChange={(e) => setForm((prev) => ({ ...prev, category: e.target.value }))}
   >
     <option value="getting-started">getting-started</option>
     <option value="practice-test">practice-test</option>
@@ -143,7 +143,7 @@ return (
   <select
     className="rounded border border-slate-300 px-3 py-2 text-sm"
     value={String(form.status ?? 'draft')}
-    onChange={(e => setForm((prev) => ({ ...prev, status: e.target.value })))}
+    onChange={(e) => setForm((prev) => ({ ...prev, status: e.target.value }))}
   >
     <option value="draft">draft</option>
     <option value="published">published</option>
@@ -153,20 +153,20 @@ return (
     className="rounded border border-slate-300 px-3 py-2 text-sm"
     type="number"
     value={Number(form.order ?? 100)}
-    onChange={(e => setForm((prev) => ({ ...prev, order: Number(e.target.value) })))}
+    onChange={(e) => setForm((prev) => ({ ...prev, order: Number(e.target.value) }))}
   />
 </div>
 
 <div className="mt-3 grid gap-3 lg:grid-cols-2">
   <textarea
     className="min-h-[260px] rounded border border-slate-300 px-3 py-2 font-mono text-xs"
-    value={String((form.content as { body?: string } | undefined)?.body ?? '')}}
-    onChange={(e =>
+    value={String((form.content as { body?: string } | undefined)?.body ?? '')}
+    onChange={(e) =>
       setForm((prev) => ({
         ...prev,
         content: { format: 'markdown', body: e.target.value },
       }))
-    })
+    }
   />
   <div className="rounded border border-slate-200 bg-slate-50 p-3">
     <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Metadata JSON</p>
@@ -185,17 +185,16 @@ return (
         null,
         2,
       )}
-    )
-    onChange={(e => {
-      try {
-        const parsed = JSON.parse(e.target.value) as Record<string, unknown>;
-        setForm((prev) => ({ ...prev, ...parsed }));
-      } catch {
-        // Allow temporary invalid JSON while typing.
-      }
-    })}
-  />
-</div>
+      onChange={(e) => {
+        try {
+          const parsed = JSON.parse(e.target.value) as Record<string, unknown>;
+          setForm((prev) => ({ ...prev, ...parsed }));
+        } catch {
+          // Allow temporary invalid JSON while typing.
+        }
+      }}
+    />
+  </div>
 </div>
 <div className="mt-3 flex flex-wrap gap-2">
   <button
@@ -241,7 +240,7 @@ return (
 <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
   <div className="flex items-start justify-between">
     <div>
-      <h2 className="text-sm font-sembold text-amber-900">Publish Static Content</h2>
+      <h2 className="text-sm font-semibold text-amber-900">Publish Static Content</h2>
       <p className="mt-1 text-xs text-amber-800">
         Export all published articles as static JSON to be bundled with the app. This enables instant page loads without API latency.
       </p>
@@ -255,7 +254,7 @@ return (
       type="button"
       disabled={publishing}
       onClick={() => void publishStaticContent()}
-      className="rounded bg-amber-600 px-4 py-2 text-sm font-sembold text-white hover:bg-amber-700 disabled:opacity-50"
+      className="rounded bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
     >
       {publishing ? 'Publishing...' : 'Publish Now'}
     </button>
@@ -266,7 +265,7 @@ return (
 </section>
 
 <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-  <h2 className="text-sm font-sembold text-slate-900">Articles</h2>
+  <h2 className="text-sm font-semibold text-slate-900">Articles</h2>
   {loading ? (
     <p className="mt-3 text-sm text-slate-600">Loading...</p>
   ) : (
@@ -284,29 +283,28 @@ return (
           </tr>
         </thead>
         <tbody>
-          <tbody className="divide-y divide-slate-100">
-            {rows.map((row) => (
-              <tr key={row.slug}>
-                <td className="px-3 py-2">{row.title}</td>
-                <td className="px-3 py-2">{row.category}</td>
-                <td className="px-3 py-2">{row.status}</td>
-                <td className="px-3 py-2 text-right">{row.viewCount ?? 0}</td>
-                <td className="px-3 py-2 text-right">{toPercent(row.helpfulCount ?? 0), row.notHelpfulCount ?? 0}}</td>
-                <td className="px-3 py-2">{row.lastUpdatedAt ? new Date(row.lastUpdatedAt).toLocaleString() : '-'}</td>
-                <td className="px-3 py-2">
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      className="rounded border border-slate-300 px-2 py-1 text-xs"
-                      onClick={() => {
-                        setEditingSlug(row.slug);
-                        setForm({
-                            ...row,
-                            content: { format: 'markdown', body: '' },
-                        });
-                    }}
-                    >
-                      Edit
+          {rows.map((row) => (
+            <tr key={row.slug}>
+              <td className="px-3 py-2">{row.title}</td>
+              <td className="px-3 py-2">{row.category}</td>
+              <td className="px-3 py-2">{row.status}</td>
+              <td className="px-3 py-2 text-right">{row.viewCount ?? 0}</td>
+              <td className="px-3 py-2 text-right">{toPercent(row.helpfulCount ?? 0, row.notHelpfulCount ?? 0)}</td>
+              <td className="px-3 py-2">{row.lastUpdatedAt ? new Date(row.lastUpdatedAt).toLocaleString() : '-'}</td>
+              <td className="px-3 py-2">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="rounded border border-slate-300 px-2 py-1 text-xs"
+                    onClick={() => {
+                      setEditingSlug(row.slug);
+                      setForm({
+                          ...row,
+                          content: { format: 'markdown', body: '' },
+                      });
+                  }}
+                  >
+                    Edit
                 </button>
                 <button
                     type="button"
@@ -327,9 +325,8 @@ return (
                 </td>
               </tr>
             ))}
-          </tbody>
-        </table>
-      </div>
-    )}
-  </section>
-```
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>

@@ -72,7 +72,7 @@ function makeMonitoredDb(db: Db): Db {
                   });
                 }
 
-                if (result && typeof (result as Promise<unknown>)).then === 'function') {
+                if (result && typeof (result as Promise<unknown>).then === 'function') {
                   return (result as Promise<unknown>).catch((error: unknown) => {
                     metricsCollector.counter('db.query.error', 1, {
                       collection: name,
@@ -84,29 +84,31 @@ function makeMonitoredDb(db: Db): Db {
                       operation: String(collProp),
                     });
                     throw error;
+                  });
+                }
+
+                return result;
+              } catch (error) {
+                metricsCollector.counter('db.query.error', 1, {
+                  collection: name,
+                  operation: String(collProp),
+                  errorType: error instanceof Error ? error.name : 'UnknownError',
                 });
+
+                getRequestLogger().error('Database query failed', error as Error, {
+                  collection: name,
+                  operation: String(collProp),
+                });
+                throw error;
               }
+            };
+          },
+        });
+      }) as Db['collection'];
+    },
+  });
+}
 
-              return result;
-            } catch (error) {
-              metricsCollector.counter('db.query.error', 1, {
-                collection: name,
-                operation: String(collProp),
-                errorType: error instanceof Error ? error.name : 'UnknownError',
-              });
-
-              getRequestLogger().error('Database query failed', error as Error, {
-                collection: name,
-                operation: String(collProp),
-              });
-              throw error;
-            }
-        };
-      },
-    });
-  }) as Db['collection'];
-},
-});
 /**
  * Extract the default database name from a MongoDB connection string, if any. */
 function databaseNameFromUri(uri: string | undefined): string | undefined {
@@ -172,9 +174,9 @@ export async function getRawDbByName(name: string): Promise<Db> {
 /**
  * Monitored Db handle for an explicit database name. */
 export async function getDbByName(name: string): Promise<Db> {
-  constcached =monitoredDbCache.get(name);
+  const cached = monitoredDbCache.get(name);
   if (cached) return cached;
-  constmonitored = makeMonitoredDb(await getRawDbByName(name));
+  const monitored = makeMonitoredDb(await getRawDbByName(name));
   monitoredDbCache.set(name, monitored);
   return monitored;
 }
@@ -202,8 +204,8 @@ export async function getAllExamDbs(): Promise<{ slug: string; db: Db }[]> {
       slug: exam.slug,
       db: await getExamDb(exam.slug),
     })));
-  );
 }
+
 /**
  * @deprecated Single-database accessor retained for handlers not yet migrated
  * to per-exam databases. Routes to the core database. Prefer

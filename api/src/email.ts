@@ -79,9 +79,8 @@ export async function sendPasswordResetEmail(to: string, token: string): Promise
         </p>
         <p style="color:#64748b;font-size:14px">This link expires in 1 hour.</p>
         <p style="color:#64748b;font-size:14px">If you didn't request a password reset, you can ignore this email.</p>
-        </div>
-      `,
-    );
+      </div>
+    `,
   });
 }
 export async function sendContactNotification(payload: { name: string; email: string; subject: string; message: string; ip?: string }): Promise<void> {
@@ -89,7 +88,7 @@ export async function sendContactNotification(payload: { name: string; email: st
   if (!to || !process.env.RESEND_API_KEY) {
     return;
   }
-  const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>\/g, '&gt;');
+  const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   await resend.email.send({
     from: FROM,
     to,
@@ -99,10 +98,10 @@ export async function sendContactNotification(payload: { name: string; email: st
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px">
         <h2 style="color:#4f46e5">New contact-form message</h2>
         <table style="font-size:14px;color:#334155">
-          <tr><td style="padding:4px 12px 4px 0"><strong>Name</strong></td><td>{escape(payload.name)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td>{escape(payload.email)}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Subject</strong></td><td>{escape(payload.subject)}</td></tr>
-          ${payload.ip ? `<tr><td style="padding:4px 12px 4px 0"><strong>IP</strong></td><td>{escape(payload.ip)}</td></tr>` : ''}
+          <tr><td style="padding:4px 12px 4px 0"><strong>Name</strong></td><td>${escape(payload.name)}</td></tr>
+          <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td>${escape(payload.email)}</td></tr>
+          <tr><td style="padding:4px 12px 4px 0"><strong>Subject</strong></td><td>${escape(payload.subject)}</td></tr>
+          ${payload.ip ? `<tr><td style="padding:4px 12px 4px 0"><strong>IP</strong></td><td>${escape(payload.ip)}</td></tr>` : ''}
         </table>
         <hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0" />
         <pre style="white-space:pre-wrap;font-family:inherit;font-size:14px;color:#0f172a">${escape(payload.message)}</pre>
@@ -150,7 +149,7 @@ export async function sendDataExportReadyEmail(to: string, args: { downloadUrl: 
       <h2 style="color:#0f172a;margin:0 0 12px">Your data export is ready</h2>
       <p style="color:#334155">Your <strong>${args.format.toUpperCase()}</strong> export is ready to download.</p>
       <p style="text-align:center;margin:24px 0">
-        <a href="${args.confirmUrl}" style="background:#dc2626;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600">Download my data</a>
+        <a href="${args.downloadUrl}" style="background:#dc2626;color:#fff;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600">Download my data</a>
       </p>
       <p style="color:#64748b;font-size:13px">This download link expires on ${args.expiresAt.toUTCString()}</p>
     `),
@@ -169,7 +168,7 @@ export async function sendDeletionRequestedEmail(to: string, args: { confirmUrl:
       </p>
       <p style="color:#334155">After confirming, your account will be permanently deleted on <strong>${args.scheduledFor.toUTCString()}</strong>. You can cancel any time before that
       <p style="color:#64748b;font-size:13px">Didn't make this request? <a href="${args.cancelUrl}">Cancel it now</a>.</p>`,
-      '# dc2626',
+      '#dc2626',
     ),
   });
 }
@@ -267,32 +266,32 @@ export async function sendDisputeNotificationEmail(to: string, args: { ticketNum
     to,
     subject,
     html: panel(
-      `<h2 style="color:#0f172a;margin:0 0 12px">{escape(subject)}</h2>
-      <p style="color:#334155">Reference: <strong>{args.ticketNumber}</strong>. Please respond via the support ticket so an admin can investigate.</p>`,
+      `<h2 style="color:#0f172a;margin:0 0 12px">${escape(subject)}</h2>
+      <p style="color:#334155">Reference: <strong>${args.ticketNumber}</strong>. Please respond via the support ticket so an admin can investigate.</p>`,
       '#d97706',
     ),
   });
 }
 
-exportAsync function sendDisputeResolvedEmail(to: string, args: { ticketNumber: string; outcome: string }): Promise<void> {
+export async function sendDisputeResolvedEmail(to: string, args: { ticketNumber: string; outcome: string }): Promise<void> {
   await safeSend({
     to,
     subject: `Identity dispute resolved — ${args.ticketNumber}`,
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Dispute resolved</h2>
-      <p style="color:#334155">Reference: <strong>{args.ticketNumber}</strong></p>
+      <p style="color:#334155">Reference: <strong>${args.ticketNumber}</strong></p>
       <p style="color:#334155">Outcome: ${escape(args.outcome)}</p>`,
     ),
   });
 }
 
-exportAsync function sendAccountLockedEmail(to: string, args: { unlockMinutes: number; recoverUrl: string }): Promise<void> {
+export async function sendAccountLockedEmail(to: string, args: { unlockMinutes: number; recoverUrl: string }): Promise<void> {
   await safeSend({
     to,
     subject: 'Your UPCAT account has been temporarily locked',
     html: panel(
       `<h2 style="color:#b45309;margin:0 0 12px">Account locked</h2>
-      <p style="color:#334155">We detected too many failed sign-in attempts and locked your account for <strong>{args.unlockMinutes} minutes</strong>.</p>
+      <p style="color:#334155">We detected too many failed sign-in attempts and locked your account for <strong>${args.unlockMinutes} minutes</strong>.</p>
       <p style="color:#334155">If this wasn't you, use a recovery code or your security questions to regain access:</p>
       <p style="text-align:center;margin:24px 0">
         <a href="${args.recoverUrl}" style="background:#4f46e5;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">Recover account</a>
@@ -302,7 +301,7 @@ exportAsync function sendAccountLockedEmail(to: string, args: { unlockMinutes: n
   });
 }
 
-exportAsync function sendInactivityReminderEmail(to: string): Promise<void> {
+export async function sendInactivityReminderEmail(to: string): Promise<void> {
   await safeSend({
     to,
     subject: 'We miss you at SimTest',
@@ -316,13 +315,13 @@ exportAsync function sendInactivityReminderEmail(to: string): Promise<void> {
   });
 }
 
-exportAsync function sendPaymentSubmissionReceivedEmail(to: string, args: { submissionNumber: string; amount: number; processingMessage: string }): Promise<void> {
+export async function sendPaymentSubmissionReceivedEmail(to: string, args: { submissionNumber: string; amount: number; processingMessage: string }): Promise<void> {
   await safeSend({
     to,
     subject: `Payment Received - Under Review (${args.submissionNumber})`,
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Payment submission received</h2>
-      <p style="color:#334155">Reference: <strong>{escape(args.submissionNumber)}</strong></p>
+      <p style="color:#334155">Reference: <strong>${escape(args.submissionNumber)}</strong></p>
       <p style="color:#334155">Amount: <strong>PHP ${args.amount.toFixed(2)}</strong></p>
       <p style="color:#334155">${escape(args.processingMessage)}</p>
       <p style="color:#64748b;font-size:13px">You can track your submission status in Settings → My Payments.</p>`,
@@ -331,14 +330,14 @@ exportAsync function sendPaymentSubmissionReceivedEmail(to: string, args: { subm
   });
 }
 
-exportAsync function sendPaymentApprovedEmail(to: string, args: { planName: string; endDate: string | null }): Promise<void> {
+export async function sendPaymentApprovedEmail(to: string, args: { planName: string; endDate: string | null }): Promise<void> {
   await safeSend({
     to,
     subject: 'Welcome to Premium!',
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Your payment has been approved</h2>
-      <p style="color:#334155">Plan: <strong>{escape(args.planName)}</strong></p>
-      <p style="color:#334155">${args.endDate}? `Premium active until <strong>${new Date(args.endDate).toUTCString()}</strong>.`: 'You now have lifetime Premium access.'</p>
+      <p style="color:#334155">Plan: <strong>${escape(args.planName)}</strong></p>
+      <p style="color:#334155">${args.endDate ? `Premium active until <strong>${new Date(args.endDate).toUTCString()}</strong>.` : 'You now have lifetime Premium access.'}</p>
       <p style="text-align:center;margin:24px 0">
         <a href="${APP_URL}/dashboard" style="background:#4f46e5;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">Go to dashboard</a>
       </p>`,
@@ -366,7 +365,7 @@ export async function sendSubscriptionExpiringSoonEmail(to: string, args: { days
     subject: `Your Premium Expires in ${args.daysRemaining} Days`,
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Premium expiring soon</h2>
-      <p style="color:#334155">Your Premium access ends on <strong>{new Date(args.endDate).toUTCString()}</strong>.</p>
+      <p style="color:#334155">Your Premium access ends on <strong>${new Date(args.endDate).toUTCString()}</strong>.</p>
       <p style="color:#334155">Renew now to keep unlimited access and ad-free study sessions.</p>
       <p style="text-align:center;margin:24px 0">
         <a href="${APP_URL}/pricing" style="background:#4f46e5;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">Renew Premium</a>
@@ -398,9 +397,9 @@ export async function sendAdminUpgradedAccountEmail(to: string, args: { adminNam
     subject: "You've Been Upgraded to Premium!",
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Premium granted by admin</h2>
-      <p style="color:#334155">Upgraded by: <strong>{escape(args.adminName)}</strong></p>
-      <p style="color:#334155">Plan: <strong>{escape(args.planName)}</strong></p>
-      <p style="color:#334155">${args.endDate ? 'Valid until <strong>{new Date(args.endDate).toUTCString()}</strong>.` : 'This upgrade is lifetime.'}</p>`,
+      <p style="color:#334155">Upgraded by: <strong>${escape(args.adminName)}</strong></p>
+      <p style="color:#334155">Plan: <strong>${escape(args.planName)}</strong></p>
+      <p style="color:#334155">${args.endDate ? `Valid until <strong>${new Date(args.endDate).toUTCString()}</strong>.` : 'This upgrade is lifetime.'}</p>`,
       '#16a34a',
     ),
   });
@@ -412,9 +411,9 @@ export async function sendPangMeryendaPaymentConfirmedEmail(to: string, args: { 
     subject: 'Payment Confirmed - Premium Activated!',
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">PangMeryenda payment confirmed</h2>
-      <p style="color:#334155">Transaction: <strong>{escape(args.transactionId)}</strong></p>
-      <p style="color:#334155">Plan: <strong>{escape(args.planName)}</strong></p>
-      <p style="color:#334155">${args.endDate ? 'Premium active until <strong>{new Date(args.endDate).toUTCString()}</strong>.` : 'Premium is active with no expiry.'}</p>`,
+      <p style="color:#334155">Transaction: <strong>${escape(args.transactionId)}</strong></p>
+      <p style="color:#334155">Plan: <strong>${escape(args.planName)}</strong></p>
+      <p style="color:#334155">${args.endDate ? `Premium active until <strong>${new Date(args.endDate).toUTCString()}</strong>.` : 'Premium is active with no expiry.'}</p>`,
       '#16a34a',
     ),
   });

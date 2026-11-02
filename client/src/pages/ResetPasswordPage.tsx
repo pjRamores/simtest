@@ -15,7 +15,7 @@ const [newPassword, setNewPassword] = useState('');
 const [confirmNewPassword, setConfirmNewPassword] = useState('');
 const [showPassword, setShowPassword] = useState(false);
 const [isLoading, setIsLoading] = useState(false);
-const [errors, setErrors] = useState({ password?: string; confirm?: string });
+const [errors, setErrors] = useState({ password: undefined, confirm: undefined });
 
 if (!token) {
   return (

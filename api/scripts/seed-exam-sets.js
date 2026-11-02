@@ -21,7 +21,7 @@ const LABELS = ['A', 'B', 'C', 'D'];
 
 /** Deterministic 24-hex ObjectId derived from a string (stable across runs). */
 function stableObjectId(seed) {
-  return new ObjectId(createHash('md5')).update(seed).digest('hex').slice(0, 24));
+  return new ObjectId(createHash('md5').update(seed).digest('hex').slice(0, 24));
 }
 
 /**
@@ -186,7 +186,7 @@ export async function seedExamSet(db, exam, opts = {}) {
 
   const config = buildSetConfig(exam, setId, docs, now);
   await db.collection('question_sets').updateOne({
-    { _id: new ObjectId(setId) },
+    _id: new ObjectId(setId) },
     {
       $set: config,
       $setOnInsert: { _id: new ObjectId(setId), assignmentCount: 0, createdAt: now },

@@ -53,7 +53,7 @@ export function defaultGamificationBlock(): UserGamificationBlock {
  */
 
 export function gp(slug: string, sub: string): string {
-  return `${gamificationByExam.${slug}.${sub}}`;
+  return `gamificationByExam.${slug}.${sub}`;
 }
 
 /**
@@ -121,7 +121,7 @@ export async function awardXp(db: Db, userId: ObjectId, slug: string, input: Awa
 
   const multiplier = input.skipMultiplier ? 1 : streakMultiplier(block.streak.current);
   const premiumMultiplier = Number(process.env.PREMIUM_XP_MULTIPLIER ?? '1.1');
-  const premiumBoost = isPremiumActive(normalizeSubscription(user as Record<string, unknown>))) ? premiumMultiplier : 1;
+  const premiumBoost = isPremiumActive(normalizeSubscription(user as Record<string, unknown>)) ? premiumMultiplier : 1;
   const awarded = Math.max(0, Math.round(input.baseAmount * multiplier * premiumBoost));
 
   const previousXp = block.xp;
@@ -211,8 +211,8 @@ function utcDate(d: Date = new Date()): string {
 }
 
 function daysBetween(aIso: string, bIso: string): number {
-  const a = Date.UTC(Number(aIso.slice(0, 4))), Number(aIso.slice(5, 7)) - 1, Number(aIso.slice(8, 10)));
-  const b = Date.UTC(Number(bIso.slice(0, 4))), Number(bIso.slice(5, 7)) - 1, Number(bIso.slice(8, 10()));
+  const a = Date.UTC(Number(aIso.slice(0, 4)), Number(aIso.slice(5, 7)) - 1, Number(aIso.slice(8, 10)));
+  const b = Date.UTC(Number(bIso.slice(0, 4)), Number(bIso.slice(5, 7)) - 1, Number(bIso.slice(8, 10)));
   return Math.round((b - a) / 86_400_000);
 }
 
@@ -239,7 +239,7 @@ export async function updateDailyStreak(db: Db, userId: ObjectId, slug: string):
   let longest = block.streak.longest;
   let firstOfDay = true;
 
-  if (!!last) {
+  if (!last) {
     current = 1;
   } else if (last === today) {
     firstOfDay = false;
@@ -294,7 +294,7 @@ export async function bumpStats(db: Db, userId: ObjectId, slug: string, delta: S
   const inc: Record<string, number> = {};
   for (const [k, v] of Object.entries(delta)) {
     if (typeof v === 'number' && v !== 0) {
-      inc[gp(slug, `stats:${k}`)] = v;
+      inc[gp(slug, `stats.${k}`)] = v;
     }
   }
   if (Object.keys(inc).length === 0) return;

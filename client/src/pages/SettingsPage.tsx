@@ -26,10 +26,10 @@ import {
     validatePassword,
 } from '@simtest/shared';
 import { oidcApi } from '@/lib/oidcApi';
-import { dataExportApi, deletionApi, emailPreferencesApi, recoveryApi } from '@lib/accountApi';
-import { paymentApi } from '@lib/paymentApi';
-import apiClient from '@lib/api';
-import { helpApi } from '@lib/helpApi';
+import { dataExportApi, deletionApi, emailPreferencesApi, recoveryApi } from '@/lib/accountApi';
+import { paymentApi } from '@/lib/paymentApi';
+import apiClient from '@/lib/api';
+import { helpApi } from '@/lib/helpApi';
 import { useAuthStore } from '@/stores/authStore';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
@@ -110,7 +110,6 @@ if (loading) {
 }
 return (
         <div className="mx-auto max-w-3x1 space-y-8 px-4 py-10">
-```
 <Seo title="Settings" description="Manage your account and linked sign-in providers." noindex />
 
 <header>
@@ -143,7 +142,7 @@ return (
             <p className="text-sm font-semibold text-gray-900">{SOCIAL_PROVIDER_META[a.provider].label}</p>
             <p className="truncate text-xs text-gray-500">
               {a.email ?? '-'} • linked {new Date(a.linkedAt).toLocaleDateString()}
-              {a.lastLoginAt ? ' ' last used ${new Date(a.lastLoginAt).toLocaleDateString()}` : ''}
+              {a.lastLoginAt ? ' ' + `last used ${new Date(a.lastLoginAt).toLocaleDateString()}` : ''}
             </p>
           </div>
           <button
@@ -178,16 +177,17 @@ return (
 {/* — Recovery codes — */}
 {emailSignupEnabled &&
   <Section title="Recovery codes">
-    <SecurityQuestionsSection />
+    <RecoveryCodesSection />
   </Section>
+}
 
 {/* — Security questions — */}
-{Section title="Security questions">
+<Section title="Security questions">
     <SecurityQuestionsSection />
 </Section>
 
 {/* — Data export — */}
-{Section title="Export your data">
+<Section title="Export your data">
     <DataExportSection />
 </Section>
 
@@ -202,7 +202,7 @@ return (
 }
 
 {/* — Support tickets shortcut — */}
-{Section title="Support">
+<Section title="Support">
   <p className="text-sm text-gray-600">Need help? View your open tickets or start a new conversation with our team.</p>
   <Link to="/support" className="btn-primary mt-3 inline-block">
     My support tickets
@@ -214,22 +214,22 @@ return (
   <EmailPreferencesSection />
 </Section>
 
-{/* — Notifications — */
+{/* — Notifications — */}
 <Section title="Notifications">
   <NotificationsSection />
 </Section>
 
-{/* — Help & Guidance — */
+{/* — Help & Guidance — */}
 <Section title="Help & Guidance">
   <HelpGuidanceSection />
 </Section>
 
-{/* — Sessions & activity — */
+{/* — Sessions & activity — */}
 <Section title="Sessions & activity">
   <SessionsSection />
 </Section>
 
-{/* — Danger zone — */
+{/* — Danger zone — */}
 <Section title="Danger zone" tone="danger">
   <p className="text-sm text-gray-600">
     Schedule your account for permanent deletion. You'll receive an email to confirm, and then have {DATA_DELETION_GRACE_DAYS} days to cancel before deletion runs.
@@ -294,7 +294,7 @@ function EmailPreferencesSection() {
             aria-label="Newsletters, promotions, and announcements"
             className={`h-5 w-9 cursor-pointer rounded-full transition-colors ${marketing ? 'bg-primary-600' : 'bg-gray-300'} ${saving ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${marketing ? 'translate-x-4' : 'translate-x-0.5'}` />
+            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${marketing ? 'translate-x-4' : 'translate-x-0.5'}`} />
           </div>
         </div>
         <div>
@@ -309,7 +309,7 @@ function EmailPreferencesSection() {
 /* ------------------------------------------------------------ */
 
 
-function Section({ title, tone = 'default', children ): { title: string; tone?: 'default' | 'danger'; children: React.ReactNode }) {
+function Section({ title, tone = 'default', children }: { title: string; tone?: 'default' | 'danger'; children: React.ReactNode }) {
   return (
     <section className={`rounded-xl border bg-white p-6 shadow-sm ${tone === 'danger' ? 'border-red-200' : 'border-gray-200'}`}>
       <h2 className={`mb-4 text-base font-semibold ${tone === 'danger' ? 'text-red-700' : 'text-gray-900'}`}>{title}</h2>
@@ -318,7 +318,7 @@ function Section({ title, tone = 'default', children ): { title: string; tone?: 
   );
 }
 
-function Row({ label, children ): { label: string; children: React.ReactNode }) {
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
       <dt className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</dt>
@@ -471,7 +471,7 @@ function HelpGuidanceSection() {
         onClick={async () => {
           try {
             await helpApi.onboardingFlow(flowId, { manual: true });
-            localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] })));
+            localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] }));
             window.location.href = '/dashboard';
           } catch {
             addToast('error', 'Unable to start this tour right now.');
@@ -539,7 +539,7 @@ function RecoveryCodesSection() {
 
   const downloadAll = () => {
     if (!codes) return;
-    const blob = new Blob([`SimTest - Recovery Codes\nGenerated: ${new Date().toLocaleString()}\n\n` + codes.join('\n') + '\n']), { type: 'text/plain' });
+    const blob = new Blob([`SimTest - Recovery Codes\nGenerated: ${new Date().toLocaleString()}\n\n` + codes.join('\n') + '\n'], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -601,7 +601,7 @@ function SecurityQuestionsSection() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (new Set(picks).size !== SECURITY_REQUESTS_REQUIRED) {
+    if (new Set(picks).size !== SECURITY_QUESTIONS_REQUIRED) {
       return addToast('error', 'Please pick three different questions.');
     }
     if (answers.some((a) => a.trim().length < 2)) {
@@ -611,7 +611,7 @@ function SecurityQuestionsSection() {
     try {
       await recoveryApi.setSecurityQuestions({
         questions: picks.map((i, idx) => ({
-          question: SECURITY_REQUESTION_BANK[i]!, 
+          question: SECURITY_QUESTION_BANK[i]!, 
           answer: answers[idx]!,
         }));
       });
@@ -627,8 +627,8 @@ function SecurityQuestionsSection() {
 
   return (
     <form onSubmit={submit} className="space-y-3 text-sm">
-      <p className="text-gray-600">Pick {SECURITY_REQUESTS_REQUIRED} questions and provide answers only you'd know. We store the answers hashed; we can never read them.</p>
-      {{[0, 1, 2].map((slot) => (
+      <p className="text-gray-600">Pick {SECURITY_QUESTIONS_REQUIRED} questions and provide answers only you'd know. We store the answers hashed; we can never read them.</p>
+      {[0, 1, 2].map((slot) => (
         <div key={slot} className="space-y-1">
           <select
             value={picks[slot]}
@@ -638,35 +638,35 @@ function SecurityQuestionsSection() {
                 next[slot] = Number(e.target.value);
                 return next;
               })
-          }
-          className="input-field"
-        >
-          {SECURITY_REQUESTION_BANK.map((q, i) => (
-            <option key={q} value={i}>
-              {q}
-            </option>
-          ))}
-        </select>
-        <input
-          required
-          value={answers[slot]}
-          placeholder="Your answer"
-          onChange={(e) =>
-            setAnswers((prev) => {
-              const next = [...prev];
-              next[slot] = e.target.value;
-              return next;
-          })
-          }
-          className="input-field"
-        />
-      </div>
-    ))}
-    <button type="submit" disabled={busy} className="btn-primary">
-      {busy ? 'Saving...' : 'Save security questions'}
-    </button>
-  </form>
-);
+            }
+            className="input-field"
+          >
+            {SECURITY_QUESTION_BANK.map((q, i) => (
+              <option key={q} value={i}>
+                {q}
+              </option>
+            ))}
+          </select>
+          <input
+            required
+            value={answers[slot]}
+            placeholder="Your answer"
+            onChange={(e) =>
+              setAnswers((prev) => {
+                const next = [...prev];
+                next[slot] = e.target.value;
+                return next;
+              })
+            }
+            className="input-field"
+          />
+        </div>
+      ))}
+      <button type="submit" disabled={busy} className="btn-primary">
+        {busy ? 'Saving...' : 'Save security questions'}
+      </button>
+    </form>
+  );
 }
 /*  Data export --------------------------------------------- */
 function DataExportSection() {
@@ -736,8 +736,8 @@ return (
       ).map(([k, l]) => (
         <label key={k} className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={opts[k]} onChange={(e) => setOpts((o) => ({ ...o, [k]: e.target.checked }))} />
-        {l}
-      </label>
+          {l}
+        </label>
       ))}
     </fieldset>
     <label className="block text-sm">
@@ -772,16 +772,16 @@ return (
                   <button onClick={() => download(r._id, r.export!.format)} className="btn-secondary text-xs">
                   Download
                 </button>
-              ))
+              )
             </li>
           );
-        });
+        })}
       </ul>
     </div>
   )}
 </div>
 );
-[ ]
+}
 /* === Scheduled deletion flow -------------------------- */
 function DeletionFlow({ hasPassword, onScheduled, onExecuted }: { hasPassword: boolean; onScheduled: () => void; onExecuted: () => void }) {
     const addToast = useToastStore((s) => s.addToast);
@@ -868,13 +868,9 @@ if (pending && (pending.status === 'pending' || pending.status === 'processing')
             .scheduled for <strong>{scheduled.toLocaleString()}</strong>
             </>
         )}
-      ){
-      {!pending.deletion?.confirmedAt && <> · awaiting email confirmation}</>
-    </p>
-    <button type="button" onClick={cancel} className="mt-2 rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100">
-      Cancel deletion
-    </button>
-  </div>
+      </p>
+      {!pending.deletion?.confirmedAt && <> · awaiting email confirmation</>}
+    </div>
   );
 }
 // No pending deletion -> show schedule button.
@@ -886,7 +882,7 @@ return (
     <Modal isOpen={open} onClose={close} title="Schedule account deletion" size="lg">
       <form onSubmit={submit} className="space-y-4">
         <div className="rounded-md bg-red-50 p-3 text-xs text-red-800">
-          <p className="font-sembold">You'll have {DATA_DELETON_GRACE_DAYS} days to change your mind. After that:</p>
+          <p className="font-semibold">You'll have {DATA_DELETION_GRACE_DAYS} days to change your mind. After that:</p>
           <ul className="mt-1 list-inside list-disc space-y-0.5">
             <li>Your profile and login credentials are deleted.</li>
             <li>All linked social providers are unlinked.</li>
@@ -912,16 +908,16 @@ return (
         </fieldset>
 
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" checked={retainStats} onChange={(e => setRetainStats(e.target.checked)) />
+          <input type="checkbox" checked={retainStats} onChange={(e) => setRetainStats(e.target.checked)} />
           <span>Allow my anonymized aggregate stats to remain (helps platform improvements).</span>
         </label>
 
-        <Field label={`Type "${ACCOUNT_DELETE_CONFIRMATION}" to confirm}`>
-          <input autoFocus value={confirmation} onChange={(e => setConfirmation(e.target.value))} className="input-field" />
+        <Field label={`Type "${ACCOUNT_DELETE_CONFIRMATION}" to confirm`}>
+          <input autoFocus value={confirmation} onChange={(e) => setConfirmation(e.target.value)} className="input-field" />
         </Field>
         {hasPassword && (
           <Field label="Re-enter your password">
-            <input type="password" value={password} onChange={(e => setPassword(e.target.value))} className="input-field" />
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="input-field" />
           </Field>
         )}
         <div className="flex justify-end gap-2 pt-2">

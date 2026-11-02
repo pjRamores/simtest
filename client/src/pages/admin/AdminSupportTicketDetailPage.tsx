@@ -119,21 +119,21 @@ const unlockAccount = async () => {
 const status = SUPPORT_TICKET_STATUS_META[ticket.status] ?? { label: ticket.status, color: 'slate' };
 const type = SUPPORT_TICKET_TYPE_META[ticket.type] ?? { icon: '🌀', label: ticket.type };
 return (
-  <div className="p-6">_____
-<Seo title={`Ticket ${ticket.ticketNumber}`} noindex />
+  <div className="p-6">
+<Seo title={`Ticket ${ticket.ticketNumber}`} noindex={true} />
 <Link to="/admin/support/tickets" className="mb-3 inline-block text-sm text-primary-700 hover:underline">
   ↩ All tickets
 </Link>
 
 <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
   {/* Thread */}
-  <div className="lg:col span-2">
+  <div className="lg:col-span-2">
     <div className="rounded-t-x1 border border-gray-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg font-bold">
-          <span className="font-mono text-xs text-gray-500">{{ticket.ticketNumber}}</span> · {ticket.subject}
+          <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
         </h1>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}}>{status.label}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
         {type?.icon} {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createAt).toLocaleString()}
@@ -161,7 +161,7 @@ return (
           <input type="checkbox" checked={internal} onChange={(e) => setInternal(e.target.checked)} />
           Internal note
         </label>
-        <.button type="submit" disabled={busy} className="btn-primary">
+        <button type="submit" disabled={busy} className="btn-primary">
           {busy ? 'Sending...' : internal ? 'Add note' : 'Send reply'}
         </button>
       </div>
@@ -220,7 +220,7 @@ return (
             Open merge wizard
           </Link>
         )}
-      </side>
+      </aside>
     </div>
   </aside>
 </div>
@@ -240,7 +240,7 @@ function SidePanel({ title, children }: { title: string; children: React.ReactNo
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
       <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</h3>
-      <children>
+      {children}
       </section>
     );
   }
@@ -259,10 +259,10 @@ function SidePanel({ title, children }: { title: string; children: React.ReactNo
         >
           <p className="mb-1 text-xs font-semibold opacity-75">
             {m.senderName}
-            {m.isInternal && ' ' internal'}
+            {m.isInternal && ' (internal)'}
           </p>
           <p className="whitespace-pre-wrap break-words">{m.content}</p>
-          <p className={`mt-1 text-[10px] ${isAdmin && !m.isInternal ? 'text-primary-100' : 'text-gray-400'}`}{new Date(m.createdAt).toLocaleString()}</p>
+          <p className={`mt-1 text-[10px] ${isAdmin && !m.isInternal ? 'text-primary-100' : 'text-gray-400'}`}>{new Date(m.createdAt).toLocaleString()}</p>
         </div>
       </div>
     );
@@ -271,7 +271,7 @@ function SidePanel({ title, children }: { title: string; children: React.ReactNo
   function VerifyIdentityModal({ open, onClose, onSaved, ticketNumber }: { open: boolean; onClose: () => void; onSaved: () => Promise<void>; ticketNumber: string }) {
     const addToast = useToastStore((s) => s.addToast);
     const [method, setMethod] = useState('email_otp');
-    const [statusVal, setStatusVal] = useState('verified' | 'failed')('verified');
+    const [statusVal, setStatusVal] = useState<'verified' | 'failed'>('verified');
     const [notes, setNotes] = useState('');
     const [busy, setBusy] = useState(false);
 

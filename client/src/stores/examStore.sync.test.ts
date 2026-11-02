@@ -243,4 +243,4 @@ it('queues resume action and applies paused duration when resume sync has transi
 
   nowSpy.mockRestore();
 });
-}}) ;
+});

@@ -77,9 +77,9 @@ return (
                 <input
                   type="checkbox"
                   aria-label="Select all rows"
-                  ref={(el) => (
+                  ref={(el) => {
                     if (el) el.indeterminate = !!someChecked;
-                  })
+                  }}
                   checked={!!allChecked}
                   onChange={toggleAll}
                 />
@@ -90,24 +90,25 @@ return (
               {col.sortable ? (
                 <button type="button" onClick={(e) => onSort?.(col.key, e.shiftKey)} className="inline-flex items-center gap-1 hover:text-primary-700">
                   {col.header}
-                  {sortState}
-                  ? () => (
-                    const i = sortState.findIndex((s) => s.key === col.key);
-                    if (i < 0) return null;
-                    return (
-                      <span aria-hidden>
-                        {sortState[i]!.order === 'asc' ? '▲' : '▼'}
-                        {sortState.length > 1 ? <sup className="ml-0.5">{i + 1}</sup> : null}
-                      </span>
-                    );
-                  })()
-                : sortBy === col.key && <span aria-hidden>{sortOrder === 'asc' ? '▲' : '▼'}</span>
+                  {sortState
+                    ? () => {
+                        const i = sortState.findIndex((s) => s.key === col.key);
+                        if (i < 0) return null;
+                        return (
+                          <span aria-hidden>
+                            {sortState[i]!.order === 'asc' ? '▲' : '▼'}
+                            {sortState.length > 1 ? <sup className="ml-0.5">{i + 1}</sup> : null}
+                          </span>
+                        );
+                      }()
+                    : sortBy === col.key && <span aria-hidden>{sortOrder === 'asc' ? '▲' : '▼'}</span>
+                  }
                 </button>
               ) : (
                 col.header
               )}
             </th>
-          )}}
+          ))}
         </tr>
       </thead>
       <tbody className="divide-y divide-slate-100 bg-white text-slate-700">
@@ -124,17 +125,17 @@ return (
             </td>
           </tr>
         ) : (
-          rows.map((row, i) => (
+          rows.map((row, i) => {
             const id = getRowId(row);
             return (
-              <tr>
+              <tr
                 key={id}
                 className={`${onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''} ${selectedIds?.has(id) ? 'bg-primary-50/50' : ''}`}
-                onClick={(e) => (
+                onClick={(e) => {
                   const target = e.target as HTMLElement;
                   if (target.closest('input,button,a')) return;
                   onRowClick?.(row);
-                )}
+                }}
               >
                 {selectable && (
                   <td className="px-3 py-3">
@@ -143,9 +144,9 @@ return (
                 )}
                 {columns.map((col) => (
                   <td key={col.key} className={`px-4 py-3 align-top ${col.className ?? ''}`}>
-                  {col.render ? col.render(row, i) : (((row as Record<string, unknown>)[col.key] as ReactNode) ?? '-')}
+                    {col.render ? col.render(row, i) : (((row as Record<string, unknown>)[col.key] as ReactNode) ?? '-')}
                   </td>
-                ))}}
+                ))}
               </tr>
             );
           })

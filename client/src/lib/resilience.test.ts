@@ -149,11 +149,6 @@ it('does not send heartbeat when initialized offline', async () => {
   expect(apiClient.get).not.toHaveBeenCalled();
   expect(apiClient.post).not.toHaveBeenCalled();
 });
-```
-
----
-
-```javascript
 it('does not send heartbeat without auth token', async () => {
   localStorage.removeItem('token');
   const listeners = new Map<string, Array<? => void>>();
@@ -173,4 +168,3 @@ it('does not send heartbeat without auth token', async () => {
   expect(apiClient.get).not.toHaveBeenCalled();
   expect(apiClient.post).not.toHaveBeenCalled();
 });
-) ) ;

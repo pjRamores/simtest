@@ -14,7 +14,7 @@ export default function BlogPostPage() {
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<number | null>(null);
-useEffect(() => {
+  useEffect(() => {
     if (!slug) return;
     let cancelled = false;
     setLoading(true);
@@ -80,7 +80,7 @@ useEffect(() => {
       dateModified: post.updatedAt,
     }),
   ];
-return (
+  return (
     <article className="mx-auto max-w-3xl px-4 py-10">
       <SEOHead title={post.title} description={post.summary} canonicalUrl={url} ogType="article" ogImage={post.heroImage ?? undefined} structuredData={schemas} />
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500">

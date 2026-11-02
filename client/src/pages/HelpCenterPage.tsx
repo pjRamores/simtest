@@ -63,7 +63,7 @@ return (
   <div className="mx-auto max-w-6xl px-4 py-10">
     <Seo title="Help Center" description={`Beginner-friendly guides for every ${brand} feature.`} />
 
-    <header className="rounded-2x1 border border-slate-200 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-6">
+    <header className="rounded-2xl border border-slate-200 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-6">
       <HelpIntro exam={exam} />
       <div className="mt-5 space-y-2">
         <div className="flex gap-2">
@@ -76,18 +76,18 @@ return (
               }
             }}
             placeholder="Search for help..."
-            className="w-full rounded-x1 border border-slate-300 bg-white px-4 py-3 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-100"
           />
           <button
             type="button"
             onClick={() => navigate(`/help/search?q=${encodeURIComponent(query.trim())}`)}
-            className="rounded-x1 bg-primary-600 px-5 py-3 text-sm font-semibold text-white hover:bg-primary-700"
+            className="rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-white hover:bg-primary-700"
           >
             Search
           </button>
         </div>
         {searchPreview.length > 0 &&
-          <div className="rounded-x1 border border-slate-200 bg-white p-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-2">
             {searchPreview.map((item) => (
               <Link key={item.slug} to={`/help/article/${item.slug}`} className="block rounded-lg px-3 py-2 hover:bg-slate-50">
                 <p className="text-sm font-medium text-slate-900">{item.title}</p>
@@ -106,9 +106,9 @@ return (
           <Link
             key={category.category}
             to={`/help/category/${category.category}`}
-            className="rounded-x1 border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow"
+            className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow"
         >
-          <p className="text-2x1">{category.icon}</p>
+          <p className="text-2xl">{category.icon}</p>
           <p className="mt-2 font-semibold text-slate-900">{category.name}</p>
           <p className="mt-1 text-xs text-slate-600">{category.articleCount} article(s)</p>
         </Link>
@@ -127,9 +127,10 @@ return (
             </Link>
           ))}
         </div>
-        </div>
+      </div>
 
-        <div className="text-lg font-semibold text-slate-900">Quick Links</h3>
+      <div>
+        <h3 className="text-lg font-semibold text-slate-900">Quick Links</h3>
         <div className="mt-3 space-y-2">
           {quickLinks.map((link) => (
             <Link
@@ -142,7 +143,7 @@ return (
           ))}
         </div>
 
-        <div className="mt-4 rounded-x1 border border-slate-200 bg-white p-4">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
           <p className="text-sm font-medium text-slate-900">Need a refresher?</p>
           <p className="mt-1 text-xs text-slate-600">Replay onboarding tours from Settings → Help & Guidance.</p>
         </div>
@@ -155,5 +156,6 @@ return (
         Contact Support
       </Link>
     </footer>
-  );
+  </div>
+);
 }

@@ -61,7 +61,7 @@ export async function uploadPaymentScreenshot(input: { userId: string; filename:
 
   return {
       key,
-      url: `${s3://${BUCKET}/${key}}`,
+      url: `s3://${BUCKET}/${key}`,
       filename: input.filename,
       mimeType: input.mimeType,
       fileSize: input.buffer.byteLength,
@@ -69,7 +69,7 @@ export async function uploadPaymentScreenshot(input: { userId: string; filename:
 }
 
 export async function signedScreenshotUrl(storageUrl: string, expiresInSec = 3600): Promise<string> {
-  if (!storageUrl.startsWith('s3://')) || !s3) return storageUrl;
+  if (!(storageUrl.startsWith('s3://')) || !s3) return storageUrl;
   const [bucketAndPrefix, ...rest] = storageUrl.replace('s3://', '').split('/');
   const bucket = bucketAndPrefix;
   const key = rest.join('/');

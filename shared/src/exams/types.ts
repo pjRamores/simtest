@@ -229,7 +229,7 @@ export interface ExamChromeConfig {
   /** Override the footer non-affiliation disclaimer. */
   footerDisclaimer?: string;
   /** Extra footer columns rendered after the default ones. */
-  footerColumns?: ExamChromeFooterColumn();
+  footerColumns?: ExamChromeFooterColumn[];
   /** Footer "Made with ❤ ..." location text; defaults to "in the Philippines". */
   madeInText?: string;
 }

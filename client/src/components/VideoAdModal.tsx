@@ -38,7 +38,7 @@ useEffect(() => {
   setEnded(false);
   reportVideoImpression(trigger, 'shown');
   // Lock body scroll while open.
-  const prev = document.body.style overflow;
+  const prev = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   return () => {
     document.body.style.overflow = prev;
@@ -122,7 +122,7 @@ return createPortal(
           onError={onClose}
         />
       )}
-    )}
+    </div>
     {/* In test mode, simulate playback advancing once per second continuously. */}
     {testMode && <TestModeTicker onTick={() => setWatched((w) => w + 1)} />}
 
@@ -138,8 +138,7 @@ return createPortal(
         </button>
       </div>
     )}
-  </div>
-</div>,
+  </div>,
 document.body,
 );
 }

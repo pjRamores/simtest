@@ -126,9 +126,9 @@ export function stripMarkdown(markdown: string): string {
     .replace(/^\s*>\s?/gm, '')
     .replace(/^\s*[*-+]\s+/gm, '')
     .replace(/^\s*\d+\.\s+/gm, '')
-    .replace(/\/|/g, ' ')
+    .replace(/[\/]/g, ' ')
     .replace(/[*_~]/g, '')
-    .replace(/\/s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -145,7 +145,7 @@ export function highlightExcerpt(text: string, term: string, radius = 90): strin
   const start = Math.max(0, match.index - radius);
   const end = Math.min(text.length, match.index + match[0].length + radius);
   const chunk = text.slice(start, end);
-  return chunk.replace(regex, (m) => `<mark>{m}</mark>`);
+  return chunk.replace(regex, (m) => `<mark>${m}</mark>`);
 }
 
 export async function resolveOptionalUser(db: Db, req: VercelRequest): Promise<{AuthedUser & { _id: ObjectId }} | null> {
@@ -186,7 +186,7 @@ export function checkOnboardingTriggers(
   }
   return null;
 }
-➜export function normalizeContextualPage(pathname: string): string {
+export function normalizeContextualPage(pathname: string): string {
     if (/^\/exam\///.test(pathname)) return '/exam/:id';
     if (/^\/payment\///.test(pathname)) return '/payment';
     return pathname;

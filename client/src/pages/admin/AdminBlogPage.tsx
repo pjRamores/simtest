@@ -51,7 +51,7 @@ return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
         <label className="text-xs font-medium text-slate-600">Status</label>
-        <select>
+        <select
           value={filter}
           onChange={(e) => {
             setPage(1);
@@ -86,7 +86,7 @@ return (
           <tbody>
             {(items ?? []).length === 0 && (
               <tr>
-                <td collSpan={5} className="px-3 py-6 text-center text-sm text-slate-500">
+                <td colSpan={5} className="px-3 py-6 text-center text-sm text-slate-500">
                   No posts.
                 </td>
               </tr>
@@ -95,7 +95,7 @@ return (
               const isPublished = Boolean(p.publishedAt);
               return (
                 <tr key={p._id} className="border-t border-slate-100">
-                  <td className="px-3 py-2 font-medium text-slate-800>{p.title}</td>
+                  <td className="px-3 py-2 font-medium text-slate-800">{p.title}</td>
                   <td className="px-3 py-2 font-mono text-xs text-slate-500">{p.slug}</td>
                   <td className="px-3 py-2">
                     {isPublished ? (
@@ -113,18 +113,18 @@ return (
                     type="button"
                     onClick={() => remove(p._id, p.title)}
                     className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
-                    >
+                  >
                     Delete
                   </button>
                 </td>
               </tr>
             );
-            }})
+            })}
           </tbody>
         </table>
       </div>
     )}
-  ```
+  </div>
 
 <div className="flex items-center justify-between text-sm">
   <span className="text-slate-500">

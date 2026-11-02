@@ -149,7 +149,7 @@ listQuestions: (params: Record<string, string | number | boolean | undefined) =>
   return unwrap<PaginatedResult<AdminQuestionListEntry>>(apiClient.get(API_ROUTES.ADMIN.QUESTIONS, { params: sanitized }));
 },
 getQuestion: (id: string) =>
-  unwrap({
+  unwrap<{
     question: Question;
     usageCount: number;
     flagHistory: QuestionFlag[];
@@ -164,14 +164,14 @@ previewQuestionImport: (
   format: 'json' | 'csv',
   data:
     | string
-    | Record<string, unknown>[
+    | Record<string, unknown>[]
     | {
       passages: Record<string, unknown>[];
       questions: Record<string, unknown>[];
     },
-    source: String,
+    source: string,
   ) =>
-  unwrap({
+  unwrap<{
     batchId: string;
     totalRows: number;
     validRows: number;
@@ -179,26 +179,26 @@ previewQuestionImport: (
     invalidRows: number;
     passagesDetected: number;
     rows: Array<{ rowNumber: number; status: string; error?: string; duplicateQuestionId?: string; payload?: Record<string, unknown> }>;
-  }>(apiClient.post(API_Routes.ADMIN.QUESTIONS_IMPORT_PREVIEW, { format, data, source })));
+  }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_PREVIEW, { format, data, source }));
 confirmQuestionImport: (batchId: string, mode: 'skip_duplicates' | 'insert_all' | 'replace_exact', includeRowNumbers?: number[]) =>
-  unwrap<{ inserted: number; updated: number; skipped: number; mode: string }>(apiClient.post(API_Routes.ADMIN.QUESTIONS_IMPORT_CONFIRM, { batchId, mode, includeRowNumbers }));
-getQuestionImportBatch: (id: string) => unwrap<QuestionImportBatch>(apiClient.get(API_Routes.ADMIN.QUESTIONS_IMPORT_BATCH(id)));
-undoQuestionImportBatch: (id: string) => unwrap<{ revertedInserts: number; revertedUpdates: number }>(apiClient.post(API_Routes.ADMIN.QUESTIONS_IMPORT_BATCH_UNDO(id)));
+  unwrap<{ inserted: number; updated: number; skipped: number; mode: string }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_CONFIRM, { batchId, mode, includeRowNumbers }));
+getQuestionImportBatch: (id: string) => unwrap<QuestionImportBatch>(apiClient.get(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH(id)));
+undoQuestionImportBatch: (id: string) => unwrap<{ revertedInserts: number; revertedUpdates: number }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH_UNDO(id)));
 exportQuestions: async (
   params:
-    format?: 'json' | 'csv';
-    status?: string;
-    includeDeleted?: boolean;
-    search?: string;
-    subjectArea?: string;
-    subtopic?: string;
-    topic?: string;
-    difficulty?: string;
-    type?: string;
-    setId?: string;
-  ) = {},
+    { format?: 'json' | 'csv';
+      status?: string;
+      includeDeleted?: boolean;
+      search?: string;
+      subjectArea?: string;
+      subtopic?: string;
+      topic?: string;
+      difficulty?: string;
+      type?: string;
+      setId?: string;
+    } = {},
 ) => {
-  const response = await apiClient.get(API_Routes.ADMIN.QUESTIONS_EXPORT, {
+  const response = await apiClient.get(API_ROUTES.ADMIN.QUESTIONS_EXPORT, {
     params,
     responseType: 'blob',
   });
@@ -210,17 +210,17 @@ exportQuestions: async (
 },
 exportQuestionsUrl: (
   params:
-    format?: 'json' | 'csv';
-    status?: string;
-    includeDeleted?: boolean;
-    search?: string;
-    subjectArea?: string;
-    subtopic?: string;
-    topic?: string;
-    difficulty?: string;
-    type?: string;
-    setId?: string;
-  ) = {},
+    { format?: 'json' | 'csv';
+      status?: string;
+      includeDeleted?: boolean;
+      search?: string;
+      subjectArea?: string;
+      subtopic?: string;
+      topic?: string;
+      difficulty?: string;
+      type?: string;
+      setId?: string;
+    } = {},
 ) => {
   const base = `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.QUESTIONS_EXPORT}`;
   const query = new URLSearchParams();
@@ -233,11 +233,11 @@ exportQuestionsUrl: (
   if (params.topic) query.set('topic', params.topic);
   if (params.difficulty) query.set('difficulty', params.difficulty);
   if (params.type) query.set('type', params.type);
-  return query.toString() ? `${base}${query.toString()`} : base;
+  return query.toString() ? `${base}?${query.toString()}` : base;
 },
 transitionQuestionWorkflow: (id: string, status: QuestionPublicationStatus, note?: string) =>
   unwrap<{ questionId: string; from: QuestionPublicationStatus; to: QuestionPublicationStatus; version: number }>(
-    apiClient.post(API_Routes.ADMIN.QUESTION_WORKFLOW(id), { status, note }),
+    apiClient.post(API_ROUTES.ADMIN.QUESTION_WORKFLOW(id), { status, note }),
   ),
 getQuestionVersions: (id: string) =>
   unwrap<{
@@ -268,19 +268,19 @@ deletePassage: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API
 // — Users —
 listUsers: (params: Record<string, string | number | boolean | undefined> = {}) => unwrap<PaginatedResult<AdminUserListEntry>>(apiClient.get(API_ROUTES.ADMIN.USERS, { params })),
 getUser: (id: string) => unwrap<Record<string, unknown>>(apiClient.get(API_ROUTES.ADMIN_USER(id))),
-updateUser: (id: string, body: Record<string, unknown>) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.User(id), body)),
-createUser: (body: Record<string, unknown>) => unwrap<Record<string, unknown>>(apiClient.post(API_ROUTES.ADMIN.User_CREATE, body)),
-deactivateUser: (id: string, reason?: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.User_REACTIVATE(id), { reason })),
-reactivateUser: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.User_REACTIVATE(id))),
-resetUserPassword: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.User_RESET_PASSWORD(id))),
-verifyUserEmail: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.User_VERIFY_EMAIL(id))),
+updateUser: (id: string, body: Record<string, unknown>) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.USER(id), body)),
+createUser: (body: Record<string, unknown>) => unwrap<Record<string, unknown>>(apiClient.post(API_ROUTES.ADMIN.USER_CREATE, body)),
+deactivateUser: (id: string, reason?: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.USER_REACTIVATE(id), { reason })),
+reactivateUser: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.USER_REACTIVATE(id))),
+resetUserPassword: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.USER_RESET_PASSWORD(id))),
+verifyUserEmail: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.USER_VERIFY_EMAIL(id))),
 setUserPremium: (id: string, body: { periodDays?: number; planId?: string; reason?: string } = {}) =>
-  unwrap<{ upgraded: boolean; subscription: { tier: 'free' | 'premium'; endDate: string | null } }>(apiClient.post(API_ROUTES.ADMIN.User_UPGRADE(id), body)),
+  unwrap<{ upgraded: boolean; subscription: { tier: 'free' | 'premium'; endDate: string | null } }>(apiClient.post(API_ROUTES.ADMIN.USER_UPGRADE(id), body)),
 setUserFree: (id: string, body: { immediate?: boolean; reason?: string } = {}) =>
-  unwrap<{ downgraded: boolean; subscription: Record<string, unknown>>>(apiClient.post(API_ROUTES.ADMIN.User_DOWNGRADE(id), body)),
+  unwrap<{ downgraded: boolean; subscription: Record<string, unknown>>>(apiClient.post(API_ROUTES.ADMIN.USER_DOWNGRADE(id), body)),
 extendUserPremium: (id: string, body: { days: number; reason?: string }) =>
-  unwrap<{ extended: boolean; newEndDate: string | null }}>(apiClient.post(API_ROUTES.ADMIN.User_EXTEND(id), body)),
-exportUsersUrl: () => `${import.meta.env.VITE_API_URL //'}API${API_ROUTES.ADMIN.USERS_EXPORT}`,
+  unwrap<{ extended: boolean; newEndDate: string | null }>(apiClient.post(API_ROUTES.ADMIN.USER_EXTEND(id), body)),
+exportUsersUrl: () => `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.USERS_EXPORT}`,
 
 // — Exams —
 listExams: (params: Record<string, string | number | undefined> = {}) => unwrap<PaginatedResult<Record<string, unknown>>>(apiClient.get(API_ROUTES.ADMIN.EXAMS, { params })),
@@ -290,13 +290,13 @@ deleteExam: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API_RO
 // — Practice sessions —
 listPracticeSessions: (params: Record<string, string | number | undefined> = {}) =>
   unwrap<PaginatedResult<Record<string, unknown>>>(apiClient.get('/admin/practice-sessions', { params })),
-deletePracticeSession: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(`/admin/practice-sessions/${id}`))),
+deletePracticeSession: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(`/admin/practice-sessions/${id}`)),
 
 // — Content flags —
 listFlags: (params: Record<string, string | number | undefined> = {}) =>
-  unwrap<PaginatedResult<QuestionFlag & { question: Record<string, unknown>; user: Record<string, unknown }>>(apiClient.get(API_ROUTES.ADMIN.FLAGS, { params })),
+  unwrap<PaginatedResult<QuestionFlag & { question: Record<string, unknown>; user: Record<string, unknown> }>>(apiClient.get(API_ROUTES.ADMIN.FLAGS, { params })),
 updateFlag: (id: string, body: { status: string; resolutionNote?: string }) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.FLAG(id), body)),
-flagsSummary: () => unwrap<{ byStatus: Record<string, number>; byReason: Record<string, number}》(apiClient.get(API_ROUTES.ADMIN.FLAGS_SUMMARY)),
+flagsSummary: () => unwrap<{ byStatus: Record<string, number>; byReason: Record<string, number> }>(apiClient.get(API_ROUTES.ADMIN.FLAGS_SUMMARY)),
 
 // — Announcements —
 listAnnouncements: () => unwrap<Announcement[]>(apiClient.get(API_ROUTES.ADMIN.ANNOUNCEMENTS)),
@@ -308,11 +308,11 @@ publishAnnouncements: () =>
     exported: boolean;
     contentSize: number;
     payload: Record<string, unknown>;
-  }}>(apiClient.post(`/admin/announcements/publish`)),
+  }>(apiClient.post(`/admin/announcements/publish`)),
 
 // — Email Campaigns —
 listCampaigns: () => unwrap<EmailCampaign[]>(apiClient.get(API_ROUTES.ADMIN.EMAIL_CAMPAIGNS)),
-getCampaign: (id: string) => unwrap<EmailCampaign>(apiClient.get(API_ROUTES.ADMIN.EMAIL_CAMPAIGNS, body)),
+getCampaign: (id: string) => unwrap<EmailCampaign>(apiClient.get(`${API_ROUTES.ADMIN.EMAIL_CAMPAIGNS}/${id}`)),
 createCampaign: (body: Partial<EmailCampaign>) => unwrap<EmailCampaign>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGNS, body)),
 updateCampaign: (id: string, body: Partial<EmailCampaign>) => unwrap<EmailCampaign>(apiClient.put(API_ROUTES.ADMIN.EMAIL_CAMPAIGN(id), body)),
 deleteCampaign: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API_ROUTES.ADMIN.EMAIL_CAMPAIGN(id))),
@@ -327,122 +327,122 @@ emailProviders: () =>
 getSettings: () => unwrap<PlatformSettings>(apiClient.get(API_ROUTES.ADMIN.SETTINGS)),
 saveSettings: (patch: Partial<PlatformSettings>) => unwrap<PlatformSettings>(apiClient.put(API_ROUTES.ADMIN.SETTINGS, patch)),
 publishAdsConfig: () =>
-  unwrap({
+  unwrap<{
     exported: boolean;
     contentSize: number;
     payload: Record<string, unknown>;
-  })(apiClient.post('/admin/ads/publish')),
+  }>(apiClient.post('/admin/ads/publish')),
 publishExamCatalog: () =>
-  unwrap({
+  unwrap<{
     exported: boolean;
     contentSize: number;
     payload: Record<string, unknown>;
-  })(apiClient.post('/admin/exam-catalog/publish')),
+  }>(apiClient.post('/admin/exam-catalog/publish')),
 
 // — SEO
 
 listSeoOverrides: () => unwrap<SeoOverridesResponse>(apiClient.get('/admin/seo/overrides')),
 publishSeoOverrides: () =>
-  unwrap({
+  unwrap<{
     exported: boolean;
     contentSize: number;
     payload: Record<string, unknown>;
-  })(apiClient.post('/admin/seo/publish')),
+  }>(apiClient.post('/admin/seo/publish')),
 
 upsertSeoOverride: (body: Partial<SeoOverride> & { path: string }) => unwrap<SeoOverride>(apiClient.put('/admin/seo/overrides', body)),
-deleteSeoOverride: (path: string) => unwrap<{ removed: boolean }>(apiClient.delete('/admin/seo/overrides', { params: { path } }));
-listRedirects: () => unwrapUrlRedirect[]>(apiClient.get('/admin/seo/redirects')),
-createRedirect: (body: { source: string; destination: string; type: 301 | 302; isActive: boolean }) => unwrapUrlRedirect>(apiClient.post('/admin/seo/redirects', body)),
+deleteSeoOverride: (path: string) => unwrap<{ removed: boolean }>(apiClient.delete('/admin/seo/overrides', { params: { path } })),
+listRedirects: () => unwrap<UrlRedirect[]>(apiClient.get('/admin/seo/redirects')),
+createRedirect: (body: { source: string; destination: string; type: 301 | 302; isActive: boolean }) => unwrap<UrlRedirect>(apiClient.post('/admin/seo/redirects', body)),
 
 updateRedirect: (id: string, body: { source: string; destination: string; type: 301 | 302; isActive: boolean }) =>
-  unwrap{ updated: boolean }(apiClient.put('/admin/seo/redirects/${id}', body)),
-deleteRedirect: (id: string) => unwrap{ deleted: boolean }(apiClient.delete('/admin/seo/redirects/${id}'))),
+  unwrap<{ updated: boolean }>(apiClient.put(`/admin/seo/redirects/${id}`, body)),
+deleteRedirect: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(`/admin/seo/redirects/${id}`)),
 getSitemapStatus: () => unwrap<SitemapStatus>(apiClient.get('/admin/seo/sitemap-status')),
 
 // — Blog
 
 listBlogPosts: (params: { page?: number; status?: BlogStatus | 'any' } = {}) => unwrapRaw<BlogListResponse>(apiClient.get('/admin/blog', { params })),
-getBlogPost: (id: string) => unwrapRaw<BlogPost>(apiClient.get('/admin/blog/${id}')),
+getBlogPost: (id: string) => unwrapRaw<BlogPost>(apiClient.get(`/admin/blog/${id}`)),
 createBlogPost: (body: Partial<BlogPost>) => unwrapRaw<BlogPost>(apiClient.post('/admin/blog', body)),
-updateBlogPost: (id: string, body: Partial<BlogPost>) => unwrapRaw<BlogPost>(apiClient.put('/admin/blog/${id}', body)),
-deleteBlogPost: (id: string) => apiClient.delete('/admin/blog/${id}').then(() => ({ deleted: true })),
+updateBlogPost: (id: string, body: Partial<BlogPost>) => unwrapRaw<BlogPost>(apiClient.put(`/admin/blog/${id}`, body)),
+deleteBlogPost: (id: string) => apiClient.delete(`/admin/blog/${id}`).then(() => ({ deleted: true })),
 
 // — Help center admin
 
 listHelpArticles: (params: Record<string, string | number | undefined> = {}) =>
-  unwrap{ items: Array<Record<string, unknown>>; total: number; page: number; limit: number }>(apiClient.get(API_ROUTES.ADMIN.HELP_ARTICLES, { params })),
-createHelpArticle: (body: Record<string, unknown>) => unwrap{ created: boolean; slug: string }>(apiClient.post(API_ROUTES.ADMIN.HELP_ARTICLES, body)),
-updateHelpArticle: (slug: string, body: Record<string, unknown>) => unwrap{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.HELP_ARTICLE(slug), body)),
-archiveHelpArticle: (slug: string) => unwrap{ archived: boolean }>(apiClient.delete(API_ROUTES.ADMIN.HELP_ARTICLE(slug))),
+  unwrap<{ items: Array<Record<string, unknown>>; total: number; page: number; limit: number }>(apiClient.get(API_ROUTES.ADMIN.HELP_ARTICLES, { params })),
+createHelpArticle: (body: Record<string, unknown>) => unwrap<{ created: boolean; slug: string }>(apiClient.post(API_ROUTES.ADMIN.HELP_ARTICLES, body)),
+updateHelpArticle: (slug: string, body: Record<string, unknown>) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.HELP_ARTICLE(slug), body)),
+archiveHelpArticle: (slug: string) => unwrap<{ archived: boolean }>(apiClient.delete(API_ROUTES.ADMIN.HELP_ARTICLE(slug))),
 publishHelpContent: () =>
-  unwrap{
+  unwrap<{
     exported: boolean;
     contentSize: number;
     payload: Record<string, unknown>;
-  })(apiClient.post('/admin/help/publish')),
+  }>(apiClient.post('/admin/help/publish')),
 
-listContextualHelp: () => unwrap{ items: Array<Record<string, unknown>> }>(apiClient.get(API_ROUTES.ADMIN.HELP_CONTEXTUAL)),
-createContextualHelp: (body: Record<string, unknown>) => unwrap{ created: boolean; id: string }>(apiClient.post(API_ROUTES.ADMIN.HELP_CONTEXTUAL, body)),
-updateContextualHelp: (id: string, body: Record<string, unknown>) => unwrap{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.HELP_CONTEXTUAL_ID(id), body))),
+listContextualHelp: () => unwrap<{ items: Array<Record<string, unknown>> }>(apiClient.get(API_ROUTES.ADMIN.HELP_CONTEXTUAL)),
+createContextualHelp: (body: Record<string, unknown>) => unwrap<{ created: boolean; id: string }>(apiClient.post(API_ROUTES.ADMIN.HELP_CONTEXTUAL, body)),
+updateContextualHelp: (id: string, body: Record<string, unknown>) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.HELP_CONTEXTUAL_ID(id), body)),
 
-listOnboardingFlows: () => unwrap{ items: Array<Record<string, unknown>> }>(apiClient.get(API_ROUTES.ADMIN.HELP_ONBOARDING)),
+listOnboardingFlows: () => unwrap<{ items: Array<Record<string, unknown>> }>(apiClient.get(API_ROUTES.ADMIN.HELP_ONBOARDING)),
 updateOnboardingFlow: (flowId: string, body: Record<string, unknown>) =>
-  unwrap{ updated: boolean; upsorted: boolean }(apiClient.put(API_ROUTES.ADMIN.HELP_ONBOARDING_FLOW(flowId), body))),
+  unwrap<{ updated: boolean; upsorted: boolean }>(apiClient.put(API_ROUTES.ADMIN.HELP_ONBOARDING_FLOW(flowId), body)),
 
 helpAnalytics: () => unwrap<Record<string, unknown>>(apiClient.get(API_ROUTES.ADMIN.HELP_ANALYTICS)),
 
 // — Monitoring
 
-monitoringDashboard: (range: '1h' | '6h' | '24h' | '7d' = '1h') => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/dashboard?range=${range}')),
+monitoringDashboard: (range: '1h' | '6h' | '24h' | '7d' = '1h') => unwrap<Record<string, unknown>>(apiClient.get(`/admin/monitoring/dashboard?range=${range}`)),
 monitoringLogs: (params: Record<string, string | number | undefined> = {}) =>
-  unwrap{
+  unwrap<{
     items: Array<Record<string, unknown>>;
     total: number;
     page: number;
     limit: number;
     totalPages: number;
-  })(apiClient.get('/admin/monitoring/logs', { params })),
+  }>(apiClient.get('/admin/monitoring/logs', { params })),
 monitoringMetrics: (params: Record<string, string | number | undefined> = {}) =>
-  unwrap{ name: string; range: string; points: Array<Record<string, unknown>> }>(apiClient.get('/admin/monitoring/metrics', { params })),
+  unwrap<{ name: string; range: string; points: Array<Record<string, unknown>> }>(apiClient.get('/admin/monitoring/metrics', { params })),
 monitoringAlerts: (params: Record<string, string | number | undefined> = {}) =>
-  unwrap{
+  unwrap<{
     items: Array<Record<string, unknown>>;
     total: number;
     page: number;
     limit: number;
     totalPages: number;
-  })(apiClient.get('/admin/monitoring/alerts', { params })),
-monitoringAcknowledgeAlert: (id: string, notes?: string) => unwrap{ success: boolean }(apiClient.put('/admin/monitoring/alerts/${id}/acknowledge', { notes })),
+  }>(apiClient.get('/admin/monitoring/alerts', { params })),
+monitoringAcknowledgeAlert: (id: string, notes?: string) => unwrap<{ success: boolean }>(apiClient.put(`/admin/monitoring/alerts/${id}/acknowledge`, { notes })),
 monitoringResolveAlert: (id: string, notes?: string, rootCause?: string) =>
-  unwrap{ success: boolean }(apiClient.put('/admin/monitoring/alerts/${id}/resolve', { notes, rootCause })),
+  unwrap<{ success: boolean }>(apiClient.put(`/admin/monitoring/alerts/${id}/resolve`, { notes, rootCause })),
 monitoringSilenceAlert: (id: string, silenceMinutes = 30, notes?: string) =>
-  unwrap{ success: boolean }(apiClient.put('/admin/monitoring/alerts/${id}/silence', { silenceMinutes, notes })),
-monitoringTestAlert: () => unwrap<Record<string, unknown>>(apiClient.post('/admin/monitoring/test-alert'))),
-monitoringAlertRules: () => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/alert-rules'))),
-monitoringSeedAlertRules: () => unwrap{ seeded: number }(apiClient.post('/admin/monitoring/alert-rules/seed-defaults'))),
-monitoringHealthChecks: () => unwrap{Array<Record<string, unknown>>(apiClient.get('/admin/monitoring/health-checks'))},
-monitoringRunAllHealthChecks: () => unwrap<Record<string, unknown>>(apiClient.post('/admin/monitoring/health-checks/run-all'))),
-monitoringRunHealthCheck: (checkId: string) => unwrap<Record<string, unknown>>(apiClient.post('/admin/monitoring/health-checks/${checkId}/run'))),
-monitoringConfig: () => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/config'))),
+  unwrap<{ success: boolean }>(apiClient.put(`/admin/monitoring/alerts/${id}/silence`, { silenceMinutes, notes })),
+monitoringTestAlert: () => unwrap<Record<string, unknown>>(apiClient.post('/admin/monitoring/test-alert')),
+monitoringAlertRules: () => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/alert-rules')),
+monitoringSeedAlertRules: () => unwrap<{ seeded: number }>(apiClient.post('/admin/monitoring/alert-rules/seed-defaults')),
+monitoringHealthChecks: () => unwrap<Array<Record<string, unknown>>>(apiClient.get('/admin/monitoring/health-checks')),
+monitoringRunAllHealthChecks: () => unwrap<Record<string, unknown>>(apiClient.post('/admin/monitoring/health-checks/run-all')),
+monitoringRunHealthCheck: (checkId: string) => unwrap<Record<string, unknown>>(apiClient.post(`/admin/monitoring/health-checks/${checkId}/run`)),
+monitoringConfig: () => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/config')),
 monitoringSaveConfig: (patch: Record<string, unknown>) => unwrap<Record<string, unknown>>(apiClient.put('/admin/monitoring/config', patch)),
-monitoringReport: (range: '1h' | '6h' | '24h' | '7d' = '24h') => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/reports?range=${range}'),
+monitoringReport: (range: '1h' | '6h' | '24h' | '7d' = '24h') => unwrap<Record<string, unknown>>(apiClient.get(`/admin/monitoring/reports?range=${range}`)),
 monitoringEvaluateRules: () => unwrap<Record<string, unknown>>(apiClient.get('/admin/monitoring/reports/evaluate-rules')),
 // — Question Sets —
 
 getQuestionSets: (params: Record<string, string | number | boolean | undefined> = {}) =>
   unwrap<PaginatedResult<AdminQuestionSet>>(apiClient.get('/admin/question-sets', { params })),
-getQuestionSet: (id: string) => unwrap<AdminQuestionSet>(apiClient.get('/admin/question-sets/${id}'));
+getQuestionSet: (id: string) => unwrap<AdminQuestionSet>(apiClient.get(`/admin/question-sets/${id}`)),
 createQuestionSet: <T extends object>(body: T) => unwrap<AdminQuestionSet>(apiClient.post('/admin/question-sets', body)),
-updateQuestionSet: <T extends object>(id: string, body: T) => unwrap<AdminQuestionSet>(apiClient.put('/admin/question-sets/${id}', body)),
-deleteQuestionSet: (id: string) => unwrap<AdminQuestionSet>(apiClient.delete('/admin/question-sets/${id}'));
+updateQuestionSet: <T extends object>(id: string, body: T) => unwrap<AdminQuestionSet>(apiClient.put(`/admin/question-sets/${id}`, body)),
+deleteQuestionSet: (id: string) => unwrap<AdminQuestionSet>(apiClient.delete(`/admin/question-sets/${id}`)),
 getSetAvailability: (setId?: string) => unwrap<SetAvailabilityResponse>(apiClient.get('/admin/question-sets/availability', { params: setId ? { setId } : {} })),
 autoFillSet: (id: string) =>
-  unwrap({
+  unwrap<{
     assigned: number;
     bySubject: Record<string, { assigned: SetDifficultyCounts; shortfall: SetDifficultyCounts }>,
-  }>(apiClient.post('/admin/question-sets/${id}/auto-fill')),
+  }>(apiClient.post(`/admin/question-sets/${id}/auto-fill`)),
 updateSetQuestions: (id: string, body: { add?: string[]; remove?: string[] }) =>
-  unwrap{ added: number; skipped: { id: string; reason: string }[]; removed: number }>(apiClient.post('/admin/question-sets/${id}/questions', body)),
+  unwrap<{ added: number; skipped: { id: string; reason: string }[]; removed: number }>(apiClient.post(`/admin/question-sets/${id}/questions`, body)),
 };
 /** Public endpoints used by the reviewee app. */
 export const publicApi = {

@@ -58,17 +58,17 @@ describe('sync session status endpoint', () => {
           timerAdjustments: [{ additionalMs: 30_000 }],
           questions: [{ userAnswer: 'A' }, { userAnswer: null }],
         }),
-        } as never);
-
-        const req = makeMockRequest({ method: 'GET', query: { sessionId: new ObjectId().toHexString() } });
-        const res = makeMockResponse();
-
-        await handler(req, res);
-
-        expect(res.statusCode).toBe(200);
-        const body = res.body as { success: boolean; data: { serverAnswerCount: number } };
-        expect(body.success).toBe(true);
-        expect(body.data.serverAnswerCount).toBe(1);
-      });
+      })) as never,
     });
+
+    const req = makeMockRequest({ method: 'GET', query: { sessionId: new ObjectId().toHexString() } });
+    const res = makeMockResponse();
+
+    await handler(req, res);
+
+    expect(res.statusCode).toBe(200);
+    const body = res.body as { success: boolean; data: { serverAnswerCount: number } };
+    expect(body.success).toBe(true);
+    expect(body.data.serverAnswerCount).toBe(1);
+  });
 });

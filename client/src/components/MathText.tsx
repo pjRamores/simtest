@@ -30,7 +30,7 @@ export default function MathText({ children, className, inline = false }: { chil
     </ReactMarkdown>
   );
 
-  return inline ? <span className={className}}{markdown}</span> : <div className={className}}{markdown}</div>;
+  return inline ? <span className={className}>{markdown}</span> : <div className={className}>{markdown}</div>;
 }
 
 // -- Markdown element styling --------------------------------------------------
@@ -59,8 +59,8 @@ const BASE_COMPONENTS: Components = {
   ol: ({ node: _node, ...props }) => <ol className="mb-3 list-decimal space-y-1 pl-6 last:mb-0" {...props} />,
   li: ({ node: _node, ...props }) => <li className="leading-relaxed" {...props} />,
   blockquote: ({ node: _node, ...props }) => <blockquote className="mb-3 border-l-4 border-gray-300 pl-4 italic text-gray-600 last:mb-0" {...props} />,
-  h1: ({ node: _node, ...props }) => <h1 className="mb-3 text-2x1 font-bold" {...props} />,
-  h2: ({ node: _node, ...props }) => <h2 className="mb-3 text-x1 font-bold" {...props} />,
+  h1: ({ node: _node, ...props }) => <h1 className="mb-3 text-2xl font-bold" {...props} />,
+  h2: ({ node: _node, ...props }) => <h2 className="mb-3 text-xl font-bold" {...props} />,
   h3: ({ node: _node, ...props }) => <h3 className="mb-2 text-lg font-semibold" {...props} />,
   h4: ({ node: _node, ...props }) => <h4 className="mb-2 text-base font-semibold" {...props} />,
   hr: ({ node: _node, ...props }) => <hr className="my-4 border-gray-200" {...props} />,
@@ -73,10 +73,10 @@ const BASE_COMPONENTS: Components = {
         <table className="w-full border-collapse text-sm" {...props} />
       </div>
     ),
-    thread: ({ node: _node, ...props }) => <thead className="bg-gray-50" {...props} />
-    th: ({ node: _node, ...props }) => <th className="border border-gray-300 px-3 py-1.5 text-left font-semibold" {...props} />
+    thead: ({ node: _node, ...props }) => <thead className="bg-gray-50" {...props} />,
+    th: ({ node: _node, ...props }) => <th className="border border-gray-300 px-3 py-1.5 text-left font-semibold" {...props} />,
     td: ({ node: _node, ...props }) => <td className="border border-gray-300 px-3 py-1.5" {...props} />
-  );
+  };
 
 const BLOCK_COMPONENTS: Components = {
   ...BASE_COMPONENTS,
@@ -161,9 +161,9 @@ function hasRawLatexOutsideMath(value: string): boolean {
  * otherwise the original value is returned unchanged.
  */
 function repairMisplacedMathDelimiters(value: string): string {
-  const wrapped = `${value}$`;
+  const wrapped = `$${value}$`;
   const segments = wrapped.split('$');
-  if (outsideMathSegments(segments).Some((segment) => RAW_LATEX_COMMAND.test(segment))) {
+  if (outsideMathSegments(segments).some((segment) => RAW_LATEX_COMMAND.test(segment))) {
     return value;
   }
 

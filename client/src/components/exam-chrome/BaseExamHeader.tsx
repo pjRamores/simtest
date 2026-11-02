@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -149,10 +150,10 @@ return (
           <a
             href={ `${homePath}#features`}
             onClick={goToFeatures}
-            className=[[
+            className={[
               'relative rounded-md px-3 py-1.5 text-sm transition-colors',
               activeSection === 'features' ? 'font-semibold text-primary-700' : 'text-gray-600 hover:bg-gray-100 hover:text-primary-600',
-            ].join(' ')]
+            ].join(' ')}
           >
             <span className="relative">
               Features
@@ -160,7 +161,7 @@ return (
             </span>
           </a>
         )}
-        {isAuthenticated && !isAdmin && !comingSoon && <NavItem to={xp('/stats')}}>Stats</NavItem}>
+        {isAuthenticated && !isAdmin && !comingSoon && <NavItem to={xp('/stats')} />} 
         <NavItem to={ `${base}/terms`}>Terms</NavItem>
         <NavItem to={ `${base}/privacy`}>Privacy</NavItem>
         <NavItem to={ `${base}/contact`}>Contact</NavItem>
@@ -262,12 +263,13 @@ function NavItem({
       to={to}
       end={exact}
       onClick={onClick}
-      className={(!! isActive)} =>
+      className={({ isActive }) =>
         [
           'relative rounded-md px-3 py-1.5 text-sm transition-colors',
           (active ?? isActive) ? 'font-semibold text-primary-700' : 'text-gray-600 hover:bg-gray-100 hover:text-primary-600',
         ].join(' ')
-      >
+      }
+    >
       {({ isActive }) => (
         <span className="relative">
           {children}
@@ -278,7 +280,7 @@ function NavItem({
   );
 }
 /* --- User dropdown (desktop) ------------------------------------- */
-function UserMenu(){
+function UserMenu({
   user,
   isAdmin,
   comingSoon,
@@ -313,68 +315,66 @@ useEffect(() => {
 }, [open, setOpen]);
 
 const initials = (user?.firstName?.[0] ?? '').toUpperCase() + (user?.lastName?.[0] ?? '').toUpperCase();
-{
-  "return": {
-    "div ref": {wrapperRef},
-    "className": "relative"
-  },
-  "<button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} className="flex items-center gap-2 rounded-full p-0.5 pr-3 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500">
-    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-700 ring-2 ring-white">{initials || '?'}</span>
-    <span className="hidden text-sm font-medium text-gray-700 sm:inline">{user?.firstName ?? 'Account'}</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={`h-4 w-4 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
-    </svg>
-  </button>
-
-  {open && (
-    <div
-      role="menu"
-      className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-x1 border border-gray-200 bg-white shadow-x1 ring-1 ring-black/5"
-    >
-      <div className="border-b border-gray-100 px-4 py-3">
-        <p className="text-sm font-semibold text-gray-900">
-          {user?.firstName} {user?.lastName}
-        </p>
-        <p className="truncate text-xs text-gray-500">{user?.email}</p>
-      </div>
-      <div className="py-1">
-        {!isAdmin &&
-          (comingSoon ? (
-            <>
-              <MenuLink to="/settings" icon="👈">
-                Settings
-              </MenuLink>
-              <MenuLink to={xp('/help')} icon="👈">
-                Help Center
-              </MenuLink>
-            </>
-          ))}
-        {isAdmin && (
-          <Link
-            to="/admin"
-            role="menuitem"
-            className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
-              focus:outline-none"
-          >
-            <span aria-hidden>$\longarrow$</span> Admin Panel
-          </Link>
-        )}
-      </div>
-      <div className="border-t border-gray-100 py-1">
-        <button
-          type="button"
-          role="menuitem"
-          onClick={onLogout}
-          className="flex items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
-        >
-          <span aria-hidden>🔘</span> Logout
-        </button>
-      </div>
+return (
+  <div ref={wrapperRef} className="relative">
+    <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} className="flex items-center gap-2 rounded-full p-0.5 pr-3 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-100 text-sm font-semibold text-primary-700 ring-2 ring-white">{initials || '?'}</span>
+      <span className="hidden text-sm font-medium text-gray-700 sm:inline">{user?.firstName ?? 'Account'}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={`h-4 w-4 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden>
+        <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+      </svg>
     </button>
-  )}
+
+    {open && (
+      <div
+        role="menu"
+        className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-x1 border border-gray-200 bg-white shadow-x1 ring-1 ring-black/5"
+      >
+        <div className="border-b border-gray-100 px-4 py-3">
+          <p className="text-sm font-semibold text-gray-900">
+            {user?.firstName} {user?.lastName}
+          </p>
+          <p className="truncate text-xs text-gray-500">{user?.email}</p>
+        </div>
+        <div className="py-1">
+          {!isAdmin &&
+            (comingSoon ? (
+              <>
+                <MenuLink to="/settings" icon="👈">
+                  Settings
+                </MenuLink>
+                <MenuLink to={xp('/help')} icon="👈">
+                  Help Center
+                </MenuLink>
+              </>
+            ))}
+          {isAdmin && (
+            <Link
+              to="/admin"
+              role="menuitem"
+              className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
+                focus:outline-none"
+            >
+              <span aria-hidden>$\longarrow$</span> Admin Panel
+            </Link>
+          )}
+        </div>
+        <div className="border-t border-gray-100 py-1">
+          <button
+            type="button"
+            role="menuitem"
+            onClick={onLogout}
+            className="flex items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
+          >
+            <span aria-hidden>🔘</span> Logout
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+);
 }
-}
-function MenuLink({ to, icon, children }): { to: string; icon: string; children: React.ReactNode }) {
+function MenuLink({ to, icon, children }: { to: string; icon: string; children: React.ReactNode }) {
   return (
     <Link to={to} role="menuitem" className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none">
       <span aria-hidden>{icon}</span> {children}
@@ -432,11 +432,11 @@ if (!open || typeof document === 'undefined') return null;
 const initials = ((userName?.[0] ?? '') + (userLast?.[0] ?? '')).toUpperCase() || '?';
 return createPortal(
   <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" className="fixed inset-0 z-[80] md:hidden">
-    <div onClick={(onClose) className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
+    <div onClick={(e) => onClose()} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
       <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2x1">
 <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
   <span className="flex items-center gap-2 font-bold text-primary-600">
-    <glyph ? (
+    {glyph ? (
       <span aria-hidden className="text-lg leading-none">
         {glyph}
       </span>
@@ -467,7 +467,7 @@ return createPortal(
       <p className="text-xs text-gray-500">Signed in</p>
     </div>
   </div>
-)}}
+)}
 
 <nav className="flex-1 overflow-y-auto p-2 text-sm" aria-label="Mobile">
   <DrawerLink to={homePath} onClick={onClose} exact>
@@ -561,12 +561,12 @@ function DrawerLink({ to, onClick, exact, children }: { to: string; onClick: () 
       to={to}
       end={exact}
       onClick={onClick}
-      className=({{} isActive }) =>
+      className={({ isActive }) =>
         ['block rounded-lg px-3 py-2.5 text-sm transition-colors', isActive ? 'bg-primary-50 font-semibold text-primary-700' : 'text-gray-700 hover:bg-gray-100'].join(' ')
-    ]
-  >
-    {children}
-  </NavLink>
+      }
+    >
+      {children}
+    </NavLink>
   );
 }
 
@@ -580,3 +580,4 @@ function DrawerLink({ to, onClick, exact, children }: { to: string; onClick: () 
     </svg>
   );
 }
+*/

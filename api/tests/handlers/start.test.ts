@@ -15,7 +15,7 @@ vi.mock('../../src/examRequest.js', async (importOriginal) => {
   return { ...actual, getExamDbForRequest: (_req: any) => (dbModule.getDb as any()) };
 });
 vi.mock('../../src/examSets.js', async () => {
-  const actual = await vi importActual<typeof import('../../src/examSets.js')>('../../src/examSets.js');
+  const actual = await vi.importActual<typeof import('../../src/examSets.js')>('../../src/examSets.js');
   return {
     ...actual,
     registerQuestionSetAssignment: vi.fn(actual.registerQuestionSetAssignment),
@@ -275,7 +275,7 @@ it('groups questions by subject and keeps subjects contiguous', async () => {
   });
   const choiceFindCursor = {
     project: vi.fn().mockReturnThis(),
-    toArray: vi.fn().mockResolvedValue([science1, science2, math1, math2]));
+    toArray: vi.fn().mockResolvedValue([science1, science2, math1, math2]),
   };
 
   const questionsColl = makeCollection({
@@ -315,19 +315,19 @@ it('keeps same-passage questions adjacent and in sequence after shuffling', asyn
       _id: new ObjectId(),
       subjectArea: 'Science',
       passageId,
-      createdAt: new Date('2026-01-01T00:00:00.000Z')),
+      createdAt: new Date('2026-01-01T00:00:00.000Z'),
     });
     const passageQ2 = makeQuestionDoc({
       _id: new ObjectId(),
       subjectArea: 'Science',
       passageId,
-      createdAt: new Date('2026-01-01T00:01:00.000Z')),
+      createdAt: new Date('2026-01-01T00:01:00.000Z'),
     });
     const standalone = makeQuestionDoc({
       _id: new ObjectId(),
       subjectArea: 'Science',
       passageId: null,
-      createdAt: new Date('2026-01-01T00:02:00.000Z')),
+      createdAt: new Date('2026-01-01T00:02:00.000Z'),
     });
 
     const choiceFindCursor = {
@@ -341,7 +341,7 @@ it('keeps same-passage questions adjacent and in sequence after shuffling', asyn
     mockGetDb.mockResolvedValue(db as any);
 
     const req = makeMockRequest({ method: 'POST', body: {} });
-    const res = make MockResponse();
+    const res = makeMockResponse();
 
     await handler(req, res);
 
@@ -370,7 +370,7 @@ it('persists per-subject time limits in the session config', async () => {
     mockGetDb.mockResolvedValue(db as any);
 
     const req = makeMockRequest({ method: 'POST', body: {} });
-    const res = make MockResponse();
+    const res = makeMockResponse();
 
     await handler(req, res);
 
@@ -385,5 +385,5 @@ it('persists per-subject time limits in the session config', async () => {
     // Per-subject time limits must sum to the total timeLimit (no data loss).
     const sum = subjects.reduce((acc, subject) => acc + Number(config.subjectTimeLimits[subject] ?? 0), 0);
     expect(sum).toBe(config.timeLimit);
+  });
 });
-}) ;

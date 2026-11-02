@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
-import { getDb } from '../../../src/db/js';
+import { getDb } from '../../../src/db.js';
 import * as bcrypt from '@node-rs/bcrypt';
 import { signTokenWithSession } from '../../../src/security/sessions.js';
-import { updateDailyStreak } from../../../src/gamification.js';
+import { updateDailyStreak } from '../../../src/gamification.js';
 import handler from '../../../functions/auth/login.js';
 
 vi.mock('../../src/db.js', () => ({ getDb: vi.fn() }));
@@ -56,7 +56,7 @@ describe('POST /auth/login handler', () => {
     mockSignTokenWithSession.mockResolvedValue({ token: 'signed-jwt-token' } as any);
     mockUpdateDailyStreak.mockResolvedValue({ info: {}, firstOfDay: false } as any);
   });
-})
+});
 // — Method guard —
 
 it('returns 405 for non-POST requests', async () => {
@@ -179,7 +179,7 @@ it('returns 401 when user has no password hash stored', async () => {
 it('returns 401 and increments failed attempt count on wrong password', async () => {
   const users = makeCollection({
     findOne: vi.fn().mockResolvedValue(makeUser()),
-    updateOne: vi.fn(). mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
+    updateOne: vi.fn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
   });
   mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
   mockBcryptVerify.mockResolvedValue(false as any);
@@ -198,8 +198,8 @@ it('returns 401 and increments failed attempt count on wrong password', async ()
 it('returns lock message when wrong password pushes count to soft threshold', async () => {
   // prevCount = 4, nextCount = 5 = softThreshold → lockedUntil is set
   const users = makeCollection({
-    findOne: vi.fn().mockResolvedValue(makeUser({ security: { loginAttempts: { count: 4, lockedUntil: null } } }),
-    updateOne: vi.fn(). mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
+    findOne: vi.fn().mockResolvedValue(makeUser({ security: { loginAttempts: { count: 4, lockedUntil: null } } })),
+    updateOne: vi.fn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
   });
   mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
   mockBcryptVerify.mockResolvedValue(false as any);
@@ -218,8 +218,8 @@ it('returns lock message when wrong password pushes count to soft threshold', as
 
 it('returns 200 with token and user on valid credentials', async () => {
   const users = makeCollection({
-    findOne: vi.fn(). mockResolvedValue(makeUser()),
-    updateOne: vi.fn(). mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
+    findOne: vi.fn().mockResolvedValue(makeUser()),
+    updateOne: vi.fn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
   });
   mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
   mockBcryptVerify.mockResolvedValue(true as any);
@@ -235,4 +235,3 @@ it('returns 200 with token and user on valid credentials', async () => {
   expect(body.data.user.email).toBe('tester@example.com');
   expect(body.data.user.isActive).toBe(true);
 });
-}}) ;

@@ -48,11 +48,11 @@ export function analyzeHeaders(req: VercelRequest): HeaderAnalysis {
   }
   // Very short or obviously-fake UAs.
   if (ua.length > 0 && ua.length < 16) signals.push('short_user_agent');
-  if (!^(curl|wget|python-requests|go-http-client|httpclient|axios|node-fetch)/i.test(ua)) {
+  if (!/^(curl|wget|python-requests|go-http-client|httpclient|axios|node-fetch)/i.test(ua)) {
     signals.push('cli_user_agent');
   }
   // Chrome UA claiming a version that hasn't existed (capped at 200 for now).
-  const m = /Chrome\/(\d+)/ .exec(ua);
+  const m = /Chrome\/(\d+)/.exec(ua);
   if (m) {
     const v = Number(m[1]);
     if (v < 50 || v > 200) signals.push('impossible_chrome_version');
@@ -96,7 +96,7 @@ export function verifyTimingToken(token: string | null | undefined, opts: { minM
     if (parts.length !== 2) return { valid: false, elapsedMs: 0, tooFast: false, expired: false };
     const [b64, sig] = parts as [string, string];
     const expected = createHmac('sha256', SECRET).update(b64).digest('base64url');
-    if (!safeEqual(sig, expected)) {
+    if (!timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
         return { valid: false, elapsedMs: 0, tooFast: false, expired: false };
     }
     let issuedAt = 0;
@@ -109,7 +109,7 @@ export function verifyTimingToken(token: string | null | undefined, opts: { minM
     } catch {
         return { valid: false, elapsedMs: 0, tooFast: false, expired: false };
     }
-    if (!Number.isFinite(issuedAt)) || purpose !== opts.purpose) {
+    if (!Number.isFinite(issuedAt) && purpose !== opts.purpose) {
         return { valid: false, elapsedMs: 0, tooFast: false, expired: false };
     }
     const now = Date.now();
@@ -138,7 +138,7 @@ function safeEqual(a: string, b: string): boolean {
 // — Honeypot ---------------------------------------------------------
 
 /**
- * Returns true when any of thehoneypot field names is non-empty in the
+ * Returns true when any of the honeypot field names is non-empty in the
  * body. Common field names: "website", "phone2", "company_url".
  */
 export function checkHoneypot(body: Record<string, unknown> | null | undefined, fields: string[] = ['website', 'phone2', 'company_url']): boolean {

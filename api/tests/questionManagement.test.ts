@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import { describe, expect, it } from 'vitest';
 import { buildQuestionFingerprint, canTransitionQuestionStatus, estimateSimilarity, inferDuplicateTier, normalizeRichContentBlocks } from '../src/questionManagement.js';
 
@@ -13,7 +14,7 @@ describe('question management helpers', () => {
     const b = buildQuestionFingerprint({
       subjectArea: 'science',
       subtopic: 'BIOLOGY',
-     ifficulty: 'easy',
+      difficulty: 'easy',
       questionText: 'What is DNA?',
       choices: [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }],
     });

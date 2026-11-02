@@ -7,12 +7,12 @@ import { makeCursor, makeMockDb } from './helpers/mockDb.js';
 // Shared helpers
 // ------------------------------------------------------------------------
 
-function makeSet(setId: string, overrides: Partial<{ isActive: boolean; priority: number; assignmentCount: number }} = {}) {
+function makeSet(setId: string, overrides: Partial<{ isActive: boolean; priority: number; assignmentCount: number }>= {}) {
   return {
     setId,
     isActive: overrides.isActive ?? true,
     priority: overrides.priority ?? 1,
-    assignmentCount: overrides.appartmentCount ?? 0,
+    assignmentCount: overrides.assignmentCount ?? 0,
     distribution: {
       Mathematics: { questions: 25, timeLimit: 45 },
       Science: { questions: 25, timeLimit: 45 },
@@ -52,7 +52,7 @@ function makeDb(
   assignments: ReturnType<typeof makeAssignment>[],
   options: {
     sessions?: Array<{ setId?: string; config?: { setId?: string }; startedAt?: Date; createdAt?: Date }>;
-    assignmentBulkWrite?: ReturnType<typeof vi.fn>();
+    assignmentBulkWrite?: ReturnType<typeof vi.fn>;
     assignmentUpdateOne?: ReturnType<typeof vi.fn>;
   } = {},
 ) {
@@ -76,8 +76,8 @@ function makeDb(
         modifiedCount: 1,
         upsertedCount: 0,
       }),
-      bulkWrite: options.assignmentBulkWrite ?? vi.fn().mockResolvedValue({ modifiedCount: 0, deletedCount: 0 })
-    };
+    bulkWrite: options.assignmentBulkWrite ?? vi.fn().mockResolvedValue({ modifiedCount: 0, deletedCount: 0 }),
+  };
 
   const sessionsColl = {
     find: vi.fn().mockReturnValue(makeCursor(options.sessions ?? [])),
@@ -103,8 +103,9 @@ describe('pickQuestionSetForUser - set selection', () => {
     // Assume no extra characters or special features
     await questionsSet.forUser('set selection')
     // Verify successful execution
-  })
-})
+  });
+});
+
 it('selects an unassigned set over a set the user has already been assigned', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha');
@@ -118,9 +119,8 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-beta');
 });
-```
 
-¡it('selects the set with the fewest user-level assignments when all sets have been assigned', async () => {
+it('selects the set with the fewest user-level assignments when all sets have been assigned', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha');
   const setB = makeSet('set-beta');
@@ -138,9 +138,8 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-beta');
 });
-```
 
-¡it('breaks ties by lowest priority value', async () => {
+it('breaks ties by lowest priority value', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha', { priority: 10 });
   const setB = makeSet('set-beta', { priority: 2 });
@@ -154,9 +153,8 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-beta');
 });
-```
 
-¡it('unassigned set wins even when another set has a lower priority value', async () => {
+it('unassigned set wins even when another set has a lower priority value', async () => {
   // priority value only matters for tie-breaking among equal assignment counts,
   // it does NOT override the unassigned-first rule.
   const userId = new ObjectId();
@@ -167,9 +165,8 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-beta');
 });
-```
 
-¡it('returns the only available set when there is just one', async () => {
+it('returns the only available set when there is just one', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha');
   const db = makeDb([setA], ['set-alpha'], []);
@@ -177,9 +174,8 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-alpha');
 });
-```
 
-¡it('avoids repeating the most recent session set when assignment counters are missing', async () => {
+it('avoids repeating the most recent session set when assignment counters are missing', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha');
   const setB = makeSet('set-beta');
@@ -188,23 +184,21 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-beta');
 });
-```
 
-¡it('prefers a question set absent from session history even when assignment rows are stale', async () => {
+it('prefers a question set absent from session history even when assignment rows are stale', async () => {
   const userId = new ObjectId();
   const setA = makeSet('set-alpha');
   const setB = makeSet('set-beta');
   const setC = makeSet('set-gamma');
   const db = makeDb([setA, setB, setC], ['set-alpha', 'set-beta', 'set-gamma'], [makeAssignment(userId, 'set-alpha', 1)], {
-    sessions: [makeSession('set-alpha', '2026-01-03T00:00:00.000Z')], makeSession('set-beta', '2026-01-02T00:00:00.000Z')],
+    sessions: [makeSession('set-alpha', '2026-01-03T00:00:00.000Z'), makeSession('set-beta', '2026-01-02T00:00:00.000Z')],
   });
 
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(selected.setId).toBe('set-gamma');
 });
-```
 
-¡it(' falls back to fewest user assignments when multiple unassigned sets exist and priorities are equal', async () => {
+it('falls back to fewest user assignments when multiple unassigned sets exist and priorities are equal', async () => {
   // Both sets are unassigned; both have same priority — any selection is valid,
   // but the function must not throw.
   const userId = new ObjectId();
@@ -215,7 +209,7 @@ it('selects an unassigned set over a set the user has already been assigned', as
   const selected = await pickQuestionSetForUser(db as any, userId);
   expect(['set-alpha', 'set-beta']).toContain(selected.setId);
 });
-{ });
+
 describe('exam set selection', () => {
   it('backfills missing active set configs before choosing the next unassigned set', async () => {
     const userId = new ObjectId();

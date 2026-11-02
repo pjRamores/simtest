@@ -42,7 +42,7 @@ export async function maintenanceMiddleware(req: Request, res: Response, next: N
     if (!active) return next();
 
     if (active.sessionHandling.allowActiveExamsToFinish) {
-        const sessionRoute = `/\/api\/(exam|practice|study-plan)\/.+\/(answer|submit|complete|rate)/.test(path);
+        const sessionRoute = /\/api\/(exam|practice|study-plan)\/.+\/(answer|submit|complete|rate)/.test(path);
         if (sessionRoute) return next();
     }
 

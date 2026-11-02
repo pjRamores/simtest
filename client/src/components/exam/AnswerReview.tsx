@@ -47,7 +47,7 @@ if (type === 'multiple_response') {
             {mark && <span className="whitespace-nowrap text-xs font-semibold">{mark}</span>}
           </li>
         );
-      }))
+      })}
     </ul>
   );
 }
@@ -102,7 +102,7 @@ if (type === 'matching') {
             </div>
             <div className="mt-1 flex flex-wrap gap-x-6 gap-y-1 text-xs">
               <span className={ok ? 'text-green-700' : 'text-amber-700'}>Your answer: {userLabel ? `${userLabel}. ${textByLabel.get(userLabel) ?? ''}` : '-'}</span>
-              (!ok && <span className="text-green-700">Correct: {correctLabel ? `${correctLabel}. ${textByLabel.get(correctLabel) ?? ''}` : '-'}</span>)
+              {!ok && <span className="text-green-700">Correct: {correctLabel ? `${correctLabel}. ${textByLabel.get(correctLabel) ?? ''}` : '-'}</span>}
             </div>
           </div>
         );
@@ -123,13 +123,13 @@ return (
       let mark: React.ReactNode = null;
       if (isCorrect) {
         cls = 'border-green-300 bg-green-50 text-green-800';
-        mark = <span className="text-green-600">\ Correct answer</span>;
+        mark = <span className="text-green-600">Correct answer</span>;
       }
       if (isUser && !isCorrect) {
         cls = 'border-amber-300 bg-amber-50 text-amber-800';
-        mark = <span className="text-amber-600">\ Your answer</span>;
+        mark = <span className="text-amber-600">Your answer</span>;
       } else if (isUser && isCorrect) {
-        mark = <span className="text-green-600">\ Your answer</span>;
+        mark = <span className="text-green-600">Your answer</span>;
       }
       return (
         <li key={c.label} className={`flex items-start gap-3 rounded-lg border p-3 text-sm ${cls}`}>
@@ -143,4 +143,4 @@ return (
     })}
   </ul>
 );
-})
+}

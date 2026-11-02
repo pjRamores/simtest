@@ -75,12 +75,12 @@ const user = options.includePersonalInfo
   : null;
 
 const examSessions = options.includeExamHistory
-  ? (await Promise.all(examDbs.map({ db: examDb }) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat()
+  ? (await Promise.all(examDbs.map((examDb) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat()
   : null;
 
 let stats: Record<string, unknown> | null = null;
 if (options.includeStats) {
-  const completed = (await Promise.all(examDbs.map(({ db: examDb }) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat();
+  const completed = (await Promise.all(examDbs.map((examDb) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat();
   const total = completed.length;
   const avg = total === 0 ? 0 : completed.reduce((sum, s) => sum + (((s.score ?? {}).percentage as number | undefined) ?? 0), 0) / total;
   stats = { totalCompleted: total, averageScore: Math.round(avg * 10) / 10 };
@@ -101,7 +101,7 @@ let mime: string;
 if (options.format === 'csv') {
   const parts: string[] = [];
   parts.push('# SimTest data export\n');
-  parts.push('# Generated: ${bundle.generatedAt}\n\n');
+  parts.push('# Generated: ' + bundle.generatedAt + '\n\n');
   if (bundle.user) {
     parts.push('### profile\n');
     parts.push(toCsv([bundle.user as Record<string, unknown>]));
@@ -153,7 +153,7 @@ if (options.format === 'csv') {
 
 const sizeBytes = buffer.byteLength;
 const generatedAt = new Date();
-const expiresAt = new Date(Date.now() + DATA_EXPORT_TTL_HEURS * 60 * 60 * 1000);
+const expiresAt = new Date(Date.now() + DATA_EXPORT_TTL_HOURS * 60 * 60 * 1000);
 const set: Record<string, unknown> = {
   status: 'ready',
   updatedAt: generatedAt,
@@ -161,7 +161,7 @@ const set: Record<string, unknown> = {
   'export.expiresAt': expiresAt,
   'export.fileSizeBytes': sizeBytes,
   'export.mime': mime,
-  'export.fileUrl': `${appUrl.replace(/\/$//, '')}/api${API_ROUTES.ACCOUNT_DATA_EXPORT_DOWNLOAD(requestId.toString())}`,
+  'export.fileUrl': `${appUrl.replace(/\/$/, '')}/api${API_ROUTES.ACCOUNT_DATA_EXPORT_DOWNLOAD(requestId.toString())}`,
 };
 
 if (sizeBytes <= INLINE_LIMIT_BYTES) {
@@ -190,7 +190,7 @@ await db.collection('users').updateOne({ _id: userId }, { $set: { 'dataRequests.
       $set: {
         status: 'failed',
         updatedAt: new Date(),
-        failureReason: (err as Error)?.message?? 'unknown',
+        failureReason: (err as Error)?.message ?? 'unknown',
       },
     },
   );
@@ -227,7 +227,7 @@ export async function readExportPayload(db: Db, requestId: ObjectId): Promise<{ 
     await new Promise<void>((resolve, reject) => {
       bucket
         .openDownloadStream(exp.gridFsId!)
-        .on('data', ( chunk: Buffer) => chunks.push(chunk))
+        .on('data', (chunk: Buffer) => chunks.push(chunk))
         .on('end', () => resolve())
         .on('error', reject);
     });
@@ -253,7 +253,7 @@ export async function executeDeletion(args: {
   dataRequestId?: ObjectId | null;
   executedBy?: ObjectId | null;
   ipAddress?: string | null;
-})): Promise<{ destroyed: string[]; retained: string[] }> {
+}): Promise<{ destroyed: string[]; retained: string[] }> {
   const { db, userId, scope, retainAnonymizedStats, deletionType } = args;
   const now = new Date();
   const destroyed: string[] = [];
@@ -329,12 +329,12 @@ if (scope === 'full') {
   });
 } else {
   // data_only
-  const r = await db.collection('exam_sessions(${r.deletedCount})');
+  const r = await db.collection('exam_sessions').deleteMany({ userId });
 
   await db.collection('recovery_codes').deleteMany({ userId });
   destroyed.push('recovery_codes');
 
-  await db.collection('users').updateOne({
+  await db.collection('users').updateOne(
     { _id: userId },
     {
       $set: {
@@ -347,12 +347,12 @@ if (scope === 'full') {
         'security.hasRecoveryCodes': '',
       },
     },
-  });
+  );
   retained.push('user (kept active, data cleared)');
 
   await logActivity(db, {
     actorId: args.executedBy ?? userId,
-    actorRole: args.executedBy ? 'admin' : 'reviwee',
+    actorRole: args.executedBy ? 'admin' : 'reviewee',
     action: 'auth.data_only_deletion',
     targetType: 'user',
     targetId: userId,

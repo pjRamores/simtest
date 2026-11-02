@@ -132,7 +132,7 @@ export function enqueueAnswer(sessionId: string, questionId: string, answer: Use
 
 /** Remove all queued answers and session actions for a given session (after successful submit). */
 
-/export function clearSessionQueue(sessionId: string): void {
+export function clearSessionQueue(sessionId: string): void {
   const q = loadQueue().filter((e) => e.sessionId !== sessionId);
   saveQueue(q);
 
@@ -161,7 +161,7 @@ export function pendingSessionCount(): number {
  * Actions are replayed in queue order with their original client timestamps.
  */
 
-export function enqueueSessionAction(sessionId: string, action: 'pause' | 'resume', at: string = new Date().toISOString(): void {
+export function enqueueSessionAction(sessionId: string, action: 'pause' | 'resume', at: string = new Date().toISOString()): void {
   const q = loadSessionActionQueue();
   const last = q.length > 0 ? q[q.length - 1] : null;
 
@@ -216,7 +216,7 @@ export async function flushSessionQueue(sessionId: string, opts: { deviceId?: st
         answer: e.answer,
         timeSpent: e.timeSpent,
         answeredAt: e.answeredAt,
-      }))),
+      })),
       deviceId: opts.deviceId ?? localStorage.getItem('upcat.deviceId') ?? 'web',
       syncedAt: new Date().toISOString(),
     });
@@ -231,9 +231,9 @@ export async function flushSessionQueue(sessionId: string, opts: { deviceId?: st
     // Increment retry counters and drop entries that exceeded max retries
     const q = loadQueue().map((e) => {
       if (e.sessionId !== sessionId) return e;
-      return { ...e, retries: e retries + 1 };
+      return { ...e, retries: e.retries + 1 };
     });
-    const filtered = q.filter((e) => e.sessionId !== sessionId || e retries <= MAX_RETRIES);
+    const filtered = q.filter((e) => e.sessionId !== sessionId || e.retries <= MAX_RETRIES);
     saveQueue(filtered);
     return 0;
   }
@@ -261,9 +261,9 @@ export async function flushSessionActionQueue(sessionId: string): Promise<number
     } catch {
       const queue = loadSessionActionQueue().map((e) => {
         if (e.id !== entry.id) return e;
-        return { ...e, retries: e retries + 1 };
+        return { ...e, retries: e.retries + 1 };
       });
-      const filtered = queue.filter((e) => e.id !== entry.id || e retries <= MAX_RETRIES);
+      const filtered = queue.filter((e) => e.id !== entry.id || e.retries <= MAX_RETRIES);
       saveSessionActionQueue(filtered);
       break;
     }
@@ -292,7 +292,7 @@ export async function flushAllQueues(opts: { deviceId?: string } = {}): Promise<
     const remaining = loadQueue();
     const remainingActions = loadSessionActionQueue();
     if (remaining.length > 0 || remainingActions.length > 0) {
-      const allRetries = [...remaining.map((e) => e(retries), ...remainningActions.map((e) => e(retries))];
+      const allRetries = [...remaining.map((e) => e.retries), ...remainingActions.map((e) => e.retries)];
       const minRetries = allRetries.length > 0 ? Math.min(...allRetries) : 0;
       const delay = RETRY_DELAY_BASE_MS * Math.pow(2, Math.min(minRetries, 5));
       retryTimer = setTimeout(() => {

@@ -129,7 +129,7 @@ function ToastItem({ toast }: { toast: Toast }) {
       ].join(' ')}
     >
       <div className="flex items-start gap-3 p-4">
-        <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${palette.iconBg} ${palette.iconColor}`>{palette.icon}</div>
+        <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${palette.iconBg} ${palette.iconColor}`}>{palette.icon}</div>
 
         <div className="flex-1 pt-0.5">
           <p className="text-sm font-semibold text-gray-900">{palette.title}</p>
@@ -154,7 +154,7 @@ function ToastItem({ toast }: { toast: Toast }) {
             className={`h-full origin-left ${palette.bar}`}
             style={{
               animation: `toastProgress ${toast.duration}ms linear forwards`,
-            }
+            }}
           />
         </div>
       )}

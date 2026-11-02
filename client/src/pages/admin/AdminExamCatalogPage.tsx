@@ -58,8 +58,8 @@ const toggleCategory = (category: ExamCategory) => {
 const toggleExam = (slug: string) => {
   setDisabledSlugs((prev) => {
     const next = new Set(prev);
-    if (next.has(slugh)) next.delete(slugh);
-    else next.add(slugh);
+    if (next.has(slug)) next.delete(slug);
+    else next.add(slug);
     return next;
   });
 };
@@ -67,8 +67,8 @@ const toggleExam = (slug: string) => {
 const toggleComingSoon = (slug: string) => {
   setComingSoonSlugs((prev) => {
     const next = new Set(prev);
-    if (next.has(slugh)) next.delete(slugh);
-    else next.add(slugh);
+    if (next.has(slug)) next.delete(slug);
+    else next.add(slug);
     return next;
   });
 };
@@ -76,8 +76,8 @@ const toggleComingSoon = (slug: string) => {
 const setSlugTemplate = (slug: string, id: string) => {
   setTemplateBySlug((prev) => {
     const next = { ...prev };
-    if (id) next[category] = id;
-    else delete next[category];
+    if (id) next[slug] = id;
+    else delete next[slug];
     return next;
   });
 };
@@ -146,11 +146,11 @@ return (
 <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
   <div className="flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h2 className="text-sm font-sembold text-amber-900">Publish Static Exam Catalog</h2>
+      <h2 className="text-sm font-semibold text-amber-900">Publish Static Exam Catalog</h2>
       <p className="mt-1 text-xs text-amber-800">
         Export the exam visibility snapshot (hidden exams, hidden categories, and coming-soon flags) for static delivery. The hub reads this file to render the catalog without a runtime API call. <strong>Save your changes first</strong>, then download and commit the file to <code>client/public/data/exam-catalog.json</code>.
       </p>
-      <lastPublished && (
+      {lastPublished && (
         <p className="mt-1 text-xs text-amber-700">
           Last published: <time>{new Date(lastPublished).toLocaleString()}</time>
         </p>
@@ -177,7 +177,7 @@ return (
 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
   <div className="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 className="text-sm font-sembold text-slate-900">Exam experience template</h2>
+      <h2 className="text-sm font-semibold text-slate-900">Exam experience template</h2>
       <p className="mt-0.5 text-xs text-slate-500">
         Choose the layout used while taking an exam and reviewing answers. Set a global default here; override it per category or per exam below. Publish the snapshot after saving for changes to take effect.
       </p>
@@ -203,7 +203,7 @@ return (
               Template
               <TemplateSelect
                 value={templateByCategory[category] ?? ''}
-                onChange={(id) => setCategoryTemplate(category, id)}
+                onChange={(id) => setTemplateByCategory(category, id)}
                 inheritLabel={`Default (${templateLabel(templateDefault)})`}
               />
             </label>
@@ -251,13 +251,12 @@ return (
                   <CatalogToggle label={examOff ? 'Hidden' : 'Visible'} checked={!examOff} disabled={categoryOff} onChange={() => toggleExam(exam.slug)} />
                 </div>
               </li>
-        );
-      }}
-    )}
-  </ul>
-</section>
-);
-}}}
+            );
+          })}
+        </ul>
+      </section>
+    );
+  })}
 </div>
 </div>
 );
@@ -301,7 +300,7 @@ function CatalogToggle({ label, checked, disabled, onChange }: { label: string; 
         aria-checked={checked}
         disabled={disabled}
         onClick={onChange}
-        className={`relative inline-flex h-5 w-9 items-center rounded-full transition ${checked ? 'bg-emerald-500' : 'bg-slate-300'}$${disabled ? 'cursor-not-allowed' : ''}`}
+        className={`relative inline-flex h-5 w-9 items-center rounded-full transition ${checked ? 'bg-emerald-500' : 'bg-slate-300'}${disabled ? 'cursor-not-allowed' : ''}`}
       >
         <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${checked ? 'translate-x-4' : 'translate-x-0.5'}`} />
       </button>

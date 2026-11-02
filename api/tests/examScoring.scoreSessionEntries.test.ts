@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { resolveExamScoring, SUBJECT_AREAS } from '@simtest/shared';
 import { scoreSessionEntries, type SessionQuestionMeta, type SessionScoreEntry } from '../src/examScoring.js';
 
-function makeMeta(entries: Array<[string, SessionQuestionMeta]>>) {
+function makeMeta(entries: Array<[string, SessionQuestionMeta]>) {
   return new Map<string, SessionQuestionMeta>(entries);
 }
 describe('scoreSessionEntries', () => {
@@ -21,7 +21,7 @@ it('scores using session-specific correct answers over global fallback', () => {
   expect(result.score.correct).toBe(1);
   expect(result.score.incorrect).toBe(1);
   expect(result.score.unanswered).toBe(0);
-  expect(result.updatedEntries.map((e) => e.isCorrect()).toEqual([true, false]));
+  expect(result.updatedEntries.map((e) => e.isCorrect())).toEqual([true, false]);
 });
 
 it('falls back to global answer key when the session snapshot is missing', () => {
@@ -37,7 +37,7 @@ it('falls back to global answer key when the session snapshot is missing', () =>
 
   const result = scoreSessionEntries(entries, meta);
   expect(result.score.correct).toBe(2);
-  expect(result.updatedEntries.every((e) => e.isCorrect()).toBe(true));
+  expect(result.updatedEntries.every((e) => e.isCorrect())).toBe(true);
 });
 
 it('counts null and empty answers as unanswered', () => {
@@ -61,7 +61,7 @@ it('counts null and empty answers as unanswered', () => {
 
 it('counts a wrong single-letter answer as incorrect, not unanswered', () => {
   const entries: SessionScoreEntry[] = [{ questionId: 'q1', userAnswer: 'E', timeSpent: 5 }];
-  const meta = makeMeta(['q1', { subjectArea: 'Science', correctAnswer: 'C' }]);
+  const meta = makeMeta([['q1', { subjectArea: 'Science', correctAnswer: 'C' }]]);
 
   const result = scoreSessionEntries(entries, meta);
   expect(result.score.incorrect).toBe(1);
@@ -79,7 +79,7 @@ it('grades multiple_response all-or-nothing regardless of order', () => {
   ]);
 
   const result = scoreSessionEntries(entries, meta);
-  expect(result.updatedEntries.map((e) => e.isCorrect()).toEqual([true, false]));
+  expect(result.updatedEntries.map((e) => e.isCorrect())).toEqual([true, false]);
 });
 
 it('grades ordering by exact sequence', () => {
@@ -92,7 +92,7 @@ it('grades ordering by exact sequence', () => {
     ['q2', { subjectArea: 'Science', type: 'ordering' }],
   ]);
   const result = scoreSessionEntries(entries, meta);
-  expect(result.updatedEntries.map((e) => e.isCorrect()).toEqual([true, false]));
+  expect(result.updatedEntries.map((e) => e.isCorrect())).toEqual([true, false]);
 });
 
 it('grades matching by exact prompt-to-choice map', () => {
@@ -105,8 +105,8 @@ it('grades matching by exact prompt-to-choice map', () => {
     ['q2', { subjectArea: 'Science', type: 'matching' }],
   ]);
   const result = scoreSessionEntries(entries, meta);
-  expect(result.updatedEntries.map((e) => e.isCorrect()).toEqual([true, false]));
-}));
+  expect(result.updatedEntries.map((e) => e.isCorrect())).toEqual([true, false]);
+});
 it('treats missing question metadata as unanswered', () => {
   const entries: SessionScoreEntry[] = [
     { questionId: 'q1', userAnswer: 'A', timeSpent: 2 },
@@ -225,10 +225,10 @@ it('maps to a scaled score and judges against scaledPassing', () => {
   // 80% → 100 + 900 * 0.8 = 820.
   expect(result.score.percentage).toBe(80);
   expect(result.score.scaledScore).toBe(820);
-  expect(result.score.pased).toBe(true);
+  expect(result.score.passed).toBe(true);
   expect(result.score.scoringMode).toBe('scaled');
 });
-}; ;
+});
 describe('resolveExamScoring', () => {
   it('applies category over global and per-exam over category', () => {
     const mapping = {

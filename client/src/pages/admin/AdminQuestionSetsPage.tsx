@@ -74,23 +74,23 @@ function formFromSet(set: AdminQuestionSet, subjectKeys: readonly string[]): Set
   };
 }
 export default function AdminQuestionSetsPage() {
-    const addToast = useToastStore(() => s.addToast);
+    const addToast = useToastStore((s) => s.addToast);
     const examSubjects = useAdminExamSubjects();
     const subjectKeys = examSubjects.map((s) => s.key);
 const [page, setPage] = useState(1);
-const [data, setData] = useState({ items: AdminQuestionSet[]; total: number; totalPages: number } | null)(null);
+const [data, setData] = useState<{ items: AdminQuestionSet[]; total: number; totalPages: number } | null>(null);
 const [loading, setLoading] = useState(true);
 const [sortBy, setSortBy] = useState('createdAt');
-const [sortOrder, setSortOrder] = useState('asc' | 'desc')('desc');
+const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
 // Modal state
 const [mode, setMode] = useState<FormMode>('create');
 const [showModal, setShowModal] = useState(false);
 const [editTarget, setEditTarget] = useState<AdminQuestionSet | null>(null);
-const [form, setForm] = useState<SetForm>() => emptyForm(subjectKeys));
+const [form, setForm] = useState<SetForm>(() => emptyForm(subjectKeys));
 const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
 const [saving, setSaving] = useState(false);
-const [availability, setAvailability] = useState<Record<string, SetSubjectAvailability>>(({}));
+const [availability, setAvailability] = useState<Record<string, SetSubjectAvailability>>({});
 const [autoFilling, setAutoFilling] = useState(false);
 
 // Delete confirm
@@ -128,7 +128,7 @@ const loadAvailability = async (setId?: string) => {
     const res = await adminApi.getSetAvailability(setId);
     setAvailability(res.availability ?? {});
   } catch {
-    setAvailability([]);
+    setAvailability({});
   }
 };
 
@@ -169,7 +169,7 @@ const openClone = async (set: AdminQuestionSet) => {
     }
   }
   // Copy config (targets/time/priority) only; questions belong to one set.
-  setForm({ ...formFromSet(source, subjectKeys), name: 'Copy of ${source.name}' });
+  setForm({ ...formFromSet(source, subjectKeys), name: `Copy of ${source.name}` });
   setErrors({});
   setEditTarget(null);
   setShowModal(true);
@@ -252,9 +252,7 @@ const handleToggleActive = async (set: AdminQuestionSet) => {
     addToast('success', `Set ${set.isActive ? 'deactivated' : 'activated'}.`);
     load(page);
   } catch (e) {
-    const msg = (e as { response?: { data?: { error?: string } } }).
-
-    response?.data?.error;
+    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
     addToast('error', msg ?? 'Could not update set.');
   }
 };
@@ -268,9 +266,7 @@ const handleDelete = async () => {
     setConfirmDeleteId(null);
     load(page);
   } catch (e) {
-    const msg = (e as { response?: { data?: { error?: string } } }).
-
-    response?.data?.error;
+    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
     addToast('error', msg ?? 'Could not delete question set.');
   } finally {
     setDeleting(false);
@@ -301,7 +297,7 @@ const setTarget = (subject: string, difficulty: DifficultyKey, value: number) =>
           targets: { ...entry.targets, [difficulty]: Math.max(0, value) },
         },
       },
-    },
+    };
   });
 };
 
@@ -355,7 +351,7 @@ const columns: DataTableColumn<AdminQuestionSet>[] = [
     render: (r) => <span className="text-xs">{r.usageCount ?? 0}</span>,
   },
   {
-    key: 'priority' as any,
+    key: 'priority',
     header: 'Priority',
     sortable: true,
     render: (r) => <span className="text-xs">{r.priority ?? 1}</span>,
@@ -440,7 +436,7 @@ return (
 
 {/* Active toggle */
 <div className="flex items-center gap-2">
-  <input id="set-active" type="checkbox" checked={form.isActive} onChange={(e => setForm((p) => ({ ...p, isActive: e.target.checked }))) />
+  <input id="set-active" type="checkbox" checked={form.isActive} onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))) />
   <label htmlFor="set-active" className="text-xs font-semibold text-slate-700">
     Active (visible for exam selection)
   </label>
@@ -458,10 +454,10 @@ return (
     max={100}
     step={1}
     value={form.priority}
-    onChange={(e => {
+    onChange={(e) => {
       const val = Math.min(100, Math.max(1, Math.floor(Number(e.target.value) || 1)));
       setForm((p) => ({ ...p, priority: val }));
-    })}
+    }}
     className="w-24 rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
   />
 </div>
@@ -519,7 +515,7 @@ return (
     const entry = form.distribution[subject];
     return (
       <div key={subject} className="rounded-md bg-white p-2">
-        <div className="flex items-center justifyify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-2 text-xs font-semibold text-slate-700">
             {subjectItem.label}
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">{subjectPercent(subject)}%</span>
@@ -560,16 +556,14 @@ return (
                   onChange={(e) => setTarget(subject, d.key, Number(e.target.value))}
                   aria-describedby={hintId}
                   className={`mt-0.5 w-full rounded border px-2 py-1 text-center text-xs focus:outline-none ${needsMore ? 'border-amber-400 bg-amber-50' : 'border-slate-300 focus:border-primary-500'}`}
-                </input>
-              );
-            })
-          })
+                />
+              </div>
+            );
+          })}
         </div>
-      );
-    </div>
-  </div>
-  ));
-}))
+      </div>
+    );
+  })}
 </div>
 <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
   <button

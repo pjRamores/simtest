@@ -140,8 +140,8 @@ return createPortal(
         }}
       />
     )}
-  </>
-  document.body,
+  </>,
+  document.body
 );
 }
 function HelpOverlay({ item, onClose, onDismiss }) {
@@ -202,7 +202,7 @@ function HelpOverlay({ item, onClose, onDismiss }) {
               </Link>
             )}
             {item.dismissable && (
-              <button type="button" className="text-xs text-slate-600 underline" onClick{onDismiss}>
+              <button type="button" className="text-xs text-slate-600 underline" onClick={onDismiss}>
                 Don't show again
               </button>
             )}
@@ -211,3 +211,4 @@ function HelpOverlay({ item, onClose, onDismiss }) {
       );
     );
   }
+}

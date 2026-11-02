@@ -1,10 +1,3 @@
-***
-```typescript
-* Phase 13 – Spaced Repetition Practice API wrappers.
-
-* Returns the unwrapped `data` payload from the server envelope, matching
-* the convention used by gamificationApi/accountApi.
-*/
 import apiClient from '@/lib/api';
 import {
   API_ROUTES_V12,
@@ -57,24 +50,24 @@ export const practiceApi = {
   stats: () => unwrap<PracticeStatsResponse>(apiClient.get(API_ROUTES_V12.PRACTICE.STATS)),
 
   cards: (opts?: { page?: number; limit?: number; status?: PracticeCardStatus; subjectArea?: string; search?: string }) =>
-    unwrap<
+    unwrap<{
       cards: PracticeCardListEntry[];
       page: number;
       limit: number;
       totalPages: number;
       total: number;
-    >(
+    }>(
       apiClient.get(API_ROUTES_V12.PRACTICE.CARDS, {
         params: opts,
       }),
     ),
 
   bootstrap: (count: number) =>
-    unwrap<
+    unwrap<{
       cardsAdded: number;
       cardsExisted: number;
       totalGenerated: number;
-    >(apiClient.post(API_ROUTES_V12.PRACTICE.BOOTSTRAP, { count }));
+    }>(apiClient.post(API_ROUTES_V12.PRACTICE.BOOTSTRAP, { count })),
 };
 
 export const PRACTICE_MODE_LABELS: Record<PracticeMode, string> = {
@@ -99,7 +92,7 @@ export const PRACTICE_RATING_LABELS: Record<PracticeRating, string> = {
   good: 'Good',
   easy: 'Easy',
 };
-```
+
 export const PRACTICE_RATING_HINTS: Record<PracticeRating, string> = {
   again: 'I forgot – show me again soon.',
   hard: 'I got it, but it was a struggle.',

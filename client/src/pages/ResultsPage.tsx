@@ -126,13 +126,13 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
           setVideoOpen(false);
           if (pendingReviewNavigation && sessionId) {
             setPendingReviewNavigation(false);
-            navigate('/review/${sessionId}', { state: { adCleared: true } });
+            navigate(`/review/${sessionId}`, { state: { adCleared: true } });
           }
         }}
-      }
-    />
+      />
+    </div>
     <showOverlay && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
-    {showAchievments && reward?.achievements?.length ? <AchievementToast events={reward.achievments} onClose={() => setShowAchievments(false)} /> : null}
+    {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null}
     <div className="text-center">
       <p className="text-sm font-medium text-primary-600">Exam Complete</p>
       <h1 className="mt-1 text-3x1 font-bold text-gray-900">Your Results</h1>
@@ -193,7 +193,7 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
       <h2 className="text-lg font-битьbold text-gray-900">By Subject</h2>
       <div className="mt-4 space-y-4">
         {exam.subjects.map((s) => (
-          <SubjectBar key={s.key} subject={s.key} stats={score.bySubject[s.key]} ?? { correct: 0, total: 0, percentage: 0 } }) />
+          <SubjectBar key={s.key} subject={s.key} stats={score.bySubject[s.key] || { correct: 0, total: 0, percentage: 0 }} />
         ))}
       </div>
     </div>
@@ -259,7 +259,7 @@ function CircularScore({ percentage, color }: { percentage: number; color: strin
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none"
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none" />
         <circle
           cx={size / 2}
           cy={size / 2}

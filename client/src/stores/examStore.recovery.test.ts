@@ -61,7 +61,7 @@ describe('examStore recovery reconciliation', () => {
 it('merges recovered answers into local state on init', async () => {
   sessionStorage.setItem(
     'upcat_exam_runtime_v1',
-    JSON.stringify(
+    JSON.stringify({
       sessionId: 'sess-1',
       totalQuestions: 1,
       timeLimit: 60,
@@ -80,8 +80,8 @@ it('merges recovered answers into local state on init', async () => {
           dirty: true,
         },
       ],
-    ),
-  });
+    }),
+  );
 
   vi.mocked(apiClient.get).mockResolvedValue({
     data: {
@@ -164,14 +164,13 @@ it('skips recovery call when there are no answered local questions', async () =>
         },
       },
     },
-    }),
-    vi.mocked(checkServerStatus).mockResolvedValue(null);
-    vi.mocked(flushSessionQueue).mockResolvedValue(0);
-
-    await useExamStore.getState().init('sess-2');
-
-    expect(flushSessionQueue).not.toHaveBeenCalled();
   });
+  vi.mocked(checkServerStatus).mockResolvedValue(null);
+  vi.mocked(flushSessionQueue).mockResolvedValue(0);
+
+  await useExamStore.getState().init('sess-2');
+
+  expect(flushSessionQueue).not.toHaveBeenCalled();
 });
 it('merges only recovered questions and preserves unrecovered local answers', async () => {
   sessionStorage.setItem(
@@ -205,8 +204,7 @@ it('merges only recovered questions and preserves unrecovered local answers', as
           timeSpent: 14,
           dirty: true,
         },
-        [],
-      })
+      ],
     }),
   );
 
@@ -257,8 +255,7 @@ it('merges only recovered questions and preserves unrecovered local answers', as
           startedAt: new Date().toISOString(),
         },
       },
-      [],
-    }
+    },
   });
 
   vi.mocked(checkServerStatus).mockResolvedValue(null);
@@ -292,10 +289,10 @@ it('keeps larger server maintenance extension when recovered timer adjustment is
           flagged: false,
           timeSpent: 10,
           dirty: true,
-        }
+        },
       ],
     }),
-  });
+  );
 
   vi.mocked(apiClient.get).mockResolvedValue({
     data: {
@@ -326,8 +323,7 @@ it('keeps larger server maintenance extension when recovered timer adjustment is
           timeLimit: 60,
           startedAt: new Date().toISOString(),
         },
-      }
-    ],
+      },
     },
   });
 
@@ -344,5 +340,4 @@ it('keeps larger server maintenance extension when recovered timer adjustment is
   await useExamStore.getState().init('sess-4');
 
   expect(useExamStore.getState().timerExtensionMs).toBe(50_000);
-})；
-}} ;
+});

@@ -13,8 +13,8 @@ function escapeHtml(s: string): string {
 function renderInline(text: string): string {
   let s = escapeHtml(text);
   s = s.replace(/(`[^`]+)`/g, (_m, c: string) => `<code>{c}</code>`);
-  s = s.replace(//\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(//\*([^*]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   s = s.replace(/\/([^$$]+)\$$((?:https?:\/\/|\/[^$$]+)\$$)/g, (_m, label: string, href: string) => `<a href="${href}" style="color:#0284c7">${label}</a>`);
   return s;
 }
@@ -109,7 +109,7 @@ export function wrapEmail(innerHtml: string, ctx: PersonalizationContext): strin
       </div>
     </div>
   </body>
-</html>`'.trim();
+</html>`.trim();
 }
 
 /** Full render pipeline: tokens -> (markdown|html) -> shell. */

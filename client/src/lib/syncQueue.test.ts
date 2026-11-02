@@ -51,7 +51,7 @@ describe('syncQueue', () => {
     vi.stubGlobal('localStorage', ls);
     vi.clearAllMocks();
   });
-}
+});
 it('deduplicates by sessionId + questionId', () => {
   enqueueAnswer('s1', 'q1', 'A', 10);
   enqueueAnswer('s1', 'q1', 'C', 20);
@@ -131,7 +131,7 @@ it('auto-flushes when online event fires', async () => {
   enqueueAnswer('s1', 'q1', 'A', 5);
   installSyncQueueHooks();
 
-  const onlineHandlers = listeners.get('online') ? [];
+  const onlineHandlers = listeners.get('online') || [];
   expect(onlineHandlers.length).toBe(1);
   onlineHandlers[0]?.();
   await Promise.resolve();
@@ -142,7 +142,7 @@ it('auto-flushes when online event fires', async () => {
 
 it('ignores concurrent duplicate flushAllQueues calls while a flush is in progress', async () => {
   let resolvePost!: (value: { data: { data: { answersAccepted: number } } }) => void;
-  const inFlight = new Promise<{ data: { data: { answersAccepted: number } } }}>(resolve) => {
+  const inFlight = new Promise<{ data: { data: { answersAccepted: number } } }>((resolve) => {
     resolvePost = resolve;
   });
   vi.mocked(apiClient.post).mockImplementation(() => inFlight as Promise<{ data: { data: { answersAccepted: number } } }>);
@@ -154,7 +154,7 @@ it('ignores concurrent duplicate flushAllQueues calls while a flush is in progre
   expect(apiClient.post).toHaveBeenCalledTimes(1);
   resolvePost({ data: { data: { answersAccepted: 1 } } });
   await Promise.resolve();
-}).);
+});
 it('schedules exponential backoff retry delays when flushes fail', async () => {
     const setTimeoutMock = vi.fn(() => 123 as unknown as ReturnType<typeof setTimeout>);
     const clearTimeoutMock = vi.fn();
@@ -170,7 +170,6 @@ it('schedules exponential backoff retry delays when flushes fail', async () => {
     await flushAllQueues();
     expect(setTimeoutMock).toHaveBeenCalledWith(expect.any(Function), 8_000);
 });
-{};
 describe('syncQueue - session action queue', () => {
   beforeEach(() => {
     const ls = new MemoryStorage();

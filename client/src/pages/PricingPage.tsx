@@ -13,7 +13,7 @@ useEffect(() => {
   paymentApi
     .config()
     .then((data) => setConfig(data))
-    .finally(() => setLoading(false)));
+    .finally(() => setLoading(false));
 }, []);
 
 const plans = useMemo(() => [...(config?.plans ?? [])].sort((a, b) => a.order - b.order), [config?.plans]);
@@ -32,12 +32,12 @@ if (!config) {
 
 const isFreeMode = config.activePaymentType === 'free';
 return (
-  <div className="mx-auto max-w-6x1 px-4 py-10">
+  <div className="mx-auto max-w-6xl px-4 py-10">
     <Seo title="Premium Plans" description="Upgrade to Premium for unlimited practice access." />
 
-    <header className="mb-8 rounded-2x1 bg-gradient-to-r from-rose-900 via-rose-800 to-orange-700 p-8 text-white">
-      <h1 className="text-3x1 font-bold">Upgrade to Premium</h1>
-      <p className="mt-2 max-w-2x1 text-sm text-rose-100">Unlock full exam access, advanced analytics, ad-free study sessions, and priority support.</p>
+    <header className="mb-8 rounded-2xl bg-gradient-to-r from-rose-900 via-rose-800 to-orange-700 p-8 text-white">
+      <h1 className="text-3xl font-bold">Upgrade to Premium</h1>
+      <p className="mt-2 max-w-2xl text-sm text-rose-100">Unlock full exam access, advanced analytics, ad-free study sessions, and priority support.</p>
     </header>
 
     {isFreeMode ? (
@@ -58,8 +58,8 @@ return (
           <h3 className="text-lg font-semibold text-slate-900">{plan.name}</h3>
           <p className="mt-1 text-sm text-slate-600">{plan.description}</p>
           <div className="mt-4">
-            <div className="text-2x1 font-bold text-slate-900">P{plan.price}</div>
-            {plan.originalPrice && <div className="text-xs text-slate-500 line-through">P{plan.originalPrice}</div>
+            <div className="text-2xl font-bold text-slate-900">P{plan.price}</div>
+            {plan.originalPrice && <div className="text-xs text-slate-500 line-through">P{plan.originalPrice}</div>}
           </div>
           <ul className="mt-4 space-y-1 text-xs text-slate-600">
             {plan.features.slice(0, 4).map((f) => (

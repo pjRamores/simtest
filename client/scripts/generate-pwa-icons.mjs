@@ -77,7 +77,7 @@ return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('IDAT', idat), chunk('IEND
   P: ['XXXX.', 'X...X', 'X...X', 'XXXX.', 'X....', 'X....', 'X....'],
 };
 function fillGradient(size, maskable) {
-  const buf = Bufferalloc(size * size * 4);
+  const buf = Buffer.alloc(size * size * 4);
   const cx = size / 2;
   const cy = size / 2;
   const radius = maskable ? size * 0.62 : size * 0.9;

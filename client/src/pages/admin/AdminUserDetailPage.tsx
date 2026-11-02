@@ -45,13 +45,14 @@ export default function AdminUserDetailPage() {
   const navigate = useNavigate();
   const addToast = useToastStore((s) => s.addToast);
   const me = useAuthStore((s) => s.user);
-const [user, setUser] = useState(UserDetail | null>(null);
+const [user, setUser] = useState<UserDetail | null>(null);
 const [loading, setLoading] = useState(true);
 const [saving, setSaving] = useState(false);
 const [savingSubscription, setSavingSubscription] = useState(false);
-const [subscriptionTier, setSubscriptionTier] = useState('free' | 'premium'>('free'));
+const [subscriptionTier, setSubscriptionTier] = useState<'free' | 'premium'>('free');
 const [subscriptionExpiryDate, setSubscriptionExpiryDate] = useState<string>(defaultExpiryDateInput());
-const [confirm, setConfirm] = useState(null | 'deactivate' | 'reactivate' | 'reset' | 'verify'>(null));
+const [confirm, setConfirm] = useState<null | 'deactivate' | 'reactivate' | 'reset' | 'verify'>(
+null);
 
 const refresh = async () => {
   if (!id) return;
@@ -59,7 +60,7 @@ const refresh = async () => {
     const data = (await adminApi.getUser(id)) as unknown as UserDetail;
     setUser(data);
   } catch (e) {
-    const msg = (e as { response?: { data?: { error?: string } } })).response?.data?.error;
+    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
     addToast('error', msg ?? 'Could not load user.');
   } finally {
     setLoading(false);
@@ -89,7 +90,7 @@ const canEditSubscription = user.role !== 'admin';
 const save = async (patch: Partial<UserDetail>) => {
   setSaving(true);
   try {
-    await adminApi.updateUser(user._id, patch as Record<string, unknown]);
+    await adminApi.updateUser(user._id, patch as Record<string, unknown>);
     addToast('success', 'Saved.');
     refresh();
   } catch (e) {
@@ -169,23 +170,21 @@ return (
                 {user.isActive ? (
                     <button
                         type="button"
-                        onClick={() => setConfirm('deactivate')}>
+                        onClick={() => setConfirm('deactivate')}
                         className="rounded-md border border-primary-300 px-3 py-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-40"
                     >
                         Deactivate
                     </button>
                 )}
                 {!user.isVerified && (
-                    <button type="button" onClick={() => setConfirm('verify')}>
-                        className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slat-50">
+                    <button type="button" onClick={() => setConfirm('verify')} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-50">
                         Verify email
                     </button>
                 )}
-                <button type="button" onClick={() => setConfirm('reset')}>
-                    className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slat-50">
+                <button type="button" onClick={() => setConfirm('reset')} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-50">
                         Send reset link
                 </button>
-                <Link to="/admin/users" className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slat-50">
+                <Link to="/admin/users" className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-50">
                     ← Back
                 </Link>
             </div>
@@ -194,19 +193,17 @@ return (
 </div>
 
 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-    <form>
-        className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
-            onSubmit={(e) => {
-                e.preventDefault();
-                const fd = new FormData(e.currentTarget);
-                save({
-                    firstName: String(fd.get('firstName')),
-                    lastName: String(fd.get('lastName')),
-                    role: fd.get('role') as UserRole,
-                    notes: String(fd.get('notes') ?? ''),
-                });
-            })
-        }
+    <form className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+        onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            save({
+                firstName: String(fd.get('firstName')),
+                lastName: String(fd.get('lastName')),
+                role: fd.get('role') as UserRole,
+                notes: String(fd.get('notes') ?? ''),
+            });
+        }}
     >
         <div className="grid grid-cols-2 gap-3">
             <Field label="First name">
@@ -223,11 +220,11 @@ return (
                 {isSelf && <p className="mt-1 text-xs text-amber-700">You cannot change your own role.</p>}
             </Field>
             <Field label="Joined">
-                <input disabled value={new Date(user.createdAt).toLocaleString()} className="w-full rounded-md border border-slat-200 bg-slat-50 px-2 py-1.5 text-sm" />
+                <input disabled value={new Date(user.createdAt).toLocaleString()} className="w-full rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-sm" />
             </Field>
         </div>
         <Field label="Internal notes">
-            <textarea name="notes" defaultValue={user.notes ?? ''} rows={3} className="w-full rounded-md border border-slat-300 px-3 py-2 text-sm" />
+            <textarea name="notes" defaultValue={user.notes ?? ''} rows={3} className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
         </Field>
         <div className="flex justify-end">
             <button type="submit" disabled={saving} className="rounded-md bg-primary-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50">
@@ -249,7 +246,7 @@ return (
         </p>
         <hr className="border-slate-200" />
         <p className="text-xs text-slate-500">Last login: {user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Never'}</p>
-        <p className="text-xs text-slat-500">Login count: {user.loginCount ?? 0}</p>
+        <p className="text-xs text-slate-500">Login count: {user.loginCount ?? 0}</p>
     </aside>
 </div>
 <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -309,17 +306,17 @@ return (
       {user.examHistory.map((ex) => (
         <li key={ex._id} className="flex items-center justify-between py-2">
           <span className="min-w-0">
-            <button type="button" onClick={() => navigate('/admin/exams/${ex._id}')} className="font-medium text-slate-800 hover:text-primary-700">
+            <button type="button" onClick={() => navigate(`/admin/exams/${ex._id}`)} className="font-medium text-slate-800 hover:text-primary-700">
               {new Date(ex.startedAt).toLocaleString()}
             </button>
             <span className="ml-2 text-xs text-slate-500">{ex.status}</span>
             <span className="block truncate text-xs text-slate-500">Question set: {ex.setName?.trim() || '-'}</span>
           </span>
           <span className="text-sm font-semibold">{ex.percentage != null ? `${ex.percentage.toFixed(1)}%` : '-'}</span>
-        ))
-      )}
+        </li>
+      ))}
     </ul>
-  ))
+  )}
 </section>
 
 <ConfirmDialog
@@ -337,12 +334,12 @@ return (
       : 'This bypasses the email confirmation step.'
     }
     confirmText={confirm === 'deactivate' ? 'DEACTIVATE' : undefined}
-    confirmLabel={confirm === 'deactivate' ? 'Deactivate' : 'Confirm'}}
-    variant={confirm === 'deactivate' ? 'danger' : 'primary'}}
+    confirmLabel={confirm === 'deactivate' ? 'Deactivate' : 'Confirm'}
+    variant={confirm === 'deactivate' ? 'danger' : 'primary'}
     onClose={() => setConfirm(null)}
     onConfirm={runAction}
   />
-```
+</div>
 function todayDateInput(): string {
   const now = new Date();
   const yyyy = now.getFullYear();
@@ -374,7 +371,7 @@ function daysUntilExpiry(dateInput: string): number {
   if (!dateInput) return NaN;
   const target = new Date(`${dateInput}T23:59:59.999`);
   const ms = target.getTime() - Date.now();
-  if (!Number.isFinite(ms)) || ms <= 0) return NaN;
+  if (!Number.isFinite(ms) || ms <= 0) return NaN;
   return Math.ceil(ms / 86_400_000);
 }
 

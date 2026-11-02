@@ -76,10 +76,10 @@ export const options = {
       ],
     },
     thresholds: {
-      http_req_failed: ['rate<0.01]',
-      http_req_duration: ['p(95)<2000]',
-      checks: ['rate>0.99]',
-      flow_completed: ['rate>0.99]',
+      http_req_failed: ['rate<0.01]'],
+      http_req_duration: ['p(95)<2000]'],
+      checks: ['rate>0.99]'],
+      flow_completed: ['rate>0.99]'],
     },
   };
 }
@@ -201,7 +201,7 @@ export default function () {
 
   // 5) Submit
   group('submit', () => {
-    const res = http.post(`${BASE_URL}/exam/${sessionId}/submit`, JSON.stringify({}, { headers: headers(slug, token) }),
+    const res = http.post(`${BASE_URL}/exam/${sessionId}/submit`, JSON.stringify({}), { headers: headers(slug, token) });
     tSubmit.add(res.timings.duration);
     ok = check(res, { 'submit 200': (r) => r.status === 200 }) && ok;
   });

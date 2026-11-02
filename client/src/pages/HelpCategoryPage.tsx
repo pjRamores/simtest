@@ -15,7 +15,7 @@ export default function HelpCategoryPage() {
       subtitle: string | null;
       estimatedReadingMinutes: number;
     }>
-  >([]);
+  >[];
 
   useEffect(() => {
     helpApi
@@ -55,7 +55,7 @@ export default function HelpCategoryPage() {
           {items.map((item) => (
             <Link key={item.slug} to={`/help/article/${item.slug}`} className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:bg-slate-50">
               <p className="text-base font-semibold text-slate-900">{item.title}</p>
-              {item.subtitle && <p className="mt-1 text-sm text-slate-600">{item.subtitle}</p>Empty}
+              {item.subtitle && <p className="mt-1 text-sm text-slate-600">{item.subtitle}</p>}
               <p className="mt-2 text-xs text-slate-500">Estimated read: {item.estimatedReadingMinutes} min</p>
             </Link>
           ))}

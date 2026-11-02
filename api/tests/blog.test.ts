@@ -34,7 +34,7 @@ function blogDb({
   insertOne?: ReturnType<typeof vi.fn>;
   updateOne?: ReturnType<typeof vi.fn>;
   deleteOne?: ReturnType<typeof vi.fn>;
-}) {
+} {
   const blog = makeCollection({ find, findOne, insertOne, updateOne });
   if (countDocuments) blog.countDocuments = countDocuments;
   if (deleteOne) blog.deleteOne = deleteOne;
@@ -204,7 +204,7 @@ describe('admin/api/admin/blog', () => {
   it('POST creates and returns 201 with activity log entry', async () => {
     const insertOne = vi.fn().mockResolvedValue({ insertedId: new ObjectId() });
     const findOne = vi.fn().mockResolvedValue(null);
-    mockGetDb.mockResolvedValue(blogDb({ insertOne, findOne )) as never);
+    mockGetDb.mockResolvedValue(blogDb({ insertOne, findOne }) as never);
     const req = makeMockRequest({
       method: 'POST',
       body: {
@@ -217,7 +217,7 @@ describe('admin/api/admin/blog', () => {
     const res = makeMockResponse();
     await adminBlogHandler(req, res);
     expect(res.statusCode).toBe(201);
-    expect((res.body as { slug: string }).slug).toBe('first-post'));
+    expect((res.body as { slug: string }).slug).toBe('first-post');
   });
 
   it('POST returns 409 on duplicate slug', async () => {

@@ -36,7 +36,7 @@ const ICONS: Record<SocialProvider, React.ReactNode> = {
     </svg>
   ),
 };
-export default function SocialLoginButtons({ purpose, redirectPath, divider = 'or continue with', className ): Props) {
+export default function SocialLoginButtons({ purpose, redirectPath, divider = 'or continue with', className }: Props) {
   const [providers, setProviders] = useState<PublicAuthProviders | null>(null);
   const [loadingProvider, setLoadingProvider] = useState<SocialProvider | null>(null);
   const addToast = useToastStore((s) => s.addToast);

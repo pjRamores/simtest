@@ -203,10 +203,10 @@ return (
     <>
       <OverviewCard icon="☒" label="Exams Taken" value={overview.totalExamsTaken} />
       <OverviewCardCircle label="Avg Score" percentage={overview.averageScore} />
-      <OverviewCard icon="♣" label="Best Score" value={${overview.highestScore}}%} accent="amber" />
+      <OverviewCard icon="♣" label="Best Score" value={`${overview.highestScore}%`} accent="amber" />
       <OverviewCard icon="♠" label="Study Time" value={overview.totalTimeSpent.formatted} />
-      <OverviewCard icon="☑" label="Streak" value={${overview.currentStreak}d}` sub={`Best ${overview.longestStreak}d}` accent="orange" />
-      <OverviewCard icon="☑" label="Accuracy" value={${overview.overallAccuracy}}%} sub={`${overview.totalQuestionsAnswered}` answered} />
+      <OverviewCard icon="☑" label="Streak" value={`${overview.currentStreak}d`} sub={`Best ${overview.longestStreak}d`} accent="orange" />
+      <OverviewCard icon="☑" label="Accuracy" value={`${overview.overallAccuracy}%`} sub={`${overview.totalQuestionsAnswered} answered`} />
     </>
   ) : (
     Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
@@ -225,7 +225,7 @@ return (
       </div>
       <div className="text-right">
         <div className={`text-sm font-semibold ${studyPlan.daysAhead >= 0 ? 'text-emerald-700' : 'text-amber-700'}`}>
-          {studyPlan.daysAhead >= 0 ? `${studyllane.daysAhead} day(s) ahead` : `${Math.abs(studyPlan.daysAhead)} day(s) behind}`
+          {studyPlan.daysAhead >= 0 ? `${studyPlan.daysAhead} day(s) ahead` : `${Math.abs(studyPlan.daysAhead)} day(s) behind`}
         </div>
         <Link to="/study-plan/analytics" className="mt-1 inline-block text-sm font-medium text-emerald-700 hover:underline">
           View study plan analytics →
@@ -236,12 +236,12 @@ return (
 )}
 {/* — Two-column main area _____ */}
 <section className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-  {{/* — Left: charts (span 2) _____ */}
+  {/* — Left: charts (span 2) _____ */}
     <div className="space-y-6 lg:col-span-2">
 {/* Performance over time */}
 <Panel title="Performance Over Time">
   <div className="mb-3 flex flex-wrap gap-1">
-    {{['week', 'month', 'all'] as Period[]).map((p) => (
+    {['week', 'month', 'all'].map((p) => (
       <PeriodPill key={p} active={progressPeriod === p} onClick={() => setProgressPeriod(p)}>
         {p === 'week' ? 'Last 7 days' : p === 'month' ? 'Last 30 days' : 'All time'}
       </PeriodPill>
@@ -256,8 +256,8 @@ return (
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={progress} margin={{ top: 10, right: 16, left: -8, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-          <XAxis dataKey="date" tick={( fontSize: 11 )} stroke="#9ca3af" />
-          <YAxis domain={[0, 100]} tick={( fontSize: 11 )} stroke="#9ca3af" unit="%" />
+          <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#9ca3af" />
+          <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} stroke="#9ca3af" unit="%" />
           <Tooltip contentStyle={{ borderRadius: 8, border: '1px solid #e5e7eb', fontSize: 12 }} formatter={(v: number, name: string) => [`${v}%`, name]} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Line
@@ -266,17 +266,16 @@ return (
             name="Avg Score"
             stroke={PALETTE.primary}
             strokeWidth={2.5}
-            dot={( r: 4 )}
-            activeDot={( r: 6 )}
+            dot={{ r: 4 }}
+            activeDot={{ r: 6 }}
             animationDuration={800}
           />
-          <Line type="monotone" dataKey="accuracy" name="Accuracy" stroke={PALETTE.good} strokeWidth={2} dot={( r: 3 }) animationDuration={800} />
+          <Line type="monotone" dataKey="accuracy" name="Accuracy" stroke={PALETTE.good} strokeWidth={2} dot={{ r: 3 }} animationDuration={800} />
         </LineChart>
       </ResponsiveContainer>
     )}
   </div>
 </Panel>
-```
 
 {/* Subject breakdown */}
 <Panel title="Subject Breakdown">
@@ -299,7 +298,7 @@ return (
             data={subjects.map((s) => ({
               subject: subjectMeta(s.subjectArea).label.split(' ')[0],
               accuracy: s.accuracy,
-            }))})
+            }))}
           >
             <PolarGrid stroke="#e5e7eb" />
             <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11 }} />
@@ -363,9 +362,9 @@ return (
       ))}
     </div>
   </div>
-})
+  )}
 </Panel>
-```
+</div>
 {/* — Right: panels ------------------- */}
 <div className="space-y-6">
   {/* Weak areas */}
@@ -387,7 +386,7 @@ return (
   <Panel title="Leaderboard">
     <div data-help="st_predicted_score" />
     <div className="mb-3 flex flex-wrap gap-1">
-      {([['week', 'month', 'all'] as Period[]).map((p) => (
+      {(['week', 'month', 'all']).map((p) => (
         <PeriodPill key={p} active={leaderboardPeriod === p} onClick={() => setLeaderboardPeriod(p)}>
           {p === 'week' ? 'This Week' : p === 'month' ? 'This Month' : 'All Time'}
         </PeriodPill>
@@ -399,7 +398,7 @@ return (
       <EmptyState compact message="No rankings for this period yet." />
     ) : (
       <LeaderboardTable rows={leaderboard} me={myRank} myEmail={me?.email} />
-    ))
+    )}
   </Panel>
 </div>
 </section>
@@ -441,7 +440,7 @@ function OverviewCard({ icon, label, value, sub, accent }) {
         <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
       </div>
       <p className={`mt-1 text-2x1 font-bold ${accentClass}`}>{value}</p>
-      {sub && <p className="text-xs text-gray-400">{sub}</p}}
+      {sub && <p className="text-xs text-gray-400">{sub}</p>}
     </div>
   );
 }
@@ -463,7 +462,7 @@ function OverviewCardCircle({ label, percentage }) {
                 cx={size / 2}
                 cy={size / 2}
                 r={r}
-                stroke={colorForAccury(percentage)}
+                stroke={colorForAccuracy(percentage)}
                 strokeWidth={stroke}
                 fill="none"
                 strokeDasharray={c}
@@ -476,13 +475,14 @@ function OverviewCardCircle({ label, percentage }) {
           </div>
         </div>
       </div>
-    );
+    </div>
+  );
 }
 
 function SubjectBar({ stat }) {
   const subjectMeta = useSubjectMeta();
   const meta = subjectMeta(stat.subjectArea);
-  const color = colorForAccury(stat.accuracy);
+  const color = colorForAccuracy(stat.accuracy);
   return (
     <div>
       <div className="mb-1 flex items-center justify-between text-sm">
@@ -494,7 +494,7 @@ function SubjectBar({ stat }) {
         </span>
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100">
-        <div className="h-full rounded-full transition-all" style={{ width: `${stat.accuracy}%}$, backgroundColor: color }} />
+        <div className="h-full rounded-full transition-all" style={{ width: `${stat.accuracy}%`, backgroundColor: color }} />
       </div>
       {stat.trend.length > 0 && (
         <p className="mt-1 text-[11px] text-gray-400">
@@ -529,7 +529,7 @@ function WeakAreaItem({ weak }: { weak: WeakArea }) {
   );
 }
 
-function LeaderboardTable({ rows, me, myEmail }): { rows: LeaderboardRow[]; me: LeaderboardRow | null; myEmail?: string }) {
+function LeaderboardTable({ rows, me, myEmail }) {
   return (
     <div className="overflow-hidden rounded-lg border border-gray-100">
       <table className="w-full text-sm">
@@ -561,7 +561,7 @@ function LeaderboardTable({ rows, me, myEmail }): { rows: LeaderboardRow[]; me: 
   );
 }
 
-function LeaderboardRowItem({ row }): { row: LeaderboardRow }) {
+function LeaderboardRowItem({ row }) {
   const medal = row.rank === 1 ? ' ' : row.rank === 2 ? ' ' : row.rank === 3 ? ' ' : '';
   return (
     <tr className={row.isMe ? 'bg-primary-50 font-semibold' : ''}>
@@ -603,7 +603,7 @@ function RecentActivity() {
         <EmptyState message="No exams yet." />
       ) : (
         <ol className="relative ml-3 space-y-4 border-1-2 border-gray-100 pl-4">
-          {items.map((it) => (
+          {items.map((it) => {
             const date = it.completedAt ?? it.startedAt;
             const formatted = date ? new Date(date).toLocaleString() : '-';
             const pct = it.percentage;
@@ -613,7 +613,7 @@ function RecentActivity() {
                   className="absolute -left-[1.45rem] top-1.5 inline-block h-3 w-3 rounded-full border-2 border-white"
                   style={{
                     backgroundColor: pct == null ? '#9ca3af' : colorForAccuracy(pct),
-                    }}
+                  }}
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 bg-white p-3">
                   <div>
@@ -621,27 +621,26 @@ function RecentActivity() {
                     <p className="text-xs text-gray-500">
                       {it.totalQuestions} questions • {it.status.replace('_', ' ')}
                     </p>
+                  </div>
+                  {pct !== null && (
+                    <span
+                      className="rounded-full px-3 py-1 text-xs font-bold"
+                      style={{
+                        backgroundColor: `${colorForAccuracy(pct)}20`,
+                        color: colorForAccuracy(pct),
+                      }}
+                    >
+                      {pct}%
+                    </span>
+                  )}
                 </div>
-                {pct !== null && (
-                  <span
-                    className="rounded-full px-3 py-1 text-xs font-bold"
-                    style={{
-                      backgroundColor: `${colorForAccuracy(pct)}20`,
-                      color: colorForAccuracy(pct),
-                    }}
-                  >
-                    {pct}%
-                  </span>
-                )}
-              </div>
-            </li>
-          );
-        })
+              </li>
+            );
+          })}
+        </ol>
       )
-    </ol>
-  )
-  </Panel>
-};
+    </Panel>
+  );
 }
 
 // --- Skeleton & empty states ------------------------------------
@@ -665,7 +664,7 @@ function SkeletonList() {
 }
 
 function EmptyState({ message, compact}: { message: string; compact?: boolean }) {
-  return <div className={`flex items-center justify-center text-center text-sm text-gray-400 ${compact ? 'py-4' : 'py-12'}`>{message}</div>;
+  return <div className={`flex items-center justify-center text-center text-sm text-gray-400 ${compact ? 'py-4' : 'py-12'}`}>{message}</div>;
 }
 function emptyOverview(): OverviewData {
   return {

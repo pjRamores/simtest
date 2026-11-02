@@ -36,8 +36,8 @@ interface AuthState {
   };
 
   setRememberMe: (val: boolean) => void;
-  login: (payload: LoginPayload) => Promise<void>();
-  register: (payload: RegisterPayload) => Promise<void>();
+  login: (payload: LoginPayload) => Promise<void>;
+  register: (payload: RegisterPayload) => Promise<void>;
   logout: () => void;
   fetchMe: () => Promise<void>;
   clearError: () => void;
@@ -59,11 +59,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     login: async (payload) => {
         set({ isLoading: true, error: null });
         try {
-            const { data } = await apiClient.post({
-                data: AuthResponse & {
-                    onboarding?: { items: Array<flowId: string; triggerCondition: string; reason: string } } | null;
-            });
-            },>(API_ROUTES_AUTH.LOGIN, payload);
+            const { data } = await apiClient.post<{ data: AuthResponse & {
+                onboarding?: { items: Array<{ flowId: string; triggerCondition: string; reason: string }> } | null;
+            } }>(API_ROUTES.AUTH.LOGIN, payload);
             const { token, user, onboarding } = data.data;
             persistAuthSession(token, user, get().rememberMe);
             set({
@@ -98,7 +96,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     fetchMe: async () => {
         set({ isLoading: true });
         try {
-            const { data } = await apiClient.get<{ data: User }}(API_ROUTES.AUTH.ME);
+            const { data } = await apiClient.get<{ data: User }>(API_ROUTES.AUTH.ME);
             persistUserForCurrentSession(data.data);
             set({ user: data.data, isAuthenticated: true, isLoading: false });
         } catch {
@@ -112,12 +110,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         }
     },
 
-    clearError: () => set({ error: null });
+    clearError: () => set({ error: null }),
 
     role: () => {
         const roleFromUser = get().user?.role;
         if (roleFromUser === 'admin' || roleFromUser === 'reviewee') return roleFromUser;
-        return encodeRoleFromToken(get().token) ?? 'reviewee';
+        return decodeRoleFromToken(get().token) ?? 'reviewee';
     },
-    isAdmin: () => get().role === 'admin',
+    isAdmin: () => get().role() === 'admin',
 }));

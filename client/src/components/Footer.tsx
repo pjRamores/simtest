@@ -89,8 +89,8 @@ export default function Footer() {
         <FooterLink to="/">All exams</FooterLink>
       </ul>
     </>
-  ))
-}</div>
+  )}
+</div>
 
 {/* Column 4: feedback */}
 <div>
@@ -118,12 +118,13 @@ export default function Footer() {
     </span>{' '}
     for learners worldwide
   </p>
-  </div>
+</div>
 </div>
 </footer>
-);
+  );
 }
-function FooterLink({ to, children ): { to: string; children: React.ReactNode }) {
+
+function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <li>
       <Link to={to} className="text-slate-400 transition hover:text-white">

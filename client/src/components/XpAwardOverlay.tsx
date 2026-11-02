@@ -1,3 +1,4 @@
+/*
 * Phase 12 — XP award overlay.
 *
 * Animated count-up notification that surfaces after the API returns a
@@ -17,7 +18,7 @@ interface Props {
 
 export default function XpAwardOverlay({ reward, onClose, durationMs = 4500 }: Props) {
   const [displayedXp, setDisplayedXp] = useState(0);
-  const totalXp = useMemo(() => (reward?.xp ?? [])).reduce((sum, r) => sum + r.awarded, 0), [reward]);
+  const totalXp = useMemo(() => (reward?.xp ?? []).reduce((sum, r) => sum + r.awarded, 0), [reward]);
   const levelUp = useMemo(() => (reward?.xp ?? []).find((r) => r.leveledUp) || null, [reward]);
 
   useEffect(() => {
@@ -72,10 +73,11 @@ export default function XpAwardOverlay({ reward, onClose, durationMs = 4500 }: P
           </div>
         )}
       </div>
-    )}
+    </div>
   );
+}
 
-function XpBreakdownRow({ reward ): { reward: XpAwardResult } {
+function XpBreakdownRow({ reward }: { reward: XpAwardResult }) {
   if (reward.awarded <= 0) return null;
   const isAchievement = reward.reason === 'achievement_unlocked';
   return (
@@ -88,6 +90,7 @@ function XpBreakdownRow({ reward ): { reward: XpAwardResult } {
     </li>
   );
 }
+
 function labelForReason(r: XpAwardResult): string {
   switch (r.reason) {
     case 'exam_completed':

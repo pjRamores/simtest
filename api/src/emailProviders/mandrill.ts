@@ -24,7 +24,7 @@ export const mandrillSender: EmailSender = {
         to: [{ email: msg.to, type: 'to' }],
         headers: {
             ...(msg.replyTo ? { 'Reply-To': msg.replyTo } : { }),
-            ...(msg.headers ? { }),
+            ...(msg.headers ? { }: { }),
         },
       },
     };
@@ -42,7 +42,7 @@ export const mandrillSender: EmailSender = {
         return { ok: false, error: message };
       }
       const first = data[0];
-      if (first && (first.status === 'sent') || first.status === 'queued' || first.status === 'scheduled')) {
+      if (first && (first.status === 'sent' || first.status === 'queued' || first.status === 'scheduled')) {
         return { ok: true, providerMessageId: first._id };
       }
       return { ok: false, error: first?.reject_reason || first?.status || 'Mandrill rejected' };

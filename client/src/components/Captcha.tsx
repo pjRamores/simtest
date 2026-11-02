@@ -246,14 +246,13 @@ function PuzzlePrompt({ challenge, onSubmit, disabled }) {
   return (
     <div>
       <p className="text-sm font-medium text-slate-800">Slide the piece into the highlighted slot.</p>
-      <div>
-        ref={trackRef}
+      <div ref={trackRef}
         className="relative mt-3 overflow-hidden rounded-lg border border-slate-300"
         style={{ width: challenge.trackWidth, height: 160 }}
         dangerouslySetInnerHTML={{ __html: challenge.backgroundSvg }}
       />
       <div className="relative mt-3 h-8 rounded-full bg-slate-200" style={{ width: challenge.trackWidth }}>
-        <div>
+        <div
           role="slider"
           aria-valuemin={0}
           aria-valuemax={maxX}

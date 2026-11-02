@@ -253,7 +253,7 @@ if (summary) {
         <div className="mt-6 flex items-center justify-center gap-8 text-center">
           <Stat label="Answered" value={summary.totalAnswered} />
           <Stat label="Correct" value={summary.totalCorrect} />
-          <Stat label="Accuracy" value={${summary.accuracyPct.toFixed(0)}%}` />
+          <Stat label="Accuracy" value={`${summary.accuracyPct.toFixed(0)}%`} />
         </div>
         <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <button
@@ -372,7 +372,7 @@ return (
         onChange={setUserAnswer}
         disabled={submitting}
       />
-    ))}
+    )}
   </div>
 
   {!reveal ? (
@@ -402,7 +402,7 @@ return (
   ) : (
     <div className="mt-6 space-y-4">
       <div className={`rounded-md p-3 text-sm ${reveal.isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}`}>
-        <strong>{reveal.isCorrect ? 'Correct!' : reveal.correctAnswer ? 'Incorrect. Correct answer: ${reveal.correctAnswer}' : 'Incorrect'}</strong>
+        <strong>{reveal.isCorrect ? 'Correct!' : reveal.correctAnswer ? `Incorrect. Correct answer: ${reveal.correctAnswer}` : 'Incorrect'}</strong>
         {reveal.rationale && <p className="mt-2 whitespace-pre-wrap text-slate-700">{reveal.rationale}</p>}
       </div>
       <div>
@@ -412,7 +412,7 @@ return (
             <button
               key={r}
               type="button"
-              title={PRACTICE_RATING_HINTS[r]}}
+              title={PRACTICE_RATING_HINTS[r]}
               disabled={!!rating || completing}
               onClick={() => handleRate(r)}
               className={`rounded-md px-3 py-3 text-sm font-semibold shadow-sm transition disabled:opacity-50 ${RATING_STYLES[r]}`}

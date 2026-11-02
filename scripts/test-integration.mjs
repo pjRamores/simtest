@@ -38,7 +38,7 @@ const TEST_FIRST = 'Integration';
 const TEST_LAST = `Tester_${SUFFIX}`;
 const TEST_PASSWORD = 'Test1234!Secure';
 
-/** @type {Array<{step: string; ok: boolean; detail: string}} */
+/** @type {Array<{step: string; ok: boolean; detail: string}>} */
 const results = [];
 
 function log(step, ok, detail = '') {

@@ -199,7 +199,7 @@
     transform: rotate(360deg);
   }
 }
-[@keyframes shimmer {
+@keyframes shimmer {
   0% {
     background-position: -200% 0;
   }
@@ -208,7 +208,7 @@
   }
 }
 
-[@keyframes toastProgress {
+@keyframes toastProgress {
   from {
     transform: scaleX(1);
   }
@@ -242,7 +242,7 @@
 }
 
 .animate-toast-in {
-  animation: slideInRight 0.25s cubic-being(0.2, 0.7, 0.3, 1) both;
+  animation: slideInRight 0.25s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .animate-toast-out {
@@ -250,11 +250,11 @@
 }
 
 .animate-drawer-in {
-  animation: slideInFromRight 0.28s cubic-being(0.2, 0.7, 0.3, 1) both;
+  animation: slideInFromRight 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 /* — Hub aurora blobs (slow drifting background) ------------------------- */
-[@keyframes floatSlow {
+@keyframes floatSlow {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -264,7 +264,7 @@
   }
 }
 
-[@keyframes floatSlow2 {
+@keyframes floatSlow2 {
   0%,
   100% {
     transform: translate(0, 0) scale(1);
@@ -283,7 +283,7 @@
 }
 
 /* — Scroll-reveal (used by LandingPage) ------------------------- */
-[@data-reveal] {
+[data-reveal] {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -291,7 +291,7 @@
     transform 0.7s ease-out;
 }
 
-[@data-reveal].reveal-in {
+[data-reveal].reveal-in {
   opacity: 1;
   transform: translateY(0);
 }
@@ -342,7 +342,7 @@ html.hub-snap {
 /* -- Custom utility classes ------------------------------- */
 .btn-primary {
   @apply inline-flex items-center justify-center rounded-lg bg-[var(--color-primary)]
-    px-5 py-2.5 text-sm font-sembold text-white shadow-sm
+    px-5 py-2.5 text-sm font-semibold text-white shadow-sm
     hover:bg-[var(--color-primary-dark)] hover:scale-[1.02]
     focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2
     active:scale-[0.98]
@@ -351,7 +351,7 @@ html.hub-snap {
 
 .btn-secondary {
   @apply inline-flex items-center justify-center rounded-lg border border-gray-300
-    bg-white px-5 py-2.5 text-sm font-sembold text-gray-700 shadow-sm
+    bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm
     hover:bg-gray-50 hover:scale-[1.02]
     focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:ring-offset-2
     active:scale-[0.98]
@@ -392,14 +392,14 @@ html.hub-snap {
 }
 /* — Legal / policy document body -------------------------------------------------- */
 
-.llegal-prose ul {
+.legal-prose ul {
   list-style: disc;
   padding-left: 1.5rem;
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
-.llegal-prose ul li {
+.legal-prose ul li {
   margin-top: 0.25rem;
   margin-bottom: 0.25rem;
   font-size: 15px;
@@ -407,7 +407,7 @@ html.hub-snap {
   color: #374151; /* gray-700 */
 }
 
-.llegal-prose strong {
+.legal-prose strong {
   color: #111827; /* gray-900 */
   font-weight: 600;
 }

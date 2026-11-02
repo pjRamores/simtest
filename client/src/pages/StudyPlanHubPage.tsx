@@ -124,8 +124,8 @@ return (
       </div>
     </section>
   );
-[{}
-]
+}
+
 function Step({ title, body }: { title: 'string; body: string' }) {
   return (
     <div className="rounded-xl border border-sky-200 bg-white p-4">

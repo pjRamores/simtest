@@ -12,7 +12,7 @@ export const TESDA_BOOKKEEPING_EXAM: ExamDefinition = {
     fullExamName: 'TESDA Bookkeeping NC III Assessment',
     tagline: 'Pass your TESDA competency assessment.',
     isFullyImplemented: false,
-subjects: [
+    subjects: [
   { key: 'Journalizing Transactions', label: 'Journalizing Transactions', slug: 'journalizing-transactions', icon: '🔗', color: 'teal', questions: 15 },
   { key: 'Posting Transactions', label: 'Posting Transactions', slug: ' posting-transactions', icon: '🔗', color: 'cyan', questions: 15 },
   { key: 'Trial Balance', label: 'Trial Balance', slug: 'trial-balance', icon: '🔗', color: 'emerald', questions: 15 },

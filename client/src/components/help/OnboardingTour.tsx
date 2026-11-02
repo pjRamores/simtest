@@ -373,43 +373,47 @@ return createPortal(
     {hasSpotlight && (
       <div
         className="pointer-events-none absolute rounded-xl border-2 border-primary-300 shadow-[0_0_0_200vmax_rgba(0,0,0,0.55)] transition-all duration-300"
-        style={{{
+        style={{
           top: spotlightRect.top,
           left: spotlightRect.left,
           width: spotlightRect.width,
           height: spotlightRect.height,
-        }}</p>
-      </button>
-      <button type="button" onClick={() => void skip()} className="text-xs text-slate-500 hover:underline">
-        Skip Tour
-      </button>
-    </div>
-    <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
-    <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{step.content}</p>
+        }}
+      />
+    )}
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="relative max-w-lg rounded-xl bg-white p-6 shadow-lg">
+        <div className="absolute right-2 top-2">
+          <button type="button" onClick={() => void skip()} className="text-xs text-slate-500 hover:underline">
+            Skip Tour
+          </button>
+        </div>
+        <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
+        <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{step.content}</p>
 
-    <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-      <div className="h-full bg-primary-600 transition-all" style={{ width: `${((stepIndex + 1) / flow.steps.length) * 100}}%`}} />
-    </div>
+        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full bg-primary-600 transition-all" style={{ width: `${((stepIndex + 1) / flow.steps.length) * 100}%` }} />
+        </div>
 
-    <div className="mt-4 flex items-center justify-end gap-2">
-      {step.secondaryAction?.action === 'back' && (
-        <button type="button" className="roundedpx-3 py-2 text-sm text-slate-600 hover:bg-slate-100" onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}>
-          Back
-        </button>
-      )}
-      <button
-        type="button"
-        onClick={() => void next()}
-        disabled={nextDisabled}
-        className="roundedbg-primary-600 px-3 py-2 text-sm text-smbold text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-400"
-      >
-        {nextLabel}
-      </button>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          {step.secondaryAction?.action === 'back' && (
+            <button type="button" className="rounded px-3 py-2 text-sm text-slate-600 hover:bg-slate-100" onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}>
+              Back
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => void next()}
+            disabled={nextDisabled}
+            className="rounded bg-primary-600 px-3 py-2 text-sm font-bold text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+          >
+            {nextLabel}
+          </button>
+        </div>
+        {nextDisabled && <p className="mt-2 text-right text-xs text-slate-600">Interact with the highlighted area to continue.</p>}
+      </div>
     </div>
-    {nextDisabled && <p className="mt-2 text-right text-xs text-slate-600">Interact with the highlighted area to continue.</p>}
-  </section>
-</div>
-</div>,
-document.body,
-};
+  </div>,
+  document.body
+);
 }

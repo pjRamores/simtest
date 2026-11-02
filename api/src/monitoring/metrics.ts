@@ -181,5 +181,4 @@ private aggregate(entries: MetricInput[]): MetricDocument[] {
 
     return docs;
 }
-```
 export const metricsCollector = new MetricsCollector();

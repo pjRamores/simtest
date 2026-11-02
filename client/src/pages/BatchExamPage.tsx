@@ -125,7 +125,7 @@ const subjectLabel = useCallback((key: string) => exam.subjects.find((s) => s.ke
 const [confirmSubmit, setConfirmSubmit] = useState(false);
 const [confirmProceed, setConfirmProceed] = useState(false);
 const [showTimeoutDialog, setShowTimeoutDialog] = useState(false);
-const [timeoutTargetBatch, setTimeoutTargetBatch] = useState(<number | null>(null);
+const [timeoutTargetBatch, setTimeoutTargetBatch] = useState<number | null>(null);
 const [currentBatchIdx, setCurrentBatchIdx] = useState(0);
 const [spentByBatch, setSpentByBatch] = useState<Record<number, number>>({});
 const [submitBlocking, setSubmitBlocking] = useState(false);

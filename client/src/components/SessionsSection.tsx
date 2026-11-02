@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import { userSecurityApi, type UserSecurityEvent, type UserSessionRow } from '@/lib/securityApi';
-import default function SessionsSection() {
+export default function SessionsSection() {
   const [sessions, setSessions] = useState<UserSessionRow[] | null>(null);
   const [activity, setActivity] = useState<UserSecurityEvent[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);

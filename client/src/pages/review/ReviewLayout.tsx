@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import AdSlot from '@/components/AdSlot';
 import MathText from '@/components/MathText';
 import AnswerReview from '@/components/exam/AnswerReview';
-import QuestionContentBlocks from '@components/exam/QuestionContentBlocks';
-import Seo from '@components/Seo';
+import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
+import Seo from '@/components/Seo';
 import { DIFFICULTY_LABELS, type Difficulty, isAnswerProvided, type MatchPrompt, type RichContentBlock, type SubjectArea, type UserAnswer } from '@simtest/shared';
 import { useSubjectMeta } from '@hooks/useSubjectMeta';
 
@@ -139,7 +139,7 @@ return (
     <select
       className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
       value={jumpSubject ?? ''}
-      onChange={() => setJumpSubject(e.target.value as SubjectArea)}
+      onChange={(e) => setJumpSubject(e.target.value as SubjectArea)}
       disabled={availableSubjects.length === 0}
     >
       {availableSubjects.map((s) => (
@@ -155,7 +155,7 @@ return (
 <div>
   <p className="mb-1 text-xs font-medium text-gray-500">Status</p>
   <div className="flex flex-wrap gap-1">
-    {{['all', 'correct', 'incorrect', 'unanswered'] as StatusFilter[]}).map((s) => {
+    {(['all', 'correct', 'incorrect', 'unanswered'] as StatusFilter[]).map((s) => {
       const active = statusFilter === s;
       const label = s === 'all' ? 'All' : s.charAt(0).toUpperCase() + s.slice(1);
       const activeColor =
@@ -176,7 +176,7 @@ return (
           {label}
         </button>
       );
-    }})
+    })}
   </div>
 </div>
 
@@ -203,12 +203,12 @@ return (
 
 {/* Summary pills */}
 <div className="border-t border-gray-100 pt-3">
-  <p className="mb-2 text-xs font-medium text-gray-500">Questions{filtered.length > 0 ? `{$filtered.length}` : ''}</p>
+  <p className="mb-2 text-xs font-medium text-gray-500">Questions{filtered.length > 0 ? ` ${filtered.length}` : ''}</p>
   {filtered.length === 0 ? (
     <p className="text-xs text-gray-400">No questions match.</p>
   ) : (
     <div className="flex flex-wrap gap-1.5">
-      {filtered.map((q, idx) => (
+      {filtered.map((q, idx) => {
         const meta = statusMeta(q);
         const isActive = idx === activeIndex;
         const flagged = flaggedQuestionIds.has(q._id);
@@ -297,7 +297,7 @@ function QuestionCard({
   onTogglePassage: () => void;
 }) {
   const subjectMeta = useSubjectMeta();
-  const meta = subjectMeta(qsubjectArea);
+  const meta = subjectMeta(q.subjectArea);
 
   const status = !isAnswerProvided(q.userAnswer) ? 'unanswered' : q.isCorrect ? 'correct' : 'incorrect';
   const statusBadge = {
@@ -375,7 +375,7 @@ function QuestionCard({
   );
 }
 /** Read-only, type-aware review of the user's answer vs the correct answer. */
-function ReviewAnswerDisplay({ q ): { q: ReviewQ }) {
+function ReviewAnswerDisplay({ q }: { q: ReviewQ }) {
   return (
     <AnswerReview
       type={q.type}

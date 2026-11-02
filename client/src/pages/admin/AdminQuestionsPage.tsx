@@ -39,12 +39,12 @@ export default function AdminQuestionsPage() {
   const examSubjects = useAdminExamSubjects();
 const [page, setPage] = useState(1);
 const [search, setSearch] = usePersistedState('questions.search', '');
-const [subjectArea, setSubjectArea] = usePersistedState('' | SubjectArea)('questions.subject', '');
-const [difficulty, setDifficulty] = usePersistedState('' | Difficulty)('questions.difficulty', '');
+const [subjectArea, setSubjectArea] = usePersistedState<SubjectArea | ''>('questions.subject', '');
+const [difficulty, setDifficulty] = usePersistedState<Difficulty | ''>('questions.difficulty', '');
 const [questionType, setQuestionType] = usePersistedState<string>('questions.type', '');
 const [hasFlaggedReports, setHasFlaggedReports] = usePersistedState('questions.flagged', false);
  const [includeDeleted, setIncludeDeleted] = usePersistedState('questions.includeDeleted', false);
- const [publicationStatus, setPublicationStatus] = usePersistedState('' | QuestionPublicationStatus)('questions.status', '');
+ const [publicationStatus, setPublicationStatus] = usePersistedState<QuestionPublicationStatus | ''>('questions.status', '');
  const [sortState, setSortState] = usePersistedState<SortSpec[]>('questions.sort', DEFAULT_SORT);
  const sortKey = sortState.map((s) => `${s.key}:${s.order}`).join(',');
 
@@ -161,7 +161,7 @@ const columns: DataTableColumn<AdminQuestionListEntry>[] = [
     key: 'type',
     header: 'Type',
     render: (r) => (
-      <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{{QUESTION_TYPE_LABELS[r.type] ?? r.type}}</span>
+      <span className="whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{QUESTION_TYPE_LABELS[r.type] ?? r.type}</span>
     ),
   },
   {
@@ -173,19 +173,19 @@ const columns: DataTableColumn<AdminQuestionListEntry>[] = [
   {
     key: 'correctAnswer',
     header: 'Ans',
-    render: (r) => <span className="font-mono text-xs">{r.type === 'multiple_choice' || r.type === 'passage_based' ? (r.correctAnswer ?? '-') : '-}}</span>,
+    render: (r) => <span className="font-mono text-xs">{r.type === 'multiple_choice' || r.type === 'passage_based' ? (r.correctAnswer ?? '-') : '-'}</span>,
   },
   {
     key: 'usageCount',
     header: 'Uses',
     sortable: true,
-   .render: (r) => <span className="text-xs">{r.usageCount}</span>,
+    render: (r) => <span className="text-xs">{r.usageCount}</span>,
   },
   {
     key: 'flagCount',
     header: 'Flags',
     sortable: true,
-   render: (r) => (r.flagCount > 0 ? <Badge variant="danger">{r.flagCount}</Badge> : <span className="text-xs text-slate-400">0</span>),
+    render: (r) => (r.flagCount > 0 ? <Badge variant="danger">{r.flagCount}</Badge> : <span className="text-xs text-slate-400">0</span>),
   },
   {
     key: 'isDeleted',
@@ -275,7 +275,7 @@ return (
   >
     <option value="">All difficulties</option>
     {DIFFICULTIES.map((d) => (
-      <option key={d} value{d}>
+      <option key={d} value={d}>
         {DIFFICULTY_LABELS[d]}
       </option>
     ))}
@@ -286,7 +286,7 @@ return (
       setQuestionType(e.target.value);
       setPage(1);
     }}
-    className="rounded-md border border-slate-300px-2py-1.5text-sm"
+    className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
   >
     <option value="">All types</option>
     {QUESTION_TYPE_OPTIONS.map((t) => (
@@ -295,10 +295,10 @@ return (
       </option>
     ))}
   </select>
-  <label className="inline-flex items-center gap-1text-xs text-slate-700">
+  <label className="inline-flex items-center gap-1 text-xs text-slate-700">
     <input
       type="checkbox"
-      checked{hasFlaggedReports}
+      checked={hasFlaggedReports}
       onChange={(e) => {
         setHasFlaggedReports(e.target.checked);
         setPage(1);
@@ -306,10 +306,10 @@ return (
     />{' '}
     Flagged only
   </label>
-  <label className="inline-flex items-center gap-1text-xs text-slate-700">
+  <label className="inline-flex items-center gap-1 text-xs text-slate-700">
     <input
       type="checkbox"
-      checked{includeDeleted}
+      checked={includeDeleted}
       onChange={(e) => {
         setIncludeDeleted(e.target.checked);
         setPage(1);
@@ -323,7 +323,7 @@ return (
       setPublicationStatus(e.target.value as QuestionPublicationStatus | '');
       setPage(1);
     }}
-    className="rounded-md border border-slate-300px-2py-1.5text-sm"
+    className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
   >
     <option value="">Any publish status</option>
     <option value="draft">Draft</option>
@@ -390,7 +390,7 @@ return (
   onSelectionChange={setSelected}
   onSort={onSort}
   sortState={sortState}
-  onRowClick={(r) => navigate('/admin/questions/${r._id}')}
+  onRowClick={(r) => navigate(`/admin/questions/${r._id}`)}
 />
 <Pagination page={page} totalPages={data?.totalPages ?? 1} total={data?.total ?? 0} onPageChange={setPage} />
 
@@ -426,4 +426,3 @@ return (
     refresh();
   }}
 />
-```

@@ -104,27 +104,27 @@ const AdminIdentityDisputesPage = lazy(() => import('@/pages/admin/AdminIdentity
 const AdminDataRequestsPage = lazy(() => import('@/pages/admin/AdminDataRequestsPage'));
 
 const AdminAdsSettingsPage = lazy(() => import('@/pages/admin/AdminAdsSettingsPage'));
-const AdminSeoPage = lazy(() => import('@/pages/admin/ AdminSeoPage'));
-const AdminBlogPage = lazy(() => import('@/pages/admin/ AdminBlogPage'));
-const AdminBlogEditPage = lazy(() => import('@/pages/admin/ AdminBlogEditPage'));
-const AdminPaymentConfigPage = lazy(() => import('@/pages/admin/ AdminPaymentConfigPage'));
-const AdminPaymentSubmissionsPage = lazy(() => import('@/pages/admin/ AdminPaymentSubmissionsPage'));
-const AdminPromoCodesPage = lazy(() => import('@/pages/admin/ AdminPromoCodesPage'));
-const AdminStudyPlanTemplatesPage = lazy(() => import('@/pages/admin/ AdminStudyPlanTemplatesPage'));
-const AdminStudyPlanLessonsPage = lazy(() => import('@/pages/admin/ AdminStudyPlanLessonsPage'));
-const AdminStudyPlanAnalyticsPage = lazy(() => import('@/pages/admin/ AdminStudyPlanAnalyticsPage'));
-const AdminHelpArticlesPage = lazy(() => import('@/pages/admin/ AdminHelpArticlesPage'));
-const AdminHelpContextualPage = lazy(() => import('@/pages/admin/ AdminHelpContextualPage'));
-const AdminHelpOnboardingPage = lazy(() => import('@/pages/admin/ AdminHelpOnboardingPage'));
-const AdminHelpAnalyticsPage = lazy(() => import('@/pages/admin/ AdminHelpAnalyticsPage'));
-const AdminFeaturesPage = lazy(() => import('@/pages/admin/ AdminFeaturesPage');
+const AdminSeoPage = lazy(() => import('@/pages/admin/AdminSeoPage'));
+const AdminBlogPage = lazy(() => import('@/pages/admin/AdminBlogPage'));
+const AdminBlogEditPage = lazy(() => import('@/pages/admin/AdminBlogEditPage'));
+const AdminPaymentConfigPage = lazy(() => import('@/pages/admin/AdminPaymentConfigPage'));
+const AdminPaymentSubmissionsPage = lazy(() => import('@/pages/admin/AdminPaymentSubmissionsPage'));
+const AdminPromoCodesPage = lazy(() => import('@/pages/admin/AdminPromoCodesPage'));
+const AdminStudyPlanTemplatesPage = lazy(() => import('@/pages/admin/AdminStudyPlanTemplatesPage'));
+const AdminStudyPlanLessonsPage = lazy(() => import('@/pages/admin/AdminStudyPlanLessonsPage'));
+const AdminStudyPlanAnalyticsPage = lazy(() => import('@/pages/admin/AdminStudyPlanAnalyticsPage'));
+const AdminHelpArticlesPage = lazy(() => import('@/pages/admin/AdminHelpArticlesPage'));
+const AdminHelpContextualPage = lazy(() => import('@/pages/admin/AdminHelpContextualPage'));
+const AdminHelpOnboardingPage = lazy(() => import('@/pages/admin/AdminHelpOnboardingPage'));
+const AdminHelpAnalyticsPage = lazy(() => import('@/pages/admin/AdminHelpAnalyticsPage'));
+const AdminFeaturesPage = lazy(() => import('@/pages/admin/AdminFeaturesPage'));
 
 const RecoverAccountPage = lazy(() => import('@/pages/RecoverAccountPage'));
 const RecoverAccountResetPage = lazy(() => import('@/pages/RecoverAccountResetPage'));
 const GuestSupportPage = lazy(() => import('@/pages/GuestSupportPage'));
 const SupportTicketsPage = lazy(() => import('@/pages/SupportTicketsPage'));
 const SupportTicketDetailPage = lazy(() => import('@/pages/SupportTicketDetailPage'));
- const DeletionConfirmPage = lazy(() => import('@/pages/DeletionConfirmPage'));
+const DeletionConfirmPage = lazy(() => import('@/pages/DeletionConfirmPage'));
 
 /** Content-area fallback shown while a route's code-split chunk loads. */
 function RouteFallback(): React.ReactElement {
@@ -173,8 +173,7 @@ function AppRouteError(): React.ReactElement {
         <button type="button" className="rounded-md bg-maroon-600 px-4 py-2 text-sm font-seibold text-white hover:bg-maroon-700" onClick={() => window.location.reload()}>
           Reload page
         </button>
-        <button>
-          type="button"
+        <button type="button"
           className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
           onClick={() => window.location.assign('/practice')}
         >
@@ -218,285 +217,334 @@ function LegacyExamRedirect() {
 }
 export const router = createBrowserRouter(
   [
-```
-// — Admin tree (own layout, no Navbar / Footer) —
-{
-  element: <ProtectedRoute requiredRole="admin" />,
-  errorElement: <AppRouteError />,
-  children: [
+    // — Admin tree (own layout, no Navbar / Footer) —
     {
-      path: '/admin',
-      element: lazyRoute(AdminLayout),
+      element: <ProtectedRoute requiredRole="admin" />,
+      errorElement: <AppRouteError />,
       children: [
         {
-          index: true, element: lazyRoute(AdminDashboardPage) },
-        {
-          path: 'analytics', element: lazyRoute(AdminAnalyticsPage) },
-        {
-          path: 'item-analysis', element: lazyRoute(AdminItemAnalysisPage) },
-        {
-          path: 'questions', element: lazyRoute(AdminQuestionsPage) },
-        {
-          path: 'questions/new', element: lazyRoute(AdminQuestionEditPage) },
-        {
-          path: 'questions/:id', element: lazyRoute(AdminQuestionEditPage) },
-        {
-          path: 'questions/:id/review', element: lazyRoute(AdminQuestionReviewPage) },
-        {
-          path: 'questions/workflow', element: lazyRoute(AdminQuestionWorkflowPage) },
-        {
-          path: 'questions/import-export', element: lazyRoute(AdminQuestionImportExportPage) },
-        {
-          path: 'question-sets', element: lazyRoute(AdminQuestionSetsPage) },
-        {
-          path: 'question-sets/:id/questions', element: lazyRoute(AdminQuestionSetQuestionsPage) },
-        {
-          path: 'exam-catalog', element: lazyRoute(AdminExamCatalogPage) },
-        {
-          path: 'scoring', element: lazyRoute(AdminScoringPage) },
-        {
-          path: 'questions/media', element: lazyRoute(AdminQuestionMediaLibraryPage) },
-        {
-          path: 'passages', element: lazyRoute(AdminPassagesPage) },
-        {
-          path: 'passages/new', element: lazyRoute(AdminPassageEditPage) },
-        {
-          path: 'passages/:id', element: lazyRoute(AdminPassageEditPage) },
-        {
-          path: 'content-flags', element: lazyRoute(AdminContentFlagsPage) },
-        {
-          path: 'users', element: lazyRoute(AdminUsersPage) },
-        {
-          path: 'users/new', element: lazyRoute(AdminUserNewPage) },
-        {
-          path: 'users/:id', element: lazyRoute(AdminUserDetailPage) },
-        {
-          path: 'exams', element: lazyRoute(AdminExamsPage) },
-        {
-          path: 'exams/:id', element: lazyRoute(AdminExamDetailPage) },
-        {
-          path: 'practice-sessions', element: lazyRoute(AdminPracticeSessionsPage) },
-        {
-          path: 'announcements', element: lazyRoute(AdminAnnouncementsPage) },
-        {
-          path: 'settings', element: lazyRoute(AdminSettingsPage) },
-        {
-          path: 'auth-providers', element: lazyRoute(AdminAuthProvidersPage) },
-        {
-          path: 'audit-log', element: lazyRoute(AdminAuditLogPage) },
-        {
-          path: 'gamification', element: lazyRoute(AdminGamificationPage) },
-        {
-          path: 'security', element: lazyRoute(AdminSecurityPage) },
-        {
-          path: 'monitoring', element: lazyRoute(AdminMonitoringPage) },
-        {
-          path: 'support', element: lazyRoute(AdminSupportDashboardPage) },
-        {
-          path: 'support/tickets', element: lazyRoute(AdminSupportTicketsPage) },
-        {
-          path: 'support/tickets/:ticketNumber',
-          element: lazyRoute(AdminSupportTicketDetailPage) },
-        },
-        {
-          path: 'support/merge', element: lazyRoute(AdminMergeWizardPage) },
-        {
-          path: 'support/identity-disputes',
-          element: lazyRoute(AdminIdentityDisputesPage) },
-        },
-        {
-          path: 'data-requests', element: lazyRoute(AdminDataRequestsPage) },
-        {
-          path: 'ads', element: lazyRoute(AdminAdsSettingsPage) },
-        {
-          path: 'payment/config', element: lazyRoute(AdminPaymentConfigPage) },
-        {
-          path: 'payment/submissions', element: lazyRoute(AdminPaymentSubmissionsPage) },
-        {
-          path: 'features', element: lazyRoute(AdminFeaturesPage) },
-        {
-          path: 'promo-codes', element: lazyRoute(AdminPromoCodesPage) },
-        {
-          path: 'study-plans/templates', element: lazyRoute(AdminStudyPlanTemplatesPage) },
-        {
-          path: 'study-plans/lessons', element: lazyRoute(AdminStudyPlanLessonsPage) },
-        {
-          path: 'study-plans/analytics', element: lazyRoute(AdminStudyPlanAnalyticsPage) },
-        {
-          path: 'help/articles', element: lazyRoute(AdminHelpArticlesPage) },
-        {
-          path: 'help/contextual', element: lazyRoute(AdminHelpContextualPage) },
-        {
-          path: 'help/onboarding', element: lazyRoute(AdminHelpOnboardingPage) },
-        {
-          path: 'help/analytics', element: lazyRoute(AdminHelpAnalyticsPage) },
-        {
-          path: 'seo', element: lazyRoute(AdminSeoPage) },
-        {
-          path: 'blog', element: lazyRoute(AdminBlogPage) },
-        {
-          path: 'blog/new', element: lazyRoute(AdminBlogEditPage) },
-        {
-          path: 'blog/:id', element: lazyRoute(AdminBlogEditPage) },
-        {
-          path: 'email-camaigns', element: lazyRoute(AdminEmailCampaignsPage) },
-        {
-          path: 'email-camaigns/new', element: lazyRoute(AdminEmailCampaignEditPage) },
-        {
-          path: 'email-camaigns/:id', element: lazyRoute(AdminEmailCampaignEditPage) },
-        },
-      ],
-    },
-  ],
-},
-```
-
-// — Hub landing (bare — no Navbar / Footer) —
-{
-  element: <LandingLayout />,
-  errorElement: <AppRouteError />,
-  children: [{ path: '/', element: lazyRoute(HubLandingPage) }],
-}
-// — Per-exam themed tree (each exam's own header / footer) —
-{
-  path: ':examSlug',
-  element: <ExamLayout />
-  errorElement: <AppRouteError />
-  children: [
-    { path: 'terms', element: lazyRoute(TermsPage) },
-    { path: 'privacy', element: lazyRoute(PrivacyPage) },
-    { path: 'contact', element: lazyRoute(ContactPage) },
-    { path: 'help', element: lazyRoute(HelpCenterPage) },
-    { path: 'help/category/:category', element: lazyRoute(HelpCategoryPage) },
-    { path: 'help/article/:slug', element: lazyRoute(HelpArticlePage) },
-    { path: 'help/search', element: lazyRoute(HelpSearchPage) },
-    { path: 'subjects/:subjectSlug', element: lazyRoute(ExamSubjectPage) },
-
-    // Exam-scoped app pages (landing + protected app routes). Blocked
-    // with a "coming soon" page for non-admins when the exam is coming
-    // soon; informational pages above (terms/privacy/contact/help/
-    // subjects) stay accessible.
-    {
-      element: <ExamComingSoonGuard />
-      children: [
-        { index: true, element: lazyRoute(ExamLandingPage) },
-        {
-          element: <ProtectedRoute requiredRole="reviewee" />
+          path: '/admin',
+          element: lazyRoute(AdminLayout),
           children: [
-            { path: 'dashboard', element: lazyRoute(DashboardPage) },
-            { path: 'profile', element: lazyRoute(ProfilePage) },
-            { path: 'mock-exam', element: lazyRoute(StudyPlanAnalyticsPage) },
-            { path: 'exam/:sessionId', element: <ExamTemplateRoute slot="exam" /> },
-            { path: 'results/:sessionId', element: lazyRoute(ResultsPage) },
             {
-              path: 'review/:sessionId',
-              element: (
-                <VideoAdGate trigger="review_answers">
-                  <ExamTemplateRoute slot="review" />
-                </VideoAdGate>
-              ),
+              index: true, element: lazyRoute(AdminDashboardPage)
             },
-            { path: 'stats', element: lazyRoute(StatsPage) },
-            { path: 'leaderboard', element: lazyRoute(LeaderboardPage) },
-            { path: 'practice', element: lazyRoute(PracticePage) },
-            { path: 'practice-test/configure', element: lazyRoute(PracticePage) },
-            { path: 'practice/stats', element: lazyRoute(PracticeStatsPage) },
             {
-              path: 'practice/:sessionId',
-              element: <VideoAdGate trigger="start_practice">{lazyRoute(PracticeSessionPage)}</VideoAdGate>,
+              path: 'analytics', element: lazyRoute(AdminAnalyticsPage)
             },
-            { path: 'study-plan', element: lazyRoute(StudyPlanHubPage) },
-            { path: 'study-plan/setup', element: lazyRoute(StudyPlanSetupPage) },
-            { path: 'study-plan/diagnostic/:id', element: lazyRoute(StudyPlanDiagnosticPage) },
-            { path: 'study-plan/session/:sessionId', element: lazyRoute(StudyPlanSessionPage) },
-            { path: 'study-plan/assessment/:id', element: lazyRoute(StudyPlanAssessmentPage) },
-            { path: 'study-plan/calendar', element: lazyRoute(StudyPlanCalendarPage) },
-            { path: 'study-plan/analytics', element: lazyRoute(StudyPlanAnalyticsPage) },
-            { path: 'study-plan/settings', element: lazyRoute(StudyPlanSettingsPage) },
-            ],
-          },
+            {
+              path: 'item-analysis', element: lazyRoute(AdminItemAnalysisPage)
+            },
+            {
+              path: 'questions', element: lazyRoute(AdminQuestionsPage)
+            },
+            {
+              path: 'questions/new', element: lazyRoute(AdminQuestionEditPage)
+            },
+            {
+              path: 'questions/:id', element: lazyRoute(AdminQuestionEditPage)
+            },
+            {
+              path: 'questions/:id/review', element: lazyRoute(AdminQuestionReviewPage)
+            },
+            {
+              path: 'questions/workflow', element: lazyRoute(AdminQuestionWorkflowPage)
+            },
+            {
+              path: 'questions/import-export', element: lazyRoute(AdminQuestionImportExportPage)
+            },
+            {
+              path: 'question-sets', element: lazyRoute(AdminQuestionSetsPage)
+            },
+            {
+              path: 'question-sets/:id/questions', element: lazyRoute(AdminQuestionSetQuestionsPage)
+            },
+            {
+              path: 'exam-catalog', element: lazyRoute(AdminExamCatalogPage)
+            },
+            {
+              path: 'scoring', element: lazyRoute(AdminScoringPage)
+            },
+            {
+              path: 'questions/media', element: lazyRoute(AdminQuestionMediaLibraryPage)
+            },
+            {
+              path: 'passages', element: lazyRoute(AdminPassagesPage)
+            },
+            {
+              path: 'passages/new', element: lazyRoute(AdminPassageEditPage)
+            },
+            {
+              path: 'passages/:id', element: lazyRoute(AdminPassageEditPage)
+            },
+            {
+              path: 'content-flags', element: lazyRoute(AdminContentFlagsPage)
+            },
+            {
+              path: 'users', element: lazyRoute(AdminUsersPage)
+            },
+            {
+              path: 'users/new', element: lazyRoute(AdminUserNewPage)
+            },
+            {
+              path: 'users/:id', element: lazyRoute(AdminUserDetailPage)
+            },
+            {
+              path: 'exams', element: lazyRoute(AdminExamsPage)
+            },
+            {
+              path: 'exams/:id', element: lazyRoute(AdminExamDetailPage)
+            },
+            {
+              path: 'practice-sessions', element: lazyRoute(AdminPracticeSessionsPage)
+            },
+            {
+              path: 'announcements', element: lazyRoute(AdminAnnouncementsPage)
+            },
+            {
+              path: 'settings', element: lazyRoute(AdminSettingsPage)
+            },
+            {
+              path: 'auth-providers', element: lazyRoute(AdminAuthProvidersPage)
+            },
+            {
+              path: 'audit-log', element: lazyRoute(AdminAuditLogPage)
+            },
+            {
+              path: 'gamification', element: lazyRoute(AdminGamificationPage)
+            },
+            {
+              path: 'security', element: lazyRoute(AdminSecurityPage)
+            },
+            {
+              path: 'monitoring', element: lazyRoute(AdminMonitoringPage)
+            },
+            {
+              path: 'support', element: lazyRoute(AdminSupportDashboardPage)
+            },
+            {
+              path: 'support/tickets', element: lazyRoute(AdminSupportTicketsPage)
+            },
+            {
+              path: 'support/tickets/:ticketNumber',
+              element: lazyRoute(AdminSupportTicketDetailPage)
+            },
+            {
+              path: 'support/merge', element: lazyRoute(AdminMergeWizardPage)
+            },
+            {
+              path: 'support/identity-disputes',
+              element: lazyRoute(AdminIdentityDisputesPage)
+            },
+            {
+              path: 'data-requests', element: lazyRoute(AdminDataRequestsPage)
+            },
+            {
+              path: 'ads', element: lazyRoute(AdminAdsSettingsPage)
+            },
+            {
+              path: 'payment/config', element: lazyRoute(AdminPaymentConfigPage)
+            },
+            {
+              path: 'payment/submissions', element: lazyRoute(AdminPaymentSubmissionsPage)
+            },
+            {
+              path: 'features', element: lazyRoute(AdminFeaturesPage)
+            },
+            {
+              path: 'promo-codes', element: lazyRoute(AdminPromoCodesPage)
+            },
+            {
+              path: 'study-plans/templates', element: lazyRoute(AdminStudyPlanTemplatesPage)
+            },
+            {
+              path: 'study-plans/lessons', element: lazyRoute(AdminStudyPlanLessonsPage)
+            },
+            {
+              path: 'study-plans/analytics', element: lazyRoute(AdminStudyPlanAnalyticsPage)
+            },
+            {
+              path: 'help/articles', element: lazyRoute(AdminHelpArticlesPage)
+            },
+            {
+              path: 'help/contextual', element: lazyRoute(AdminHelpContextualPage)
+            },
+            {
+              path: 'help/onboarding', element: lazyRoute(AdminHelpOnboardingPage)
+            },
+            {
+              path: 'help/analytics', element: lazyRoute(AdminHelpAnalyticsPage)
+            },
+            {
+              path: 'seo', element: lazyRoute(AdminSeoPage)
+            },
+            {
+              path: 'blog', element: lazyRoute(AdminBlogPage)
+            },
+            {
+              path: 'blog/new', element: lazyRoute(AdminBlogEditPage)
+            },
+            {
+              path: 'blog/:id', element: lazyRoute(AdminBlogEditPage)
+            },
+            {
+              path: 'email-camaigns', element: lazyRoute(AdminEmailCampaignsPage)
+            },
+            {
+              path: 'email-camaigns/new', element: lazyRoute(AdminEmailCampaignEditPage)
+            },
+            {
+              path: 'email-camaigns/:id', element: lazyRoute(AdminEmailCampaignEditPage)
+            },
+          ],
         },
       ],
     },
-
-    // Themed 404 for unknown exam-scoped paths.
-    { path: '*', element: <RoleAwareNotFound /> },
-  ],
-},
-
-// — Auth pages (bare - back link only, no Navbar / Footer) —
-{
-  element: <AuthLayout />
-  errorElement: <AppRouteError />
-  children: [
-    { path: '/login', element: lazyRoute(LoginPage) },
-    { path: '/register', element: lazyRoute(RegisterPage) },
-    { path: '/forgot-password', element: lazyRoute(ForgotPasswordPage) },
-    { path: '/recover-account', element: lazyRoute(RecoverAccountPage) },
-    { path: '/recover-account/reset', element: lazyRoute(RecoverAccountResetPage) },
-    { path: '/support/guest', element: lazyRoute(GuestSupportPage) },
-  ],
-},
-// — Reviewee / public tree (Navbar + Footer Layout) —
-{
-  element: <Layout />
-  errorElement: <AppRouteError />
-  children: [
-    // — Public路由 —
-    { path: '/verify-email', element: lazyRoute(VerifyEmailPage) },
-    { path: '/unsubscribe', element: lazyRoute(UnsubscribePage) },
-    { path: '/maintence', element: lazyRoute(lazy(() => import('@/pages/MaintenancePage'))) },
-    { path: '/reset-password', element: lazyRoute(ResetPasswordPage) },
-    { path: '/terms', element: lazyRoute(TermsPage) },
-    { path: '/privacy', element: lazyRoute(PrivacyPage) },
-    { path: '/contact', element: lazyRoute(ContactPage) },
-    { path: '/pricing', element: lazyRoute(PricingPage) },
-    { path: '/payment/success', element: lazyRoute(PaymentSuccessPage) },
-    { path: '/payment/processing', element: lazyRoute(PaymentProcessingPage) },
-    { path: '/payment/failed', element: lazyRoute(PaymentFailedPage) },
-    { path: '/payment/cancelled', element: lazyRoute(PaymentCancelledPage) },
-    { path: '/auth/callback/:provider', element: lazyRoute(AuthCallbackPage) },
-    { path: '/account/deletion/confirm', element: lazyRoute(DeletionConfirmPage) },
-
-    // — Blog —
-    { path: '/blog', element: lazyRoute(BlogListPage) },
-    { path: '/blog/:slug', element: lazyRoute(BlogPostPage) },
-    { path: '/help', element: lazyRoute(HelpCenterPage) },
-    { path: '/help/category/:category', element: lazyRoute(HelpCategoryPage) },
-    { path: '/help/article/:slug', element: lazyRoute(HelpArticlePage) },
-    { path: '/help/search', element: lazyRoute(HelpSearchPage) },
-
-    // — Global protected routes (account-level, not exam-scoped) —
+    // — Hub landing (bare — no Navbar / Footer) —
     {
-      element: <ProtectedRoute requiredRole="reviewee" />
+      element: <LandingLayout />,
+      errorElement: <AppRouteError />,
+      children: [{ path: '/', element: lazyRoute(HubLandingPage) }],
+    },
+    // — Per-exam themed tree (each exam's own header / footer) —
+    {
+      path: ':examSlug',
+      element: <ExamLayout />,
+      errorElement: <AppRouteError />,
       children: [
-        // Profile + XP is per-exam; bounce legacy /profile to the active exam.
-        { path: '/profile', element: <LegacyExamRedirect /> },
-        { path: '/settings', element: lazyRoute(SettingsPage) },
-        { path: '/settings/payments', element: lazyRoute(AccountPaymentsPage) },
-        { path: '/payment/:planId', element: lazyRoute(PaymentPage) },
-        { path: '/support', element: lazyRoute(SupportTicketsPage) },
+        { path: 'terms', element: lazyRoute(TermsPage) },
+        { path: 'privacy', element: lazyRoute(PrivacyPage) },
+        { path: 'contact', element: lazyRoute(ContactPage) },
+        { path: 'help', element: lazyRoute(HelpCenterPage) },
+        { path: 'help/category/:category', element: lazyRoute(HelpCategoryPage) },
+        { path: 'help/article/:slug', element: lazyRoute(HelpArticlePage) },
+        { path: 'help/search', element: lazyRoute(HelpSearchPage) },
+        { path: 'subjects/:subjectSlug', element: lazyRoute(ExamSubjectPage) },
+
+        // Exam-scoped app pages (landing + protected app routes). Blocked
+        // with a "coming soon" page for non-admins when the exam is coming
+        // soon; informational pages above (terms/privacy/contact/help/
+        // subjects) stay accessible.
         {
-          path: '/support/:ticketNumber',
-          element: lazyRoute(SupportTicketDetailPage),
+          element: <ExamComingSoonGuard />,
+          children: [
+            { index: true, element: lazyRoute(ExamLandingPage) },
+            {
+              element: <ProtectedRoute requiredRole="reviewee" />,
+              children: [
+                { path: 'dashboard', element: lazyRoute(DashboardPage) },
+                { path: 'profile', element: lazyRoute(ProfilePage) },
+                { path: 'mock-exam', element: lazyRoute(StudyPlanAnalyticsPage) },
+                { path: 'exam/:sessionId', element: <ExamTemplateRoute slot="exam" /> },
+                { path: 'results/:sessionId', element: lazyRoute(ResultsPage) },
+                {
+                  path: 'review/:sessionId',
+                  element: (
+                    <VideoAdGate trigger="review_answers">
+                      <ExamTemplateRoute slot="review" />
+                    </VideoAdGate>
+                  ),
+                },
+                { path: 'stats', element: lazyRoute(StatsPage) },
+                { path: 'leaderboard', element: lazyRoute(LeaderboardPage) },
+                { path: 'practice', element: lazyRoute(PracticePage) },
+                { path: 'practice-test/configure', element: lazyRoute(PracticePage) },
+                { path: 'practice/stats', element: lazyRoute(PracticeStatsPage) },
+                {
+                  path: 'practice/:sessionId',
+                  element: <VideoAdGate trigger="start_practice">{lazyRoute(PracticeSessionPage)}</VideoAdGate>,
+                },
+                { path: 'study-plan', element: lazyRoute(StudyPlanHubPage) },
+                { path: 'study-plan/setup', element: lazyRoute(StudyPlanSetupPage) },
+                { path: 'study-plan/diagnostic/:id', element: lazyRoute(StudyPlanDiagnosticPage) },
+                { path: 'study-plan/session/:sessionId', element: lazyRoute(StudyPlanSessionPage) },
+                { path: 'study-plan/assessment/:id', element: lazyRoute(StudyPlanAssessmentPage) },
+                { path: 'study-plan/calendar', element: lazyRoute(StudyPlanCalendarPage) },
+                { path: 'study-plan/analytics', element: lazyRoute(StudyPlanAnalyticsPage) },
+                { path: 'study-plan/settings', element: lazyRoute(StudyPlanSettingsPage) },
+              ],
+            },
+          ],
         },
+
+        // Themed 404 for unknown exam-scoped paths.
+        { path: '*', element: <RoleAwareNotFound /> },
       ],
     },
 
-    // — Legacy unprefixed exam routes -> redirect to active exam —
-    ...LEGACY_EXAM_PATHS.map((path) => ({
-      path,
-      element: <LegacyExamRedirect />
-   ))),
+    // — Auth pages (bare - back link only, no Navbar / Footer) —
+    {
+      element: <AuthLayout />,
+      errorElement: <AppRouteError />,
+      children: [
+        { path: '/login', element: lazyRoute(LoginPage) },
+        { path: '/register', element: lazyRoute(RegisterPage) },
+        { path: '/forgot-password', element: lazyRoute(ForgotPasswordPage) },
+        { path: '/recover-account', element: lazyRoute(RecoverAccountPage) },
+        { path: '/recover-account/reset', element: lazyRoute(RecoverAccountResetPage) },
+        { path: '/support/guest', element: lazyRoute(GuestSupportPage) },
+      ],
+    },
+    // — Reviewee / public tree (Navbar + Footer Layout) —
+    {
+      element: <Layout />,
+      errorElement: <AppRouteError />,
+      children: [
+        // — Public路由 —
+        { path: '/verify-email', element: lazyRoute(VerifyEmailPage) },
+        { path: '/unsubscribe', element: lazyRoute(UnsubscribePage) },
+        { path: '/maintence', element: lazyRoute(lazy(() => import('@/pages/MaintenancePage'))) },
+        { path: '/reset-password', element: lazyRoute(ResetPasswordPage) },
+        { path: '/terms', element: lazyRoute(TermsPage) },
+        { path: '/privacy', element: lazyRoute(PrivacyPage) },
+        { path: '/contact', element: lazyRoute(ContactPage) },
+        { path: '/pricing', element: lazyRoute(PricingPage) },
+        { path: '/payment/success', element: lazyRoute(PaymentSuccessPage) },
+        { path: '/payment/processing', element: lazyRoute(PaymentProcessingPage) },
+        { path: '/payment/failed', element: lazyRoute(PaymentFailedPage) },
+        { path: '/payment/cancelled', element: lazyRoute(PaymentCancelledPage) },
+        { path: '/auth/callback/:provider', element: lazyRoute(AuthCallbackPage) },
+        { path: '/account/deletion/confirm', element: lazyRoute(DeletionConfirmPage) },
 
-    // — 404 fallback —
-    { path: '*', element: <RoleAwareNotFound /> },
-  ]
-}
-[
-{
-  future: {
-    v7_relativeSplatPath: true,
-  },
-}
-];
+        // — Blog —
+        { path: '/blog', element: lazyRoute(BlogListPage) },
+        { path: '/blog/:slug', element: lazyRoute(BlogPostPage) },
+        { path: '/help', element: lazyRoute(HelpCenterPage) },
+        { path: '/help/category/:category', element: lazyRoute(HelpCategoryPage) },
+        { path: '/help/article/:slug', element: lazyRoute(HelpArticlePage) },
+        { path: '/help/search', element: lazyRoute(HelpSearchPage) },
+
+        // — Global protected routes (account-level, not exam-scoped) —
+        {
+          element: <ProtectedRoute requiredRole="reviewee" />,
+          children: [
+            // Profile + XP is per-exam; bounce legacy /profile to the active exam.
+            { path: '/profile', element: <LegacyExamRedirect /> },
+            { path: '/settings', element: lazyRoute(SettingsPage) },
+            { path: '/settings/payments', element: lazyRoute(AccountPaymentsPage) },
+            { path: '/payment/:planId', element: lazyRoute(PaymentPage) },
+            { path: '/support', element: lazyRoute(SupportTicketsPage) },
+            {
+              path: '/support/:ticketNumber',
+              element: lazyRoute(SupportTicketDetailPage),
+            },
+          ],
+        },
+
+        // — Legacy unprefixed exam routes -> redirect to active exam —
+        ...LEGACY_EXAM_PATHS.map((path) => ({
+          path,
+          element: <LegacyExamRedirect />
+        })),
+
+        // — 404 fallback —
+        { path: '*', element: <RoleAwareNotFound /> },
+      ]
+    }
+  ],
+  {
+    future: {
+      v7_relativeSplatPath: true,
+    },
+  }
+);

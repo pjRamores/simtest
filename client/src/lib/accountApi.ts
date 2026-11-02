@@ -39,13 +39,13 @@ export const recoveryApi = {
         headers: { Authorization: `Bearer ${recoveryToken}` },
       }),
     ),
-  );
+};
 
 export const dataExportApi = {
   create: (options: DataExportOptions) => unwrap<DataRequest>(apiClient.post(API_ROUTES.ACOUNT_DATA_EXPORT, options)),
   /** Returns recent export requests for the current user. */
   list: () => unwrap<{ requests: DataRequest[] }>(apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT)),
-  get: (id: string) => unwrap<DataRequest>(apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT_ID(id)));
+  get: (id: string) => unwrap<DataRequest>(apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT_ID(id))),
   /** Streams the export blob; returns a Blob the caller can save. */
   download: async (id: string): Promise<Blob> => {
     const res = await apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT_DOWNLOAD(id), {

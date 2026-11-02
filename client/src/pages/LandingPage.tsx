@@ -219,24 +219,24 @@ function StudentIllustration() {
               ].join(' ')}
             >
               {opt.letter}
-            </span>
-            {opt.text}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div className="absolute -bottom-4 -left-4 flex items-center gap-3 rounded-2x1 bg-white p-4 shadow-xl ring-1 ring-black/5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-lg">☒</div>
-      <div>
-        <div className="text-xs text-gray-500">Avg. score</div>
-        <div className="text-lg font-bold text-gray-900">+18%</div>
+              {opt.text}
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
 
-    <div className="absolute -right-2 top-1/2 flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 shadow-xl ring-1 ring-black/5">
-      <span className="text-xl">☒</span>
-      <span className="text-sm font-bold text-gray-900">7-day streak</span>
+      <div className="absolute -bottom-4 -left-4 flex items-center gap-3 rounded-2x1 bg-white p-4 shadow-xl ring-1 ring-black/5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-lg">☒</div>
+        <div>
+          <div className="text-xs text-gray-500">Avg. score</div>
+          <div className="text-lg font-bold text-gray-900">+18%</div>
+        </div>
+      </div>
+
+      <div className="absolute -right-2 top-1/2 flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 shadow-xl ring-1 ring-black/5">
+        <span className="text-xl">☒</span>
+        <span className="text-sm font-bold text-gray-900">7-day streak</span>
+      </div>
     </div>
   );
 }
@@ -345,7 +345,7 @@ function HowItWorks() {
                     <path d="M5 12h14m-6-616 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
-              ))
+              )}
             </li>
           ))}
         </ol>
@@ -388,7 +388,7 @@ function Subjects() {
                 style={{ transitionDelay: `${i * 60}ms` }}
                 className="group flex flex-col rounded-2x1 border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className={`flex h-14 w-14 items-center justify-center rounded-2x1 bg-gradient-to-br text-3x1 ring-1 ${palette}`}{meta.icon}</div>
+                <div className={`flex h-14 w-14 items-center justify-center rounded-2x1 bg-gradient-to-br text-3x1 ring-1 ${palette}`}>{meta.icon}</div>
                 <h3 className="mt-4 text-base font-semibold text-gray-900">{meta.label}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{SUBJECT_DESCRIPTIONS[subject]}</p>
               </div>
@@ -419,68 +419,5 @@ function SocialProof() {
         </div>
       </div>
     </section>
-  );
-}
-```
-
-function ProofStat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="rounded-2x1 bg-white/10 px-4 py-5 ring-1 ring-white/20 backdrop-blur">
-      <div className="text-2x1 font-bold sm:text-3x1">{value}</div>
-      <div className="mt-1 text-xs uppercase tracking-wider text-primary-100">{label}</div>
-    </div>
-  );
-}
-/* _____ FAQ _____ */
-
-/function Faq({ items: FaqItem[] }) {
-  return (
-    <section id="faq" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-3x1 px-4">
-        <div className="text-center" data-reveal>
-          <h2 className="text-3x1 font-bold tracking-tight text-gray-900 sm:text-4x1">Frequently asked questions</h2>
-          <p className="mt-3 text-lg text-gray-600">Everything you need to know about the UPCAT and how to prepare with UPCAT Simulator.</p>
-        </div>
-
-        <dl className="mt-12 divide-y divide-gray-200 border-t border-b border-gray-200">
-          {items.map((it, i) => (
-            <details key={it.question} data-reveal style={{ transitionDelay: `${i * 40}ms` }} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-primary-500">
-                <dt>{it.question}</dt>
-                <span
-                  aria-hidden
-                  className="ml-2 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700 transition-transform group-open:rotate-45"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                    <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </span>
-                </summary>
-                <dd className="mt-3 pr-9 text-sm leading-relaxed text-gray-600">{it.answer}</dd>
-              </details>
-            ))}
-          </dl>
-        </div>
-      </section>
-    );
-}
-
-/* — FINAL CTA — */
-function FinalCta() {
-  return (
-    <section className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-3x1 rounded-3x1 border border-primary-100 bg-gradient-to-br from-primary-50 to-white p-10 text-center shadow-sm sm:p-14" data-reveal>
-        <h2 className="text-3x1 font-bold tracking-tight text-gray-900 sm:text-4x1">Ready to start prepping?</h2>
-        <p className="mt-3 text-lg text-gray-600">Create your account and take your first practice exam today.</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/register" className="btn-primary text-base !px-6 !py-3">
-            Get Started
-          </Link>
-          <Link to="/login" className="btn-secondary text-base !px-6 !py-3">
-            I already have an account
-          </Link>
-        </div>
-      </div>
-    </ section>
   );
 }

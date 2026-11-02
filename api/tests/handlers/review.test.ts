@@ -6,7 +6,7 @@ import { requireSessionAccess } from '../../src/examHelpers.js';
 import handler from '../../functions/exam/review.js';
 
 vi.mock('../../src/examHelpers.js', async (importOriginal) => {
-  const actual = await importOriginal(typeof import('../../src/examHelpers.js'))>();
+  const actual = await importOriginal<typeof import('../../src/examHelpers.js')>();
   return { ...actual, requireSessionAccess: vi.fn() };
 });
 
@@ -116,7 +116,7 @@ it('returns 404 when session does not exist', async () => {
 });
 
 it('returns 400 when session is still in progress', async () => {
-    const { db } = makeDb({ status: 'in_progress', questions: [], []});
+    const { db } = makeDb({ status: 'in_progress', questions: [] }, []);
     mockRequireSession.mockResolvedValue({ db: db as any, sessionOid, userOid });
 
     const req = makeMockRequest({ method: 'GET' });
@@ -266,5 +266,5 @@ it('returns session metadata including score and completedAt', async () => {
   expect(sessionData.score.percentage).toBe(100);
   expect(sessionData.completedAt).toBeTruthy();
   expect(sessionData.totalQuestions).toBe(1);
+}
 });
-)};

@@ -96,7 +96,7 @@ export default function AdminEmailCampaignEditPage() {
   const addToast = useToastStore((s) => s.addToast);
 const [form, setForm] = useState<FormState>(emptyForm());
 const [campaign, setCampaign] = useState<EmailCampaign | null>(null);
-const [providers, setProviders] = useState<Array<{ id: EmailProviderId; configured: boolean }}>>([]);
+const [providers, setProviders] = useState<Array<{ id: EmailProviderId; configured: boolean }>>([]);
 const [loading, setLoading] = useState(!isNew);
 const [saving, setSaving] = useState(false);
 const [preview, setPreview] = useState<RecipientPreview | null>(null);
@@ -275,12 +275,12 @@ return (
 //* Right: preview + audience + actions */
 <div className="space-y-4">
 <div className="rounded-xl border border-slate-200 bg-white p-4">
-  <h2 className="mb-2 text-sm font-sembold text-slate-700">Preview</h2>
+  <h2 className="mb-2 text-sm font-semibold text-slate-700">Preview</h2>
   <div className="prose prose-slate max-w-none rounded-lg border border-slate-100 bg-slate-50 p-3 text-sm" dangerouslySetInnerHTML={{ __html: previewHtml }} />
 </div>
 
 <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
-  <h2 className="text-sm font-sembold text-slatre-700">Recipients</h2>
+  <h2 className="text-sm font-semibold text-slate-700">Recipients</h2>
   <div className="grid grid-cols-2 gap-3 text-sm">
     <Checkbox label="Verified only" checked={!!form.filters.onlyVerified} onChange={(v) => patchFilter({ onlyVerified: v }))}
     <Checkbox label="Active only" checked={!!form.filters.onlyActive} onChange={(v) => patchFilter({ onlyActive: v }))}
@@ -288,7 +288,7 @@ return (
   </div>
   <div className="grid grid-cols-2 gap-3">
     <Field label="Role">
-      <select className="input-field" value={form.filters.role ?? 'all'} onChange={(e) => patchFilter({ role: e.target.value as RecipientFilter['role' })})
+      <select className="input-field" value={form.filters.role ?? 'all'} onChange={(e) => patchFilter({ role: e.target.value as RecipientFilter['role'] })}>
         <option value="all">All</option>
         <option value="reviewee">Reviewees</option>
         <option value="admin">Admins</option>
@@ -307,7 +307,7 @@ return (
     </Field>
   </div>
   <Field label="Exam scope (for activity filters)">
-    <select className="input-field" value={form.filters.examSlug ?? ''} onChange={(e) => patchFilter({ examSlug: e.target.value || null }))}
+    <select className="input-field" value={form.filters.examSlug ?? ''} onChange={(e) => patchFilter({ examSlug: e.target.value || null })}>
     <option value="">All exams</option>
     {exams.map((ex) => (
       <option key={ex.slug} value={ex.slug}>
@@ -340,30 +340,30 @@ return (
       type="button"
       onClick={() => void runPreview()}
       disabled={previewing}
-      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-sembold text-slate-700 hover:bg-slate-50"
+      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
     >
       {previewing ? 'Counting...' : 'Preview recipients'}
     </button>
-    {preview && <span className="text-sm font-sembold text-slate-800">{preview.total.toLocaleString()} recipient(s)</span>}
+    {preview && <span className="text-sm font-semibold text-slate-800">{preview.total.toLocaleString()} recipient(s)</span>}
   </div>
   {preview && preview.sample.length > 0 && (
     <p className="text-xs text-slate-500">
       <span className="font-medium">Sample:</span> {preview.sample.map((s) => s.email).join(', ')}
-      {preview.total > preview.sample.length ? `${preview.total - preview.sample.length}.toLocaleString()` more` : ''}
+      {preview.total > preview.sample.length ? `${(preview.total - preview.sample.length).toLocaleString()} more` : ''}
     </p>
   )}
   <p className="text-xs text-slate-400">Marketing consent is always enforced; unsubscribed users are excluded.</p>
 </div>
 
 <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2">
-  <h2 className="text-sm font-sembold text-slatre-700">Send a test</h2>
+  <h2 className="text-sm font-semibold text-slate-700">Send a test</h2>
   <div className="flex gap-2">
     <input className="input-field flex-1" placeholder="you@example.com" value={testEmail} onChange={(e) => setTestEmail(e.target.value)} />
     <button
       type="button"
       onClick={() => void sendTest()}
       disabled={!providerConfigured}
-      className="rounded-md bg-slate-800 px-4 py-2 text-sm font-sembold text-white hover:bg-slate-900 disabled:opacity-50"
+      className="rounded-md bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-900 disabled:opacity-50"
     >
       Send test
     </button>
@@ -372,7 +372,7 @@ return (
 </div>
 
 <Field label="Schedule (optional - leave blank to send immediately)">
-  <input type="datetime-local" className="input-field" value={form.scheduledAt} onChange={(e) => patch({ scheduledAt: e.target.value }))}
+  <input type="datetime-local" className="input-field" value={form.scheduledAt} onChange={(e) => patch({ scheduledAt: e.target.value })} />
 </Field>
 {
     campaign && ['queued', 'sending', 'scheduled'].includes(campaign.status) && (

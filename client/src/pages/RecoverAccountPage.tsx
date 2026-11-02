@@ -34,7 +34,7 @@ export default function RecoverAccountPage() {
     <div className="mx-auto max-w-xl px-4 py-12">
       <Seo title="Recover your account" noindex />
       <header className="mb-6">
-        <h1 className="text-2x1 font-bold text-gray-900">Recover your account</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Recover your account</h1>
         <p className="mt-1 text-sm text-gray-500">Pick a recovery method below to regain access to your account.</p>
       </header>
 
@@ -71,7 +71,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
     <button
       type="button"
       onClick={onClick}
-      className={`flex-1 rounded-md px-3 py-1.5 font-medium ${active ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`
+      className={`flex-1 rounded-md px-3 py-1.5 font-medium ${active ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
     >
       {children}
     </button>
@@ -136,6 +136,7 @@ function SecurityQuestionsForm() {
   const [email, setEmail] = useState('');
   const [questions, setQuestions] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const [answers, setAnswers] = useState<string[]>([]);
 
   const lookup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,7 +166,7 @@ function SecurityQuestionsForm() {
         answers: answers.map((a, i) => ({ questionIndex: i, answer: a })),
       });
       addToast('success', 'Answers accepted. Set a new password.');
-      navigate('/recover-account/reset?token=${encodeURIComponent(recoveryToken)}`);
+      navigate(`/recover-account/reset?token=${encodeURIComponent(recoveryToken)}`);
     } catch (err) {
       const msg = (err as { response?: { data?: { error?: string } } }).response?.data?.error || 'Answers did not match.';
       addToast('error', msg);
@@ -208,13 +209,13 @@ function SecurityQuestionsForm() {
             className="input-field mt-1"
           />
         </label>
-        ))}
-        <button type="submit" disabled={busy} className="btn-primary w-full">
-          {busy ? 'Verifying...' : 'Verify answers'}
-        </button>
-      </form>
-    );
+      ))}
+      <button type="submit" disabled={busy} className="btn-primary w-full">
+        {busy ? 'Verifying...' : 'Verify answers'}
+      </button>
+    </form>
   );
+}
 
  /* --- Contact support --------------------------------------------- */
  function SupportRedirect() {

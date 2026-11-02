@@ -51,7 +51,7 @@ function sanitizeValue(value: unknown, sensitive: string[], maxLogSize: number, 
     return truncateString(value, maxLogSize);
   }
 
-  if (typeof value === 'number') || typeof value === 'boolean') return value;
+  if ((typeof value === 'number') || (typeof value === 'boolean')) return value;
   if (Array.isArray(value)) {
     return value.slice(0, 200).map((item) => sanitizeValue(item, sensitive, maxLogSize, depth + 1));
   }
@@ -219,7 +219,7 @@ private consoleEmit(input: LoggerWriteInput) {
     line.error = {
       name: input.error.name,
       message: input.error.message,
-      ...(input.error.stack ? { stack: input.error.stack } : {}}),
+      ...(input.error.stack ? { stack: input.error.stack } : {}),
     };
   }
   const emit = input.level === 'warn' ? console.warn : console.error;
@@ -263,7 +263,6 @@ private async persist(input: LoggerWriteInput) {
     });
   }
 }
-```
 export function createLogger(service: string, request?: Partial<MonitoringRequestContext>): Logger {
   const req: MonitoringRequestContext | null = request
     ? {
@@ -285,7 +284,7 @@ export function createLogger(service: string, request?: Partial<MonitoringReques
   return new Logger({
     service,
     environment: process.env.NODE_ENV || 'development',
-    version: process.envAPP_VERSION || 'dev',
+    version: process.env.APP_VERSION || 'dev',
     instance: process.env.FUNCTION_NAME || 'local',
     region: process.env.VERCEL_REGION || process.env.AWS_REGION || null,
     request: req,

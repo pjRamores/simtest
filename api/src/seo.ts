@@ -79,16 +79,16 @@ export interface SitemapEntry {
   priority?: number;
 }
 
-const xmlEscape = (s: string): string => s.replace(/&g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const xmlEscape = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 export function renderSitemapXml(entry: SitemapEntry[]): string {
-  const body = entries
+  const body = entry
     .map((e) => {
-      const parts: string[] = [`<loc>{$xmlEscape(e.loc)}</loc>`];
-      if (e.lastmod) parts.push(`<lastmod>{$xmlEscape(e.lastmod)}</lastmod>`);
-      if (e.changefreq) parts.push(`<changefreq>{$e.changefreq}</changefreq>`);
-      if (typeof e.priority === 'number') parts.push(`<priority>{$e.priority.toFixed(1)}</priority>`);
-      return `<url>{$parts.join('')}</url>`;
+      const parts: string[] = [`<loc>${xmlEscape(e.loc)}</loc>`];
+      if (e.lastmod) parts.push(`<lastmod>${xmlEscape(e.lastmod)}</lastmod>`);
+      if (e.changefreq) parts.push(`<changefreq>${e.changefreq}</changefreq>`);
+      if (typeof e.priority === 'number') parts.push(`<priority>${e.priority.toFixed(1)}</priority>`);
+      return `<url>${parts.join('')}</url>`;
     })
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

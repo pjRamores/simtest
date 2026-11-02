@@ -63,7 +63,7 @@ export function scoreSessionEntries(
 ): SessionScoringResult {
   const scoring: ExamScoringConfig = { ...DEFAULT_EXAM_SCORING, ...scoringInput };
   const bySubject: Record<SubjectArea, { correct: number; total: number; percentage: number }} = {};
-  const ensureSubject = (key: string) => (bySubject[key] ?? = { correct: 0, total: 0, percentage: 0 });
+  const ensureSubject = (key: string) => (bySubject[key] ??= { correct: 0, total: 0, percentage: 0 });
 
   // Pre-seed the exam's declared subjects so zero-question subjects still appear.
   for (const key of subjectKeys ?? []) ensureSubject(key);
@@ -110,8 +110,8 @@ export function scoreSessionEntries(
     return { ...entry, isCorrect };
   });
 
-  for (const subject of Object.keys(objSubject)) {
-    const stat = objSubject[subject];
+  for (const subject of Object.keys(bySubject)) {
+    const stat = bySubject[subject];
     stat.percentage = stat.total === 0 ? 0 : Math.round((stat.correct / stat.total) * 100);
   }
 
@@ -131,7 +131,7 @@ export function scoreSessionEntries(
     passed: final.passed,
     passingPercentage: scoring.passingPercentage,
     ...(final.scaledScore !== undefined ? { scaledScore: final.scaledScore } : {}),
-    ...(scoring mode === 'scaled' && scoring.scaledPassing !== undefined ? { scaledPassing: scoring.scaledPassing } : {}),
+    ...(scoring.mode === 'scaled' && scoring.scaledPassing !== undefined ? { scaledPassing: scoring.scaledPassing } : {}),
   };
 
   return {

@@ -169,31 +169,14 @@ return (
           </ol>
         </section>
       )}
-    )}
-    {subject.objectives && subject.objectives.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-2x1 font-bold text-gray-900">Objectives &amp; knowledge</h2>
-          <ul className="mt-4 divide-y divide-gray-100 rounded-xl border border-gray-200">
-            {subject.objectives.map((o) => (
-                <li key={o} className="flex items-start gap-2 px-4 py-3 text-gray-700">
-                  <span aria-hidden className="text-primary-600">
-                    ∨
-                  </span>
-                  <span>{o}</span>
-                </li>
-            ))})
-          </ol>
-        </section>
-      )}
     </>
-  )) : (
+  ) : (
     <>
       {examLevel && (
         <p className="mt-8 rounded-lg border border-primary-100 bg-primary-50 px-4 py-3 text-sm text-primary-800">
           These objectives and scope apply to the whole {exam.fullExamName}.
         </p>
       )}
-    ```
 
     {content.objectives.length > 0 && (
         <section className="mt-8">
@@ -228,7 +211,7 @@ return (
           <span aria-hidden>{s.icon}</span>
           {s.label}
         </Link>
-        ))})
+        ))}
       </div>
     </section>
   )}
@@ -282,7 +265,7 @@ function SampleQuestionCard({ q, index, total } : { q: ExamSampleQuestion; index
               >
                 {String.fromCharCode(65 + i)}
               </span>
-              <span className={isCorrect ? 'font-medium text-green-900' : 'text-gray-800'}}{opt}</span>
+              <span className={isCorrect ? 'font-medium text-green-900' : 'text-gray-800'}>{opt}</span>
               {isCorrect && (
                 <span className="ml-auto flex items-center gap-1 text-xs font-semibold text-green-700">
                   <span aria-hidden>√</span> Correct answer

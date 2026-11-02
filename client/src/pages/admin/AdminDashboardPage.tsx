@@ -65,8 +65,8 @@ export default function AdminDashboardPage() {
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 className="mb-3 text-sm font-bold text-slate-700">Questions by Subject</h2>
           <ul className="space-y-2">
-            {Object.entries(summary.questions.bySubject ?? {})}.map(([k, v]) => (
-                <BarRow key={k} label={k} value={v as number} max={Math.max(...Object.values(summary.questions.bySubject ?? {})).map((x) => x as number), 1}) />
+            {Object.entries(summary.questions.bySubject ?? {}).map(([k, v]) => (
+                <BarRow key={k} label={k} value={v as number} max={Math.max(...Object.values(summary.questions.bySubject ?? {}))} />
             ))}
           </ul>
         </section>
@@ -75,7 +75,7 @@ export default function AdminDashboardPage() {
           <Link to="/admin/audit-log" className="text-xs font-medium text-primary-700 hover:underline">
             View full log →
           </Link>
-        </div>
+        </section>
         {activity.length === 0 ? (
           <p className="text-sm text-slate-500">No activity yet.</p>
         ) : (
@@ -88,7 +88,7 @@ export default function AdminDashboardPage() {
                     (
                       a as ActivityLogEntry & {
                         actorName?: string;
-                      )
+                      }
                     ).actorName ?? 'system'}{' '}
                     `{a.targetType ?? '-'}
                   </p>
@@ -98,17 +98,17 @@ export default function AdminDashboardPage() {
             ))}
           </ul>
         )}
-      </section>
+      </div>
     </div>
   );
 }
-function BarRow({ label, value, max }) { label: string; value: number; max: number } {
+function BarRow({ label, value, max }: { label: string; value: number; max: number }) {
   const pct = max > 0 ? (value / max) * 100 : 0;
   return (
     <li>
       <div className="flex items-center justify-between text-xs text-slate-600">
         <span>{label}</span>
-        <span className="font-sembold">{value}</span>
+        <span className="font-semibold">{value}</span>
       </div>
       <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
         <div className="h-full bg-primary-500" style={{ width: `${pct}%` }} />

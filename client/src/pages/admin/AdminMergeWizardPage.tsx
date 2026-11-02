@@ -25,7 +25,7 @@ async function lookupUser(idOrEmail: string): Promise<AdminUserLite | null> {
   try {
     const trimmed = idOrEmail.trim();
     // If it looks like an ObjectId, hit detail; otherwise list with search.
-    if ((/^[0-9a-f]{24}$/i.test(trimmed)) {
+    if ((/^[0-9a-f]{24}$/i.test(trimmed))) {
       const r = await apiClient.get(`/admin/users/${trimmed}`);
       return r.data.data as AdminUserLite;
     }
@@ -99,9 +99,8 @@ return (
 <Seo title="Merge accounts" noindex />
 <h1 className="text-2x1 font-bold text-gray-900">Merge accounts</h1>
 <ol className="flex flex-wrap gap-2 text-xs">
-  [{'Primary', 'Secondary', 'Strategy', 'Re-auth', 'Confirm', 'Done'}.map((label, i) => (
-    <li>
-      key={label}
+  {['Primary', 'Secondary', 'Strategy', 'Re-auth', 'Confirm', 'Done'].map((label, i) => (
+    <li key={label}
       className={`rounded-full px-3 py-1 font-semibold ${
         step === i + 1 ? 'bg-primary-600 text-white' : step > i + 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-600'
       }`}
@@ -213,26 +212,3 @@ return (
     </Link>
   </Card>
 )}
-```
-function Card({ title, children }: { title:string; children:React.ReactNode }) {
-  return (
-    <section className="space-y-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <h2 className="text-sm font-semibold text-gray-700">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-function UserSummary({ label, u, tone = 'default' }: { label:string; u: AdminUserLite; tone?: 'default' | 'danger' }) {
-  return (
-    <section className={`rounded-xl border p-3 text-sm ${tone === 'danger' ? 'border-red-200 bg-red-50' : 'border-emerald-200 bg-emerald-50'}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="font-semibold text-gray-900">
-        {u.firstName} {u.lastName}
-      </p>
-      <p className="text-xs text-gray-600">
-        {u.email} · role={u.role} · id={u._id}
-      </p>
-    </section>
-  );
-}

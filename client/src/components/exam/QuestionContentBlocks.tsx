@@ -14,7 +14,7 @@ interface Props {
  * with an uploaded assetId are fetched and rendered inline; blocks without one
  * fall back to a caption/alt placeholder.
  */
-export default function QuestionContentBlocks({ blocks, examSlug ): Props) {
+export default function QuestionContentBlocks({ blocks, examSlug }: Props) {
   if (!blocks || blocks.length === 0) return null;
   return (
     <div className="space-y-3">
@@ -25,7 +25,7 @@ export default function QuestionContentBlocks({ blocks, examSlug ): Props) {
   );
 }
 
-function ContentBlock({ block, examSlug ): { block: RichContentBlock; examSlug?: string }) {
+function ContentBlock({ block, examSlug }: { block: RichContentBlock; examSlug?: string }) {
   switch (block.type) {
     case 'paragraph':
       return (

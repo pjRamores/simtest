@@ -18,7 +18,7 @@ export default function AdminQuestionImportExportPage() {
   const addToast = useToastStore((s) => s.addToast);
 
   const examSubjects = useAdminExamSubjects();
-const [format, setFormat] = useState<'json' | 'csv'>('json');
+  const [format, setFormat] = useState<'json' | 'csv'>('json');
   const [rawData, setRawData] = useState('[]');
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [loadingConfirm, setLoadingConfirm] = useState(false);
@@ -120,7 +120,7 @@ const [format, setFormat] = useState<'json' | 'csv'>('json');
     setPreview(null);
     addToast('success', 'Loaded JSON file into the import field.');
   };
-const browseJsonFile = async () => {
+  const browseJsonFile = async () => {
     const picker = (
       window as unknown as {
         showOpenFilePicker?: (options?: {
@@ -216,7 +216,7 @@ const browseJsonFile = async () => {
       setLoadingConfirm(false);
     }
   };
-const runUndo = async () => {
+  const runUndo = async () => {
     if (!lastBatchId) {
       addToast('error', 'No batch to undo.');
       return;
@@ -323,106 +323,106 @@ const runUndo = async () => {
     exportFilters.status,
     exportFilters.includeDeleted,
   ]);
-return (
+  return (
     <div className="space-y-6">
-<section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-  <h2 className="text-lg font-semibold text-slate-900">Import Questions With Dedup</h2>
-  <p className="mt-1 text-sm text-slate-600">
-    Paste JSON array or CSV content, preview duplicate matches, then confirm with a dedup strategy. Imported rows are assigned to the selected set above.
-  </p>
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-lg font-semibold text-slate-900">Import Questions With Dedup</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Paste JSON array or CSV content, preview duplicate matches, then confirm with a dedup strategy. Imported rows are assigned to the selected set above.
+        </p>
 
-  <div className="mt-4 grid gap-3 md:grid-cols-2">
-    <label className="text-sm text-slate-700">
-      Format
-      <select value={format} onChange={(e) => setFormat(e.target.value as 'json' | 'csv')} className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm">
-        <option value="json">JSON</option>
-        <option value="csv">CSV</option>
-      </select>
-    </label>
-    <label className="text-sm text-slate-700">
-      Confirm mode
-      <select
-        value={mode}
-        onChange={(e) => setMode(e.target.value as 'skip_duplicates' | 'insert_all' | 'replace_exact')}
-        className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-      >
-        <option value="skip_duplicates">Skip duplicates</option>
-        <option value="insert_all">Insert all rows</option>
-        <option value="replace_exact">Replace exact duplicates</option>
-      </select>
-    </label>
-  </div>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <label className="text-sm text-slate-700">
+            Format
+            <select value={format} onChange={(e) => setFormat(e.target.value as 'json' | 'csv')} className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+              <option value="json">JSON</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+          <label className="text-sm text-slate-700">
+            Confirm mode
+            <select
+              value={mode}
+              onChange={(e) => setMode(e.target.value as 'skip_duplicates' | 'insert_all' | 'replace_exact')}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            >
+              <option value="skip_duplicates">Skip duplicates</option>
+              <option value="insert_all">Insert all rows</option>
+              <option value="replace_exact">Replace exact duplicates</option>
+            </select>
+          </label>
+        </div>
 
-  <div className="mt-3">
-    <label className="text-sm font-medium text-slate-700">
-      Source <span className="text-rose-600">*</span>
-    </label>
-    <QuestionSourceField value={source} onChange={setSource} required />
-    <p className="mt-1 text-xs text-slate-400">Applied to every question in this import for data-lineage / audit tracking.</p>
-  </div>
+        <div className="mt-3">
+          <label className="text-sm font-medium text-slate-700">
+            Source <span className="text-rose-600">*</span>
+          </label>
+          <QuestionSourceField value={source} onChange={setSource} required />
+          <p className="mt-1 text-xs text-slate-400">Applied to every question in this import for data-lineage / audit tracking.</p>
+        </div>
 
-  <div className="mt-3 flex flex-wrap items-center gap-2">
-    <button
-      type="button"
-      onClick={() => void browseJsonFile()}
-      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-    >
-      📄 Browse JSON file...
-    </button>
-    <button type="button" onClick={clearImportData} className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
-      Clear
-    </button>
-    <span className="text-xs text-slate-400">Loads the file into the field below and remembers the folder for next time.</span>
-    <input ref={fileInputRef} type="file" accept="application/json,.json" onChange={(e) => void onFileInputChange(e)} className="hidden" />
-  </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void browseJsonFile()}
+            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            📄 Browse JSON file...
+          </button>
+          <button type="button" onClick={clearImportData} className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            Clear
+          </button>
+          <span className="text-xs text-slate-400">Loads the file into the field below and remembers the folder for next time.</span>
+          <input ref={fileInputRef} type="file" accept="application/json,.json" onChange={(e) => void onFileInputChange(e)} className="hidden" />
+        </div>
 
-  <textarea
-    value={rawData}
-    onChange={(e) => setRawData(e.target.value)}
-    rows={14}
-    className="mt-3 w-full rounded-md border border-slate-300 px-3 py-2 font-mono text-xs"
-    placeholder={
-      format === 'json'
-        ? '[{...}] or { "passages": [{"_id": "<ObjectId>", "title": "...", "subjectArea": "...", "source": "...", "content": "..."}], "questions": [{...}] }'
-        : 'subjectArea,subtopic,difficulty,type,questionText,...'
-    }
-  />
+        <textarea
+          value={rawData}
+          onChange={(e) => setRawData(e.target.value)}
+          rows={14}
+          className="mt-3 w-full rounded-md border border-slate-300 px-3 py-2 font-mono text-xs"
+          placeholder={
+            format === 'json'
+              ? '[{...}] or { "passages": [{"_id": "<ObjectId>", "title": "...", "subjectArea": "...", "source": "...", "content": "..."}], "questions": [{...}] }'
+              : 'subjectArea,subtopic,difficulty,type,questionText,...'
+          }
+        />
 
-  <p className="mt-2 text-xs text-slate-500">
-    JSON supports all question types. For <strong>multiple_response</strong> use
-    <code className="mx-1">correctAnswer</code> as an array of labels; for
-    <strong>ordering</strong> use <code className="mx-1">correctOrder</code>; for
-    <strong>matching</strong> use <code className="mx-1">prompts</code> +<code className="mx-1">correctMatches</code>. CSV covers single-answer multiple choice only — use
-    JSON for ordering and matching.
-  </p>
-  <div className="mt-4 flex flex-wrap gap-2">
-    <button
-      type="button"
-      onClick={runPreview}
-      disabled={loadingPreview}
-      className="rounded-md bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
-    >
-      {loadingPreview ? 'Previewing...' : 'Preview Import'}
-    </button>
-    <button
-      type="button"
-      onClick={runConfirm}
-      disabled={loadingConfirm || !preview}
-      className="rounded-md border border-emerald-300 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
-    >
-      {loadingConfirm ? 'Confirming...' : 'Confirm Import'}
-    </button>
-    <button
-      type="button"
-      onClick={runUndo}
-      disabled={!lastBatchId}
-      className="rounded-md border border-primary-300 px-3 py-1.5 text-sm font-semibold text-primary-700 hover:bg-primary-50 disabled:opacity-50"
-    >
-      Undo Last Batch
-    </button>
-  </div>
-</section>
-{preview && (
+        <p className="mt-2 text-xs text-slate-500">
+          JSON supports all question types. For <strong>multiple_response</strong> use
+          <code className="mx-1">correctAnswer</code> as an array of labels; for
+          <strong>ordering</strong> use <code className="mx-1">correctOrder</code>; for
+          <strong>matching</strong> use <code className="mx-1">prompts</code> +<code className="mx-1">correctMatches</code>. CSV covers single-answer multiple choice only — use
+          JSON for ordering and matching.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={runPreview}
+            disabled={loadingPreview}
+            className="rounded-md bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
+          >
+            {loadingPreview ? 'Previewing...' : 'Preview Import'}
+          </button>
+          <button
+            type="button"
+            onClick={runConfirm}
+            disabled={loadingConfirm || !preview}
+            className="rounded-md border border-emerald-300 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+          >
+            {loadingConfirm ? 'Confirming...' : 'Confirm Import'}
+          </button>
+          <button
+            type="button"
+            onClick={runUndo}
+            disabled={!lastBatchId}
+            className="rounded-md border border-primary-300 px-3 py-1.5 text-sm font-semibold text-primary-700 hover:bg-primary-50 disabled:opacity-50"
+          >
+            Undo Last Batch
+          </button>
+        </div>
+      </section>
+      {preview && (
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h3 className="text-base font-semibold text-slate-900">Preview Summary</h3>
           <p className="mt-1 text-sm text-slate-600">
@@ -500,168 +500,168 @@ return (
           onNext={() => goToDuplicate(compareIndex + 1)}
         />
       )}
-<section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Export Questions</h2>
-          <p className="mt-1 text-sm text-slate-600">Filter the selected set, review dataset size, then export JSON or CSV.</p>
-<div className="mt-4 grid gap-3 md:grid-cols-3">
-  <label className="text-sm text-slate-700">
-    Search text
-    <input
-      type="text"
-      value={exportFilters.search}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, search: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-      placeholder="Question text contains..."
-    />
-  </label>
-  <label className="text-sm text-slate-700">
-    Subtest (Subject)
-    <select
-      value={exportFilters.subjectArea}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, subjectArea: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-    >
-      <option value="">All</option>
-      {examSubjects.map((s) => (
-        <option key={s.key} value={s.key}>
-          {s.label}
-        </option>
-      ))}
-    </select>
-  </label>
-  <label className="text-sm text-slate-700">
-    Subtopic
-    <input
-      type="text"
-      value={exportFilters.subtopic}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, subtopic: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-      placeholder="Exact subtopic"
-    />
-  </label>
-  <label className="text-sm text-slate-700">
-    Topic tags (comma-separated)
-    <input
-      type="text"
-      value={exportFilters.topic}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, topic: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-      placeholder="grammar, vocabulary"
-    />
-  </label>
-  <label className="text-sm text-slate-700">
-    Difficulty
-    <select
-      value={exportFilters.difficulty}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, difficulty: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-    >
-      <option value="">All</option>
-      {DIFFICULTIES.map((d) => (
-        <option key={d} value={d}>
-          {DIFFICULTY_LABELS[d]}
-        </option>
-      ))}
-    </select>
-  </label>
-  <label className="text-sm text-slate-700">
-    Type
-    <select
-      value={exportFilters.type}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, type: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-    >
-      <option value="">All</option>
-      <option value="multiple_choice">Multiple choice</option>
-      <option value="multiple_response">Multiple response</option>
-      <option value="ordering">Ordering</option>
-      <option value="matching">Matching</option>
-      <option value="passage_based">Passage-based</option>
-    </select>
-  </label>
-  <label className="text-sm text-slate-700">
-    Publish status
-    <select
-      value={exportFilters.status}
-      onChange={(e) => setExportFilters((prev) => ({ ...prev, status: e.target.value }))}
-      className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-    >
-      <option value="">Any</option>
-      <option value="draft">Draft</option>
-      <option value="in_review">In review</option>
-      <option value="published">Published</option>
-      <option value="archived">Archived</option>
-    </select>
-  </label>
-  <label className="mt-6 inline-flex items-center gap-2 text-sm text-slate-700">
-    <input type="checkbox" checked={exportFilters.includeDeleted} onChange={(e) => setExportFilters((prev) => ({ ...prev, includeDeleted: e.target.checked }))} />
-    Include deleted questions
-  </label>
-</div>
-<div className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
-      {loadingDatasetInfo ? (
-        <p>Calculating dataset info...</p>
-      ) : (
-        <>
-          <p className="font-semibold text-slate-800">Dataset info</p>
-          <p className="mt-1">Matching records: {datasetInfo?.total ?? 0}</p>
-          <p className="mt-1 text-xs text-slate-600">
-            Subject buckets: {Object.keys(datasetInfo?.bySubject ?? {}).length} · Difficulty buckets: {Object.keys(datasetInfo?.byDifficulty ?? {}).length}
-          </p>
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Top subjects</p>
-              <ul className="mt-1 space-y-1 text-xs">
-                {topSubjects.length === 0 ? (
-                  <li className="text-slate-500">No matching records</li>
-                ) : (
-                  topSubjects.map(([subject, count]) => (
-                    <li key={subject} className="flex items-center justify-between gap-2">
-                      <span className="truncate text-slate-700">{subject}</span>
-                      <span className="rounded bg-slate-200 px-1.5 py-0.5 font-medium text-slate-700">{count}</span>
-                    </li>
-                  ))
-                )}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Top difficulties</p>
-              <ul className="mt-1 space-y-1 text-xs">
-                {topDifficulties.length === 0 ? (
-                  <li className="text-slate-500">No matching records</li>
-                ) : (
-                  topDifficulties.map(([difficulty, count]) => (
-                    <li key={difficulty} className="flex items-center justify-between gap-2">
-                      <span className="truncate text-slate-700">{DIFFICULTY_LABELS[difficulty as keyof typeof DIFFICULTY_LABELS] ?? difficulty}</span>
-                      <span className="rounded bg-slate-200 px-1.5 py-0.5 font-medium text-slate-700">{count}</span>
-                    </li>
-                  ))
-                )}
-              </ul>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-    <div className="mt-4 flex gap-2">
-      <button
-        type="button"
-        onClick={downloadJson}
-        disabled={loadingExport !== null}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-      >
-        {loadingExport === 'json' ? 'Exporting JSON...' : 'Export JSON'}
-      </button>
-      <button
-        type="button"
-        onClick={downloadCsv}
-        disabled={loadingExport !== null}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-      >
-        {loadingExport === 'csv' ? 'Exporting CSV...' : 'Export CSV'}
-      </button>
-    </div>
-</section>
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-lg font-semibold text-slate-900">Export Questions</h2>
+        <p className="mt-1 text-sm text-slate-600">Filter the selected set, review dataset size, then export JSON or CSV.</p>
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <label className="text-sm text-slate-700">
+            Search text
+            <input
+              type="text"
+              value={exportFilters.search}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, search: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              placeholder="Question text contains..."
+            />
+          </label>
+          <label className="text-sm text-slate-700">
+            Subtest (Subject)
+            <select
+              value={exportFilters.subjectArea}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, subjectArea: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            >
+              <option value="">All</option>
+              {examSubjects.map((s) => (
+                <option key={s.key} value={s.key}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm text-slate-700">
+            Subtopic
+            <input
+              type="text"
+              value={exportFilters.subtopic}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, subtopic: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              placeholder="Exact subtopic"
+            />
+          </label>
+          <label className="text-sm text-slate-700">
+            Topic tags (comma-separated)
+            <input
+              type="text"
+              value={exportFilters.topic}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, topic: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+              placeholder="grammar, vocabulary"
+            />
+          </label>
+          <label className="text-sm text-slate-700">
+            Difficulty
+            <select
+              value={exportFilters.difficulty}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, difficulty: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            >
+              <option value="">All</option>
+              {DIFFICULTIES.map((d) => (
+                <option key={d} value={d}>
+                  {DIFFICULTY_LABELS[d]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm text-slate-700">
+            Type
+            <select
+              value={exportFilters.type}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, type: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            >
+              <option value="">All</option>
+              <option value="multiple_choice">Multiple choice</option>
+              <option value="multiple_response">Multiple response</option>
+              <option value="ordering">Ordering</option>
+              <option value="matching">Matching</option>
+              <option value="passage_based">Passage-based</option>
+            </select>
+          </label>
+          <label className="text-sm text-slate-700">
+            Publish status
+            <select
+              value={exportFilters.status}
+              onChange={(e) => setExportFilters((prev) => ({ ...prev, status: e.target.value }))}
+              className="mt-1 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+            >
+              <option value="">Any</option>
+              <option value="draft">Draft</option>
+              <option value="in_review">In review</option>
+              <option value="published">Published</option>
+              <option value="archived">Archived</option>
+            </select>
+          </label>
+          <label className="mt-6 inline-flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked={exportFilters.includeDeleted} onChange={(e) => setExportFilters((prev) => ({ ...prev, includeDeleted: e.target.checked }))} />
+            Include deleted questions
+          </label>
+        </div>
+        <div className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+          {loadingDatasetInfo ? (
+            <p>Calculating dataset info...</p>
+          ) : (
+            <>
+              <p className="font-semibold text-slate-800">Dataset info</p>
+              <p className="mt-1">Matching records: {datasetInfo?.total ?? 0}</p>
+              <p className="mt-1 text-xs text-slate-600">
+                Subject buckets: {Object.keys(datasetInfo?.bySubject ?? {}).length} · Difficulty buckets: {Object.keys(datasetInfo?.byDifficulty ?? {}).length}
+              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Top subjects</p>
+                  <ul className="mt-1 space-y-1 text-xs">
+                    {topSubjects.length === 0 ? (
+                      <li className="text-slate-500">No matching records</li>
+                    ) : (
+                      topSubjects.map(([subject, count]) => (
+                        <li key={subject} className="flex items-center justify-between gap-2">
+                          <span className="truncate text-slate-700">{subject}</span>
+                          <span className="rounded bg-slate-200 px-1.5 py-0.5 font-medium text-slate-700">{count}</span>
+                        </li>
+                      ))
+                    )}
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Top difficulties</p>
+                  <ul className="mt-1 space-y-1 text-xs">
+                    {topDifficulties.length === 0 ? (
+                      <li className="text-slate-500">No matching records</li>
+                    ) : (
+                      topDifficulties.map(([difficulty, count]) => (
+                        <li key={difficulty} className="flex items-center justify-between gap-2">
+                          <span className="truncate text-slate-700">{DIFFICULTY_LABELS[difficulty as keyof typeof DIFFICULTY_LABELS] ?? difficulty}</span>
+                          <span className="rounded bg-slate-200 px-1.5 py-0.5 font-medium text-slate-700">{count}</span>
+                        </li>
+                      ))
+                    )}
+                  </ul>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="mt-4 flex gap-2">
+          <button
+            type="button"
+            onClick={downloadJson}
+            disabled={loadingExport !== null}
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {loadingExport === 'json' ? 'Exporting JSON...' : 'Export JSON'}
+          </button>
+          <button
+            type="button"
+            onClick={downloadCsv}
+            disabled={loadingExport !== null}
+            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {loadingExport === 'csv' ? 'Exporting CSV...' : 'Export CSV'}
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
@@ -739,45 +739,45 @@ function DuplicateCompareModal({
   const [existing, setExisting] = useState<Question | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-useEffect(() => {
-  if (!row.duplicateQuestionId) {
-    setLoading(false);
-    return;
-  }
-  let cancelled = false;
-  setLoading(true);
-  setError(null);
-  adminApi
-    .getQuestion(row.duplicateQuestionId)
-    .then((r) => {
-      if (!cancelled) setExisting(r.question);
-    })
-    .catch(() => {
-      if (!cancelled) setError('Could not load the existing question.');
-    })
-    .finally(() => {
-      if (!cancelled) setLoading(false);
-    });
-  return () => {
-    cancelled = true;
-  };
-}, [row.duplicateQuestionId]);
+  useEffect(() => {
+    if (!row.duplicateQuestionId) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    adminApi
+      .getQuestion(row.duplicateQuestionId)
+      .then((r) => {
+        if (!cancelled) setExisting(r.question);
+      })
+      .catch(() => {
+        if (!cancelled) setError('Could not load the existing question.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [row.duplicateQuestionId]);
 
-const incoming = toComparable(row.payload ?? {});
-const existingCmp = existing ? toComparable(existing as unknown as Record<string, unknown>) : null;
+  const incoming = toComparable(row.payload ?? {});
+  const existingCmp = existing ? toComparable(existing as unknown as Record<string, unknown>) : null;
 
-const fields: Array<{ label: string; get: (q: ComparableQuestion) => string }> = [
-  { label: 'Subject', get: (q) => q.subjectArea ?? '' },
-  { label: 'Subtopic', get: (q) => q.subtopic ?? '' },
-  { label: 'Difficulty', get: (q) => q.difficulty ?? '' },
-  { label: 'Type', get: (q) => q.type ?? '' },
-  { label: 'Question', get: (q) => q.questionText ?? '' },
-  { label: 'Choices', get: describeChoices },
-  { label: 'Answer', get: describeAnswer },
-  { label: 'Rationale', get: (q) => q.rationale ?? '' },
-  { label: 'Tags', get: (q) => (q.tags ?? []).join(', ') },
-];
-return (
+  const fields: Array<{ label: string; get: (q: ComparableQuestion) => string }> = [
+    { label: 'Subject', get: (q) => q.subjectArea ?? '' },
+    { label: 'Subtopic', get: (q) => q.subtopic ?? '' },
+    { label: 'Difficulty', get: (q) => q.difficulty ?? '' },
+    { label: 'Type', get: (q) => q.type ?? '' },
+    { label: 'Question', get: (q) => q.questionText ?? '' },
+    { label: 'Choices', get: describeChoices },
+    { label: 'Answer', get: describeAnswer },
+    { label: 'Rationale', get: (q) => q.rationale ?? '' },
+    { label: 'Tags', get: (q) => (q.tags ?? []).join(', ') },
+  ];
+  return (
     <Modal
       isOpen
       onClose={onClose}

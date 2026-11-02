@@ -89,7 +89,7 @@ export function defineExam(spec: ExamSpec): ExamDefinition {
       ...(spec.faq ? { faq: spec.faq } : {}),
     },
     seo: {
-      titleSuffix: ` ` | ${spec.name}`,
+      titleSuffix: ` ${spec.name}`,
       landingTitle: `${spec.name} - Practice for the ${spec.fullExamName}`,
       defaultDescription: `Practice for the ${spec.fullExamName} with realistic, timed mock exams and instant scoring.`,
       keywords: spec.keywords,

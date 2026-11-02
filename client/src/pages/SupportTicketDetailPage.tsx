@@ -85,16 +85,16 @@ return (
         <h1 className="text-lg font-bold text-gray-900">
           <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
         </h1>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`]}{status.label}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type.icon}{type.label} · opened {new Date(ticketCreatedAt).toLocaleString()}
+        {type.icon}{type.label} · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </header>
 
     {/* Thread */}
     <div className="space-y-3 border-x border-gray-200 bg-gray-50 p-4">
-      {ticket.messages}
+      {ticket.messages
       .filter((m) => !m.isInternal)
       .map((m) => (
         <Message key={m._id} m={m} />
@@ -119,7 +119,7 @@ return (
     </form>
   </div>
 );
-[]
+}
 function Message({ m }: { m: SupportTicketMessage }) {
   const isAdmin = m.sender === 'admin';
   const isSystem = m.sender === 'system';

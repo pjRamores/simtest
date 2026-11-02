@@ -41,182 +41,182 @@ describe('sessionRecovery', () => {
     vi.clearAllMocks();
     vi.stubGlobal('localStorage', new MemoryStorage());
   });
-};
-it('throttles repeated snapshot saves for practice sessions', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
-  const snapshot = {
-    currentIndex: 0,
-    totalQuestions: 10,
-    timeLimit: 0,
-    startedAt: null,
-    answeredQuestions: [],
-  };
 
-  await saveSnapshot('sess-practice', snapshot, 'practice');
-  await saveSnapshot('sess-practice', snapshot, 'practice');
+  it('throttles repeated snapshot saves for practice sessions', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
+    const snapshot = {
+      currentIndex: 0,
+      totalQuestions: 10,
+      timeLimit: 0,
+      startedAt: null,
+      answeredQuestions: [],
+    };
 
-  expect(apiClient.post).toHaveBeenCalledTimes(1);
-  expect(apiClient.post).toHaveBeenCalledWith(
-    '/sync/session-snapshot',
-    expect.objectContaining({
-      sessionId: 'sess-practice',
-      sessionType: 'practice',
-      deviceId: expect.any(String),
-      snapshot,
-    }),
-  );
-});
+    await saveSnapshot('sess-practice', snapshot, 'practice');
+    await saveSnapshot('sess-practice', snapshot, 'practice');
 
-it('saveSnapshotNow bypasses throttle', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
-  const snapshot = {
-    currentIndex: 1,
-    totalQuestions: 10,
-    timeLimit: 0,
-    startedAt: null,
-    answeredQuestions: [],
-  };
+    expect(apiClient.post).toHaveBeenCalledTimes(1);
+    expect(apiClient.post).toHaveBeenCalledWith(
+      '/sync/session-snapshot',
+      expect.objectContaining({
+        sessionId: 'sess-practice',
+        sessionType: 'practice',
+        deviceId: expect.any(String),
+        snapshot,
+      }),
+    );
+  });
 
-  await saveSnapshot('sess-now', snapshot, 'practice');
-  await saveSnapshotNow('sess-now', snapshot, 'practice');
+  it('saveSnapshotNow bypasses throttle', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
+    const snapshot = {
+      currentIndex: 1,
+      totalQuestions: 10,
+      timeLimit: 0,
+      startedAt: null,
+      answeredQuestions: [],
+    };
 
-  expect(apiClient.post).toHaveBeenCalledTimes(2);
-});
+    await saveSnapshot('sess-now', snapshot, 'practice');
+    await saveSnapshotNow('sess-now', snapshot, 'practice');
 
-it('returns null on status endpoint failure', async () => {
-  vi.mocked(apiClient.get).mockRejectedValue(new Error('down'));
+    expect(apiClient.post).toHaveBeenCalledTimes(2);
+  });
 
-  const status = await checkServerStatus('sess-status');
+  it('returns null on status endpoint failure', async () => {
+    vi.mocked(apiClient.get).mockRejectedValue(new Error('down'));
 
-  expect(status).toBeNull();
-})
+    const status = await checkServerStatus('sess-status');
 
-it('returns merged answered questions when recovery succeeds', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({
-    data: {
+    expect(status).toBeNull();
+  });
+
+  it('returns merged answered questions when recovery succeeds', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({
       data: {
-        recovered: true,
-        mergedState: {
-          answeredQuestions: [
-            {
-              questionId: 'q1',
-              answer: 'A',
-              answeredAt: new Date('2026-05-18T00:00:00.000Z'),
-              timeSpent: 22,
-            },
-            [],
-            },
+        data: {
+          recovered: true,
+          mergedState: {
+            answeredQuestions: [
+              {
+                questionId: 'q1',
+                answer: 'A',
+                answeredAt: new Date('2026-05-18T00:00:00.000Z'),
+                timeSpent: 22,
+              },
+              [],
+            ],
             timerAdjustments: 15_000,
+          },
         },
       },
-    },
-  });
-
-  const recovered = await recoverSession('sess-recover', {
-    currentIndex: 0,
-    totalQuestions: 10,
-    timeLimit: 60,
-    startedAt: Date.now(),
-    answeredQuestions: [{ questionId: 'q1', answer: 'A', timeSpent: 22 }],
-    remainingMs: 120_000,
-  });
-
-  expect(recovered).not.toBeNull();
-  expect(recovered?.mergedAnsweredQuestions).toHaveLength(1);
-  expect(recovered?.timerAdjustments).toBe(15_000);
-  expect(apiClient.post).toHaveBeenCalledWith(
-    '/sync/recover-session',
-    expect.objectContaining({
-      sessionId: 'sess-recover',
-      deviceId: expect.any(String),
-      localSnapshot: {
-        answeredQuestions: [{ questionId: 'q1', answer: 'A', timeSpent: 22 }],
-        timer: { remainingMs: 120_000 },
-      },
-    }),
-  );
-});
-```
-it('returns null when server reports not recovered', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({
-    data: {
-      data: {
-        recovered: false,
-      },
-    },
-  });
-
-  const recovered = await recoverSession('sess-recover-none', {
-    currentIndex: 0,
-    totalQuestions: 1,
-    timeLimit: 60,
-    startedAt: Date.now(),
-    answeredQuestions: [],
-  });
-
-  expect(recovered).toBeNull();
-});
-
-it('defaults recovery fields when mergedState is missing', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({
-    data: {
-      data: {
-        recovered: true,
-      },
-    },
-  });
-
-  const recovered = await recoverSession('sess-recover-defaults', {
-    currentIndex: 0,
-    totalQuestions: 1,
-    timeLimit: 60,
-    startedAt: Date.now(),
-    answeredQuestions: [],
-  });
-
-  expect(recovered).toEqual({
-    mergedAnsweredQuestions: [],
-    timerAdjustments: 0,
-  });
-});
-
-it('returns null on malformed recovery payload', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({
-    data: {
-      data: null,
-    },
-  });
-
-  const recovered = await recoverSession('sess-recover-malformed', {
-    currentIndex: 0,
-    totalQuestions: 1,
-    timeLimit: 60,
-    startedAt: Date.now(),
-    answeredQuestions: [],
     });
 
-  expect(recovered).toBeNull();
-});
+    const recovered = await recoverSession('sess-recover', {
+      currentIndex: 0,
+      totalQuestions: 10,
+      timeLimit: 60,
+      startedAt: Date.now(),
+      answeredQuestions: [{ questionId: 'q1', answer: 'A', timeSpent: 22 }],
+      remainingMs: 120_000,
+    });
 
-it('submits completed offline session payload successfully', async () => {
-  vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
+    expect(recovered).not.toBeNull();
+    expect(recovered?.mergedAnsweredQuestions).toHaveLength(1);
+    expect(recovered?.timerAdjustments).toBe(15_000);
+    expect(apiClient.post).toHaveBeenCalledWith(
+      '/sync/recover-session',
+      expect.objectContaining({
+        sessionId: 'sess-recover',
+        deviceId: expect.any(String),
+        localSnapshot: {
+          answeredQuestions: [{ questionId: 'q1', answer: 'A', timeSpent: 22 }],
+          timer: { remainingMs: 120_000 },
+        },
+      }),
+    );
+  });
 
-  const ok = await submitOfflineSession('sess-offline', [{ questionId: 'q1', answer: 'B', timeSpent: 18 }], '2026-05-18T12:00:00.000Z', 90_000);
+  it('returns null when server reports not recovered', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({
+      data: {
+        data: {
+          recovered: false,
+        },
+      },
+    });
 
-  expect(ok).toBe(true);
-  expect(apiClient.post).toHaveBeenCalledWith('/sync/complete-offline-session', {
-    sessionId: 'sess-offline',
-    all Answers: [{ questionId: 'q1', answer: 'B', timeSpent: 18 }],
-    completedAt: '2026-05-18T12:00:00.000Z',
-    offlineData: { totalOfflineMs: 90_000 },
+    const recovered = await recoverSession('sess-recover-none', {
+      currentIndex: 0,
+      totalQuestions: 1,
+      timeLimit: 60,
+      startedAt: Date.now(),
+      answeredQuestions: [],
+    });
+
+    expect(recovered).toBeNull();
+  });
+
+  it('defaults recovery fields when mergedState is missing', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({
+      data: {
+        data: {
+          recovered: true,
+        },
+      },
+    });
+
+    const recovered = await recoverSession('sess-recover-defaults', {
+      currentIndex: 0,
+      totalQuestions: 1,
+      timeLimit: 60,
+      startedAt: Date.now(),
+      answeredQuestions: [],
+    });
+
+    expect(recovered).toEqual({
+      mergedAnsweredQuestions: [],
+      timerAdjustments: 0,
+    });
+  });
+
+  it('returns null on malformed recovery payload', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({
+      data: {
+        data: null,
+      },
+    });
+
+    const recovered = await recoverSession('sess-recover-malformed', {
+      currentIndex: 0,
+      totalQuestions: 1,
+      timeLimit: 60,
+      startedAt: Date.now(),
+      answeredQuestions: [],
+    });
+
+    expect(recovered).toBeNull();
+  });
+
+  it('submits completed offline session payload successfully', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
+
+    const ok = await submitOfflineSession('sess-offline', [{ questionId: 'q1', answer: 'B', timeSpent: 18 }], '2026-05-18T12:00:00.000Z', 90_000);
+
+    expect(ok).toBe(true);
+    expect(apiClient.post).toHaveBeenCalledWith('/sync/complete-offline-session', {
+      sessionId: 'sess-offline',
+      allAnswers: [{ questionId: 'q1', answer: 'B', timeSpent: 18 }],
+      completedAt: '2026-05-18T12:00:00.000Z',
+      offlineData: { totalOfflineMs: 90_000 },
+    });
+  });
+
+  it('returns false when offline session submit fails', async () => {
+    vi.mocked(apiClient.post).mockRejectedValue(new Error('submit failed'));
+
+    const ok = await submitOfflineSession('sess-offline-fail', [], '2026-05-18T12:00:00.000Z', 0);
+
+    expect(ok).toBe(false);
   });
 });
-
-it('returns false when offline session submit fails', async () => {
-  vi.mocked(apiClient.post).mockRejectedValue(new Error('submit failed'));
-
-  const ok = await submitOfflineSession('sess-offline-fail', [], '2026-05-18T12:00:00.000Z', 0);
-
-  expect(ok).toBe(false);
-});
-}}) ;

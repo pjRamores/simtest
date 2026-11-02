@@ -71,7 +71,14 @@ export function applySrsRating(card: Pick<PracticeCard, 'status' | 'easeFactor' 
   }
 
   const nextReviewDate = new Date(now.getTime() + intervalDays * 86_400_000);
-  status = statusFor(intervalDays, easeFactor, repetitions, nextReviewDate);
+  status = statusFor(intervalDays, easeFactor, repetitions, status);
+  return {
+    status,
+    easeFactor,
+    intervalDays,
+    repetitions,
+    nextReviewDate
+  };
 }
 // — Card persistence helpers -----------------------------------------
 
@@ -135,11 +142,11 @@ export async function selectCardsForSession(
   db: Db,
   userId: ObjectId,
   opts: SelectCardsOptions,
-): Promise<
+): Promise<{
   dueCards: WithId<Document>[];
   newCards: WithId<Document>[];
   weakSubjects: string[];
-} > {
+}> {
   const col = db.collection('practice_cards');
   const now = new Date();
   const baseFilter: Document = { userId };
@@ -149,7 +156,7 @@ export async function selectCardsForSession(
 
   // For "random" mode, pull any cards from the entire deck (any status).
   if (opts.mode === 'random') {
-    const allCards = await col.aggregate<WithId<Document>>([{ $match: baseFilter }, { $sample: { size: opts.maxQuestions } }}).toArray();
+    const allCards = await col.aggregate<WithId<Document>>([{ $match: baseFilter }, { $sample: { size: opts.maxQuestions } }]).toArray();
     return { dueCards: allCards, newCards: [], weakSubjects: [] };
   }
 
@@ -173,7 +180,7 @@ export async function selectCardsForSession(
               $cond: [
                 { $gt: [{ $add: ['$correct', '$incorrect'] }, 0] },
                 {
-                  $divide: ['$correct', { $add: ['$correct', '$incorrect'] }'],
+                  $divide: ['$correct', { $add: ['$correct', '$incorrect'] }],
                 },
                 1,
               ],
@@ -221,13 +228,13 @@ export async function selectCardsForSession(
 export async function computePracticeStats(
   db: Db,
   userId: ObjectId,
-): Promise<
+): Promise<{
   totals: { cards: number; new: number; learning: number; review: number; mastered: number };
   dueToday: number;
   dueThisWeek: number;
   retentionPct: number;
   totalReviews: number;
-  bySubject: Array<
+  bySubject: Array<{
     subjectArea: string;
     cards: number;
     mastered: number;
@@ -235,7 +242,7 @@ export async function computePracticeStats(
     dueToday: number;
   }>;
   upcoming: Array<{ date: string; count: number }>;
-} > {
+}> {
   const col = db.collection('practice_cards');
   const sessions = db.collection('practice_sessions');
   const now = new Date();
@@ -270,19 +277,19 @@ const [statusAgg, dueTodayCount, dueWeekCount, subjectAgg, upcomingAgg, retentio
             $sum: {
               $cond: [
                 {
-                  $and: [{ $in: ['$status', ['learning', 'review'] ] }, { $lte: ['$nextReviewDate', startOfTomorrow ] }],
+                  $and: [{ $in: ['$status', ['learning', 'review'] }], { $lte: ['$nextReviewDate', startOfTomorrow ] }
                 },
                 1,
                 0,
               ],
             },
           },
+        },
       },
-    },
-    {
-      $sort: { cards: -1 } },
-    ]
-  ).toArray(),
+      {
+        $sort: { cards: -1 } },
+    ])
+    .toArray(),
   col
     .aggregate([
       {
@@ -302,8 +309,8 @@ const [statusAgg, dueTodayCount, dueWeekCount, subjectAgg, upcomingAgg, retentio
       },
       {
         $sort: { _id: 1 } },
-      ]
-    ).toArray(),
+    ])
+    .toArray(),
   col
     .aggregate([
       { $match: { userId, totalReviews: { $gt: 0 } } },
@@ -316,10 +323,9 @@ const [statusAgg, dueTodayCount, dueWeekCount, subjectAgg, upcomingAgg, retentio
           },
         },
       },
-    ],
-  ])
+    ])
     .toArray(),
-  sessions.aggregate([{ $match: { userId, status: 'completed' } }, { $group: { _id: null, total: { $sum: '$totalAnswered' } } } ]).toArray(),
+  sessions.aggregate([{ $match: { userId, status: 'completed' } }, { $group: { _id: null, total: { $sum: '$totalAnswered' } } }]).toArray(),
 ]);
 
 const totals = { cards: 0, new: 0, learning: 0, review: 0, mastered: 0 };

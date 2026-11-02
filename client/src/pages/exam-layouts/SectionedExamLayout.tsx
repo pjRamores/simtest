@@ -108,7 +108,7 @@ export default function SectionedExamLayout({
   startedAt,
 }: SectionedExamLayoutProps) {
   return (
-    <div className="mx-auto max-w-7x1 px-4 py-8">
+    <div className="mx-auto max-w-7xl px-4 py-8">
 <Seo title={`Mock Exam · ${currentSubjectName}`} noindex />
 
 {submitBlocking && (
@@ -118,7 +118,7 @@ export default function SectionedExamLayout({
       <span className="text-sm font-semibold text-slate-800">Submitting exam...</span>
     </div>
   </div>
-)}}
+)}
 
 {showTimeoutDialog && (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
@@ -132,7 +132,7 @@ export default function SectionedExamLayout({
       </button>
     </div>
   </div>
-)}}
+)}
 
 {confirmProceed && nextBatchLabel && (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
@@ -156,7 +156,7 @@ export default function SectionedExamLayout({
       </div>
     </div>
   </div>
-)}}
+)}
 
 {confirmSubmit && (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
@@ -190,7 +190,7 @@ export default function SectionedExamLayout({
       </div>
     </div>
   </div>
-)}}
+)}
 <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
 <section>
   <div className="mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -231,7 +231,7 @@ export default function SectionedExamLayout({
     )}
   </div>
 </section>
-<aside className="h-fit rounded-2x1 border border-slate-200 bg-white p-4 shadow-sm">
+<aside className="h-fit rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
 <h2 className="text-sm font-semibold text-slate-900">Navigator</h2>
 <p className="mt-1 text-xs text-slate-500">Showing active subject only.</p>
 
@@ -261,13 +261,13 @@ export default function SectionedExamLayout({
             type="button"
             disabled={isPaused}
             onClick={() => onJump(qIdx)}
-            className={`relative h-8 rounded-md text-xs font-semibold ${colorClass}` disabled:cursor-not-allowed disabled:opacity-60}`}
-          title={flagged ? `Question ${positionInBatch + 1} - marked for review` : `Question ${positionInBatch + 1}`}
-        >
-          {positionInBatch + 1}
-          {flagged && (
-            <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-amber-400">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-2.5 w-2.5">
+            className={`relative h-8 rounded-md text-xs font-semibold ${colorClass} disabled:cursor-not-allowed disabled:opacity-60`}
+            title={flagged ? `Question ${positionInBatch + 1} - marked for review` : `Question ${positionInBatch + 1}`}
+          >
+            {positionInBatch + 1}
+            {flagged && (
+              <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-amber-400">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="h-2.5 w-2.5">
                 <path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185v21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0z" />
               </svg>
             </span>
@@ -355,19 +355,10 @@ export default function SectionedExamLayout({
     <p>Overall exam time: {Math.max(0, Math.round(timeLimit))} min</p>
     <p>Started: {startedAt ? 'Yes' : 'No'}</p>
   </div>
-```
-
-```json
-{
-  "totalQuestions": 100,
-  "examTime": "7:00 AM"
-}
-{
-  text: "```javascript
-    </aside>
-    </div>
-  </div>
-  );
+</aside>
+</div>
+</div>
+);
 }
 function QuestionCard({
   state,
@@ -400,7 +391,7 @@ function QuestionCard({
           title={state.flagged ? 'Marked for review' : 'Mark for review'}
           className={`ml-2 shrink-0 rounded p-1 transition disabled:cursor-not-allowed disabled:opacity-50 ${
             state.flagged ? 'text-amber-500 hover:text-amber-600' : 'text-slate-400 hover:text-slate-600'
-          }}
+          }`}
         >
           {state.flagged ? (
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -434,7 +425,7 @@ function QuestionCard({
       <QuestionAnswerInput
         type={question.type}
         choices={choices}
-        matchPrompts={(question as unknown as { matchPrompts?: MatchPrompt[] })}.matchPrompts}
+        matchPrompts={question.matchPrompts}
         value={state.answer}
         onChange={onSelectAnswer}
         disabled={reviewDisabled}

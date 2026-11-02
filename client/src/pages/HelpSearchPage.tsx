@@ -6,14 +6,15 @@ import { helpApi } from '@/lib/helpApi';
 export default function HelpSearchPage() {
   const [params, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(params.get('q') ?? '');
-  const [results, setResults] = useState<
-    Array<{
-      slug: string;
-      title: string;
-      excerpt: string;
-      category: string;
-    }>
-  >([]);
+  const [results, setResults] =
+    useState<
+      Array<{
+        slug: string;
+        title: string;
+        excerpt: string;
+        category: string;
+      }>
+    >([]);
 
   useEffect(() => {
     const q = params.get('q') ?? '';
@@ -43,7 +44,11 @@ export default function HelpSearchPage() {
           className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           placeholder="Search help articles"
         />
-        <button type="button" className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700" onClick={() => setSearchParams({ q: query.trim() })}>
+        <button
+          type="button"
+          className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700"
+          onClick={() => setSearchParams({ q: query.trim() })}
+        >
           Search
         </button>
       </div>
@@ -60,7 +65,10 @@ export default function HelpSearchPage() {
             </Link>
             <p className="mt-1 text-xs uppercase tracking-wide text-slate-500">{result.category}</p>
             <p className="mt-2 text-sm text-slate-700" dangerouslySetInnerHTML={{ __html: result.excerpt }} />
-            <Link to={`/help/article/${result.slug}`} className="mt-2 inline-block text-sm font-medium text-primary-700 hover:underline">
+            <Link
+              to={`/help/article/${result.slug}`}
+              className="mt-2 inline-block text-sm font-medium text-primary-700 hover:underline"
+            >
               Read more →
             </Link>
           </article>

@@ -148,7 +148,7 @@ return (
             <option key={set._id} value={set._id}>
               {set.name}
             </option>
-          ))})
+          )))}
         </Filter>
         <Filter label="Subject" value={subjectArea} onChange={(value) => updateFilter(() => setSubjectArea(value))}>
           <option value="">All subjects</option>
@@ -156,7 +156,7 @@ return (
             <option key={subject.key} value={subject.key}>
               {subject.label}
             </option>
-          ))})
+          )))}
         </Filter>
         <Filter label="Difficulty" value={difficulty} onChange={(value) => updateFilter(() => setDifficulty(value as Difficulty | ''))}>
           <option value="">All difficulties</option>
@@ -164,15 +164,15 @@ return (
             <option key={value} value={value}>
               {DIFFICULTY_LABELS[value]}
             </option>
-          ))})
+          )))}
         </Filter>
         <Filter label="Warning" value={warning} onChange={(value) => updateFilter(() => setWarning(value as ItemAnalysisWarningCode | ''))}>
           <option value="">All items</option>
-          {Object.entries(WARNING_LABELS).map(((value, label]) => (
+          {Object.entries(WARNING_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
-          ))})
+          )))}
         </Filter>
       </div>
     </section>
@@ -184,7 +184,7 @@ return (
         <Spinner />
       </div>
     ) : data ? (
-      < section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="min-w-[1050px] w-full divide-y divide-slate-200 text-sm">
             <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
@@ -203,10 +203,10 @@ return (
             </thead>
             <tbody>
               <tbody className="divide-y divide-slate-100">
-                {data.items.map((item) => (
+                {data.items.map((item) => {
                     const rowKey = `${item.questionId}:${item.questionVersion}`;
                     return <ItemRow key={rowKey} item={item} expanded={expanded === rowKey} onToggle={() => setExpanded(expanded === rowKey ? null : rowKey)} />;
-                ))}
+                })}
                 {!loading && data.items.length === 0 && (
                   <tr>
                     <td colSpan={8} className="px-4 py-14 text-center text-slate-500">
@@ -215,17 +215,16 @@ return (
                         : 'No item versions match the selected filters.'}
                     </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
           </div>
         </Pagination page={data.page} totalPages={data.totalPages} total={data.total} onPageChange={setPage} />
       </section>
-    </>
-  ) : null>
+    ) : null}
 </div>
 );
-L}
+}
 function ItemRow({ item, expanded, onToggle }: { item: ItemAnalysisRow; expanded: boolean; onToggle: () => void }) {
     return (
         <>
@@ -243,7 +242,7 @@ function ItemRow({ item, expanded, onToggle }: { item: ItemAnalysisRow; expanded
             <Metric value={formatPercent(item.facility)} />
             <Metric value={item.discrimination === null ? '-' : item.discrimination.toFixed(2)} />
             <Metric value={formatPercent(item.omissionRate)} />
-            <Metric value={item.medianResponseTimeSec === null ? '-' : `${item.medianResponseTimeSec.toFixed(1)}s}` />
+            <Metric value={item.medianResponseTimeSec === null ? '-' : `${item.medianResponseTimeSec.toFixed(1)}s`} />
             <td className="px-4 py-3">
                 <div className="flex max-w-sm flex-wrap gap-1">
                     {item.warnings.map((warning) => (
@@ -287,7 +286,7 @@ function ItemRow({ item, expanded, onToggle }: { item: ItemAnalysisRow; expanded
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-600">Interpretation</h3>
                 <div className="mt-2 space-y-2 text-sm text-slate-600">
                 {item.warnings.map((warning) => (
-                    <p key={warning.code}}{warning.message}</p>
+                    <p key={warning.code}>{warning.message}</p>
                 ))}
                 {item.discrimination === null && <p>Discrimination is unavailable because the item or rest-of-exam scores lack usable variance.</p>}
                 <p>Facility includes omissions as incorrect. Discrimination uses the item score against the rest-of-exam proportion.</p>

@@ -87,7 +87,6 @@ export const JLPT_EXAM: ExamDefinition = {
             {
                 question: 'Is this affiliated with the JLPT organizers?',
                 answer: 'No. This is an independent study tool and is not affiliated with, endorsed by, or connected to the Japan Foundation or JEES.' },
-            ],
         ],
     },
 

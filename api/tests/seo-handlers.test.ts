@@ -9,7 +9,7 @@ import adsTxtHandler from '../functions/seo/ads-txt.js';
 import pageMetaHandler from '../functions/seo/page-meta.js';
 import redirectHandler from '../functions/seo/redirect-lookup.js';
 
-vi.mock('../src/db.js', () => ({ getDb: vi.fn() })));
+vi.mock('../src/db.js', () => ({ getDb: vi.fn() }));
 
 const mockGetDb = vi.mocked(getDb);
 describe('seo public handlers', () => {
@@ -17,7 +17,7 @@ describe('seo public handlers', () => {
     vi.clearAllMocks();
     delete process.env.ADSENSE_PUBLISHER_ID;
   });
-})
+});
 it('GET /sitemap rejects non-GET methods', async () => {
   const req = makeMockRequest({ method: 'POST' });
   const res = makeMockResponse();
@@ -76,8 +76,6 @@ it('GET /ads.txt emits the IAB line when a publisher id is configured', async ()
   const body = (res.send as ReturnType<typeof vi.fn>).mock.calls[0][0] as string;
   expect(body).toBe('google.com, pub-1111222233334444, DIRECT, f08c47fec0942fa0\n');
 });
-```
-
 it('GET /page-meta normalizes path and returns null for unknown paths', async () => {
   const overridesColl = makeCollection({
     findOne: vi.fn().mockResolvedValue(null),
@@ -143,5 +141,4 @@ it("GET /redirect returns 400 when 'from' is missing", async () => {
   const res = makeMockResponse();
   await redirectHandler(req, res);
   expect(res.statusCode).toBe(400);
-});
 });

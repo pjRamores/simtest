@@ -1,9 +1,9 @@
 import { lookup } from 'node:dns/promises';
 import type { Db } from 'mongodb';
-import { getRawDb } from '../db.js';
-import { getMonitoringConfig } from './config.js';
-import { upsertHealthAlert } from './alerts.js';
-import { createLogger } from './logger.js';
+import { getDb } from '../../src/db.js';
+import { getMonitoringConfig } from '../../src/config.js';
+import { upsertHealthAlert } from '../../src/alerts.js';
+import { createLogger } from '../../src/logger.js';
 import type { HealthCheckResult } from './types.js';
 
 const log = createLogger('scheduler');
@@ -42,7 +42,7 @@ interface HealthCheckDocument {
     responseTimeMs: number;
     message: string | null;
     metadata: Record<string, unknown> | null;
-  }>();
+  }>;
   updatedAt: Date;
 }
 
@@ -54,9 +54,9 @@ export interface HealthCheckDefinition {
 }
 
 async function timed<T>(fn: () => Promise<T>): Promise<{ value: T; ms: number }> {
-  const started = processhrtime.bigint();
+  const started = process.hrtime.bigint();
   const value = await fn();
-  const ms = Number(processhrtime.bigint() - started) / 1_000_000;
+  const ms = Number(process.hrtime.bigint() - started) / 1_000_000;
   return { value, ms };
 }
 
@@ -340,7 +340,7 @@ async function upsertDefinitions(db: Db): Promise<void> {
 }
 export class HealthCheckRunner {
 async runCheck(checkId: string, db?: Db): Promise<HealthCheckResult> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   await upsertDefinitions(targetDb);
   const definition = HEALTH_DEFINITIONS.find((item) => item.id === checkId);
   if (!definition) throw new Error(`Unknown health check: ${checkId}`);
@@ -357,7 +357,7 @@ async runCheck(checkId: string, db?: Db): Promise<HealthCheckResult> {
 
   let lastError: Error | null = null;
   let output: HealthCheckResult | null = null;
-  for (let attempt = 0; attempt <= config.rettries; attempt += 1) {
+  for (let attempt = 0; attempt <= config.retries; attempt += 1) {
     try {
       const timeout = new Promise<HealthCheckResult>((_resolve, reject) => {
         const id = setTimeout(() => reject(new Error('Health check timed out')), config.timeoutMs);
@@ -382,7 +382,7 @@ async runCheck(checkId: string, db?: Db): Promise<HealthCheckResult> {
 }
 
 async runAll(db?: Db): Promise<Record<string, HealthCheckResult>> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   await upsertDefinitions(targetDb);
   const result: Record<string, HealthCheckResult> = {};
   await Promise.all(
@@ -402,7 +402,7 @@ async runAll(db?: Db): Promise<Record<string, HealthCheckResult>> {
 }
 
 async runDueChecks(db?: Db): Promise<{ due: number; executed: number }> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   await upsertDefinitions(targetDb);
 
   const checks = await targetDb.collection<HealthCheckDocument>('health_checks').find({ 'config.enabled': true }).toArray();
@@ -420,13 +420,13 @@ async runDueChecks(db?: Db): Promise<{ due: number; executed: number }> {
 }
 
 async getChecks(db?: Db): Promise<HealthCheckDocument[]> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   await upsertDefinitions(targetDb);
-  return targetDb.collection<HealthCheckDocument>('health_checks').find(({}).sort({ checkId: 1 }).toArray();
+  return targetDb.collection<HealthCheckDocument>('health_checks').find({}).sort({ checkId: 1 }).toArray();
 }
 
 async updateCheckConfig(checkId: string, patch: Partial<HealthCheckConfig>, db?: Db): Promise<void> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   await targetDb
     .collection<HealthCheckDocument>('health_checks')
     .updateOne({ checkId }, { $set: { config: { ...defaultCheckConfig(), ...patch }, updatedAt: new Date() } }, { upsert: true });
@@ -495,11 +495,11 @@ export function healthDefinitionsSeed() {
   }));
 }
 
-export async function summarizeHealth(db?: Db): Promise<
+export async function summarizeHealth(db?: Db): Promise<{
   overall: HealthStatus;
   checks: Record<string, HealthStatus>;
 }> {
-  const targetDb = db ?? (await getRawDb());
+  const targetDb = db ?? (await getDb());
   const cfg = await getMonitoringConfig(targetDb);
   const checks = await targetDb.collection<HealthCheckDocument>('health_checks').find({}).toArray();
   const map: Record<string, HealthStatus> = {};

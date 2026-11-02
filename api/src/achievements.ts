@@ -36,33 +36,33 @@ function evaluateCondition(
         case 'examCount':
             return wrap(block.stats.examsCompleted, cond.gte);
         case 'perfectScores':
-            return wrap(block.stats.perfectScores, condition.gte);
+            return wrap(block.stats.perfectScores, cond.gte);
         case 'scoreThreshold': {
             // Count tracked via achievement.progress map keyed by `score_ge<gte>`.
             const key = `score_ge_${cond.gte}`;
             const current = block.achievements.progress[key] ?? 0;
-            return wrap(current, condition.count);
+            return wrap(current, cond.count);
         }
         case 'streakDays':
-            return wrap(block.streak.longest, condition.gte);
+            return wrap(block.streak.longest, cond.gte);
         case 'totalXp':
-            return wrap(block.xp, condition.gte);
+            return wrap(block.xp, cond.gte);
         case 'levelReached': {
             const lvl = levelFromXp(block.xp).level;
-            return wrap(lvl, condition.gte);
+            return wrap(lvl, cond.gte);
         }
         case 'questionsAnswered':
-            return wrap(block.stats.questionsAnswered, condition.gte);
+            return wrap(block.stats.questionsAnswered, cond.gte);
         case 'correctAnswers':
-            return wrap(block.stats.correctAnswers, condition.gte);
+            return wrap(block.stats.correctAnswers, cond.gte);
         case 'practiceSessions':
-            return wrap(block.stats.practiceSessions, condition.gte);
+            return wrap(block.stats.practiceSessions, cond.gte);
         case 'perfectSubject':
-            return wrap(perSubjectPerfect[cond.subject] ?? 0, condition.gte);
+            return wrap(perSubjectPerfect[cond.subject] ?? 0, cond.gte);
         case 'studyMinutes':
-            return wrap(block.stats.totalStudyMinutes, condition.gte);
+            return wrap(block.stats.totalStudyMinutes, cond.gte);
         case 'consecutiveDailyLogins':
-            return wrap(block.streak.current, condition.gte);
+            return wrap(block.streak.current, cond.gte);
     }
 }
 
@@ -74,7 +74,7 @@ function wrap(current: number, target: number) {
  * Pre-aggregates per-subject perfect-score counts (for perfectSubject rules).
  * Hits the `exams` collection but bounded by userId so this is cheap.
  */
-async function perSubjectPerfectCounts(db: Db, userId: ObjectId): Promise<string, number>> {
+async function perSubjectPerfectCounts(db: Db, userId: ObjectId): Promise<Record<string, number>> {
     // exam_sessions stores score.bySubject as an object map:
     // { Mathematics: { correct, total, percentage }, ... }
     // Aggregate per-subject perfect counts by iterating the keys.
@@ -242,7 +242,7 @@ export async function bumpScoreThresholdCounters(db: Db, userId: ObjectId, slug:
   if (thresholds.length === 0) return;
   const inc: Record<string, number> = {};
   for (const t of thresholds) {
-    inc[gp(slug, `achievments.progress.score_ge_${t}`)] = 1;
+    inc[gp(slug, `achievements.progress.score_ge_${t}`)] = 1;
   }
   await db.collection('users').updateOne({ _id: userId }, { $inc: inc });
 }

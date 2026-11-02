@@ -61,7 +61,7 @@ export function requestMonitoringMiddleware(req: Request, res: Response, next: N
     spanId,
     startedAt: process.hrtime.bigint(),
     dbQueries: 0,
-    dbQuqueryTime: 0,
+    dbQueryTime: 0,
     externalCalls: 0,
     externalCallTime: 0,
   };

@@ -28,8 +28,8 @@ const CATEGORY_SHORT_LABELS: Record<string, string> = {
  * Motion: sections and cards fade/slide in on scroll, hero stats count up,
  * and a sticky category bar scroll-spies the catalog. All motion respects
  * `prefers-reduced-motion`.
- /**
  */
+/**
  * Smoothly scrolls the page to an element, with a controlled easing/duration
  * so the motion never feels abrupt. Honors `prefers-reduced-motion` by jumping
  * instantly. `offset` accounts for the sticky category bar so headings aren't
@@ -53,7 +53,7 @@ function smoothScrollToId(id: string, offset = 0) {
   const step = (now: number) => {
     if (startTime === null) startTime = now;
     const progress = Math.min(1, (now - startTime) / duration);
-    window.scrollTo(0, startY + distance * easeInOutCubic(progress)));
+    window.scrollTo(0, startY + distance * easeInOutCubic(progress));
     if (progress < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -149,9 +149,9 @@ return (
         <span className="h-2 w-2 rounded-full bg-sky-500" />
         Built for Philippine students &amp; professionals
       </span>
-      <hl data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
+      <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
         Pass your next exam with <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">realistic practice</span>
-      </hl>
+      </h1>
       <p data-panel-item style={{ transitionDelay: '160ms' }} className="mx-auto mt-5 max-w-2x1 text-lg leading-relaxed text-slate-600">
         Choose your exam below to start timed mock tests, track your progress, and target your weak areas – from college admission to professional licensure and certification.
       </p>
@@ -225,7 +225,7 @@ return (
       <p className="mt-2 text-slate-600">Realistic practice built the same way for every exam we support.</p>
     </div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      [
+      {[
         { icon: '⊙', title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror each real test.' },
         { icon: '🖍', title: 'Instant scoring', desc: 'Scores and per-subject breakdowns the moment you submit.' },
         { icon: '❤️', title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
@@ -234,7 +234,7 @@ return (
         <div
           key={f.title}
           data-panel-item
-          style={{ transitionDelay: `${120 + i * 80}ms}` }}
+          style={{ transitionDelay: `${120 + i * 80}ms` }}
           className="rounded-2x1 border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
         >
           <div className="text-3x1" aria-hidden>
@@ -259,7 +259,7 @@ return (
       ) : (
         sectionIds.length > 1 && (
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {groups.map ({category}) => (
+            {groups.map(({category}) => {
               const id = `cat-${category}`;
               const active = activeSection === id;
               return (
@@ -268,20 +268,22 @@ return (
                   href={`#${id}`}
                   onClick={(e) => selectCategory(e, id)}
                   title={EXAM_CATEGORY_LABELS[category]}
-                  className=[
+                  className={[
                     'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
                     active ? 'bg-sky-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
-                    ].join(' ')
-                  />
+                  ].join(' ')}
+                >
                   {CATEGORY_SHORT_LABELS[category] ?? EXAM_CATEGORY_LABELS[category]}
-              </a>
-            );
-          }})}
-        </div>
-      ))
-    })
-  )
-}, /* Search results OR category panels */)
+                </a>
+              );
+            })}
+          </div>
+        )
+      )}
+    </div>
+  </nav>
+)}
+{/* Search results OR category panels */}
 {q ? (
   <section className="mx-auto w-full max-w-6x1 px-4 py-16">
     {matches.length > 0 ? (
@@ -297,7 +299,7 @@ return (
         </p>
         <p className="mt-3 text-slate-600">No exams match "{query}". Try a different keyword.</p>
       </div>
-    ))}
+    )}
   </section>
 ) : (
   groups.map(({category, exams}, idx) => (
@@ -316,10 +318,11 @@ return (
       </div>
     </section>
   ))
-))
+)}
 </div>
   );
 }
+
 /* --- Count-up hero stat --------------------------------------------------- */
 function Stat({ value, label, suffix }: { value: number; label: string; suffix?: string }) {
   const ref = useRef<HTMLEDivElement>(null);
@@ -347,7 +350,7 @@ function Stat({ value, label, suffix }: { value: number; label: string; suffix?:
     <div ref={ref}>
       <dd className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
         {n.toLocaleString()}
-        {s suffix ?? ''}
+        {suffix ?? ''}
       </dd>
       <dt className="mt-1 text-sm text-slate-500">{label}</dt>
     </div>
@@ -412,11 +415,12 @@ function usePanelReveal(deps: React.DependencyList): void {
       },
       { rootMargin: '-40% 0px -40% 0px', threshold: 0 },
     );
-    panels.forEach((panel) => observer observe(panel));
+    panels.forEach((panel) => observer.observe(panel));
     return () => observer.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
+
 /* —— Scroll-spy for the sticky category nav --------------- */
 function useScrollSpy(ids: string[]): string | null {
   const [active, setActive] = useState<string | null>(null);

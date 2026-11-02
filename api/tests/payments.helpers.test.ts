@@ -49,36 +49,36 @@ describe('payments helpers', () => {
   it('normalizes promo code input', () => {
     expect(cleanPromoCode(' welcome-100 !! ')).toBe('WELCOME-100');
   });
-});
 
-it('applies percent and amount discounts without going negative', () => {
-  const percentOnly = promo({
-    grant: {
-      planId: null,
-      durationDays: null,
-      discountPercent: 50,
-      discountAmount: null,
-    },
+  it('applies percent and amount discounts without going negative', () => {
+    const percentOnly = promo({
+      grant: {
+        planId: null,
+        durationDays: null,
+        discountPercent: 50,
+        discountAmount: null,
+      },
+    });
+    const amountOnly = promo({
+      grant: {
+        planId: null,
+        durationDays: null,
+        discountPercent: null,
+        discountAmount: 200,
+      },
+    });
+
+    expect(applyPromoDiscount(basePlan, percentOnly)).toBe(50);
+    expect(applyPromoDiscount(basePlan, amountOnly)).toBe(0);
   });
-  const amountOnly = promo({
-    grant: {
-      planId: null,
-      durationDays: null,
-      discountPercent: null,
-      discountAmount: 200,
-    },
+
+  it('computePlanPriceWithPromo delegates to discount calculation', () => {
+    const p = promo({ grant: { planId: null, durationDays: null, discountPercent: 25, discountAmount: null } });
+    expect(computePlanPriceWithPromo(basePlan, p)).toBe(74);
   });
-
-  expect(applyPromoDiscount(basePlan, percentOnly)).toBe(50);
-  expect(applyPromoDiscount(basePlan, amountOnly)).toBe(0);
 });
-```
 
-it('computePlanPriceWithPromo delegates to discount calculation', () => {
-  const p = promo({ grant: { planId: null, durationDays: null, discountPercent: 25, discountAmount: null } });
-  expect(computePlanPriceWithPromo(basePlan, p)).toBe(74);
-});
-describe('subcription helpers', () => {
+describe('subscription helpers', () => {
   it('normalizes missing subscription as free tier', () => {
     const normalized = normalizeSubscription({});
     expect(normalized.tier).toBe('free');

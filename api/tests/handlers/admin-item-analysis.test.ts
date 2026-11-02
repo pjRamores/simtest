@@ -76,7 +76,7 @@ describe('admin item analysis handler', () => {
       ),
     });
     const questions = makeCollection({
-      find: vi.fn().mockReturnValue(makeCursor([question(hardQuestionId, 1, 'Hard item')], question(easyQuestionId, 1, 'Easy item')]))
+      find: vi.fn().mockReturnValue(makeCursor([question(hardQuestionId, 1, 'Hard item')], question(easyQuestionId, 1, 'Easy item'))))
     });
     mockGetExamDb.mockResolvedValue(makeMockDb({ exam_sessions: sessions, questions }) as never);
 

@@ -214,8 +214,6 @@ try {
   // eslint-disable-next-line no-console
   console.error('[security] handler threw', err);
 }
-{
-    };
 }
 function pickHeader(req: VercelRequest, name: string): string | null {
   const v = req.headers[name];
@@ -274,7 +272,7 @@ async function runRateLimits(
   const endpointCfg = {
     override ?? {
       () => {
-        const matched = matchEndpointKey(ctx.endpoint, cfg.rateLimits.endpoints as unknown as Record<string, unknown]);
+        const matched = matchEndpointKey(ctx.endpoint, cfg.rateLimits.endpoints as unknown as Record<string, unknown>);
         return matched ? (cfg.rateLimits.endpoints as Record<string, EndpointLimitConfig>)[matched] : undefined;
       })();
 

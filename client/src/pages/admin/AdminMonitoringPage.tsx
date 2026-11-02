@@ -10,12 +10,12 @@ export default function AdminMonitoringPage() {
     <div className="space-y-6">
       <div className="border-b border-gray-200">
         <nav className="-mb-px flex flex-wrap gap-1">
-          {
+          {[
             ['dashboard', 'Dashboard'],
             ['logs', 'Logs'],
             ['alerts', 'Alerts'],
             ['checks', 'Health Checks'],
-          }.map(([id, label]) => (
+          ].map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -69,7 +69,7 @@ function DashboardTab() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        {{['1h', '6h', '24h', '7d'] as const).map((r) => (
+        {(['1h', '6h', '24h', '7d'] as const).map((r) => (
           <button
             key={r}
             type="button"
@@ -160,7 +160,7 @@ function LogsTab() {
               <tr key={idx}>
                 <td className="px-2 py-2 text-xs text-slate-500">{String(log.timestamp ?? '')}</td>
                 <td className="px-2 py-2">{String(log.level ?? '')}</td>
-                <td className="px-2 py-2">{String((log.context as Record<string, unknown>) | undefined)?.service ?? '')}</td>
+                <td className="px-2 py-2">{String((log.context as Record<string, unknown>) || undefined)?.service ?? ''}</td>
                 <td className="px-2 py-2">{String(log.message ?? '')}</td>
               </tr>
             ))}
@@ -171,7 +171,7 @@ function LogsTab() {
   );
 }
 function AlertsTab() {
-  const [alerts, setAlerts] = useState(<Array<Record<string, unknown>>>([]));
+  const [alerts, setAlerts] = useState<Array<Record<string, unknown>>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -220,7 +220,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-slate-300 px-2 py-1 text-xs"
                       onClick={() => {
-                      void adminApi.monitoringAcknowledgeAlert(String(alert alertId ?? ''), 'Acknowledged from UI').then(load);
+                      void adminApi.monitoringAcknowledgeAlert(String(alert.alertId ?? ''), 'Acknowledged from UI').then(load);
                       }}
                     >
                       Ack
@@ -229,7 +229,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700"
                       onClick={() => {
-                      void adminApi.monitoringResolveAlert(String(alert alertId ?? ''), 'Resolved from UI').then(load);
+                      void adminApi.monitoringResolveAlert(String(alert.alertId ?? ''), 'Resolved from UI').then(load);
                       }}
                     >
                     Resolve

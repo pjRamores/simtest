@@ -29,9 +29,9 @@ export default function StudyPlanSettingsPage() {
     }
 
     const save = async () => {
-      await studyPlanApi.reschedulePlan(planIds, {
+      await studyPlanApi.reschedulePlan(planId, {
         newHoursPerDay: hours,
-        newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`)().toISOString() : undefined,
+        newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`).toISOString() : undefined,
         newStudyDays: studyDays,
       });
       alert('Plan updated.');
@@ -62,7 +62,7 @@ export default function StudyPlanSettingsPage() {
         <section className="rounded-xl border border-slate-200 bg-white p-4">
           <p className="text-sm font-medium">Study days</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {[1, 2, 3, 4, 5, 6, 7]}.map((day) => (
+            {[1, 2, 3, 4, 5, 6, 7].map((day) => (
               <button
                 key={day}
                 type="button"
@@ -76,7 +76,7 @@ export default function StudyPlanSettingsPage() {
         </section>
 
         <div className="flex gap-2">
-          <button type="button" onClick={save} className="rounded-lg bg-sky-600 px-4 py-2 font-sembold text-white">
+          <button type="button" onClick={save} className="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white">
             Save Changes
           </button>
           <button type="button" onClick={() => void studyPlanApi.pausePlan(planId)} className="rounded-lg border border-amber-500 px-4 py-2 text-amber-700">

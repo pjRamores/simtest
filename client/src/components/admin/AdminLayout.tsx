@@ -15,13 +15,13 @@ const NAV: NavSection[] = [
   {
     heading: 'Overview',
     items: [
-      { to: '/admin', label: 'Dashboard', icon: '⚙' }, end: true },
+      { to: '/admin', label: 'Dashboard', icon: '⚙', end: true },
       { to: '/admin/analytics', label: 'Analytics', icon: '⚙' },
     ],
   },
   {
     heading: 'Content',
-   .items: [
+    items: [
       { to: '/admin/exam-catalog', label: 'Exam Catalog', icon: '❶' },
       { to: '/admin/questions/import-export', label: 'Import / Export', icon: '❶' },
       { to: '/admin/questions/media', label: 'Media Library', icon: '❶' },
@@ -63,9 +63,9 @@ const NAV: NavSection[] = [
     ],
   },
   {
-   heading: 'Support',
+    heading: 'Support',
     items: [
-      { to: '/admin/support', label: 'Support Dashboard', icon: '❶' }, end: true },
+      { to: '/admin/support', label: 'Support Dashboard', icon: '❶', end: true },
       { to: '/admin/support/tickets', label: 'Tickets', icon: '❶' },
       { to: '/admin/support/identity-disputes', label: 'Identity Disputes', icon: '❶' },
       { to: '/admin/data-requests', label: 'Data Requests', icon: '❶' },
@@ -147,44 +147,44 @@ export default function AdminLayout() {
   const [open, setOpen] = useState(false);
   const [menuQuery, setMenuQuery] = useState('');
   const hasMounted = useRef(false);
-  const [collapsedSections, setCollapsedSections] = useState<SectionCollapseState>() =>
+  const [collapsedSections, setCollapsedSections] = useState<SectionCollapseState>(() =>
     NAV.reduce<SectionCollapseState>((acc, section) => {
       acc[section.heading] = true;
       return acc;
-    }, {});
-};
-useEffect(() => {
-  setOpen(false);
-  if (!hasMounted.current) {
-    hasMounted.current = true;
-    return;
-  }
-  setCollapsedSections(() => {
-    const next = NAV.reduce<SectionCollapseState>((acc, section) => {
-      acc[section.loading] = true;
-      return acc;
-    }, {});
-    const activeSection = NAV.find((section) => section.items.some((item) => isNavItemActive(item, location.pathname))));
-    if (activeSection) next[activeSection.loading] = false;
-    return next;
-  });
-}, [location.pathname]);
+    }, {})
+  );
+  useEffect(() => {
+    setOpen(false);
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
+    setCollapsedSections(() => {
+      const next = NAV.reduce<SectionCollapseState>((acc, section) => {
+        acc[section.heading] = true;
+        return acc;
+      }, {});
+      const activeSection = NAV.find((section) => section.items.some((item) => isNavItemActive(item, location.pathname)));
+      if (activeSection) next[activeSection.heading] = false;
+      return next;
+    });
+  }, [location.pathname]);
 
-const breadcrumbs = buildCrumbs(location.pathname);
-const normalizedMenuQuery = menuQuery.trim().toLowerCase();
-const hasMenuQuery = normalizedMenuQuery.length > 0;
-const filteredNav = hasMenuQuery
-  ? NAV.map((section) => {
-    const headingMatch = section.headers.toLowerCase().includes(normalizedMenuQuery);
-    const matchedItems = headingMatch ? section.items : section.items.filter((item) => `${item.label} ${item.to}`).toLowerCase().includes(normalizedMenuQuery));
-    return { ...section, items: matchedItems };
-  }).filter((section) => section.items.length > 0)
-  : NAV;
-return (
+  const breadcrumbs = buildCrumbs(location.pathname);
+  const normalizedMenuQuery = menuQuery.trim().toLowerCase();
+  const hasMenuQuery = normalizedMenuQuery.length > 0;
+  const filteredNav = hasMenuQuery
+    ? NAV.map((section) => {
+        const headingMatch = section.heading.toLowerCase().includes(normalizedMenuQuery);
+        const matchedItems = headingMatch ? section.items : section.items.filter((item) => `${item.label} ${item.to}`.toLowerCase().includes(normalizedMenuQuery));
+        return { ...section, items: matchedItems };
+      }).filter((section) => section.items.length > 0)
+    : NAV;
+  return (
     <div className="flex min-h-screen bg-slate-50">
 {/* Sidebar */}
 <aside
-  className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}}}
+  className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}
 >
  <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
   <Link to="/admin" className="flex items-center gap-2 text-primary-700">
@@ -206,8 +206,8 @@ return (
       value={menuQuery}
       onChange={(e) => setMenuQuery(e.target.value)}
       placeholder="Search menu..."
-    className="w-full rounded-md border border-slate-300 px-3 py-2 pr-8 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary-400 focus:outline-none
-      focus:ring-2 focus:ring-primary-100"
+      className="w-full rounded-md border border-slate-300 px-3 py-2 pr-8 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary-400 focus:outline-none
+        focus:ring-2 focus:ring-primary-100"
     />
     {menuQuery && (
       <button
@@ -228,7 +228,7 @@ return (
         <button
           type="button"
           className="mb-2 flex w-full items-center justify-between rounded-md px-2 py-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-400
-          hover:bg-slate-100"
+            hover:bg-slate-100"
           onClick={() => {
             setCollapsedSections((prev) => {
               const isCurrentlyOpen = !prev[section.heading];
@@ -238,21 +238,21 @@ return (
               }, {});
               if (!isCurrentlyOpen) next[section.heading] = false;
               return next;
-          })};
-          })
-          aria-expanded={!collapsedSections[section.heading]}}
+            });
+          }}
+          aria-expanded={!collapsedSections[section.heading]}
           aria-controls={`admin-nav-group-${slugify(section.heading)}`}
-      >
-        <span>{section.heading}</span>
-        <span aria-hidden className="text-[10px] text-slate-500">
-          {collapsedSections[section.heading] ? '□' : '□'}
-        </span>
-      </button>
-    )}
-    {hasMenuQuery && <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{section.heading}</p>}
-    {(hasMenuQuery || !collapsedSections[section.heading]) && (
-      <ul id={`admin-nav-group-${slugify(section.heading)}`} className="space-y-1">
-        {section.items.map((item) => (
+        >
+          <span>{section.heading}</span>
+          <span aria-hidden className="text-[10px] text-slate-500">
+            {collapsedSections[section.heading] ? '□' : '□'}
+          </span>
+        </button>
+      )}
+      {hasMenuQuery && <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-slate-400">{section.heading}</p>}
+      {(hasMenuQuery || !collapsedSections[section.heading]) && (
+        <ul id={`admin-nav-group-${slugify(section.heading)}`} className="space-y-1">
+          {section.items.map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}
@@ -260,17 +260,17 @@ return (
                 className={[
                   'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
                   isNavItemActive(item, location.pathname) ? 'bg-primary-50 font-semibold text-primary-700' : 'text-slate-700 hover:bg-slate-100',
-                ]].join(' ')}
-                >
+                ].join(' ')}
+              >
                 <span aria-hidden>{item.icon}</span>
                 <span>{item.label}</span>
               </NavLink>
             </li>
-        ))}
-      </ul>
-    )}
-  </div>
-  }))
+          ))}
+        </ul>
+      )}
+    </div>
+  ))}
   {hasMenuQuery && filteredNav.length === 0 && <p className="px-2 text-sm text-slate-500">No menu items found.</p>}
 </nav>
 </aside>
@@ -291,7 +291,7 @@ return (
               <Link to={c.path} className="hover:text-primary-700">
                 {c.label}
               </Link>
-            ))
+            )}
           </span>
         ))}
       </p>
@@ -307,8 +307,7 @@ return (
           value={adminExamSlug}
           onChange={(e) => setAdminExamSlug(e.target.value)}
           title="Content exam – which exam's data the admin content pages read and write"
-          className="max-w-[20rem] rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 focus:border-primary-500 focus:outline-none"
-          focus:ring-1 focus:ring-primary-500"
+          className="max-w-[20rem] rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
         >
           {examGroups.map((group) => (
             <optgroup key={group.category} label={EXAM_CATEGORY_LABELS[group.category]}>
@@ -346,7 +345,7 @@ function buildCrumbs(pathname: string) {
   const crumbs: { label: string; path: string }[] = [];
   let acc = '';
   for (const s of segs) {
-    acc += `/${s}`);
+    acc += `/${s}`;
     crumbs.push({ label: TITLE_MAP[acc] ?? prettify(s), path: acc });
   }
   return crumbs.length ? crumbs : [{ label: 'Admin', path: '/admin' }];
@@ -378,7 +377,7 @@ function prettify(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ');
 }
 
-function ShieldIcon({ className = 'h-6 w-6'}: { className?: string }) {
+function ShieldIcon({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
       <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z" />

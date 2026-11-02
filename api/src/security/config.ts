@@ -43,16 +43,16 @@ export function invalidateSecurityConfig(): void {
 function mergeWithDefaults(doc: Partial<SecurityConfig> | null): SecurityConfig {
   const base = JSON.parse(JSON.stringify(DEFAULT_SECURITY_CONFIG)) as SecurityConfig;
   if (!doc) return base;
-  deepMerge(base as unknown as Record<string, unknown>, doc as Record<string, unknown]);
+  deepMerge(base as unknown as Record<string, unknown>, doc as Record<string, unknown>);
   return base;
 }
 
-function deepMerge(target: Record<string, unknown>, source: Record<string, unknown)): void {
+function deepMerge(target: Record<string, unknown>, source: Record<string, unknown>): void {
   for (const key of Object.keys(source)) {
     const sv = source[key];
     const tv = target[key];
     if (sv && typeof sv === 'object' && !Array.isArray(sv) && tv && typeof tv === 'object' && !Array.isArray(tv)) {
-      deepMerge(tv as Record<string, unknown>, sv as Record<string, unknown]);
+      deepMerge(tv as Record<string, unknown>, sv as Record<string, unknown>);
     } else if (sv !== undefined) {
       target[key] = sv;
     }

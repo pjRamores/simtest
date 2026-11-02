@@ -97,24 +97,22 @@ export async function listSubscriptionsForType(
   db: Db,
   type: keyof PushPreferences,
   userIds: ObjectId[] | null,
-): Promise<
-  Array<
-    _id: ObjectId;
-    userId: ObjectId;
-    endpoint: string;
-    keys: { p256dh: string; auth: string };
-  >
->: {
+): Promise<Array<{
+  _id: ObjectId;
+  userId: ObjectId;
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+}>> {
   const filter: Record<string, unknown> = {
     [`preferences.${String(type)}`]: true,
   };
   if (userIds !== null) filter.userId = { $in: userIds };
-  const docs = (await db.collection('push_subscriptions')).find(filter).project({ userId: 1, endpoint: 1, keys: 1 }).toArray() as unknown as Array<
+  const docs = (await db.collection('push_subscriptions')).find(filter).project({ userId: 1, endpoint: 1, keys: 1 }).toArray() as unknown as Array<{
     _id: ObjectId;
     userId: ObjectId;
     endpoint: string;
     keys: { p256dh: string; auth: string };
-  >;
+  }>;
   return docs;
 }
 

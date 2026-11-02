@@ -41,7 +41,7 @@ const loadSet = useCallback(async () => {
 const loadAssigned = useCallback(async () => {
   try {
     const res = await adminApi.listQuestions({ setId: id, limit: 200 });
-    setAssigned(res.items as unknown as QuestionRow());
+    setAssigned(res.items as unknown as QuestionRow[]);
   } catch {
     setAssigned([]);
   }
@@ -57,7 +57,7 @@ const loadPool = useCallback(async () => {
       difficulty: poolDifficulty || undefined,
       search: poolSearch || undefined,
     });
-    setPool(res.items as unknown as QuestionRow());
+    setPool(res.items as unknown as QuestionRow[]);
   } catch {
     setPool([]);
   }
@@ -123,7 +123,6 @@ const removeSelected = async () => {
       setBusy(false);
     }
 };
-```
 const subjectLabel = useMemo(() => {
   const map = new Map(examSubjects.map((s) => [s.key, s.label]));
   return (key: string) => map.get(key) ?? key;
@@ -168,7 +167,7 @@ if (loading)
               <option key={s.key} value={s.key}>
                 {s.label}
               </option>
-            ))}}
+            ))}
             </select>
             <select
               aria-label="Filter pool by difficulty"
@@ -178,7 +177,7 @@ if (loading)
             >
             <option value="">All difficulties</option>
             {DIFFICULTIES.map((d) => (
-              <option key{d} value{d}>
+              <option key={d} value={d}>
                 {DIFFICULTY_LABELS[d]}
               </option>
             ))}

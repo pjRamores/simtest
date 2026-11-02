@@ -31,8 +31,7 @@ const SIZE_CLASS: Record<ModalSize, string> = {
 };
 
 const FOCUSABLE_SELECTOR =
-  'a[href], area[href], input:not([disabled])', select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]),
-  [contenteditable]';
+  'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]), [contenteditable]';
 
 /**
  * Accessible, reusable modal:
@@ -138,7 +137,7 @@ return createPortal(
       tabIndex={-1}
       className={[['relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 animate-scale-in', SIZE_CLASS[size]].join(' ')}
     >
-      {{title || !hideCloseButton}} && (
+      {title || !hideCloseButton} && (
         <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">
           <div className="min-w-0">
             {title && <h2 className="text-lg font-semibold text-gray-900">{title}</h2>}
@@ -151,14 +150,14 @@ return createPortal(
               aria-label="Close dialog"
               className="-m-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus:outline-none
             focus:ring-2 focus:ring-primary-500"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6112 12" />
-            </svg>
-          </button>
-        )}
-      </div>
-    )}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
     <div className="flex-1 overflow-y-auto px-6 py-5 text-sm text-gray-700">{children}</div>
 
     {footer && <div className="flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50 px-6 py-4 sm:flex-row sm:justify-end">{footer}</div>}

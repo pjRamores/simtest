@@ -73,7 +73,7 @@ describe('maintenance cron handlers', () => {
     const toArray = vi.fn().mockResolvedValue([win]);
     const limit = vi.fn().mockReturnValue({ toArray });
     const sort = vi.fn().mockReturnValue({ limit });
-    const find = vi.fn()..mockReturnValue({ sort });
+    const find = vi.fn().mockReturnValue({ sort });
 
     mocks.getDb.mockResolvedValue({
       collection: vi.fn().mockReturnValue({ find }),

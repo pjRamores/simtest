@@ -18,7 +18,7 @@ set -euo pipefail
 
 DEPLOY_TARGET="${DEPLOY_TARGET:-cloudflare}"
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}"))/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
 echo "❌ Installing dependencies"
@@ -43,7 +43,7 @@ case "$DEPLOY_TARGET" in
 
         : "${CLOUDFLARE_API_TOKEN:?missing CLOUDFLARE_API_TOKEN}"
         : "${CLOUDFLARE_ACCOUNT_ID:?missing CLOUDFLARE_ACCOUNT_ID}"
-        : "${CLOUDFLARE_PROJECT_NAME:?missing CLOUDFLARE_PROJECT_NAME}"
+        : "${CLOUDFRONT_PROJECT_NAME:?missing CLOUDFRONT_PROJECT_NAME}"
         DEPLOY_ENV="${DEPLOY_ENV:-production}"
 
         export CLOUDFLARE_API_TOKEN

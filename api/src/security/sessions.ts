@@ -51,7 +51,7 @@ export async function signTokenWithSession(input: CreateSessionInput): Promise<{
       ip: input.ip,
       userAgent: input.userAgent,
       fingerprint: input.fingerprint,
-      country: input country ?? null,
+      country: input.country ?? null,
       city: input.city ?? null,
       revoked: false,
       revokedAt: null,

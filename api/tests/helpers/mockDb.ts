@@ -17,17 +17,17 @@ export function makeCollection(
     aggregate: ReturnType< typeof vi.fn>;
     findOne: ReturnType< typeof vi.fn>;
     insertOne: ReturnType< typeof vi.fn>;
-    updateOne: ReturnType< typeof viFn>;
-    bulkWrite: ReturnType< typeof viFn>;
+    updateOne: ReturnType< typeof vi.fn>;
+    bulkWrite: ReturnType< typeof vi.fn>;
   }> = {},
 ) {
   return {
     find: vi.fn().mockReturnValue(makeCursor()),
     aggregate: vi.fn().mockReturnValue(makeCursor()),
     findOne: vi.fn().mockResolvedValue(null),
-    insertOne: viFn().mockResolvedValue({ insertedId: 'mock-insert-id' }),
-    updateOne: viFn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
-    bulkWrite: viFn().mockResolvedValue({ modifiedCount: 0 }),
+    insertOne: vi.fn().mockResolvedValue({ insertedId: 'mock-insert-id' }),
+    updateOne: vi.fn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
+    bulkWrite: vi.fn().mockResolvedValue({ modifiedCount: 0 }),
     ...overrides,
   };
 }

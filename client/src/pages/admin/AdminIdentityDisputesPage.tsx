@@ -11,7 +11,7 @@ import Spinner from '@/components/Spinner';
 
 export default function AdminIdentityDisputesPage() {
   const [status, setStatus] = useState<string>('');
-  const [data, setData] = useState({
+  const [data, setData] = useState<{
     disputes: IdentityDispute[];
     total: number;
   } | null>(null);
@@ -72,11 +72,11 @@ export default function AdminIdentityDisputesPage() {
                 <tr key={d._id} className="border-t border-gray-100 hover:bg-gray-50">
                   <td className="px-3 py-2">{d.claimantEmail}</td>
                   <td className="px-3 py-2 capitalize">
-                    {d.disputedProvider} <span className="font-mono text-xs text-gray-500">{{d.disputedProviderUserId}}</span>
+                    {d.disputedProvider} <span className="font-mono text-xs text-gray-500">{d.disputedProviderUserId}</span>
                   </td>
                   <td className="px-3 py-2 font-mono text-xs">{d.currentOwnerUserId}</td>
                   <td className="px-3 py-2 text-xs">{d.status}</td>
-                  <td className="px-3 py-2 text-xs text-gray-500">{{new Date(d.createAt).toLocaleDateString()}}</td>
+                  <td className="px-3 py-2 text-xs text-gray-500">{new Date(d.createAt).toLocaleDateString()}</td>
                   <td className="px-3 py-2 text-right">
                     <button onClick={() => setSelected(d)} className="btn-secondary text-xs">
                       Review
@@ -148,8 +148,8 @@ function DisputeDecideModal({ dispute, onClose, onSaved }: { dispute: IdentityDi
             <p className="font-mono text-xs">id={dispute.currentOwnerUserId}</p>
             <p className="mt-2 text-xs">Evidence:</p>
             <ul className="list-inside list-disc text-xs">
-                {dispute.evidence owner.length === 0 && <li className="italic">None</li>}
-                {dispute.evidence owner.map((e, i) => (
+                {dispute.evidence.owner.length === 0 && <li className="italic">None</li>}
+                {dispute.evidence.owner.map((e, i) => (
                     <li key={i}>
                         {e.type}: {e.description}
                     </li>
@@ -183,4 +183,4 @@ function DisputeDecideModal({ dispute, onClose, onSaved }: { dispute: IdentityDi
       </form>
     )}
   </Modal>
-);
+}

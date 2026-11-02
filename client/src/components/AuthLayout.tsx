@@ -19,9 +19,9 @@ export default function AuthLayout() {
         Skip to main content
       </a>
       <SystemStatusBanner />
-      <div className="mx-auto w-full max-w-6x1 px-4 pt-6">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-6">
         <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 transition-colors hover:text-primary-600">
-          <span aria-hidden><span>Back to home</span>
+          <span aria-hidden>Back to home</span>
         </Link>
       </div>
       <main id="main-content" role="main" tabIndex={-1} className="flex-1 focus:outline-none">

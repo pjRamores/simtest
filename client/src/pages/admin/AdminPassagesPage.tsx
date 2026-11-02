@@ -15,10 +15,10 @@ export default function AdminPassagesPage() {
     const examSubjects = useAdminExamSubjects();
     const [page, setPage] = useState(1);
     const [search, setSearch] = usePersistedState('passages.search', '');
-    const [subjectArea, setSubjectArea] = usePersistedState<<" | SubjectArea>('passages.subject', '');
+    const [subjectArea, setSubjectArea] = usePersistedState<SubjectArea | string>('passages.subject', '');
     const [data, setData] = useState<{ items: Row[]; total: number; totalPages: number } | null>(null);
     const [loading, setLoading] = useState(true);
-    const [confirmRow, setConfirmRow] = useState<String | null>(null);
+    const [confirmRow, setConfirmRow] = useState<string | null>(null);
 const refresh = async () => {
   setLoading(true);
   try {
@@ -104,7 +104,7 @@ return (
           ))}
         </select>
       </div>
-      <Link to="/admin/passages/new" className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-sembold text-white hover:bg-primary-700">
+      <Link to="/admin/passages/new" className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-700">
         + New Passage
       </Link>
     </div>
@@ -131,7 +131,7 @@ return (
           addToast('error', msg ?? 'Delete failed.');
           setConfirmRow(null);
         }
-      }}}
+      }}
     />
   </div>
 );

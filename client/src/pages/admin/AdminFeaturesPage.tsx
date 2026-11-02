@@ -19,10 +19,10 @@ interface FeatureEditState {
 }
 export default function AdminFeaturesPage() {
   const [loading, setLoading] = useState(true);
-  const [features, setFeatures] = useState<FeatureGateConfig[]>(([]));
+  const [features, setFeatures] = useState<FeatureGateConfig[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editingData, set editingData] = useState<FeatureEditState | null>(null);
-  const [saving, set Saving] = useState(false);
+  const [editingData, setEditingData] = useState<FeatureEditState | null>(null);
+  const [saving, setSaving] = useState(false);
   const toast = useToastStore();
 const loadFeatures = async () => {
   try {
@@ -145,12 +145,12 @@ return (
               type="number"
               value={editingData?.premiumLimit ?? ''}
               onChange={(e) =>
-              setEditingData((prev) =>
-                prev
-                    ? (
+                setEditingData((prev) =>
+                  prev
+                    ? {
                       ...prev,
                       premiumLimit: e.target.value,
-                    )
+                    }
                     : prev,
                 )
               }
@@ -164,12 +164,12 @@ return (
             <select
               value={editingData?.limitPeriod ?? ''}
               onChange={(e) =>
-              setEditingData((prev) =>
-                prev
+                setEditingData((prev) =>
+                  prev
                     ? {
                       ...prev,
                       limitPeriod: (e.target.value || '') as FeatureEditState['limitPeriod'],
-                    )
+                    }
                     : prev,
                 )
               }
@@ -202,7 +202,7 @@ return (
             <span className="font-medium">Free:</span> {feature.limits?.free === null || feature.limits?.free === undefined ? 'Unlimited' : feature.limits.free}
           </div>
           <div>
-            <span className="font-medium">Premium:</span> {feature.limits?.premium === null || feature.links?.premium === undefined ? 'Unlimited' : feature.links.premium}
+            <span className="font-medium">Premium:</span> {feature.limits?.premium === null || feature.limits?.premium === undefined ? 'Unlimited' : feature.limits.premium}
           </div>
           <div>
             <span className="font-medium">Period:</span> {feature.limitPeriod ?? 'none'}
@@ -218,7 +218,7 @@ return (
   <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
     <p className="text-sm text-slate-600">No features found</p>
   </div>
-  )}
+)}
 </div>
 );
 }

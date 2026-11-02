@@ -135,7 +135,6 @@ export async function getUpcomingMaintenanceWindow(db: Db): Promise<MaintenanceW
     return db.collection<MaintenanceWindowDoc>('maintenance_windows').findOne({
         status: { $in: ['scheduled', 'warning'] },
         scheduledStart: { $gte: now },
-        as never,
         sort: { scheduledStart: 1 } },
     );
 }
@@ -149,7 +148,7 @@ export async function activateMaintenanceWindow(
   const now = new Date();
   const win = await db.collection<MaintenanceWindowDoc>('maintenance_windows').findOne({ _id: id });
   if (!win) throw new Error('Maintenance window not found');
-  if (!((['scheduled', 'warning'] as MaintenanceStatus[]).includes(win.status)) {
+  if (!((['scheduled', 'warning'] as MaintenanceStatus[]).includes(win.status))) {
     throw new Error(`Maintenance window cannot be activated from status ${win.status}`);
   }
 

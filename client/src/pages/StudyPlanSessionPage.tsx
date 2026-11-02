@@ -69,7 +69,7 @@ return (
             <span className="rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600">{activity.status}</span>
           </div>
 
-          {activity lessonContent?.content?.sections && (
+          {activity.lessonContent?.content?.sections && (
             <div className="mt-3 space-y-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
               {activity.lessonContent.content.sections.map((section: any, idx: number) => (
                 <div key={idx}>
@@ -90,7 +90,7 @@ return (
             >
               {busyId === activity.id ? 'Processing...' : activity.status === 'completed' ? 'Completed' : 'Start and Complete'}
             </button>
-            <span className="text-xs text-slate-500">{{activity.estimatedMinutes} min</span>
+            <span className="text-xs text-slate-500">{activity.estimatedMinutes} min</span>
           </div>
         </article>
       ))}

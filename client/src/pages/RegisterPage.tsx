@@ -205,7 +205,7 @@ return (
         </div>
     </div>
 
-    {/* Email */}
+    /* Email */
     <div>
         <label className="block text-sm font-medium text-gray-700">Email</label>
         <input
@@ -220,7 +220,7 @@ return (
         {touched.email && errors.email && <p className="mt-1 text-xs text-amber-500">{errors.email}</p>}
     </div>
 
-    {/* Password */}
+    /* Password */
     <div>
         <label className="block text-sm font-medium text-gray-700">Password</label>
         <div className="relative mt-1">
@@ -279,7 +279,8 @@ return (
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0 013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
+            d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0
+            013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
             01-4.168 4.477M6.343 6.343L3 3m3.343 3.34312.829 2.829M17.657 17.657L21 21m-3.343-3.3431-2.829-2.829M9.878 9.878a3 3 0 004.243 4.243"
           />
         </svg>

@@ -102,14 +102,14 @@ export function normalizeStudyPlanParameters(input: Partial<StudyPlanParameters>
 
 export function validateStudyPlanParameters(params: StudyPlanParameters): string[] {
     const errors: string[] = [];
-    if (parameters.availableHoursPerDay < 0.5 || parameters.availableHoursPerDay > 8) {
+    if (params.availableHoursPerDay < 0.5 || params.availableHoursPerDay > 8) {
         errors.push('availableHoursPerDay must be between 0.5 and 8');
     }
-    if (!parameters.studyDaysPerWeek.length) {
+    if (!params.studyDaysPerWeek.length) {
         errors.push('Select at least one study day');
     }
-    if (parameters.targetExamDate) {
-        const target = new Date(parameters.targetExamDate);
+    if (params.targetExamDate) {
+        const target = new Date(params.targetExamDate);
         if (target.getTime() <= Date.now()) {
             errors.push('targetExamDate must be in the future');
         }
@@ -123,7 +123,7 @@ export async function getActivePlan(db: Db, userId: ObjectId): Promise<DbStudyPl
 
 export function calculateStudyDays(params: StudyPlanParameters): Date[] {
     const startDate = new Date(params.startDate);
-    const targetDate = parameters.targetExamDate ? new Date(params.targetExamDate) : new Date(startDate.getTime() + 12 * 7 * MS_DAY);
+    const targetDate = params.targetExamDate ? new Date(params.targetExamDate) : new Date(startDate.getTime() + 12 * 7 * MS_DAY);
     const endDate = startOfDay(targetDate);
 
     const studyDays: Date[] = [];
@@ -133,11 +133,11 @@ export function calculateStudyDays(params: StudyPlanParameters): Date[] {
     while (cursor.getTime() <= endDate.getTime()) {
         const jsDay = cursor.getDay();
         const day = jsDay === 0 ? 7 : jsDay;
-        const isStudyDay = parameters.studyDaysPerWeek.includes(day);
+        const isStudyDay = params.studyDaysPerWeek.includes(day);
 
         if (isStudyDay) {
             learnedDays += 1;
-            const shouldBreak = parameters.includeBreakDays && parameters.breakFrequency && learnedDays % parameters.breakFrequency === 0;
+            const shouldBreak = params.includeBreakDays && params.breakFrequency && learnedDays % params.breakFrequency === 0;
             if (!shouldBreak) {
                 studyDays.push(new Date(cursor));
             }
@@ -149,9 +149,9 @@ export function calculateStudyDays(params: StudyPlanParameters): Date[] {
     return studyDays;
 }
 
-export function assessSubjectNeeds(diagnostic: StudyDiagnosticResults | null, parameters: StudyPlanParameters): SubjectNeed[] {
-    const excluded = new Set(parameters.excludeSubjects ?? [];
-    const priority = new Set(parameters.prioritySubjects ?? [];
+export function assessSubjectNeeds(diagnostic: StudyDiagnosticResults | null, params: StudyPlanParameters): SubjectNeed[] {
+    const excluded = new Set(params.excludeSubjects ?? []);
+    const priority = new Set(params.prioritySubjects ?? []);
 
     const baseNeeds = SUBJECT_AREAS.filter((subject) => !excluded.has(subject)).map((subject) => {
         const found = diagnostic?.bySubject.find((d) => d.subjectArea === subject);
@@ -180,9 +180,9 @@ export function assessSubjectNeeds(diagnostic: StudyDiagnosticResults | null, pa
         strongSubtopics: n.strongSubtopics,
     }));
 }
-export function buildModuleSequence(template: StudyPlanTemplate, subjectNeeds: SubjectNeed[], parameters: StudyPlanParameters): StudyModule[] {
+export function buildModuleSequence(template: StudyPlanTemplate, subjectNeeds: SubjectNeed[], params: StudyPlanParameters): StudyModule[] {
   const needsBySubject = new Map(subjectNeeds.map((s) => [s.subjectArea, s]));
-  const excluded = new Set(parameters.excludeSubjects ?? []);
+  const excluded = new Set(params.excludeSubjects ?? []);
 
   const modules: StudyModule[] = [];
   let order = 1;
@@ -200,7 +200,7 @@ export function buildModuleSequence(template: StudyPlanTemplate, subjectNeeds: S
         subtopic: mod.subtopic,
         description: `${mod.name} module aligned to ${phase.name}.`,
         order,
-        estimatedHours: mod.estimatedDays * parameters.availableHoursPerDay,
+        estimatedHours: mod.estimatedDays * params.availableHoursPerDay,
         difficulty: mod.difficulty,
         status: 'locked',
         prerequisites: [],
@@ -462,8 +462,7 @@ function activityFlashcards(baseId: string, order: number, module: StudyModule):
         order,
         status: 'available',
         completedAt: null,
-        content:
-            {
+        content: {
                 lessonId: null,
                 practiceConfig: null,
                 assessmentConfig: null,
@@ -471,8 +470,8 @@ function activityFlashcards(baseId: string, order: number, module: StudyModule):
                 flashcardCount: 15,
                 flashcardSubtopics: [module.subtopic],
             },
-            result: null,
-        };
+        result: null,
+    };
 }
 
 function activityAssessment(baseId: string, order: number, module: StudyModule): StudyActivity {
@@ -485,8 +484,7 @@ function activityAssessment(baseId: string, order: number, module: StudyModule):
         order,
         status: 'available',
         completedAt: null,
-        content:
-            {
+        content: {
                 lessonId: null,
                 practiceConfig: null,
                 assessmentConfig: {
@@ -501,20 +499,19 @@ function activityAssessment(baseId: string, order: number, module: StudyModule):
                 flashcardCount: null,
                 flashcardSubtopics: null,
             },
-            result:
-                {
-                    score: null,
-                    passed: null,
-                    attempts: 0,
-                    bestScore: null,
-                    timeSpent: null,
-                    practiceSessionId: null,
-                    assessmentSessionId: null,
-                },
-            };
+        result: {
+            score: null,
+            passed: null,
+            attempts: 0,
+            bestScore: null,
+            timeSpent: null,
+            practiceSessionId: null,
+            assessmentSessionId: null,
+        },
+    };
 }
-export function organizeIntoPhases(template: StudyPlanTemplate, modules: Array<StudyModule & { allocatedDays: Date[] }>, parameters: StudyPlanParameters): StudyPlan['curriculum'] {
-  const totalHours = modules.reduce((acc, m) => acc + m.allocatedDays.length * parameters.availableHoursPerDay, 0);
+export function organizeIntoPhases(template: StudyPlanTemplate, modules: Array<StudyModule & { allocatedDays: Date[] }>, params: StudyPlanParameters): StudyPlan['curriculum'] {
+  const totalHours = modules.reduce((acc, m) => acc + m.allocatedDays.length * params.availableHoursPerDay, 0);
   let dayCursor = 1;
   const phaseModules = [...modules];
 
@@ -534,7 +531,7 @@ export function organizeIntoPhases(template: StudyPlanTemplate, modules: Array<S
 
     return {
       id: `${phaseIndex + 1}_${slug(phase.name)}`,
-      name: `${phaseIndex + 1}: ${phase.name}",
+      name: `${phaseIndex + 1}: ${phase.name}`,
       description: phase.description,
       order: phaseIndex + 1,
       startDay,
@@ -582,15 +579,15 @@ export function createInitialProgress(curriculum: StudyPlan['curriculum']): Stud
       modulesTotal: modules.filter((m) => m.subjectArea === subjectArea).length,
       averageScore: 0,
       currentLevel: 'beginner',
-    }))),
+    })),
   };
 }
 
-export function createInitialSchedule(parameters: StudyPlanParameters, curriculum: StudyPlan['curriculum']): StudyPlan['schedule'] {
+export function createInitialSchedule(params: StudyPlanParameters, curriculum: StudyPlan['curriculum']): StudyPlan['schedule'] {
   const sessions = curriculum.phases.flatMap((p) => p.modules.flatMap((m) => m.sessions));
   const first = sessions[0];
   const last = sessions[sessions.length - 1];
-  const estimated = last?.scheduledDate ?? parameters.startDate;
+  const estimated = last?.scheduledDate ?? params.startDate;
 
   return {
     nextSessionDate: first?.scheduledDate ?? null,
@@ -616,25 +613,25 @@ export function toApiStudyPlan(doc: DbStudyPlan): StudyPlan {
 export async function generatePersonalizedStudyPlan(
   db: Db,
   userId: ObjectId,
-  parameters: StudyPlanParameters,
+  params: StudyPlanParameters,
   diagnosticResults: StudyDiagnosticResults | null,
   template: StudyPlanTemplate,
 ) {
-  const studyDays = calculateStudyDays(parameters);
-  const subjectNeeds = assessSubjectNeeds(diagnosticResults, parameters);
-  const modules = buildModuleSequence(template, subjectNeeds, parameters);
+  const studyDays = calculateStudyDays(params);
+  const subjectNeeds = assessSubjectNeeds(diagnosticResults, params);
+  const modules = buildModuleSequence(template, subjectNeeds, params);
   const allocated = allocateModuleDays(modules, studyDays, subjectNeeds, template);
   const enriched = await assignLessonsToActivities(db, allocated);
-  const curriculum = organizeIntoPhases(template, enriched, parameters);
+  const curriculum = organizeIntoPhases(template, enriched, params);
 
   const now = new Date();
   const progress = createInitialProgress(curriculum);
-  const schedule = createInitialSchedule(parameters, curriculum);
+  const schedule = createInitialSchedule(params, curriculum);
 
   const payload: Omit<DbStudyPlan, '_id'> = {
     userId,
     status: 'active',
-    parameters,
+    parameters: params,
     diagnostic: {
       source: diagnosticResults ? 'diagnostic_test' : 'none',
       diagnosticTestId: null,
@@ -688,10 +685,10 @@ export async function buildHistoricalDiagnostic(db: Db, userId: ObjectId): Promi
         level: 'beginner',
         weakSubtopics: [],
         strongSubtopics: [],
-      }))),
+      })),
       recommendedPlanDuration: 10,
       recommendedDailyHours: 2,
-    });
+    };
   }
 
   const subjectAgg = new Map<SubjectArea, { total: number; count: number }>();
@@ -928,7 +925,7 @@ export function recalculatePlanProgress(plan: StudyPlan): StudyPlan['progress'] 
       return {
           subjectArea,
           modulesCompleted: done,
-          modulesTotal: subject_modules.length,
+          modulesTotal: subjectModules.length,
           averageScore: avgScore,
           currentLevel,
       };
@@ -981,7 +978,7 @@ export function applyAdaptation(plan: StudyPlan, reason: string): { plan: StudyP
 
   if (plan.progress.averageAssessmentScore >= 90) {
     const upcoming = plan.curriculum.phases
-      .flatMap((p) => p/modules)
+      .flatMap((p) => p.modules)
       .filter((m) => m.status === 'locked')
       .slice(0, 2);
 

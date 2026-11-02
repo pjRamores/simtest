@@ -102,7 +102,7 @@ export async function loadStaticHelpContent(forceReload = false): Promise<Static
 
     cache.inFlight = (async () => {
         try {
-            const content = await fetchSnapshot(sług);
+            const content = await fetchSnapshot(slug);
             if (!content) {
                 cache.error = new Error('Static help content not available');
                 cache.attempted = true;
@@ -229,11 +229,9 @@ export function getStaticArticlesByCategory(
   content: StaticHelpContent,
   categoryId: string,
   limit?: number,
-): Array<>
-  Pick<HelpArticle, 'slug' | 'title' | 'subtitle' | 'category'} & {
+): Array<Pick<HelpArticle, 'slug' | 'title' | 'subtitle' | 'category'> & {
     estimatedReadingMinutes: number;
-  }
-> {
+  }> {
   const items = content.articles
     .filter((a) => a.category === categoryId)
     .map((a) => ({
@@ -272,5 +270,5 @@ export function getStaticRelatedArticles(content: StaticHelpContent, relatedSlug
  * Clear cached content (useful for testing or forced reload)
  */
 export function clearStaticHelpCache(): void {
-  cache.clear();
+  caches.clear();
 }

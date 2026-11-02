@@ -54,7 +54,7 @@ function writeOnboardingCheckCache(cache: OnboardingCheckCache): void {
 }
 
 function normalizePage(page: string): string {
-  return page.startsWith('/') ? page : `${page}`;
+  return page.startsWith('/') ? page : `/${page}`;
 }
 
 /**
@@ -98,7 +98,8 @@ function getCachedOnboardingCheck(userId: string, page: string): { items: Array<
 
   return entry.data;
 }
-function setCachedOnboardingCheck(userId: string, page: string, data: { items: Array<{ flowId: string; triggerCondition: string; reason: string }}): void {
+
+function setCachedOnboardingCheck(userId: string, page: string, data: { items: Array<{ flowId: string; triggerCondition: string; reason: string }> }): void {
   const cache = readOnboardingCheckCache();
   const normalizedPage = scopedPageKey(page);
   if (!cache[userId]) {
@@ -128,7 +129,7 @@ export async function clearCachedOnboardingChecks(page?: string): Promise<void> 
     delete cache[userId];
   }
 
-  writeOnboarding checkCache(cache);
+  writeOnboardingCheckCache(cache);
 }
 
 export { setCachedOnboardingCheck };
@@ -149,6 +150,7 @@ export async function prewarmOnboardingCheck(page: string): Promise<void> {
     // Silently fail if prewarm doesn't work
   }
 }
+
 export const helpApi = {
   /**
    * List articles from static snapshot only.
@@ -163,225 +165,226 @@ export const helpApi = {
   ) => {
     const limit = params.limit ?? 20;
     const page = params.page ?? 1;
-// Try to use static content first
-const staticContent = await loadStaticHelpContent();
-if (staticContent && hasUsableStaticContent(staticContent)) {
-  try {
-    let articles = staticContent.articles;
 
-    // Filter by category if specified
-    if (params.category) {
-      articles = articles.filter((a) => a.category === params.category);
-    }
+    // Try to use static content first
+    const staticContent = await loadStaticHelpContent();
+    if (staticContent && hasUsableStaticContent(staticContent)) {
+      try {
+        let articles = staticContent.articles;
 
-    // Filter by search if specified (only if no category to avoid complexity)
-    if (params.search && !params.category) {
-      const searchResults = searchStaticArticles(staticContent, params.search, 1000);
-      const foundSlugs = new Set(searchesResults.map((r) => r.slug));
-      articles = articles.filter((a) => foundSlugs.has(a.slug));
-    }
+        // Filter by category if specified
+        if (params.category) {
+          articles = articles.filter((a) => a.category === params.category);
+        }
 
-    const total = articles.length;
-    const skip = (page - 1) * limit;
-    const paginatedItems = articles.slice(skip, skip + limit);
+        // Filter by search if specified (only if no category to avoid complexity)
+        if (params.search && !params.category) {
+          const searchResults = searchStaticArticles(staticContent, params.search, 1000);
+          const foundSlugs = new Set(searchResults.map((r) => r.slug));
+          articles = articles.filter((a) => foundSlugs.has(a.slug));
+        }
 
-    return {
-      items: paginatedItems.map((a) => ({
-        slug: a.slug,
-        title: a.title,
-        subtitle: a.subtitle,
-        category: a.category,
-        quickFacts: (a as any).quickFacts || null,
-        faqs: (a as any).faqs || null,
-        lastUpdatedAt: (a as any).lastUpdatedAt,
-        estimatedReadingMinutes: a.estimatedReadingMinutes,
-      })),
-      total,
-      page,
-      limit,
-      categories: getStaticCategories(staticContent),
-    });
-  } catch (error) {
-    console.warn('[HelpContent] Static list failed', error);
-  }
-} else if (staticContent) {
-  console.info('[HelpContent] Static snapshot is empty for listArticles');
-}
-
-// No usable static snapshot (e.g. a non-default exam without its own
-// published snapshot) — fetch this exam's articles from the per-exam API.
-try {
-  return await unwrap({
-    items: Array<
-      slug: string;
-      title: string;
-      subtitle: string | null;
-      category: string;
-      quickFacts: unknown;
-      faqs: unknown;
-      lastUpdatedAt: unknown;
-      estimatedReadingMinutes: number;
-    >;
-    total: number;
-    page: number;
-    limit: number;
-    categories: HelpCategoryInfo[];
-  }>(
-    apiClient.get(API_ROUTES.HELP.ARTICLES, {
-      params: {
-        category: params.category,
-        search: params.search,
-        page,
-        limit,
-      },
-    }),
-  );
-} catch {
-  return {
-    items: [],
-    total: 0,
-    page,
-    limit,
-    categories: [],
-  };
-}
-};
-/**
- * Get article detail from static snapshot only.
- */
-getArticle: async (slug: string) => {
-  // Try static content first
-  const staticContent = await loadStaticHelpContent();
-  if (staticContent) {
-    try {
-      const article = getStaticArticle(staticContent, slug);
-      if (article) {
-        const relatedArticles = article.relatedArticles ? getStaticRelatedArticles(staticContent, article.relatedArticles) : [];
+        const total = articles.length;
+        const skip = (page - 1) * limit;
+        const paginatedItems = articles.slice(skip, skip + limit);
 
         return {
-          article,
-          relatedArticles,
+          items: paginatedItems.map((a) => ({
+            slug: a.slug,
+            title: a.title,
+            subtitle: a.subtitle,
+            category: a.category,
+            quickFacts: (a as any).quickFacts || null,
+            faqs: (a as any).faqs || null,
+            lastUpdatedAt: (a as any).lastUpdatedAt,
+            estimatedReadingMinutes: a.estimatedReadingMinutes,
+          })),
+          total,
+          page,
+          limit,
+          categories: getStaticCategories(staticContent),
         };
+      } catch (error) {
+        console.warn('[HelpContent] Static list failed', error);
       }
-    } catch (error) {
-      console.warn('[HelpContent] Static article detail failed', error);
+    } else if (staticContent) {
+      console.info('[HelpContent] Static snapshot is empty for listArticles');
     }
-  }
 
-  // API fallback for exams without a static snapshot (serves this exam's
-  // own article from its database).
-  return await unwrap({
-    article: HelpArticle;
-    relatedArticles: Array<{ slug: string; title: string; subtitle?: string | null; category?: string }>;
-  }》(apiClient.get(API_ROUTES.HELP.ARTICLE(slug)));
-},
-
-/**
- * Get categories from static snapshot only.
- */
-categories: async () => {
-  // Try static content first
-  const staticContent = await loadStaticHelpContent();
-  if (staticContent && hasUsableStaticContent(staticContent)) {
+    // No usable static snapshot (e.g. a non-default exam without its own
+    // published snapshot) — fetch this exam's articles from the per-exam API.
     try {
-      return getStaticCategories(staticContent);
-    } catch (error) {
-      console.warn('[HelpContent] Static categories failed', error);
+      return await unwrap<{
+        items: Array<{
+          slug: string;
+          title: string;
+          subtitle: string | null;
+          category: string;
+          quickFacts: unknown;
+          faqs: unknown;
+          lastUpdatedAt: unknown;
+          estimatedReadingMinutes: number;
+        }>;
+        total: number;
+        page: number;
+        limit: number;
+        categories: HelpCategoryInfo[];
+      }>(
+        apiClient.get(API_ROUTES.HELP.ARTICLES, {
+          params: {
+            category: params.category,
+            search: params.search,
+            page,
+            limit,
+          },
+        }),
+      );
+    } catch {
+      return {
+        items: [],
+        total: 0,
+        page,
+        limit,
+        categories: [],
+      };
     }
-  } else if (staticContent) {
-    console.info(['HelpContent] Static snapshot is empty for categories');
-  }
+  },
+  /**
+   * Get article detail from static snapshot only.
+   */
+  getArticle: async (slug: string) => {
+    // Try static content first
+    const staticContent = await loadStaticHelpContent();
+    if (staticContent) {
+      try {
+        const article = getStaticArticle(staticContent, slug);
+        if (article) {
+          const relatedArticles = article.relatedArticles ? getStaticRelatedArticles(staticContent, article.relatedArticles) : [];
 
-  // API fallback for exams without a static snapshot.
-  try {
-    return await unwrap<HelpCategoryInfo[]>(apiClient.get(API_ROUTES.HELP.CATEGORIES));
-  } catch {
-    return [];
-  }
-},
+          return {
+            article,
+            relatedArticles,
+          };
+        }
+      } catch (error) {
+        console.warn('[HelpContent] Static article detail failed', error);
+      }
+    }
 
-feedback: (slug: string, payload: { helpful: boolean; comment?: string }) => unwrap<{ recorded: true }>(apiClient.post(API_ROUTES.HELP.ARTICLE_FEEDBACK(slug), payload)),
+    // API fallback for exams without a static snapshot (serves this exam's
+    // own article from its database).
+    return await unwrap<{
+      article: HelpArticle;
+      relatedArticles: Array<{ slug: string; title: string; subtitle?: string | null; category?: string }>;
+    }>(apiClient.get(API_ROUTES.HELP.ARTICLE(slug)));
+  },
 
-/**
- * Search static snapshot only.
- */
-search: async (q: string) => {
-  // Try static content first
-  const staticContent = await loadStaticHelpContent();
-  if (staticContent && hasUsableStaticContent(staticContent)) {
+  /**
+   * Get categories from static snapshot only.
+   */
+  categories: async () => {
+    // Try static content first
+    const staticContent = await loadStaticHelpContent();
+    if (staticContent && hasUsableStaticContent(staticContent)) {
+      try {
+        return getStaticCategories(staticContent);
+      } catch (error) {
+        console.warn('[HelpContent] Static categories failed', error);
+      }
+    } else if (staticContent) {
+      console.info('[HelpContent] Static snapshot is empty for categories');
+    }
+
+    // API fallback for exams without a static snapshot.
     try {
-      const items = searchStaticArticles(staticContent, q);
-      return { items };
-    } catch (error) {
-      console.warn('[HelpContent] Static search failed', error);
+      return await unwrap<HelpCategoryInfo[]>(apiClient.get(API_ROUTES.HELP.CATEGORIES));
+    } catch {
+      return [];
     }
-  } else if (staticContent) {
-    console.info(['HelpContent] Static snapshot is empty for search');
-  }
+  },
 
-  // API fallback for exams without a static snapshot.
-  try {
-    return await unwrap<
-      items: Array<
-        slug: string;
-        title: string;
-        excerpt: string;
-        category: string;
-        subtitle: string | null;
-      >;
-    }>(apiClient.get(API_ROUTES.HELP.SEARCH, { params: { q } }));
-  } catch {
-    return { items: [] };
-  }
-},
+  feedback: (slug: string, payload: { helpful: boolean; comment?: string }) => unwrap<{ recorded: true }>(apiClient.post(API_ROUTES.HELP.ARTICLE_FEEDBACK(slug), payload)),
 
-contextual: (page: string) => unwrap<{ items: ContextualHelpPoint[]; isNewUser: boolean }>(apiClient.get(API_ROUTES.HELP.CONTEXTUAL, { params: { page } })),
+  /**
+   * Search static snapshot only.
+   */
+  search: async (q: string) => {
+    // Try static content first
+    const staticContent = await loadStaticHelpContent();
+    if (staticContent && hasUsableStaticContent(staticContent)) {
+      try {
+        const items = searchStaticArticles(staticContent, q);
+        return { items };
+      } catch (error) {
+        console.warn('[HelpContent] Static search failed', error);
+      }
+    } else if (staticContent) {
+      console.info('[HelpContent] Static snapshot is empty for search');
+    }
 
-dismissContextual: (id: string) => unwrap<{ dismissed: true }>(apiClient.post(API_ROUTES.HELP.CONTEXTUAL_DISMISS(id))),
+    // API fallback for exams without a static snapshot.
+    try {
+      return await unwrap<{
+        items: Array<{
+          slug: string;
+          title: string;
+          excerpt: string;
+          category: string;
+          subtitle: string | null;
+        }>;
+      }>(apiClient.get(API_ROUTES.HELP.SEARCH, { params: { q } }));
+    } catch {
+      return { items: [] };
+    }
+  },
 
-onboardingFlow: (flowId: string, params: { page?: string; manual?: boolean } = {}) =>
-  unwrap<{ flow: OnboardingFlow }>(
-    apiClient.get(API_ROUTES.HELP.ONBOARDING(flowId), {
-      params: {
-        page: params.page,
-        manual: params.manual ? '1' : undefined,
-      },
-    })
-  ),
-completeOnboarding: (flowId: string, payload: { completed: boolean; stepsCompleted: number }) =>
-  unwrap<{ recorded: true }>(apiClient.post(API_ROUTES.HELP.ONBOARDING_COMPLETE(flowId), payload)),
+  contextual: (page: string) => unwrap<{ items: ContextualHelpPoint[]; isNewUser: boolean }>(apiClient.get(API_ROUTES.HELP.CONTEXTUAL, { params: { page } })),
 
-skipOnboarding: (flowId: string, payload: { stepsCompleted: number }) => unwrap<{ skipped: true }>(apiClient.post(API_ROUTES.HELP.ONBOARDING_SKIP(flowId), payload)),
+  dismissContextual: (id: string) => unwrap<{ dismissed: true }>(apiClient.post(API_ROUTES.HELP.CONTEXTUAL_DISMISS(id))),
 
-checkOnboarding: async (page: string) => {
-  const normalizedPage = normalizePage(page);
-  if (!shouldCheckOnboardingForPage(normalizedPage)) {
-    return { items: [] };
-  }
+  onboardingFlow: (flowId: string, params: { page?: string; manual?: boolean } = {}) =>
+    unwrap<{ flow: OnboardingFlow }>(
+      apiClient.get(API_ROUTES.HELP.ONBOARDING(flowId), {
+        params: {
+          page: params.page,
+          manual: params.manual ? '1' : undefined,
+        },
+      })
+    ),
+  completeOnboarding: (flowId: string, payload: { completed: boolean; stepsCompleted: number }) =>
+    unwrap<{ recorded: true }>(apiClient.post(API_ROUTES.HELP.ONBOARDING_COMPLETE(flowId), payload)),
 
-  const userId = await getCurrentUserId();
-  if (!userId) {
-    // Skip network call on unauthenticated pages like /login.
-    return { items: [] };
-  }
+  skipOnboarding: (flowId: string, payload: { stepsCompleted: number }) => unwrap<{ skipped: true }>(apiClient.post(API_ROUTES.HELP.ONBOARDING_SKIP(flowId), payload)),
 
-  // Check cache first
-  const cached = getCachedOnboardingCheck(userId, normalizedPage);
-  if (cached) {
-    return cached;
-  }
+  checkOnboarding: async (page: string) => {
+    const normalizedPage = normalizePage(page);
+    if (!shouldCheckOnboardingForPage(normalizedPage)) {
+      return { items: [] };
+    }
 
-  // Fetch from API
-  const response = await unwrap<{ items: Array<{ flowId: string; triggerCondition: string; reason: string } }>(
-    apiClient.get(API_ROUTES.HELP.ONBOARDING_CHECK, { params: { page: normalizedPage } }),
-  );
+    const userId = await getCurrentUserId();
+    if (!userId) {
+      // Skip network call on unauthenticated pages like /login.
+      return { items: [] };
+    }
 
-  // Cache the response
-  setCachedOnboardingCheck(userId, normalizedPage, response);
+    // Check cache first
+    const cached = getCachedOnboardingCheck(userId, normalizedPage);
+    if (cached) {
+      return cached;
+    }
 
-  return response;
-},
+    // Fetch from API
+    const response = await unwrap<{ items: Array<{ flowId: string; triggerCondition: string; reason: string } }>(
+      apiClient.get(API_ROUTES.HELP.ONBOARDING_CHECK, { params: { page: normalizedPage } }),
+    );
 
-updatePreferences: (payload: { showTooltips?: boolean; showOnboarding?: boolean; reducedHelp?: boolean; resetDismissed?: boolean }) =>
-  unwrap<{ updated: true }>(apiClient.put(API_ROUTES.HELP.PREFERENCES, payload)),
-```); </code>
+    // Cache the response
+    setCachedOnboardingCheck(userId, normalizedPage, response);
+
+    return response;
+  },
+
+  updatePreferences: (payload: { showTooltips?: boolean; showOnboarding?: boolean; reducedHelp?: boolean; resetDismissed?: boolean }) =>
+    unwrap<{ updated: true }>(apiClient.put(API_ROUTES.HELP.PREFERENCES, payload)),
+};

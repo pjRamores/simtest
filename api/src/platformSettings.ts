@@ -8,7 +8,7 @@ import { DEFAULT_PLATFORM_SETTINGS, type PlatformSettings } from '@simtest/share
 const SETTINGS_ID = 'global';
 
 export async function getPlatformSettings(db: Db): Promise<PlatformSettings> {
-  const doc = await db.collection<PlatformSettings & { _id: string }}('platform_settings').findOne({ _id: SETTINGS_ID });
+  const doc = await db.collection<PlatformSettings & { _id: string }>('platform_settings').findOne({ _id: SETTINGS_ID });
   if (!doc) return JSON.parse(JSON.stringify(DEFAULT_PLATFORM_SETTINGS)) as PlatformSettings;
   // Strip _id so the shape matches PlatformSettings exactly.
   const { _id: _ignored, ...rest } = doc as PlatformSettings & { _id: string };
@@ -27,32 +27,32 @@ export async function savePlatformSettings(db: Db, patch: Partial<PlatformSettin
     maintenance: { ...current.maintenance, ...(patch.maintenance ?? {}) },
     contact: { ...current.contact, ...(patch.contact ?? {}) },
     scoring: { ...current.scoring, ...(patch.scoring ?? {}) },
-    scoringByCategory: patch.scoringByCategory ? { ...(current.scoringByCategory ?? {)}}, ...patch.scoringByCategory } : current.scoringByCategory,
-    scoringByExam: patch.scoringByExam ? { ...(current.scoringByExam ?? {)}}, ...patch.scoringByExam } : current.scoringByExam,
+    scoringByCategory: patch.scoringByCategory ? { ...(current.scoringByCategory ?? {}), ...patch.scoringByCategory } : current.scoringByCategory,
+    scoringByExam: patch.scoringByExam ? { ...(current.scoringByExam ?? {}), ...patch.scoringByExam } : current.scoringByExam,
     exams: patch.exams
       ? {
-        disabledSlugs: [...(patch.exams.disabledSlugs ?? {})],
-        disabledCategories: [...(patch.exams.disabledCategories ?? {})],
-        comingSoonSlugs: [...(patch.exams.comingSoonSlugs ?? {})],
+        disabledSlugs: [...(patch.exams.disabledSlugs ?? [])],
+        disabledCategories: [...(patch.exams.disabledCategories ?? [])],
+        comingSoonSlugs: [...(patch.exams.comingSoonSlugs ?? [])],
         templates: patch.exams.templates
           ? {
             default: patch.exams.templates.default,
             byCategory: { ...(patch.exams.templates.byCategory ?? {}) },
             bySlug: { ...(patch.exams.templates.bySlug ?? {}) },
           }
-        : current.exams?.templates,
+          : current.exams?.templates,
       }
       : (current.exams ?? { disabledSlugs: [], disabledCategories: [], comingSoonSlugs: [] }),
-      ads: patch.ads
-        ? ({
-          ...(current.ads ?? {}),
-          ...patch.ads,
-          slots: { ...(current.ads?.slots ?? {})}, ...(patch.ads.slots ?? {}) },
-          video: patch.ad.svideo ? { ...(current.ads?.video ?? {})}, ...patch.ad.svideo } : current.ads?.video,
-        } as PlatformSettings['ads'])
+    ads: patch.ads
+      ? ({
+        ...(current.ads ?? {}),
+        ...patch.ads,
+        slots: { ...(current.ads?.slots ?? {}), ...(patch.ads.slots ?? {}) },
+        video: patch.ads.video ? { ...(current.ads?.video ?? {}), ...patch.ads.video } : current.ads?.video,
+      } as PlatformSettings['ads'])
       : current.ads,
-      email: patch.email ? ({ ...(current.email ?? {})}, ...patch.email } as PlatformSettings['email']) : current.email,
-    };
+    email: patch.email ? ({ ...(current.email ?? {}), ...patch.email } as PlatformSettings['email']) : current.email,
+  };
   await db.collection('platform_settings').updateOne({ _id: SETTINGS_ID as unknown as never }, { $set: { ...merged, updatedAt: new Date() } }, { upsert: true });
   return merged;
 }

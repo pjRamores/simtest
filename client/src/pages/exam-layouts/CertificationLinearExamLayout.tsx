@@ -7,7 +7,7 @@ import Seo from '@/components/Seo';
 import InteractiveQuestionInput from '@/components/exam/InteractiveQuestionInput';
 import type { ExamLayoutProps } from './ExamLayout';
 
-type Props = Omit<ExamLayoutProps, 'isCertification'];
+type Props = Omit<ExamLayoutProps, 'isCertification';
 
 /** Which subset the sequential review navigation is currently stepping through. */
 type ReviewFilter = 'all' | 'incomplete' | 'marked';
@@ -48,248 +48,249 @@ export default function CertificationLinearExamLayout({
   onCancelSubmit,
   onConfirmSubmit,
 }: Props) {
-  const [view, setView] = useState('<question' | 'review>'('question'));
+  const [view, setView] = useState<'question' | 'review'>('question');
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter | null>(null);
   const [reviewUnlocked, setReviewUnlocked] = useState(false);
-const unansweredIndices = useMemo(() => states.flatMap((s, i) => (isAnswerProvided(s.answer) ? [] : [i])), [states]));
-const markedIndices = useMemo(() => states.flatMap((s, i) => (s.flagged ? [i] : [])), [states]);
-const answeredCount = totalQuestions - unansweredIndices.length;
+  const unansweredIndices = useMemo(() => states.flatMap((s, i) => (isAnswerProvided(s.answer) ? [] : [i])), [states]);
+  const markedIndices = useMemo(() => states.flatMap((s, i) => (s.flagged ? [i] : [])), [states]);
+  const answeredCount = totalQuestions - unansweredIndices.length;
 
-const navList = useMemo(() => {
-  if (reviewFilter === 'incomplete') return unansweredIndices;
-  if (reviewFilter === 'marked') return markedIndices;
-  return states.map((_, i) => i);
-}, [reviewFilter, unansweredIndices, markedIndices, states]);
+  const navList = useMemo(() => {
+    if (reviewFilter === 'incomplete') return unansweredIndices;
+    if (reviewFilter === 'marked') return markedIndices;
+    return states.map((_, i) => i);
+  }, [reviewFilter, unansweredIndices, markedIndices, states]);
 
-const nextInSubset = reviewFilter ? navList.find((i) => i > currentIndex) : undefined;
-const prevInSubset = reviewFilter ? [...navList].reverse().find((i) => i < currentIndex) : undefined;
+  const nextInSubset = reviewFilter ? navList.find((i) => i > currentIndex) : undefined;
+  const prevInSubset = reviewFilter ? [...navList].reverse().find((i) => i < currentIndex) : undefined;
 
-const openReview = () => {
-  setReviewFilter(null);
-  setReviewUnlocked(true);
-  setView('review');
-};
+  const openReview = () => {
+    setReviewFilter(null);
+    setReviewUnlocked(true);
+    setView('review');
+  };
 
-const startSequentialReview = (filter: ReviewFilter) => {
-  const list = filter === 'incomplete' ? unansweredIndices : filter === 'marked' ? markedIndices : states.map((_, i) => i);
-  const first = list[0];
-  if (first === undefined) return;
-  setReviewFilter(filter);
-  setReviewUnlocked(true);
-  onJump(first);
-  setView('question');
-};
+  const startSequentialReview = (filter: ReviewFilter) => {
+    const list = filter === 'incomplete' ? unansweredIndices : filter === 'marked' ? markedIndices : states.map((_, i) => i);
+    const first = list[0];
+    if (first === undefined) return;
+    setReviewFilter(filter);
+    setReviewUnlocked(true);
+    onJump(first);
+    setView('question');
+  };
 
-const jumpToItem = (index: number) => {
-  setReviewFilter(null);
-  onJump(index);
-  setView('question');
-};
+  const jumpToItem = (index: number) => {
+    setReviewFilter(null);
+    onJump(index);
+    setView('question');
+  };
 
-const goPrev = () => {
-  if (reviewFilter) {
-    if (prevInSubset !== undefined) onJump(prevInSubset);
-    return;
-  }
-  if (currentIndex > 0) onJump(currentIndex - 1);
-};
+  const goPrev = () => {
+    if (reviewFilter) {
+      if (prevInSubset !== undefined) onJump(prevInSubset);
+      return;
+    }
+    if (currentIndex > 0) onJump(currentIndex - 1);
+  };
 
-const goNext = () => {
-  if (reviewFilter) {
-    if (nextInSubset !== undefined) onJump(nextInSubset);
-    else setView('review');
-    return;
-  }
-  if (currentIndex < totalQuestions - 1) onJump(currentIndex + 1);
-};
+  const goNext = () => {
+    if (reviewFilter) {
+      if (nextInSubset !== undefined) onJump(nextInSubset);
+      else setView('review');
+      return;
+    }
+    if (currentIndex < totalQuestions - 1) onJump(currentIndex + 1);
+  };
 
-const isLast = currentIndex === totalQuestions - 1;
-const AnswerInput = InteractiveQuestionInput;
-return (
+  const isLast = currentIndex === totalQuestions - 1;
+  const AnswerInput = InteractiveQuestionInput;
+  return (
     <div className="flex min-h-screen flex-col bg-slate-50">
-<Seo title="Exam in Progress" description="Active certification practice exam." noindex />
+      <Seo title="Exam in Progress" description="Active certification practice exam." noindex />
 
-<header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-sm">
-  {!isOnline && <div className="bg-amber-500 px-4 py-1 text-center text-xs font-medium text-white">{offlineBannerText}</div>}
-  <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
-    <div className="flex min-w-0 items-center gap-3">
-      <span className="truncate text-sm font-semibold text-slate-700">{examTitle}</span>
-      {view === 'question' && (
-        <span className="whitespace-nowrap text-xs text-slate-500">
-          Q {currentIndex + 1} <span className="text-slate-400">of {totalQuestions}</span>
-        </span>
-      )}
-    </div>
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white shadow-sm">
+        {!isOnline && (
+          <div className="bg-amber-500 px-4 py-1 text-center text-xs font-medium text-white">{offlineBannerText}</div>
+        )}
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="truncate text-sm font-semibold text-slate-700">{examTitle}</span>
+            {view === 'question' && (
+              <span className="whitespace-nowrap text-xs text-slate-500">
+                Q {currentIndex + 1} <span className="text-slate-400">of {totalQuestions}</span>
+              </span>
+            )}
+          </div>
 
-    <div
-      className={`rounded-lg px-4 py-1.5 font-mono text-base font-bold tabular-nums ${
-        criticalTime ? 'bg-red-100 text-red-700 ring-2 ring-red-400 animate-pulse' : lowTime ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'
-      }`}
-      data-help="ex_timer"
-      aria-live="polite"
-      aria-label={`Time remaining ${minutes}:${seconds}`}
-    >
-      {String(minutes).padStart(2, '0')):{String(seconds).padStart(2, '0')}
-    </div>
-
-    <div className="flex items-center gap-2">
-      {reviewUnlocked && view === 'question' && (
-        <button type="button" onClick={openReview} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-          Review
-        </button>
-      )}
-      {isPaused ? (
-        <button type="button" onClick={onResume} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">
-          Resume
-        </button>
-      ) : (
-        <button type="button" onClick={onPause} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-          Pause
-        </button>
-      )}
-      <button
-        type="button"
-        onClick={onPauseAndExit}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-      >
-        Pause & Exit
-      </button>
-    </div>
-  </div>
-</header>
-
-{isPaused && (
-  <div className="mx-auto mt-4 w-full max-w-5xl px-4">
-    <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Exam is paused. Timer is stopped until you resume.</div>
-  </div>
-)}
-<main className="mx-auto w-full max-w-5x1 flex-1 px-4 py-6">
-  <view === 'review' ? (
-    <ReviewScreen
-      answeredCount={answeredCount}
-      totalQuestions={totalQuestions}
-      unansweredIndices={unansweredIndices}
-      markedIndices={markedIndices}
-      onStartSequential={startSequentialReview}
-      onJumpToItem={jumpToItem}
-      onReturnToExam={() => setView('question')}
-      onEndExam={onSubmitClick}
-    />
-  ) : (
-    <>
-      {reviewFilter && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900">
-          <span>
-            Reviewing {reviewFilter === 'incomplete' ? 'incomplete' : reviewFilter === 'marked' ? 'marked' : 'all'} questions
-            {reviewFilter === 'incomplete' && ` - ${unansweredIndices.length}` left`
-            {reviewFilter === 'marked' && ` - ${markedIndices.length}` marked}
-          </span>
-          <button
-            type="button"
-            onClick={() => setView('review')}
-            className="rounded-md border border-sky-300 bg-white px-3 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100"
+          <div
+            className={`rounded-lg px-4 py-1.5 font-mono text-base font-bold tabular-nums ${
+              criticalTime ? 'bg-red-100 text-red-700 ring-2 ring-red-400 animate-pulse' : lowTime ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'
+            }`}
+            data-help="ex_timer"
+            aria-live="polite"
+            aria-label={`Time remaining ${minutes}:${seconds}`}
           >
-            Back to review
-          </button>
+            {String(minutes).padStart(2, '0'))}:{String(seconds).padStart(2, '0')}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {reviewUnlocked && view === 'question' && (
+              <button type="button" onClick={openReview} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                Review
+              </button>
+            )}
+            {isPaused ? (
+              <button type="button" onClick={onResume} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">
+                Resume
+              </button>
+            ) : (
+              <button type="button" onClick={onPause} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                Pause
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onPauseAndExit}
+              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Pause & Exit
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {isPaused && (
+        <div className="mx-auto mt-4 w-full max-w-5xl px-4">
+          <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Exam is paused. Timer is stopped until you resume.</div>
         </div>
       )}
-    </>
-    {curQuestion ? (
-<article key={curQuestion._id} className={`rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition ${shouldBlurExamBody ? 'blur-sm' : ''}`}>
-  {curQuestion.passage && <PassagePanel title={curQuestion.passage.title} content={curQuestion.passage.content} open={passageOpen} onToggle={onTogglePassage} />}
+      <main className="mx-auto w-full max-w-5x1 flex-1 px-4 py-6">
+        {view === 'review' ? (
+          <ReviewScreen
+            answeredCount={answeredCount}
+            totalQuestions={totalQuestions}
+            unansweredIndices={unansweredIndices}
+            markedIndices={markedIndices}
+            onStartSequential={startSequentialReview}
+            onJumpToItem={jumpToItem}
+            onReturnToExam={() => setView('question')}
+            onEndExam={onSubmitClick}
+          />
+        ) : (
+          <>
+            {reviewFilter && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900">
+                <span>
+                  Reviewing {reviewFilter === 'incomplete' ? 'incomplete' : reviewFilter === 'marked' ? 'marked' : 'all'} questions
+                  {reviewFilter === 'incomplete' && ` - ${unansweredIndices.length}` left`}
+                  {reviewFilter === 'marked' && ` - ${markedIndices.length}` marked}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setView('review')}
+                  className="rounded-md border border-sky-300 bg-white px-3 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-100"
+                >
+                  Back to review
+                </button>
+              </div>
+            )}
+            {curQuestion ? (
+              <article key={curQuestion._id} className={`rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition ${shouldBlurExamBody ? 'blur-sm' : ''}`}>
+                {curQuestion.passage && <PassagePanel title={curQuestion.passage.title} content={curQuestion.passage.content} open={passageOpen} onToggle={onTogglePassage} />}
 
-  <div className="prose max-w-none text-slate-900">
-    <QuestionContentBlocks blocks={curQuestion.contentBlocks} />
-    <MathText className="text-base leading-relaxed">{curQuestion.questionText}</MathText>
-  </div>
+                <div className="prose max-w-none text-slate-900">
+                  <QuestionContentBlocks blocks={curQuestion.contentBlocks} />
+                  <MathText className="text-base leading-relaxed">{curQuestion.questionText}</MathText>
+                </div>
 
-  <span className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-    {QUESTION_TYPE_LABELS[curQuestion.type] ?? curQuestion.type}
-  </span>
+                <span className="mt-3 inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                  {QUESTION_TYPE_LABELS[curQuestion.type] ?? curQuestion.type}
+                </span>
 
-  <div className="mt-4">
-    <AnswerInput
-      type={curQuestion.type}
-      choices={curQuestion.choices}
-      matchPrompts={(curQuestion as unknown as { matchPrompts?: MatchPrompt[] }).matchPrompts}
-      value={currentAnswer}
-      onChange={onAnswerChange}
-      disabled={isPaused}
-    />
-  </div>
+                <div className="mt-4">
+                  <AnswerInput
+                    type={curQuestion.type}
+                    choices={curQuestion.choices}
+                    matchPrompts={(curQuestion as unknown as { matchPrompts?: MatchPrompt[] }).matchPrompts}
+                    value={currentAnswer}
+                    onChange={onAnswerChange}
+                    disabled={isPaused}
+                  />
+                </div>
 
-  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-    <button
-      type="button"
-      onClick={onToggleFlag}
-      disabled={isPaused}
-      data-help="ex_flag"
-      className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
-        currentFlagged ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
-      } ${isPaused ? 'opacity-60' : ''}}`
-      aria-pressed={currentFlagged}
-    >
-      {currentFlagged ? '✉ Marked for review' : '✉ Mark for review'}
-    </button>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  <button
+                    type="button"
+                    onClick={onToggleFlag}
+                    disabled={isPaused}
+                    data-help="ex_flag"
+                    className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
+                      currentFlagged ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                    } ${isPaused ? 'opacity-60' : ''}`}
+                    aria-pressed={currentFlagged}
+                  >
+                    {currentFlagged ? '✉ Marked for review' : '✉ Mark for review'}
+                  </button>
 
-    <div className="flex gap-2">
-      <button
-        type="button"
-        onClick={openReview}
-        disabled={isPaused}
-        className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
-      >
-        Previous
-      </button>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={openReview}
+                      disabled={isPaused}
+                      className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
+                    >
+                      Previous
+                    </button>
 
-      {!reviewFilter && isLast ? (
-        <button
-          type="button"
-          onClick={openReview}
-          disabled={isPaused}
-          className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
-        >
-          Review
-        </button>
-      ) : reviewFilter && nextInSubset === undefined ? (
-        <button
-          type="button"
-          onClick={() => setView('review')}
-          disabled={isPaused}
-          className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
-        >
-          Back to review
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={isPaused}
-          className="rounded-lg bg-primary-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-40"
-        >
-          Next →
-        </button>
+                    {!reviewFilter && isLast ? (
+                      <button
+                        type="button"
+                        onClick={openReview}
+                        disabled={isPaused}
+                        className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
+                      >
+                        Review
+                      </button>
+                    ) : reviewFilter && nextInSubset === undefined ? (
+                      <button
+                        type="button"
+                        onClick={() => setView('review')}
+                        disabled={isPaused}
+                        className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
+                      >
+                        Back to review
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        disabled={isPaused}
+                        className="rounded-lg bg-primary-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-40"
+                      >
+                        Next →
+                      </button>
+                    )}
+                  </div>
+                </article>
+              </div>
+            ) : (
+              <div className="flex justify-center py-20">
+                <Spinner />
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      {confirmSubmit && (
+        <FinalSubmitModal answeredCount={answeredCount} totalQuestions={totalQuestions} submitting={submitting} onCancel={onCancelSubmit} onConfirm={onConfirmSubmit} />
       )}
-    )}
-  </div>
-</div>
-</article>
-) : (
-        <div className="flex justify-center py-20">
-            <Spinner />
-        </div>
-    )}
-  </>
-  })
-</main>
-
-{confirmSubmit && (
-  <FinalSubmitModal answeredCount={answeredCount} totalQuestions={totalQuestions} submitting={submitting} onCancel={onCancelSubmit} onConfirm={onConfirmSubmit} />
-)}
-</div>
-);
+    </div>
+  );
 }
-function ReviewScreen(){
+
+function ReviewScreen({
   answeredCount,
   totalQuestions,
   unansweredIndices,
@@ -307,7 +308,7 @@ function ReviewScreen(){
   onJumpToItem: (index: number) => void;
   onReturnToExam: () => void;
   onEndExam: () => void;
-} {
+}) {
   const unanswered = unansweredIndices.length;
   const marked = markedIndices.length;
   const allIndices = Array.from({ length: totalQuestions }, (_, i) => i);
@@ -363,6 +364,7 @@ function ReviewScreen(){
     </div>
   );
 }
+
 function ReviewColumn({
   label,
   count,
@@ -445,59 +447,61 @@ function PassagePanel({ title, content, open, onToggle }: { title: string; conte
     </section>
   );
 }
+
 function FinalSubmitModal({
-    answeredCount,
-    totalQuestions,
-    submitting,
-    onCancel,
-    onConfirm,
-}): {
-    answeredCount: number;
-    totalQuestions: number;
-    submitting: boolean;
-    onCancel: () => void;
-    onConfirm: () => void;
+  answeredCount,
+  totalQuestions,
+  submitting,
+  onCancel,
+  onConfirm,
+}: {
+  answeredCount: number;
+  totalQuestions: number;
+  submitting: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
 }) {
-    const unanswered = totalQuestions - answeredCount;
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
-            <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
-                <h2 className="text-lg font-sembold text-slate-900">End the exam?</h2>
-                <p className="mt-2 text-sm text-slate-600">
-                    You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.
-                    {unanswered > 0 && (
-                        <>
-                            {' '}
-                            <span className="text-orange-600">{unanswered} unanswered</span> will be marked incorrect.
-                        </>
-                    )}
-                </p>
-                <p className="mt-2 text-sm text-slate-500">This action is final and cannot be undone.</p>
-                <div className="mt-6 flex justify-end gap-2">
-                    <button
-                        type="button"
-                        onClick={onCancel}
-                        disabled={submitting}
-                        className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                    >
-                        Keep reviewing
-                    </button>
-                    <button
-                        type="button"
-                        onClick={onConfirm}
-                        disabled={submitting}
-                        className="inline-flex items-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
-                    >
-                        {submitting ? (
-                            <>
-                                <Spinner className="h-4 w-4 text-white" />
-                                <span className="ml-2">Submitting...</span>
-                            </>
-                        ) : (
-                            'End exam'
-                        )}
-                    </button>
-                </div>
-            </div>
-        );
+  const unanswered = totalQuestions - answeredCount;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
+        <h2 className="text-lg font-sembold text-slate-900">End the exam?</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.
+          {unanswered > 0 && (
+            <>
+              {' '}
+              <span className="text-orange-600">{unanswered} unanswered</span> will be marked incorrect.
+            </>
+          )}
+        </p>
+        <p className="mt-2 text-sm text-slate-500">This action is final and cannot be undone.</p>
+        <div className="mt-6 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={submitting}
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Keep reviewing
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={submitting}
+            className="inline-flex items-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+          >
+            {submitting ? (
+              <>
+                <Spinner className="h-4 w-4 text-white" />
+                <span className="ml-2">Submitting...</span>
+              </>
+            ) : (
+              'End exam'
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }

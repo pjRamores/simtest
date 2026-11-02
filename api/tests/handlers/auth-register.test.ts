@@ -71,7 +71,7 @@ it('does not send verification email when email verification is disabled', async
       allowEmailSignup: true,
       requireEmailVerification: false,
     },
-    } as any);
+  } as any);
 
   const users = makeCollection({
     findOne: vi.fn().mockResolvedValue(null),
@@ -103,6 +103,7 @@ it('does not send verification email when email verification is disabled', async
   expect(insertedUser.verificationToken).toBeUndefined();
 });
 });
+
 describe('POST /auth/register handler - validation guards', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -114,141 +115,142 @@ describe('POST /auth/register handler - validation guards', () => {
       },
     } as any);
   });
-}
-it('returns 405 for non-POST requests', async () => {
-  const req = makeMockRequest({ method: 'GET' });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(405);
-  expect((res.body as any).success).toBe(false);
-});
 
-it('returns 400 when required fields are missing', async () => {
-  const req = makeMockRequest({
-    method: 'POST',
-    body: { email: 'a@b.com', password: 'Test1234!Secure' },
+  it('returns 405 for non-POST requests', async () => {
+    const req = makeMockRequest({ method: 'GET' });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(405);
+    expect((res.body as any).success).toBe(false);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(400);
-  expect((res.body as any).error).toMatch(/all fields are required/i);
-});
 
-it('returns 400 for an invalid email format', async () => {
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'not-an-email',
-      password: 'Test1234!Secure',
-      confirmPassword: 'Test1234!Secure',
-    },
+  it('returns 400 when required fields are missing', async () => {
+    const req = makeMockRequest({
+      method: 'POST',
+      body: { email: 'a@b.com', password: 'Test1234!Secure' },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(400);
+    expect((res.body as any).error).toMatch(/all fields are required/i);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(400);
-  expect((res.body as any).error).toMatch(/invalid email format/i);
-});
 
-it('returns 400 for a weak password', async () => {
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'valid@example.com',
-      password: 'weak',
-      confirmPassword: 'weak',
-    },
+  it('returns 400 for an invalid email format', async () => {
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'not-an-email',
+        password: 'Test1234!Secure',
+        confirmPassword: 'Test1234!Secure',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(400);
+    expect((res.body as any).error).toMatch(/invalid email format/i);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(400);
-  expect((res.body as any).error).toMatch(/password requirements not met/i);
-});
 
-it('returns 400 when passwords do not match', async () => {
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'valid@example.com',
-      password: 'Test1234!Secure',
-      confirmPassword: 'Test1234!Different',
-    },
+  it('returns 400 for a weak password', async () => {
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'valid@example.com',
+        password: 'weak',
+        confirmPassword: 'weak',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(400);
+    expect((res.body as any).error).toMatch(/password requirements not met/i);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(400);
-  expect((res.body as any).error).toMatch(/passwords do not match/i);
-});
 
-it('returns 403 when registration is closed', async () => {
-  mockGetPlatformSettings.mockResolvedValue({
-    registration: { isOpen: false, allowEmailSignup: true, requireEmailVerification: true },
-  } as any);
-  const users = makeCollection({ findOne: vi.fn().mockResolvedValue(null) });
-  mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
-
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'valid@example.com',
-      password: 'Test1234!Secure',
-      confirmPassword: 'Test1234!Secure',
-    },
+  it('returns 400 when passwords do not match', async () => {
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'valid@example.com',
+        password: 'Test1234!Secure',
+        confirmPassword: 'Test1234!Different',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(400);
+    expect((res.body as any).error).toMatch(/passwords do not match/i);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(403);
-  expect((res.body as any).error).toMatch(/registrations are temporarily disabled/i);
-});
-it('returns 403 when email sign-up is disabled', async () => {
-  mockGetPlatformSettings.mockResolvedValue({
-    registration: { isOpen: true, allowEmailSignup: false, requireEmailVerification: true },
-  } as any);
-  const users = makeCollection({ findOne: vi.fn().mockResolvedValue(null) });
-  mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
 
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'valid@example.com',
-      password: 'Test1234!Secure',
-      confirmPassword: 'Test1234!Secure',
-    },
-  });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(403);
-  expect((res.body as any).error).toMatch(/email sign-up is disabled/i);
-});
+  it('returns 403 when registration is closed', async () => {
+    mockGetPlatformSettings.mockResolvedValue({
+      registration: { isOpen: false, allowEmailSignup: true, requireEmailVerification: true },
+    } as any);
+    const users = makeCollection({ findOne: vi.fn().mockResolvedValue(null) });
+    mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
 
-it('returns 409 when email is already registered', async () => {
-  const users = makeCollection({
-    findOne: vi.fn().mockResolvedValue({ email: 'valid@example.com' }),
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'valid@example.com',
+        password: 'Test1234!Secure',
+        confirmPassword: 'Test1234!Secure',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(403);
+    expect((res.body as any).error).toMatch(/registrations are temporarily disabled/i);
   });
-  mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
 
-  const req = makeMockRequest({
-    method: 'POST',
-    body: {
-      firstName: 'A',
-      lastName: 'B',
-      email: 'valid@example.com',
-      password: 'Test1234!Secure',
-      confirmPassword: 'Test1234!Secure',
-    },
+  it('returns 403 when email sign-up is disabled', async () => {
+    mockGetPlatformSettings.mockResolvedValue({
+      registration: { isOpen: true, allowEmailSignup: false, requireEmailVerification: true },
+    } as any);
+    const users = makeCollection({ findOne: vi.fn().mockResolvedValue(null) });
+    mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
+
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'valid@example.com',
+        password: 'Test1234!Secure',
+        confirmPassword: 'Test1234!Secure',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(403);
+    expect((res.body as any).error).toMatch(/email sign-up is disabled/i);
   });
-  const res = makeMockResponse();
-  await handler(req, res);
-  expect(res.statusCode).toBe(409);
-  expect((res.body as any).error).toMatch(/account with this email already exists/i);
+
+  it('returns 409 when email is already registered', async () => {
+    const users = makeCollection({
+      findOne: vi.fn().mockResolvedValue({ email: 'valid@example.com' }),
+    });
+    mockGetDb.mockResolvedValue(makeMockDb({ users }) as any);
+
+    const req = makeMockRequest({
+      method: 'POST',
+      body: {
+        firstName: 'A',
+        lastName: 'B',
+        email: 'valid@example.com',
+        password: 'Test1234!Secure',
+        confirmPassword: 'Test1234!Secure',
+      },
+    });
+    const res = makeMockResponse();
+    await handler(req, res);
+    expect(res.statusCode).toBe(409);
+    expect((res.body as any).error).toMatch(/account with this email already exists/i);
+  });
 });
-}} ) ;

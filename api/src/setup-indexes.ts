@@ -274,7 +274,6 @@ for (const { slug, db: examDb } of examDbs) {
 
 console.log('✪ MongoDB indexes created successfully.');
 process.exit(0);
-```
 /**
  * Indexes for per-exam content collections. Created once per exam database
  * (questions, passages, exam attempts, practice, study plans, ...).

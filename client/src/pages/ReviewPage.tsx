@@ -55,10 +55,10 @@ useEffect(() => {
             const loadedQuestions = (data.data.questions ?? []) as ReviewQ[];
 
             // Merge locally reported questions with API data
-            const mergedQuestions = loadedQuestions.map((q) => (reportedQuestionIdshas(q._id) ? {...q, isReported: true} : q));
+            const mergedQuestions = loadedQuestions.map((q) => (reportedQuestionIds.has(q._id) ? {...q, isReported: true} : q));
 
             setQuestions(mergedQuestions);
-            setFlaggedQuestionIds(new Set(mergeQuestions.filter((q) => q.isFlagged).map((q) => q._id))));
+            setFlaggedQuestionIds(new Set(mergedQuestions.filter((q) => q.isFlagged).map((q) => q._id))));
             // Keep reportedQuestionIds as is (already set from localStorage)
         } catch (e) {
             const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error || 'Could not load review';
@@ -101,7 +101,7 @@ const filtered = useMemo(() => {
 const subjectNumberById = useMemo(() => {
     const counters = new Map<SubjectArea, number>();
     const map = new Map<string, number>();
-    for (const q of [...questions]).sort((a, b) => a.orderIndex - b.orderIndex)) {
+    for (const q of [...questions].sort((a, b) => a.orderIndex - b.orderIndex)) {
         const next = (counters.get(q.subjectArea) ?? 0) + 1;
         counters.set(q.subjectArea, next);
         map.set(q._id, next);

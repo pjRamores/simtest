@@ -65,15 +65,14 @@ it('allocates more time to weaker subjects', () => {
           weakSubtopics: [],
           strongSubtopics: [],
         },
-        ],
-        recommendedPlanDuration: 8,
-        recommendedDailyHours: 2,
-      },
-      params,
-    });
+      ],
+      recommendedPlanDuration: 8,
+      recommendedDailyHours: 2,
+    },
+    params,
+  );
 
-    const math = needs.find((n) => n.subjectArea === 'Mathematics');
-    const science = needs.find((n) => n.subjectArea === 'Science');
-    expect(math?.timeAllocation ?? 0).toBeGreaterThan(science?.timeAllocation ?? 0);
-  });
+  const math = needs.find((n) => n.subjectArea === 'Mathematics');
+  const science = needs.find((n) => n.subjectArea === 'Science');
+  expect(math?.timeAllocation ?? 0).toBeGreaterThan(science?.timeAllocation ?? 0);
 });

@@ -24,7 +24,7 @@ async function unwrap<T>(promise: Promise<{ data: { data: T } }>): Promise<T> {
 const adminAuthApi = {
   list: () => unwrap<AdminAuthProviders>(apiClient.get(API_ROUTES.ADMIN.AUTH_PROVIDERS)),
   publish: () =>
-    unwrap({
+    unwrap<{
       exported: boolean;
       contentSize: number;
       payload: Record<string, unknown>;
@@ -103,7 +103,7 @@ const publishStaticProviders = async () => {
       addToast('success', `Auth providers published! ${data.contentSize} bytes. Save to client/public/data/auth-providers.json`);
     }
   } catch (error) {
-    if (isAxiosError(error) && error.response?.status === 401) {
+    if (isAxisError(error) && error.response?.status === 401) {
       addToast('error', 'Admin session expired. Please sign in again.');
       return;
     }
@@ -179,7 +179,7 @@ return (
               </td>
               <td className="px-4 py-3">{cfg.enabled ? <Badge variant="success">Enabled</Badge> : <Badge variant="neutral">Disabled</Badge>}</td>
               <td className="max-w-[14rem] truncate px-4 py-3 text-xs text-slate-600">{cfg.clientId || <span className="text-slate-400">— not set —</span>}</td>
-              <td className="max-w-[14rem] truncate px-4 py-3 text-xs text-slate-600>{cfg.redirectUri || <span className="text-slate-400">— not set —</span>}</td>
+              <td className="max-w-[14rem] truncate px-4 py-3 text-xs text-slate-600">{cfg.redirectUri || <span className="text-slate-400">— not set —</span>}</td>
               <td className="px-4 py-3 text-xs">{cfg.scopes.join(' ')}</td>
               <td className="px-4 py-3 text-xs">{cfg.linkedUsers}</td>
               <td className="px-4 py-3 text-xs">{cfg.logins7d}</td>
@@ -212,7 +212,7 @@ return (
             </td>
             </tr>
           );
-        ))}
+        })}
       </tbody>
     </table>
   </div>
@@ -239,7 +239,7 @@ return (
     if (confirmDisable) await toggleEnabled(confirmDisable, false);
     setConfirmDisable(null);
   }}
->
+/>
 </div>
   );
 }
@@ -250,12 +250,12 @@ function ProviderEditModal({
   current,
   onClose,
   onSaved,
-}) {
+}: {
   provider: SocialProvider;
   current: AdminAuthProviderConfig;
   onClose: () => void;
   onSaved: () => Promise<void>;
-}()
+}) {
   const [clientId, setClientId] = useState(current.clientId);
   const [clientSecret, setClientSecret] = useState('');
   const [redirectUri, setRedirectUri] = useState(current.redirectUri);
@@ -267,7 +267,7 @@ function ProviderEditModal({
 const addScope = () => {
   const v = scopeInput.trim();
   if (!v) return;
-  if (!scopes.includes(v)) setScopes(...scopes, v]);
+  if (!scopes.includes(v)) setScopes([...scopes, v]);
   setScopeInput('');
 };
 const removeScope = (s: string) => setScopes(scopes.filter((x) => x !== s));
@@ -309,7 +309,7 @@ return (
         />
       </Field>
 
-      <Field label="Client Secret ${current.hasSecret ? '(leave blank to keep current)' : ''}`>
+      <Field label="Client Secret {current.hasSecret ? '(leave blank to keep current)' : ''}">
         <input
           type="password"
           value={clientSecret}
@@ -345,13 +345,13 @@ return (
         <div className="mt-2 flex gap-2">
           <input
             value={scopeInput}
-            onChange={(e => setScopeInput(e.target.value))
-            onKeyDown={(e => {
+            onChange={(e) => setScopeInput(e.target.value)}
+            onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
                 addScope();
               }
-          }}}
+          }}
           className="input-field flex-1"
           placeholder="add scope"
         />

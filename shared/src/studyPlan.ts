@@ -399,8 +399,6 @@ export const STUDY_PLAN_API_ROUTES = {
   ADMIN_ANALYTICS: `/admin/study-plan/analytics`,
   ADMIN_USERS: `/admin/study-plan/users`,
 } as const;
-```
-
 export const STUDY_DIAGNOSTIC_LEVEL_THRESHOLDS = {
   beginnerMax: 40,
   intermediateMax: 70,

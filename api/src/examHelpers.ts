@@ -103,7 +103,7 @@ export async function requireSessionAccess(req: VercelRequest, res: VercelRespon
   const sessionId =
     (typeof (req as any).params?.sessionId === 'string' && (req as any).params.sessionId) ||
     (typeof req.query.sessionId === 'string' && req.query.sessionId) ||
-    (typeof (req.body as Record<string, unknown>) | undefined)?.sessionId === 'string' ? ((req.body as Record<string, unknown>).sessionId as string) : undefined);
+    (typeof (req.body as Record<string, unknown>)?.sessionId === 'string' ? ((req.body as Record<string, unknown>).sessionId as string) : undefined);
 
   if (!sessionId || !ObjectId.isValid(sessionId)) {
     res.status(400).json({ success: false, error: 'Valid sessionId is required' });

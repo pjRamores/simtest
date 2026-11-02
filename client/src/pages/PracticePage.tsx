@@ -210,7 +210,7 @@ return (
       onClick={() => setMode(m)}
       className={`rounded-lg border p-4 text-left transition ${
         mode === m ? 'border-maroon-500 bg-maroon-50 ring-2 ring-maroon-200' : 'border-slate-200 bg-white hover:border-slate-300'
-      }`
+      }`}
     >
       <div className="font-semibold text-slate-900">{PRACTICE_MODE_LABELS[m]}</div>
       <div className="mt-1 text-xs text-slate-600">{PRACTICE_MODE_DESCRIPTIONS[m]}</div>
@@ -222,7 +222,7 @@ return (
   <div
     className={`rounded-2xl border p-4 transition ${
       subjectEnabled ? 'border-maroon-200 bg-gradient-to-br from-white to-maroon-50/70 shadow-sm' : 'border-slate-200 bg-slate-50/80'
-    }`
+    }`}
     data-help="pt_subtopic_select"
   >
     <div className="flex items-start justify-between gap-3">
@@ -231,7 +231,7 @@ return (
         <p className="mt-1 text-xs leading-5 text-slate-600">Narrow the session to one subject when you want a deliberate drill instead of a mixed deck.</p>
       </div>
       <span>
-        <className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
+        <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${
           subjectEnabled ? 'bg-maroon-100 text-maroon-700' : 'bg-slate-200 text-slate-500'
         }`}
       >
@@ -278,7 +278,7 @@ return (
     min={5}
     max={50}
     description="Sets the total session size. Due cards are chosen first, then any allowed new cards fill the remaining slots."
-    hint={}`Recommended daily range: 15-30. Current mode can return up to ${maxQuestions} cards.`
+    hint={`Recommended daily range: 15-30. Current mode can return up to ${maxQuestions} cards.`}
   />
   <NumberField
     label="New cards limit"
@@ -288,14 +288,14 @@ return (
     max={20}
     disabled={!newCardsEnabled}
     description="Caps how many brand-new cards can be introduced after due cards are selected."
-    hint={}
-    newCardsEnabled
-      ? 'Use 0-3 for lighter review days and 5-10 when you want to expand the deck faster.'
-      : 'This mode ignores new card introductions. Review only uses due cards, while Random samples existing cards directly.'
+    hint={
+      newCardsEnabled
+        ? 'Use 0-3 for lighter review days and 5-10 when you want to expand the deck faster.'
+        : 'This mode ignores new card introductions. Review only uses due cards, while Random samples existing cards directly.'
     }
   />
 </div>
-<div className="mt-4 rounded-2x1 border border-sky-200 bg-sky-50/80 p-4 text-sm text-sky-950">
+<div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50/80 p-4 text-sm text-sky-950">
   <div className="font-semibold">Session sizing help</div>
   <div className="mt-2 grid gap-3 sm:grid-cols-2">
     <p className="leading-6 text-sky-900/90">
@@ -307,7 +307,7 @@ return (
   </div>
 </div>
 
-<div className="mt-4 rounded-2x1 border border-emerald-200 bg-emerald-50/70 p-4" data-help="pt_random_cards">
+<div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4" data-help="pt_random_cards">
   <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
     <div className="flex-1">
       <div className="text-sm font-semibold text-emerald-900">Generate random cards</div>
@@ -349,7 +349,7 @@ return (
     {starting ? 'Starting...' : 'Start practice'}
   </button>
 </div>
-```
+</Seo>
 {/* — Recent sessions ----------------- */}
 {stats && stats.recentSessions.length > 0 && (
   <section className="mt-8">
@@ -373,13 +373,13 @@ return (
               <td className="px-4 py-2 text-slate-700">{s.totalAnswered}</td>
               <td className="px-4 py-2 font-medium text-slate-900">{s.accuracyPct.toFixed(0)}%</td>
               <td className="px-4 py-2 text-slate-500">{Math.round(s.durationMs / 60_000)}m</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
 </div>
     );
 }
@@ -387,7 +387,7 @@ function Tile({ label, value, accent }) {
   return (
     <div className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm`}>
       <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={`mt-1 inline-flex items-baseline rounded-md px-2 py-0.5 text-2x1 font-bold ${accent}`}{value}</div>
+      <div className={`mt-1 inline-flex items-baseline rounded-md px-2 py-0.5 text-2xl font-bold ${accent}`}>{value}</div>
     </div>
   );
 }
@@ -415,7 +415,7 @@ function NumberField({
   const increment = () => onChange(Math.min(max, value + 1));
 
   return (
-    <div className={`rounded-2x1 border p-4 transition ${disabled ? 'border-slate-200 bg-slate-50 text-slate-400' : 'border-slate-200 bg-white shadow-sm'}`}>
+    <div className={`rounded-2xl border p-4 transition ${disabled ? 'border-slate-200 bg-slate-50 text-slate-400' : 'border-slate-200 bg-white shadow-sm'}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-sm font-semibold text-slate-900">{label}</div>
@@ -447,8 +447,7 @@ function NumberField({
               const n = parseInt(e.target.value, 10);
               if (Number.isFinite(n)) onChange(Math.max(min, Math.min(max, n)));
             }}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-lg font-semibold text-slate-900 shadow-sm focus:border-maroon-500"
-            focus:ring-maroon-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-center text-lg font-semibold text-slate-900 shadow-sm focus:border-maroon-500 focus:ring-maroon-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
           />
         </label>
         <button
@@ -461,7 +460,7 @@ function NumberField({
         </button>
       </div>
 
-      <p className={`mt-3 text-xs leading-5 ${disabled ? 'text-slate-400' : 'text-slate-500'}`}{hint}</p>
+      <p className={`mt-3 text-xs leading-5 ${disabled ? 'text-slate-400' : 'text-slate-500'}`}>{hint}</p>
     </div>
   );
 }

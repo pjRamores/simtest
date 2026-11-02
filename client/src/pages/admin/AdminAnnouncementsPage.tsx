@@ -81,7 +81,7 @@ const publishStaticAnnouncements = async () => {
 
 const save = async () => {
   if (!editing) return;
-  const body: Partial<Anouncement> = {
+  const body: Partial<Announcement> = {
     title: editing.form.title.trim(),
     message: editing.form.message.trim(),
     type: editing.form.type,
@@ -181,11 +181,10 @@ return (
             Delete
           </button>
         </div>
-      </div>
-    </li>
-  ))}
-</ul>
-}}}
+      </li>
+    ))}
+  </ul>
+)}
 <Modal>
   isOpen={editing !== null}
   onClose={() => setEditing(null)}
@@ -202,7 +201,7 @@ return (
     </div>
   }
 >
- <{editing && (
+ {editing && (
     <div className="space-y-3 text-sm">
       <Field label="Title">
         <input
@@ -224,15 +223,27 @@ return (
             setEditing({
               ...editing,
               form: { ...editing.form, message: e.target.value },
-          })
-        }
-        className="w-full rounded-md border border-slate-300 px-2 py-1.5"
-      >
-        {ANNOUNCEMENT_TYPES.map((t) => (
-          <option key={t}>{t}</option>
-        ))}
-      </select>
-    </Field>
+            })
+          }
+          className="w-full rounded-md border border-slate-300 px-2 py-1.5"
+        />
+      </Field>
+      <Field label="Type">
+        <select
+          value={editing.form.type}
+          onChange={(e) =>
+            setEditing({
+              ...editing,
+              form: { ...editing.form, type: e.target.value as AnnouncementType },
+            })
+          }
+          className="w-full rounded-md border border-slate-300 px-3 py-1.5"
+        >
+          {ANNOUNCEMENT_TYPES.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </Field>
     <Field label="Status">
       <label className="flex items-center gap-2 pt-2">
         <input
@@ -282,7 +293,7 @@ return (
   message="This is permanent."
   variant="danger"
   confirmLabel="Delete"
-  on close={() => setConfirmDel(null)}
+  onClose={() => setConfirmDel(null)}
   onConfirm={async () => {
     if (!confirmDel) return;
     await adminApi.deleteAnnouncement(confirmDel);

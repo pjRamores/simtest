@@ -89,7 +89,7 @@ function DeveloperCard() {
         <>
           <p className="mt-6 text-sm leading-relaxed text-gray-600">
             We built {brand} after seeing too many {exam.shortName} takers struggle with outdated, confusing review materials. Our mission is simple: give every {exam.fullExamName} {
-            ' '}
+            '}
             candidate a focused, modern platform to practice effectively and prepare with confidence.
           </p>
 
@@ -259,7 +259,7 @@ return (
   </form>
 );
 raw, literal pixel-for-pixel character copy.
-function Field({ label, error, required, children }): { label: string; error?: string; required?: boolean; children: ReactNode }) {
+function Field({ label, error, required, children }): { label: string; error?: string; required?: boolean; children: ReactNode } {
   return (
     <label className="block">
       <span className="block text-sm font-medium text-gray-700">

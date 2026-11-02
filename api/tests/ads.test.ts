@@ -76,7 +76,7 @@ describe('GET /api/ads/config', () => {
     expect(res.statusCode).toBe(200);
     expect(res.setHeader).toHaveBeenCalledWith('Cache-Control', expect.stringMatching(/max-age=/));
     expect(res.body).toMatchObject({
-      enabled: DEFAULT_ADS_SETTINGS_enabled,
+      enabled: DEFAULT_ADS_SETTINGS.enabled,
       requireConsent: DEFAULT_ADS_SETTINGS.requireConsent,
     });
   });

@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Spinner from '@/components/Spinner';
 import MathText from '@/components/MathText';
 import AnswerReview from '@/components/exam/AnswerReview';
-import F formattedTextarea from '@/components/admin/FormattedTextarea';
+import FormattedTextarea from '@/components/admin/FormattedTextarea';
 import QuestionSourceField from '@/components/admin/QuestionSourceField';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
@@ -108,7 +108,7 @@ function withRelabeledChoices(f: FormState, raw: { label?: string; text: string 
     ...f,
     choices,
     correctAnswer: survives(f.correctAnswer) ? mapLabel(f.correctAnswer) : (labels[0] ?? 'A'),
-    correctAnswers: f.correctAnswers.filter(survivives).map(mapLabel),
+    correctAnswers: f.correctAnswers.filter(survives).map(mapLabel),
     correctOrder: labels,
     correctMatches,
   };
@@ -162,11 +162,11 @@ function typeValidationHints(f: FormState): string[] {
     if (f.choices.length < 5) hints.push('Multiple response typically has 5+ options.');
     if (f.correctAnswers.length < 2) hints.push('Mark at least 2 correct options.');
   } else if (f.type === 'ordering') {
-    if (f.choices.length < 3) hints.push('Ording typically has 3-5 items.');
+    if (f.choices.length < 3) hints.push('Ordering typically has 3-5 items.');
     if (f.correctOrder.length !== f.choices.length) hints.push('Define the full correct order.');
   } else if (f.type === 'matching') {
     if (f.matchPrompts.length < 3) hints.push('Matching typically has 3-7 prompts.');
-    if (f.matchPrompts.some((p) => !p.text.trim()) hints.push('Every prompt needs text.'));
+    if (f.matchPrompts.some((p) => !p.text.trim())) hints.push('Every prompt needs text.');
     const unmapped = f.matchPrompts.filter((p) => !labels.has(f.correctMatches[p.key] ?? ''));
     if (unmapped.length > 0) hints.push(`Map every prompt to a response ${unmapped.length} unmatched.`);
   }
@@ -211,7 +211,7 @@ useEffect(() => {
           subjectArea: (p as unknown as PassageOption).subjectArea ?? '',
         })),
       );
-    });
+    })
     .catch(() => {})
     .finally(() => {
       if (!cancelled) setPassagesLoading(false);
@@ -273,13 +273,13 @@ const embedInlineMedia = (file: File | null, kind: 'image' | 'audio' | 'video') 
   }
   const reader = new FileReader();
   reader.onload = () => {
-    const dataUrl = String(reader.result ?? '';
+    const dataUrl = String(reader.result ?? '');
     if (!dataUrl.startsWith(`data:${kind}/`)) {
       addToast('error', 'Could not read file.');
       return;
     }
     const blocks = safeParseContentBlocks(form.contentBlocksJson);
-    blocks.push({ id: `${kind}${date.now()}`, type: kind, dataUrl, altText: file.name } as RichContentBlock);
+    blocks.push({ id: `${kind}${Date.now()}`, type: kind, dataUrl, altText: file.name } as RichContentBlock);
     setForm((prev) => ({ ...prev, contentBlocksJson: JSON.stringify(blocks, null, 2) }));
     addToast('success', `${kind.charAt(0).toUpperCase() + kind.slice(1)} embedded into content blocks.`);
   };
@@ -432,7 +432,7 @@ return (
         <option key={s.key} value={s.key}>
           {s.label}
         </option>
-      )))}
+      ))}
     </select>
   </Field>
   <Field label="Difficulty">
@@ -442,10 +442,10 @@ return (
       className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
     >
       {DIFFICULTIES.map((d) => (
-        <option key={d} value={d} title={DIFFICULTY_DESCRIPTIONS[d]}}
-        {DIFFICULTY_LABELS[d]}
-      </option>
-    ))}
+        <option key={d} value={d} title={DIFFICULTY_DESCRIPTIONS[d]}>
+          {DIFFICULTY_LABELS[d]}
+        </option>
+      ))}
     </select>
   </Field>
   <Field label="Type">
@@ -493,20 +493,19 @@ return (
           {p.title} ({p.subjectArea})
         </option>
       ))}
-      {form.passageId && !passages.some((p) => p._id === form.passageId) && <option value={form.passageId}}{form.passageId}</option)}
+      {form.passageId && !passages.some((p) => p._id === form.passageId) && <option value={form.passageId}>{form.passageId}</option>}
     </select>
-  </Field})
-```
+  </Field>
+)}
 
-{
 <Field label="Question text (Markdown + KaTeX supported)" >
   <FormattedTextarea value={form.questionText} onChange={(questionText) => setForm({ ...form, questionText })} rows={4} required />
 </Field>
 
 <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-  <p className="text-xs font-seibold text-slate-700">{{QUESTION_TYPE_LABELS[form.type] ?? form.type}}</p>
-  <p className="mt-0.5 text-xs text-slate-500">{{QUESTION_TYPE_DESCRIPTIONS[form.type] ?? ''}}</p>
-  {{() => {
+  <p className="text-xs font-semibold text-slate-700">{QUESTION_TYPE_LABELS[form.type] ?? form.type}</p>
+  <p className="mt-0.5 text-xs text-slate-500">{QUESTION_TYPE_DESCRIPTIONS[form.type] ?? ''}</p>
+  {(() => {
     const hints = typeValidationHints(form);
     return hints.length > 0 ? (
       <ul className="mt-2 list-inside list-disc space-y-0.5 text-xs text-amber-700">
@@ -517,14 +516,14 @@ return (
     ) : (
       <p className="mt-2 text-xs font-medium text-emerald-600">Answer key looks complete.</p>
     );
-  }}()}
+  })()}
 </div>
 <div className="space-y-2">
   <div className="flex items-center justify-between">
     <span className="text-sm font-medium text-slate-700">{form.type === 'matching' ? 'Response options' : form.type === 'ordering' ? 'Items to order' : 'Options'}</span>
     <button
       type="button"
-      onClick={() => setForm((f) => withRelabeledChoices(f, [...f.choices, { label: '', text: '' }])))
+      onClick={() => setForm((f) => withRelabeledChoices(f, [...f.choices, { label: '', text: '' }]))}
       className="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
     >
       + Add option
@@ -537,19 +536,19 @@ return (
         type="text"
         value={c.text}
         onChange={(e) =>
-          setForm((f) => (
+          setForm((f) => {
             const next = [...f.choices];
             const cur = next[i];
             if (!cur) return f;
             next[i] = { ...cur, text: e.target.value };
             return { ...f, choices: next };
-          ))
+          })
         }
         className="flex-1 rounded-md border border-slate-300 px-2 py-1.5 text-sm"
       />
       {(form.type === 'multiple_choice' || form.type === 'passage_based') && (
         <label className="inline-flex items-center gap-1 text-xs text-slate-600">
-          <input type="radio" name="correct" checked={form.correctAnswer === c.label} onChange={(() => setForm({ ...form, correctAnswer: c.label })}) />
+          <input type="radio" name="correct" checked={form.correctAnswer === c.label} onChange={() => setForm({ ...form, correctAnswer: c.label })} />
           Correct
         </label>
       )}
@@ -562,8 +561,8 @@ return (
               setForm((f) => ({
                 ...f,
                 correctAnswers: e.target.checked ? [...f.correctAnswers, c.label] : f.correctAnswers.filter((l) => l !== c.label),
-              })
-            )
+              }))
+            }
           />
           Correct
         </label>
@@ -575,53 +574,53 @@ return (
             withRelabeledChoices(
               f,
               f.choices.filter((_, idx) => idx !== i),
-            ),
             )
-          }
-          disabled={form.choices.length <= 2}
-          title="Remove option"
-          className="rounded p-1 text-xs text-slate-400 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          ×
-        </button>
-      </div>
-    )})
-  </div>
+          )
+        }
+        disabled={form.choices.length <= 2}
+        title="Remove option"
+        className="rounded p-1 text-xs text-slate-400 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        ×
+      </button>
+    </div>
+  ))}
+</div>
 
-  {form.type === 'ordering' && (
-    <Field label="Correct order">
-      <ol className="space-y-2">
-        {form.correctOrder.map((label, i) => (
-          const text = form.choices.find((c) => c.label === label).text ?? '';
-          return (
-            <li key={label} className="flex items-center gap-2 rounded-md border border-slate-200 p-2 text-sm">
-              <span className="w-6 text-center font-bold text-slate-500">{i + 1}</span>
-              <span className="w-6 text-center font-bold text-slate-600">{label}</span>
-              <span className="flex-1 text-slate-700">
-                <MathText inline>{text}</MathText>
-              </span>
-              <button
-                type="button"
-                disabled={i === 0}
-                onClick={() => setForm((f) => moveOrder(f, i, -1))}
-                className="rounded border border-slate-200 px-2 text-xs disabled:opacity-40"
-              >
-                ▲
-              </button>
-              <button
-                type="button"
-                disabled={i === form.correctOrder.length - 1}
-                onClick={() => setForm((f) => moveOrder(f, i, 1))}
-                className="rounded border border-slate-200 px-2 text-xs disabled:opacity-40"
-              >
-                ▼
-              </button>
-            </li>
-          )};
-        ))}
-      </ol>
-    </Field>
-  )}
+{form.type === 'ordering' && (
+  <Field label="Correct order">
+    <ol className="space-y-2">
+      {form.correctOrder.map((label, i) => {
+        const text = form.choices.find((c) => c.label === label).text ?? '';
+        return (
+          <li key={label} className="flex items-center gap-2 rounded-md border border-slate-200 p-2 text-sm">
+            <span className="w-6 text-center font-bold text-slate-500">{i + 1}</span>
+            <span className="w-6 text-center font-bold text-slate-600">{label}</span>
+            <span className="flex-1 text-slate-700">
+              <MathText inline>{text}</MathText>
+            </span>
+            <button
+              type="button"
+              disabled={i === 0}
+              onClick={() => setForm((f) => moveOrder(f, i, -1))}
+              className="rounded border border-slate-200 px-2 text-xs disabled:opacity-40"
+            >
+              ▲
+            </button>
+            <button
+              type="button"
+              disabled={i === form.correctOrder.length - 1}
+              onClick={() => setForm((f) => moveOrder(f, i, 1))}
+              className="rounded border border-slate-200 px-2 text-xs disabled:opacity-40"
+            >
+              ▼
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  </Field>
+)}
 {form.type === 'matching' && (
     <Field label="Prompts and correct matches">
         <div className="space-y-2">
@@ -640,67 +639,66 @@ return (
                                 next[i] = { ...cur, text: e.target.value };
                                 return { ...f, matchPrompts: next };
                             })
-                        })
-                    }
-                    className="flex-1 rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-                />
-                <select
-                    value={form.correctMatches[p.key] ?? ''}
-                    onChange={(e) =>
-                        setForm((f) => ({
-                            ...f,
-                            correctMatches: { ...f.correctMatches, [p.key]: e.target.value },
-                        }))
                         }
-                    className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-                >
-                    <option value="">option</option>
-                    {form.choices.map((c) => (
-                        <option key={c.label} value={c.label}>
-                            {c.label}
-                        </option>
-                    ))}
-                </select>
-                <button
-                    type="button"
-                    disabled={form.matchPrompts.length <= 2}
-                    onClick={() => setForm((f) => removePrompt(f, i))}
-                    title="Remove prompt"
-                    className="rounded p-1 text-xs text-slate-400 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                    x
-                </button>
-            </div>
-        ))}
-        <button type="button" onClick={() => setForm((f) => addPrompt(f))} className="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50">
-            + Add prompt
-        </button>
-    </div>
-</Field>
-)
+                        className="flex-1 rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                    />
+                    <select
+                        value={form.correctMatches[p.key] ?? ''}
+                        onChange={(e) =>
+                            setForm((f) => ({
+                                ...f,
+                                correctMatches: { ...f.correctMatches, [p.key]: e.target.value },
+                            }))
+                        }
+                        className="rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                    >
+                        <option value="">option</option>
+                        {form.choices.map((c) => (
+                            <option key={c.label} value={c.label}>
+                                {c.label}
+                            </option>
+                        ))}
+                    </select>
+                    <button
+                        type="button"
+                        disabled={form.matchPrompts.length <= 2}
+                        onClick={() => setForm((f) => removePrompt(f, i))}
+                        title="Remove prompt"
+                        className="rounded p-1 text-xs text-slate-400 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        x
+                    </button>
+                </div>
+            ))}
+            <button type="button" onClick={() => setForm((f) => addPrompt(f))} className="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50">
+                + Add prompt
+            </button>
+        </div>
+    </Field>
+)}
 
 <Field label="Rationale">
-    <FormattedTextarea value={form.rationale} onChange={(rationale => setForm({ ...form, rationale })} rows={3} />
+    <FormattedTextarea value={form.rationale} onChange={(rationale) => setForm({ ...form, rationale })} rows={3} />
 </Field>
 
 <Field label="Tags (comma-separated)">
     <input
         type="text"
         value={form.tags}
-        onChange={(e => setForm({ ...form, tags: e.target.value })}
+        onChange={(e) => setForm({ ...form, tags: e.target.value })}
         className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
     />
 </Field>
 
 <Field label="Source">
-    <QuestionSourceField value={form.source} onChange={(source => setForm({ ...form, source })} />
+    <QuestionSourceField value={form.source} onChange={(source) => setForm({ ...form, source })} />
 </Field>
 
 <Field label="Media asset IDs (comma-separated)">
     <input
         type="text"
         value={form.mediaAssetIds}
-        onChange={(e => setForm({ ...form, mediaAssetIds: e.target.value })}
+        onChange={(e) => setForm({ ...form, mediaAssetIds: e.target.value })}
         className="w-full rounded-md border border-slate-300 px-2 py-1.5 font-mono text-xs"
         placeholder="ObjectId, ObjectId"
     />
@@ -709,12 +707,12 @@ return (
   <textarea
     value={form.contentBlocksJson}
     onChange={(e) => setForm({ ...form, contentBlocksJson: e.target.value })}
-   Rows={6}
+    rows={6}
     className="w-full rounded-md border border-slate-300 px-2 py-1.5 font-mono text-xs"
     placeholder='[{"id":"intro","type":"paragraph","text":"Context..."}]'
   />
   <div className="mt-2 flex flex-wrap items-center gap-2">
-    {[['image', 'audio', 'video'] as const].map((kind) => (
+    {(['image', 'audio', 'video'] as const).map((kind) => (
       <label
         key={kind}
         className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
@@ -722,7 +720,7 @@ return (
         Embed {kind}
         <input
           type="file"
-          accept={${kind}/*}
+          accept={`${kind}/*`}
           className="hidden"
           onChange={(e) => {
             embedInlineMedia(e.target.files?.[0] ?? null, kind);
@@ -771,7 +769,7 @@ return (
       <button
         type="button"
         onClick={archiveNow}
-        disabled={publishing || archiving || drafting || form.publicationStatus === 'archived' ? 'Archived' : 'Archive'}
+        disabled={publishing || archiving || drafting || form.publicationStatus === 'archived'}
         className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
       >
         {archiving ? 'Archiving...' : form.publicationStatus === 'archived' ? 'Archived' : 'Archive'}
@@ -795,15 +793,15 @@ return (
       <button type="submit" disabled={saving} className="rounded-md bg-primary-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50">
         {saving ? 'Saving...' : isNew ? 'Create' : 'Save changes'}
       </button>
-    ))
+    )}
   </div>
 </div>
-```
-{
-preview && (
+</form>
+
+{preview && (
   <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
     <h3 className="text-sm font-bold text-slate-700">Preview</h3>
-    <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{{QUESTION_TYPE_LABELS[form.type] ?? form.type}}</span>
+    <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{QUESTION_TYPE_LABELS[form.type] ?? form.type}</span>
     <div className="prose pprimary-sm max-w-none text-slate-800">
       <MathText>{form.questionText}</MathText>
     </div>
@@ -824,8 +822,10 @@ preview && (
       </div>
     )}
   </aside>
-})
-```
+)}
+</div>
+);
+
 const PUBLICATION_STATUS_LABELS: Record<QuestionPublicationStatus, string> = {
   draft: 'Draft',
   in_review: 'In Review',

@@ -32,7 +32,7 @@ useEffect(() => {
   void studyPlanApi
     .getTemplates()
     .then((rows) => {
-      setTemplates(rows.map((r) => ({ id: r.id, name: r.name, targetDuration: r.targetDuration }}));
+      setTemplates(rows.map((r) => ({ id: r.id, name: r.name, targetDuration: r.targetDuration })));
       setTemplateId(rows[0].id ?? null);
     })
     .catch(() => setTemplates([]));
@@ -69,7 +69,7 @@ const submit = async () => {
     }
 
     navigate(`/study-plan?created=${generated.planId}`);
-  finally {
+  } finally {
     setSubmitting(false);
   }
 };
@@ -81,11 +81,11 @@ return (
 <section className="rounded-xl border border-slate-200 bg-white p-5">
   <h2 className="text-lg font-semibold">Step 1: Diagnostic</h2>
   <div className="mt-3 grid gap-2 sm:grid-cols-3">
-    [{
+    {[
       { value: 'none', label: 'Skip - Start Fresh' },
       { value: 'historical', label: 'Use Practice History' },
       { value: 'self-assessment', label: "I'll Self-Assess" },
-    ].map({opt} => (
+    ].map((opt) => (
       <button
         key={opt.value}
         type="button"
@@ -96,7 +96,7 @@ return (
       </button>
     ))}
   </div>
-  <diagnosticMethod === 'self-assessment' && (
+  {diagnosticMethod === 'self-assessment' && (
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       {exam.subjects.map((subject) => (
         <label key={subject.key} className="text-sm">
@@ -108,17 +108,17 @@ return (
               setSelfAssessment((prev) => ({
                 ...prev,
                 [subject.key]: e.target.value as any,
-            }))
-          }
-        >
-          <option value="beginner"></option>
-          <option value="intermediate"></option>
-          <option value="advanced"></option>
-        </select>
-      </label>
-    ))}
-  </div>
-  )
+              }))
+            }
+          >
+            <option value="beginner"></option>
+            <option value="intermediate"></option>
+            <option value="advanced"></option>
+          </select>
+        </label>
+      ))}
+    </div>
+  )}
 
 </section>
 
@@ -135,32 +135,31 @@ return (
           setParameters((prev) => ({ ...prev, targetExamDate: value }));
         }}
       />
-      </label>
-      <label className="text-sm">
-        Hours per day ({parameters.availableHoursPerDay.toFixed(1)}h)
-        <input
-          type="range"
-          min={0.5}
-          max={6}
-          step={0.5}
-          value={parameters.availableHoursPerDay}
-          onChange={(e) =>
-            setParameters((prev) => ({ ...prev, availableHoursPerDay: Number(e.target.value),
-            }))
-          }
-          className="mt-2 w-full"
-        />
-      </label>
-    </div>
-    <div className="mt-4">
-      <p className="text-sm font-medium">Study days</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        [{1, 2, 3, 4, 5, 6, 7].map((day) => (
-          <button
-            key={day}
-            type="button"
-            onClick={() => toggleStudyDay(day)}
-            className={`rounded-lg border px-3 py-1 text-sm ${parameters.studyDaysPerWeek.includes(day) ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300'}`}
+    </label>
+    <label className="text-sm">
+      Hours per day ({parameters.availableHoursPerDay.toFixed(1)}h)
+      <input
+        type="range"
+        min={0.5}
+        max={6}
+        step={0.5}
+        value={parameters.availableHoursPerDay}
+        onChange={(e) =>
+          setParameters((prev) => ({ ...prev, availableHoursPerDay: Number(e.target.value) }))
+        }
+        className="mt-2 w-full"
+      />
+    </label>
+  </div>
+  <div className="mt-4">
+    <p className="text-sm font-medium">Study days</p>
+    <div className="mt-2 flex flex-wrap gap-2">
+      {[1, 2, 3, 4, 5, 6, 7].map((day) => (
+        <button
+          key={day}
+          type="button"
+          onClick={() => toggleStudyDay(day)}
+          className={`rounded-lg border px-3 py-1 text-sm ${parameters.studyDaysPerWeek.includes(day) ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300'}`}
         >
           {day === 1 ? 'Mon' : day === 2 ? 'Tue' : day === 3 ? 'Wed' : day === 4 ? 'Thu' : day === 5 ? 'Fri' : day === 6 ? 'Sat' : 'Sun'}
         </button>

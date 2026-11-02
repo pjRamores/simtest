@@ -60,27 +60,26 @@ async function main() {
       const count = await db.collection('questions').countDocuments({
         isDeleted: { $ne: true },
         $or: [{ publicationStatus: 'published' }, { publicationStatus: { $exists: false }, isDraft: false }],
-        setId: { $exists: true, $nin: [null, ''', 'set-default'] },
+        setId: { $exists: true, $nin: [null, '', 'set-default'] },
       });
       if (count > 0) {
         eligible.push(exam.slug);
         console.log(` ∨ ${exam.slug.padEnd(24)} eligible ({count} published+assigned)`);
       }
     }
-    finally {
-      await client.close();
-    }
-
-    mkdirSync(dirname(OUTPUT), { recursive: true });
-    writeFileSync(OUTPUT, JSON.stringify(eligible, null, 2) + '\n');
-    console.log(`\n✅ Wrote ${eligible.length} eligible slug(s) to ${OUTPUT}`);
-    if (eligible.length === 0) {
-      console.warn('△ No eligible exams. Seed questions + activate a set before load testing.');
-    }
+  } finally {
+    await client.close();
   }
 
-  main().catch((err) => {
-    console.error('× Failed:', err instanceof Error ? err.message : err);
-    process.exit(1);
-  });
+  mkdirSync(dirname(OUTPUT), { recursive: true });
+  writeFileSync(OUTPUT, JSON.stringify(eligible, null, 2) + '\n');
+  console.log(`\n✅ Wrote ${eligible.length} eligible slug(s) to ${OUTPUT}`);
+  if (eligible.length === 0) {
+    console.warn('△ No eligible exams. Seed questions + activate a set before load testing.');
+  }
 }
+
+main().catch((err) => {
+  console.error('× Failed:', err instanceof Error ? err.message : err);
+  process.exit(1);
+});

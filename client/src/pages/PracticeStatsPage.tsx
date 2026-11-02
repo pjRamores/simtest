@@ -35,7 +35,7 @@ export default function PracticeStatsPage() {
     const [cardsLoading, setCardsLoading] = useState(false);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const [statusFilter, setStatusFilter] = useState<PracticeCardStatus | ''>(());
+    const [statusFilter, setStatusFilter] = useState<PracticeCardStatus | ''>('');
     const [search, setSearch] = useState('');
 useEffect(() => {
   let cancelled = false;
@@ -90,7 +90,7 @@ if (loading || !stats) {
 
 const maxUpcoming = Math.max(1, ...stats.upcoming.map((u) => u.count));
 return (
-  <div className="mx-auto max-w-5x1 px-4 py-8">
+  <div className="mx-auto max-w-5xl px-4 py-8">
 <Seo title="Practice Stats · SimTest" noindex />
 <header className="mb-6 flex items-end justify-between">
   <div>
@@ -166,14 +166,14 @@ return (
               <td className="px-4 py-2 text-slate-700">{s.cards}</td>
               <td className="px-4 py-2 text-emerald-700">{s.mastered}</td>
               <td className="px-4 py-2 text-amber-700">{s.dueToday}</td>
-              <td className="px-4 py-2 text-slate-900">{s.accuracyPct.toFixed(1)%}</td>
+              <td className="px-4 py-2 text-slate-900">{s.accuracyPct.toFixed(1)}%</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   </section>
-})
+)}
 {
     /* --- Recent sessions ------------------- */}
     {stats.recentSessions.length > 0 && (
@@ -190,21 +190,20 @@ return (
                         </tr>
                     </thead>
                     <tbody>
-                        <tbody>
-                            {stats.recentSessions.map((s) => (
-                                <tr key={s.sessionId}>
-                                    <td className="px-4 py-2 text-slate-700">{new Date(s.completedAt).toLocaleString()}</td>
-                                    <td className="px-4 py-2 text-slate-700">{PRACTICE_MODE_LABELS[s.mode]}</td>
-                                    <td className="px-4 py-2 text-slate-700">{s.totalAnswered}</td>
-                                    <td className="px-4 py-2 font-medium text-slate-900">{s.accuracyPct.toFixed(0)}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        )}
-    }
+                        {stats.recentSessions.map((s) => (
+                            <tr key={s.sessionId}>
+                                <td className="px-4 py-2 text-slate-700">{new Date(s.completedAt).toLocaleString()}</td>
+                                <td className="px-4 py-2 text-slate-700">{PRACTICE_MODE_LABELS[s.mode]}</td>
+                                <td className="px-4 py-2 text-slate-700">{s.totalAnswered}</td>
+                                <td className="px-4 py-2 font-medium text-slate-900">{s.accuracyPct.toFixed(0)}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    )}
+}
 {/* --- Cards browser ------------------ */}
 <section className="mb-12">
   <h2 className="mb-3 text-lg font-semibold text-slate-900">Browse cards</h2>
@@ -226,11 +225,11 @@ return (
     <input
       type="search"
       value={search}
-      onChange={(e) => (
+      onChange={(e) => {
         setSearch(e.target.value);
         setPage(1);
-      ))
-      placeholder="Search question text...">
+      }}
+      placeholder="Search question text..."
       className="flex-1 min-w-[200px] rounded-md border-slate-300 text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500"
     />
   </div>
@@ -253,7 +252,7 @@ return (
         <tbody className="divide-y divide-slate-100">
           {cards.map((c) => (
             <tr key={c.cardId}>
-              <td className="px-4 py-2 text-slate-700">{c.questionPreview || <span className="italic text-slate-400">(no preview)</span></span></td>
+              <td className="px-4 py-2 text-slate-700">{c.questionPreview || <span className="italic text-slate-400">(no preview)</span>}</td>
               <td className="px-4 py-2 text-slate-600">{c.subjectArea}</td>
               <td className="px-4 py-2">
                 <span className={`rounded px-2 py-0.5 text-xs font-medium ${STATUS_BADGE[c.status]}`}>{c.status}</span>
@@ -282,7 +281,7 @@ return (
       </span>
       <button
         type="button"
-        disabled{page === totalPages}
+        disabled={page === totalPages}
         onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
         className="rounded border-border-slate-300 px-3 py-1 disabled:opacity-50"
       >
@@ -294,11 +293,11 @@ return (
 </div>
   );
 }
-function Tile({ label, value, accent ): { label: string; value: number | string; accent?: string }) {
+function Tile({ label, value, accent }: { label: string; value: number | string; accent?: string }) {
   return (
-    <div className="rounded-x1 border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={`mt-1 text-2x1 font-bold ${accent ?? 'text-slate-900'}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-bold ${accent ?? 'text-slate-900'}`}>{value}</div>
     </div>
   );
 }

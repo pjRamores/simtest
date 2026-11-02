@@ -38,50 +38,49 @@ function LabelBadge({ label, active }: { label: string; active: boolean }) {
       className={`flex h-7 min-w-[1.75rem] shrink-0 items-center justify-center rounded-full px-1 text-sm font-bold ${
         active ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700'
       }`}>
-      >
-        {label}
-      </span>
-    );
-  }
-
-  // -- Multiple choice / passage_based --------------------------------------------------------
-
-  function SingleChoice({ choices, value, onChange, disabled }: ChoiceInputProps) {
-    const selected = typeof value === 'string' ? value : null;
-    return (
-      <ul className="mt-6 space-y-3">
-        {choices.map((choice) => {
-          const isOn = selected === choice.label;
-          return (
-            <li key={choice.label}>
-              <button
-                type="button"
-                onClick={() => onChange(isOn ? null : choice.label)}
-                disabled={disabled}
-                aria-pressed={isOn}
-                className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${
-                  isOn ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
-                } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
-              >
-                <LabelBadge label={choice.label} active={isOn} />
-                <span className="flex-1 text-gray-800">
-                  <MathText inline>{choice.text}</MathText>
-                </span>
-              </button>
-            </li>
-          );
-        }})
-      </ul>
-    );
-  }
+      {label}
+    </span>
+  );
 }
+
+// -- Multiple choice / passage_based --------------------------------------------------------
+
+function SingleChoice({ choices, value, onChange, disabled }: ChoiceInputProps) {
+  const selected = typeof value === 'string' ? value : null;
+  return (
+    <ul className="mt-6 space-y-3">
+      {choices.map((choice) => {
+        const isOn = selected === choice.label;
+        return (
+          <li key={choice.label}>
+            <button
+              type="button"
+              onClick={() => onChange(isOn ? null : choice.label)}
+              disabled={disabled}
+              aria-pressed={isOn}
+              className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${
+                isOn ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
+              } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
+            >
+              <LabelBadge label={choice.label} active={isOn} />
+              <span className="flex-1 text-gray-800">
+                <MathText inline>{choice.text}</MathText>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 // --- Multiple response -----
 
 function MultipleResponse({ choices, value, onChange, disabled }: ChoiceInputProps) {
   const selected = Array.isArray(value) ? (value as string[]) : [];
   const toggle = (label: string) => {
     if (disabled) return;
-    onChange(selected.includes(label) ? selected.filter((l) => l !== label) : [...selected, label]));
+    onChange(selected.includes(label) ? selected.filter((l) => l !== label) : [...selected, label]);
   };
   return (
     <fieldset className="mt-6 space-y-3">
@@ -97,26 +96,26 @@ function MultipleResponse({ choices, value, onChange, disabled }: ChoiceInputPro
             aria-pressed={isOn}
             className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${{
               isOn ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
-            }}${disabled ? 'cursor-not-allowed opacity-60' : ''}}`
-        >
-          <span
-            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold ${{
-              isOn ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 text-transparent'
-            }}`
+            }} ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
           >
-            aria-hidden
-          >
-            ∨
-          </span>
-          <LabelBadge label={choice.label} active={isOn} />
-          <span className="flex-1 text-gray-800">
-            <MathText inline>{choice.text}</MathText>
-          </span>
-        </button>
-      });
-    })}
-  </fieldset>
-);
+            <span
+              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold ${{
+                isOn ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 text-transparent'
+              }}`}
+            >
+              aria-hidden
+            >
+              ∨
+            </span>
+            <LabelBadge label={choice.label} active={isOn} />
+            <span className="flex-1 text-gray-800">
+              <MathText inline>{choice.text}</MathText>
+            </span>
+          </button>
+        );
+      })}
+    </fieldset>
+  );
 }
 
 // --- Ordering (drag to reorder) -----
@@ -157,7 +156,7 @@ function SortableRow({ id, position, text, disabled }: { id: string; position: n
   });
   const style = { transform: CSS.Transform.toString(transform), transition };
   return (
-    <li ref={setNodeRef} style={style} className={`flex items-center gap-3 rounded-lg border bg-white p-3 ${isDragging ? 'border-primary-400 shadow-md' : 'border-gray-200'}}>
+    <li ref={setNodeRef} style={style} className={`flex items-center gap-3 rounded-lg border bg-white p-3 ${isDragging ? 'border-primary-400 shadow-md' : 'border-gray-200'}`}>
       <button
         type="button"
         {...attributes}
@@ -175,6 +174,7 @@ function SortableRow({ id, position, text, disabled }: { id: string; position: n
     </li>
   );
 }
+
 // --- Matching (drag chips into prompt slots) ---
 
 function Matching({
@@ -189,7 +189,7 @@ function Matching({
   value: UserAnswer;
   onChange: (answer: UserAnswer) => void;
   disabled: boolean;
-}) {
+} {
   const matches = value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, string>) : {};
   const textByLabel = new Map(choices.map((c) => [c.label, c.text]));
   const assignedLabels = new Set(Object.values(matches));
@@ -258,9 +258,9 @@ function ResponseChip({ label, text, disabled }: { label: string; text: string |
       style={style}
       {...attributes}
       {...listeners}
-      className={`flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm`}>
+      className={`flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm ${
         isDragging ? 'border-primary-400 shadow-md' : 'border-gray-200'
-      } ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}
+      } ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-grab active:cursor-grabbing'}`}
     >
       <LabelBadge label={label} active={false} />
       <span className="flex-1 text-gray-800">
@@ -286,7 +286,7 @@ function PromptSlot({
   onSelect: (label: string) => void;
   onClear: () => void;
 }) {
-  const { setNodeRef, isOver } = useDroppable({ id: 'prompt:${prompt.key}' });
+  const { setNodeRef, isOver } = useDroppable({ id: `prompt:${prompt.key}` });
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-3">
       <div className="flex items-start gap-2">
@@ -295,48 +295,47 @@ function PromptSlot({
           <MathText inline>{prompt.text}</MathText>
         </span>
       </div>
-    </div>
-    <div
-      ref={setNodeRef}
-      className={`mt-2 min-h-[2.75rem] rounded-md border-2 border-dashed p-1 transition-colors ${isOver ? 'border-primary-400 bg-primary-50' : 'border-gray-200'}`}
-    >
-      {assignedLabel ? (
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <ResponseChip label={assignedLabel} text={assignedText} disabled={disabled} />
+      <div
+        ref={setNodeRef}
+        className={`mt-2 min-h-[2.75rem] rounded-md border-2 border-dashed p-1 transition-colors ${isOver ? 'border-primary-400 bg-primary-50' : 'border-gray-200'}`}
+      >
+        {assignedLabel ? (
+          <div className="flex items-center gap-2">
+            <div className="flex-1">
+              <ResponseChip label={assignedLabel} text={assignedText} disabled={disabled} />
+            </div>
+            <button
+              type="button"
+              onClick={onClear}
+              disabled={disabled}
+              aria-label="Clear match"
+              className="shrink-0 rounded p-1 text-xs text-gray-400 hover:text-rose-600 disabled:opacity-40"
+            >
+              ×
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClear}
-            disabled={disabled}
-            aria-label="Clear match"
-            className="shrink-0 rounded p-1 text-xs text-gray-400 hover:text-rose-600 disabled:opacity-40"
-          >
-            ×
-          </button>
-        </div>
-      ) : (
-        <span className="flex h-9 items-center px-2 text-xs text-gray-400">Drop a response here</span>
-      )}
+        ) : (
+          <span className="flex h-9 items-center px-2 text-xs text-gray-400">Drop a response here</span>
+        )}
+      </div>
+      {/* Accessible fallback: keyboard / touch users can pick from a list. */}
+      <select
+        value={assignedLabel ?? ''}
+        onChange={(e) => (e.target.value ? onSelect(e.target.value) : onClear())}
+        disabled={disabled}
+        aria-label={`Match for prompt ${prompt.key}`}
+        className="mt-2 w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-700 focus:border-primary-500 focus:outline-none focus:ring-1
+        focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <option value="">Select...</option>
+        {choices.map((choice) => (
+          <option key={choice.label} value={choice.label}>
+            {choice.label}. {choice.text}
+          </option>
+        ))}
+      </select>
     </div>
-    {/* Accessible fallback: keyboard / touch users can pick from a list. */}
-    <select
-      value={assignedLabel ?? ''}
-      onChange={(e) => (e.target.value ? onSelect(e.target.value) : onClear())}
-      disabled={disabled}
-      aria-label={`Match for prompt ${prompt.key}`}
-      className="mt-2 w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-700 focus:border-primary-500 focus:outline-none focus:ring-1
-      focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60"
-    >
-      <option value="">Select...</option>
-      {choices.map((choice) => (
-        <option key={choice.label} value={choice.label}>
-          {choice.label}. {choice.text}
-        </option>
-      ))}
-    </select>
-  </div>
-);
+  );
 }
 
 function ResponsePool({ pool, disabled }: { pool: QuestionChoice[]; disabled: boolean }) {

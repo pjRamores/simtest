@@ -37,7 +37,7 @@ export default function HelpFab() {
     const cookieBannerOpen = useUiChromeStore((s) => s.cookieBannerOpen);
 const [open, setOpen] = useState(false);
 const [query, setQuery] = useState('');
-const [results, setResults] = useState<Array<{ slug: string; title: string; excerpt: string }}>>([]);
+const [results, setResults] = useState<Array<{ slug: string; title: string; excerpt: string }>>([]);
 
 // Match tour/keyword rules against the exam-relative path (strip the
 // `//`:examSlug` prefix) so per-page detection works on exam-scoped routes.
@@ -119,7 +119,7 @@ return (
           {results.map((result) => (
             <Link
               key={result.slug}
-              to={xp('/help/article/${result.slug}')}
+              to={xp(`/help/article/${result.slug}`)}
               onClick={() => setOpen(false)}
               className="block rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50"
             >

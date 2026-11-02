@@ -184,7 +184,7 @@ return (
       Clear
     </button>
   </div>
-)})
+)}
 <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
   <table className="min-w-full divide-y divide-slate-200 text-sm">
     <thead className="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -218,7 +218,7 @@ return (
       {!loading &&
         rows.map((row, rowIndex) => (
           <tr key={row._id}>
-            {(() => (
+            {(() => {
               const currentStatus = normalizePublicationStatus(row.publicationStatus);
               const isBusy = transitioningId === row._id;
               const canMoveToPublished = canTransition(currentStatus, 'published');

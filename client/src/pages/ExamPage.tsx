@@ -260,18 +260,18 @@ return (
     }}
   />
 );
-```
+}
 // — Hook: ticking elapsed seconds _________
 
 function useElapsed(startAt: number | null, isPaused: boolean): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    if (!startedAt || isPaused) return;
+    if (!startAt || isPaused) return;
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
-  }, [startedAt, isPaused]);
+  }, [startAt, isPaused]);
   return useMemo(() => {
-    if (!startedAt) return 0;
-    return Math.floor((now - startedAt) / 1000);
-  }, [now, startedAt]);
+    if (!startAt) return 0;
+    return Math.floor((now - startAt) / 1000);
+  }, [now, startAt]);
 }

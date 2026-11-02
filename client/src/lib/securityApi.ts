@@ -35,10 +35,10 @@ export interface UserSecurityEvent {
 }
 
 export const userSecurityApi = {
-  listSessions: () => unwrap<{ sessions: UserSessionRow[] }}(apiClient.get(API_ROUTES_V15.ACOUNT.SESSIONS)),
+  listSessions: () => unwrap<{ sessions: UserSessionRow[] }>(apiClient.get(API_ROUTES_V15.ACOUNT.SESSIONS)),
   revokeSession: (id: string) => apiClient.post(API_ROUTES_V15.ACOUNT.SESSION_REVOKE(id)),
   revokeAll: () => apiClient.post(API_ROUTES_V15.ACOUNT.SESSIONS_REVOKE_ALL),
-  activity: (limit = 20) => unwrap<{ items: UserSecurityEvent[] }}(apiClient.get(`${API_ROUTES_V15.ACOUNT.ACTIVITY}?limit=${limit}`)),
+  activity: (limit = 20) => unwrap<{ items: UserSecurityEvent[] }>(apiClient.get(`${API_ROUTES_V15.ACOUNT.ACTIVITY}?limit=${limit}`)),
 };
 
 // — Admin-facing _____________________________
@@ -65,7 +65,7 @@ export const adminSecurityApi = {
   listEvents: (q: Record<string, string | number | undefined> = {}) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== '') qs.set(k, String(v));
-    return unwrap({
+    return unwrap<{
       items: Array<Record<string, unknown>>;
       total: number;
       page: number;
@@ -74,17 +74,17 @@ export const adminSecurityApi = {
     }>(apiClient.get(`${API_ROUTES_V15.ADMIN.EVENTS}?${qs}`));
   },
   getEvent: (id: string) =>
-    unwrap({
+    unwrap<{
       event: Record<string, unknown>;
       related: Array<Record<string, unknown>>;
       ipIntel: Record<string, unknown> | null;
     }>(apiClient.get(API_ROUTES_V15.ADMIN.EVENT(id))),
   reviewEvent: (id: string, body: { notes?: string; action?: string }) => apiClient.put(API_ROUTES_V15.ADMIN.EVENT_REVIEW(id), body),
 
-  listIps: (q: Record<string, string | number | undefined> = "") => {
+  listIps: (q: Record<string, string | number | undefined> = {}) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== '') qs.set(k, String(v));
-    return unwrap({
+    return unwrap<{
       items: Array<Record<string, unknown>>;
       total: number;
       page: number;
@@ -92,7 +92,7 @@ export const adminSecurityApi = {
     }>(apiClient.get(`${API_ROUTES_V15.ADMIN.IPS}?${qs}`));
   },
   getIp: (ip: string) =>
-    unwrap({
+    unwrap<{
       ip: Record<string, unknown>;
       events: Array<Record<string, unknown>>;
       blocks: Array<Record<string, unknown>>;
@@ -101,10 +101,10 @@ export const adminSecurityApi = {
   unblockIp: (ip: string) => apiClient.post(API_ROUTES_V15.ADMIN.IP_UNBLOCK(ip)),
   blockRange: (body: { cidr: string; severity?: string; reason?: string; duration?: number }) => apiClient.post(API_ROUTES_V15.ADMIN.IP_BLOCK_RANGE, body),
 
-  listBlocked: (q: Record<string, string | undefined> ={}) => {
+  listBlocked: (q: Record<string, string | undefined> = {}) => {
     const qs = new URLSearchParams();
     for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== '') qs.set(k, v);
-    return unwrap({ items: Array<Record<string, unknown>>; total: number }>(apiClient.get(`${API_ROUTES_V15.ADMIN.BLOCKED}?${qs}`)));
+    return unwrap<{ items: Array<Record<string, unknown>>; total: number }>(apiClient.get(`${API_ROUTES_V15.ADMIN.BLOCKED}?${qs}`));
   },
   addBlock: (body: { type: string; value: string; severity?: string; reason?: string; expiresAt?: string | null }) => apiClient.post(API_ROUTES_V15.ADMIN.BLOCKED, body),
   removeBlock: (id: string) => apiClient.delete(API_ROUTES_V15.ADMIN.BLOCKED_ITEM(id)),
@@ -117,15 +117,15 @@ export const adminSecurityApi = {
   disableLockdown: (password: string) => apiClient.post(API_ROUTES_V15.ADMIN.LOCKDOWN_DISABLE, { password }),
 
   report: (period: '24h' | '7d' | '30d' = '24h') =>
-    unwrap({
+    unwrap<{
       period: string;
       since: string;
       totalEvents: number;
       newBlocks: number;
-      byType: Array<{ _id: string; count: number }>();
-      bySeverity: Array<{ _id: string; count: number }>();
-      topCountries: Array<{ _id: string; count: number }>();
-      topIps: Array<{ _id: string; count: number }>();
-      recommendations: string[]};
-    )>(apiClient.get(`${API_ROUTES_V15.ADMIN.REPORTS}?period=${period}"));
+      byType: Array<{ _id: string; count: number }>;
+      bySeverity: Array<{ _id: string; count: number }>;
+      topCountries: Array<{ _id: string; count: number }>;
+      topIps: Array<{ _id: string; count: number }>;
+      recommendations: string[];
+    }>(apiClient.get(`${API_ROUTES_V15.ADMIN.REPORTS}?period=${period}`)),
 };

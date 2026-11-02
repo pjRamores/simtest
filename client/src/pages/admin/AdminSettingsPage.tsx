@@ -34,7 +34,7 @@ function normalizeSettings(input: PlatformSettings): PlatformSettings {
       distribution,
       difficultyMix: {
         ...DEFAULT_PLATFORM_SETTINGS.examDefaults.difficultyMix,
-       ...(input.examDefaults?.difficultyMix ?? {}),
+        ...(input.examDefaults?.difficultyMix ?? {}),
       },
     },
     registration: {
@@ -64,120 +64,119 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<PlatformSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-useEffect(() => {
-  (async () => {
+  useEffect(() => {
+    (async () => {
+      try {
+        const loaded = await adminApi.getSettings();
+        setSettings(normalizeSettings(loaded));
+      } catch (e) {
+        const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
+        addToast('error', msg ?? 'Could not load settings.');
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [addToast]);
+
+  const save = async () => {
+    if (!settings) return;
+    setSaving(true);
     try {
-      const loaded = await adminApi.getSettings();
-      setSettings(normalizeSettings(loaded));
+      const next = await adminApi.saveSettings(settings);
+      setSettings(normalizeSettings(next));
+      addToast('success', 'Settings saved.');
     } catch (e) {
       const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
-      addToast('error', msg ?? 'Could not load settings.');
+      addToast('error', msg ?? 'Save failed.');
     } finally {
-      setLoading(false);
+      setSaving(false);
     }
-  })();
-}, [addToast]);
+  };
 
-const save = async () => {
-  if (!settings) return;
-  setSaving(true);
-  try {
-    const next = await adminApi.saveSettings(settings);
-    setSettings(normalizeSettings(next));
-    addToast('success', 'Settings saved.');
-  } catch (e) {
-    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
-    addToast('error', msg ?? 'Save failed.');
-  } finally {
-    setSaving(false);
-  }
-};
+  if (loading)
+    return (
+      <div className="flex justify-center py-20">
+        <Spinner />
+      </div>
+    );
+  if (!settings) return null;
 
-if (loading)
+  const set = (path: string, value: unknown) => {
+    setSettings((s) => {
+      if (!s) return s;
+      const copy = JSON.parse(JSON.stringify(s)) as PlatformSettings & Record<string, unknown>;
+      const segs = path.split('.');
+      let cur: Record<string, unknown> = copy as unknown as Record<string, unknown>;
+      for (let i = 0; i < segs.length - 1; i++) {
+        const key = segs[i]!;
+        const next = cur[key];
+        if (!next || typeof next !== 'object' || Array.isArray(next)) {
+          cur[key] = {};
+        }
+        cur = cur[key] as Record<string, unknown>;
+      }
+      cur[segs[segs.length - 1]!] = value;
+      return copy;
+    });
+  };
   return (
-    <div className="flex justify-center py-20">
-      <Spinner />
+    <div className="space-y-6">
+      <Section title="Registration">
+        <Toggle label="Open for new sign-ups" checked={settings.registration.isOpen} onChange={(v) => set('registration.isOpen', v)} />
+        <Toggle label="Require email verification" checked={settings.registration.requireEmailVerification} onChange={(v) => set('registration.requireEmailVerification', v)} />
+        <Toggle label="Allow sign-up by email/password" checked={settings.registration.allowEmailSignup} onChange={(v) => set('registration.allowEmailSignup', v)} />
+        <p className="text-xs text-slate-500">When disabled, at least one social login provider must be enabled in Auth Providers.</p>
+      </Section>
+
+      <Section title="Maintenance">
+        <Toggle label="Maintenance mode enabled" checked={settings.maintenance.isEnabled} onChange={(v) => set('maintenance.isEnabled', v)} />
+        <Field label="Banner message">
+          <textarea
+            rows={3}
+            value={settings.maintenance.message}
+            onChange={(e) => set('maintenance.message', e.target.value)}
+            className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          />
+        </Field>
+      </Section>
+
+      <Section title="Leaderboard">
+        <Toggle label="Leaderboard enabled" checked={settings.leaderboard.isEnabled} onChange={(v) => set('leaderboard.isEnabled', v)} />
+        <Toggle label="Show full names" checked={settings.leaderboard.showFullName} onChange={(v) => set('leaderboard.showFullName', v)} />
+      </Section>
+
+      <Section title="Contact">
+        <Field label="Developer email (alerts go here)">
+          <input
+            type="email"
+            value={settings.contact.developerEmail}
+            onChange={(e) => set('contact.developerEmail', e.target.value)}
+            className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+          />
+        </Field>
+        <Field label="Max contact messages per hour (per email)">
+          <input
+            type="number"
+            min={1}
+            value={settings.contact.maxMessagesPerHour}
+            onChange={(e) => set('contact.maxMessagesPerHour', Number(e.target.value))}
+            className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+          />
+        </Field>
+      </Section>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={save}
+          disabled={saving}
+          className="rounded-md bg-primary-600 px-5 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
+        >
+          {saving ? 'Saving...' : 'Save all settings'}
+        </button>
+      </div>
     </div>
   );
-if (!settings) return null;
-
-const set = (path: string, value: unknown) => {
-  setSettings((s) => {
-    if (!s) return s;
-    const copy = JSON.parse(JSON.stringify(s)) as PlatformSettings & Record<string, unknown>;
-    const segs = path.split('.');
-    let cur: Record<string, unknown> = copy as unknown as Record<string, unknown>;
-    for (let i = 0; i < segs.length - 1; i++) {
-      const key = segs[i]!
-      const next = cur[key];
-      if (!next || typeof next !== 'object' || Array.isArray(next)) {
-        cur[key] = {};
-      }
-      cur = cur[key] as Record<string, unknown>;
-    }
-    cur[segs[segs.length - 1]!] = value;
-    return copy;
-  });
-};
-```
-return (
-  <div className="space-y-6">
-    <Section title="Registration">
-      <Toggle label="Open for new sign-ups" checked={settings.registration.isOpen} onChange={(v) => set('registration.isOpen', v)} />
-      <Toggle label="Require email verification" checked={settings.registration.requireEmailVerification} onChange={(v) => set('registration.requireEmailVerification', v)} />
-      <Toggle label="Allow sign-up by email/password" checked={settings.registration.allowEmailSignup} onChange={(v) => set('registration.allowEmailSignup', v)} />
-      <p className="text-xs text-slate-500">When disabled, at least one social login provider must be enabled in Auth Providers.</p>
-    </Section>
-
-    <Section title="Maintenance">
-      <Toggle label="Maintenance mode enabled" checked={settings.maintenance.isEnabled} onChange={(v) => set('maintenance.isEnabled', v)} />
-      <Field label="Banner message">
-        <textarea
-          rows={3}
-          value={settings.maintenance.message}
-          onChange={(e) => set('maintenance.message', e.target.value)}
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-        />
-      </Field>
-    </Section>
-
-    <Section title="Leaderboard">
-      <Toggle label="Leaderboard enabled" checked={settings.leaderboard.isEnabled} onChange={(v) => set('leaderboard.isEnabled', v)} />
-      <Toggle label="Show full names" checked={settings.leaderboard.showFullName} onChange={(v) => set('leaderboard.showFullName', v)} />
-    </Section>
-
-    <Section title="Contact">
-      <Field label="Developer email (alerts go here)">
-        <input
-          type="email"
-          value={settings.contact.developerEmail}
-          onChange={(e) => set('contact.developerEmail', e.target.value)}
-          className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-        />
-      </Field>
-      <Field label="Max contact messages per hour (per email)">
-        <input
-          type="number"
-          min={1}
-          value={settings.contact.maxMessagesPerHour}
-          onChange={(e) => set('contact.maxMessagesPerHour', Number(e.target.value))}
-          className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
-        />
-      </Field>
-    </Section>
-
-    <div className="flex justify-end">
-      <button
-        type="button"
-        onClick={save}
-        disabled={saving}
-        className="rounded-md bg-primary-600 px-5 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
-      >
-        {saving ? 'Saving...' : 'Save all settings'}
-      </button>
-    </div>
-  </div>
-);
 }
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

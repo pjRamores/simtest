@@ -141,7 +141,6 @@ export interface HealthCheckResult {
   message?: string | null;
   metadata?: Record<string, unknown> | null;
 }
-}
 
 export interface AlertRuleDocument {
   ruleId: string;

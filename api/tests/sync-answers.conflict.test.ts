@@ -24,7 +24,7 @@ describe('sync answers conflict edge cases', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireUser.mockResolvedValue({ _id: new ObjectId() } as never);
-  });
+  };
 
   it('returns 409 conflict when session is already submitted', async () => {
     const sessionId = new ObjectId();

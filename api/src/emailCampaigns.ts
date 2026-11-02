@@ -73,9 +73,8 @@ export function parseCampaignBody(body: Record<string, unknown>): { ok: true; va
     onlyVerified: Boolean(rawFilters.onlyVerified),
     onlyActive: rawFilters.onlyActive === undefined ? true : Boolean(rawFilters.onlyActive),
     role: ([['all', 'reviewee', 'admin'].includes(String(rawFilters.role)) ? String(rawFilters.role) : 'all') as RecipientFilter['role'],
-    subscriptionTier: ([['all', 'free', 'preium'].includes(String(rawFilters.subscriptionTier))
+    subscriptionTier: ([['all', 'free', 'premium'].includes(String(rawFilters.subscriptionTier))
       ? String(rawFilters.subscriptionTier)
-      : 'all') as RecipientFilter['subscriptionTier'],
       : 'all') as RecipientFilter['subscriptionTier'],
     examSlug: rawFilters.examSlug ? String(rawFilters.examSlug) : null,
     submittedMockExam: Boolean(rawFilters.submittedMockExam),
@@ -203,7 +202,7 @@ export function campaignToDto(doc: Record<string, unknown>): EmailCampaign {
  */
 export async function enqueueCampaign(db: Db, campaign: Record<string, unknown>): Promise<number> {
     const campaignId = String(campaign._id);
-    await db.collection('email_c campaign_recipients').deleteMany({ campaignId });
+    await db.collection('email_campaign_recipients').deleteMany({ campaignId });
 
     const audience = await resolveAudience(db, (campaign.filters as RecipientFilter) ?? {});
     const now = new Date();
@@ -234,7 +233,7 @@ export async function enqueueCampaign(db: Db, campaign: Record<string, unknown>)
     for (const e of (campaign.bcc as string[] | undefined) ?? []) push(e, 'bcc', null, null);
 
     if (rows.length) {
-      await db.collection('email campaign_recipients').insertMany(rows);
+      await db.collection('email_campaign_recipients').insertMany(rows);
     }
     return rows.length;
 }

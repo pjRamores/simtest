@@ -29,10 +29,10 @@ export default function FormattedTextareaEditor({ value, onChange, rows = 4, req
             required,
             placeholder,
           }}
-          previewOptions={
+          previewOptions={{
             remarkPlugins: [remarkMath],
             rehypePlugins: [rehypeKatex],
-          }
+          }}
         />
       </div>
       <p className="text-xs text-slate-500">

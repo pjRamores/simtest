@@ -10,15 +10,15 @@ vi.mock('../src/db.js', () => ({ getDb:vi.fn() }));
 vi.mock('../src/auth.js', () => ({ extractToken:vi.fn() }));
 
 const mockGetDb = vi.mocked(getDb);
-const mockExtractToken = vi.mocked(exractToken);
+const mockExtractToken = vi.mocked(extractToken);
 
 describe('shared/ads video defaults', () => {
   it('ships disabled by default with sensible cap defaults', () => {
-   .expect(DEFAULT_VIDEO_AD_SETTINGS.enabled).toBe(false);
-   .expect(DEFAULT_VIDEO_AD_SETTINGS.videoUrl).toBe('');
-   .expect(DEFAULT_VIDEO_AD_SETTINGS.skipAfterSeconds).toBeGreaterThan(0);
-   .expect(DEFAULT_VIDEO_AD_SETTINGS.frequencyCap).toBeGreaterThanOrEqual(1);
-   .expect(DEFAULT_VIDEO_AD_SETTINGS.allowedTriggers).toEqual(expect.arrayContaining([...VIDEO_AD_TRIGGERS]));
+    expect(DEFAULT_VIDEO_AD_SETTINGS.enabled).toBe(false);
+    expect(DEFAULT_VIDEO_AD_SETTINGS.videoUrl).toBe('');
+    expect(DEFAULT_VIDEO_AD_SETTINGS.skipAfterSeconds).toBeGreaterThan(0);
+    expect(DEFAULT_VIDEO_AD_SETTINGS.frequencyCap).toBeGreaterThanOrEqual(1);
+    expect(DEFAULT_VIDEO_AD_SETTINGS.allowedTriggers).toEqual(expect.arrayContaining([...VIDEO_AD_TRIGGERS]));
   });
 });
 
@@ -76,7 +76,7 @@ describe('POST /api/ads/video/impression', () => {
     const res = makeMockResponse();
     await impressionHandler(req, res);
     expect(res.statusCode).toBe(204);
-    expect(insertOne).toHaveBeenCalledWith(expected.objectContaining({ userId: 'user-42', event: 'completed' }));
+    expect(insertOne).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-42', event: 'completed' }));
   });
 
   it('clamps watchedSeconds to a sane range', async () => {
@@ -89,6 +89,6 @@ describe('POST /api/ads/video/impression', () => {
     const res = makeMockResponse();
     await impressionHandler(req, res);
     expect(res.statusCode).toBe(204);
-    expect(insertOne).toHaveBeenCalledWith(expected.objectContaining({ watchedSeconds: 3600 }));
+    expect(insertOne).toHaveBeenCalledWith(expect.objectContaining({ watchedSeconds: 3600 }));
   });
 });

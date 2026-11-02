@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from './helpers/mockReqRes.js';
-import { getDb } from '../src/db.js';
-import { buildMaintenanceStatus } from '../src/maintenance.js';
-import handler from '../functions/maintenance/status.js';
+import { getDb } from '../../src/db.js';
+import { buildMaintenanceStatus } from '../../src/maintenance.js';
+import handler from '../../functions/maintenance/status.js';
 
-vi.mock('../src/db.js', () => ({
+vi.mock('../../src/db.js', () => ({
   getDb: vi.fn(),
 }));
 
-vi.mock('../src/maintenance.js', () => ({
+vi.mock('../../src/maintenance.js', () => ({
   buildMaintenanceStatus: vi.fn(),
 }));
 
@@ -22,7 +22,7 @@ describe('maintenance status endpoint', () => {
   });
 
   it('returns current maintenance status', async () => {
-    mockGetDb.mockResolvedValue({ as never});
+    mockGetDb.mockResolvedValue({} as never);
     mockBuildMaintenanceStatus.mockResolvedValue({
       isActive: true,
       currentWindow: {

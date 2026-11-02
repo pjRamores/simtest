@@ -15,12 +15,12 @@ export const sendgridSender: EmailSender = {
     if (!key) return { ok: false, error: 'SENDGRID_API_KEY not configured' };
 
     const body = {
-      personalizations: [{ to: [{ email: msg.to }] },
+      personalizations: [{ to: [{ email: msg.to }] }],
       from: { email: from.fromAddress, name: from.fromName },
-      ...(msg.replyTo ? { reply_to: { email: msg.replyTo } } : { }),
+      ...(msg.replyTo ? { reply_to: { email: msg.replyTo } } : {}),
       subject: msg.subject,
-      content: [...(msg.text ? [{ type: 'text/plain', value: msg.text }] : []) , { type: 'text/html', value: msg.html }],
-      ...(msg.headers ? { headers: msg.headers } : { }),
+      content: [...(msg.text ? [{ type: 'text/plain', value: msg.text }] : []), { type: 'text/html', value: msg.html }],
+      ...(msg.headers ? { headers: msg.headers } : {}),
     };
 
     try {

@@ -124,7 +124,7 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
       lastAssignedAt: mostRecentDoc.lastAssignedAt ?? canonical.lastAssignedAt,
       updatedAt: mostRecentDoc.updateAt ?? now,
       createdAt: mergedCreatedAt ?? canonical.createdAt,
-      ...(mostRecentDoc.lastSessionId ? { lastSessionId: mostRecentDoc.lastSessionId } : { }),
+      ...(mostRecentDoc.lastSessionId ? { lastSessionId: mostRecentDoc.lastSessionId } : {}),
     };
     normalizedAssignments.push(normalizedAssignment);
 
@@ -181,7 +181,7 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
 async function loadUserSessionSetCounts(
   db: Db,
   userId: ObjectId,
-) : Promise<
+): Promise<{
   countBySet: Map<string, number>;
   mostRecentSetId: string | null;
 }> {
@@ -223,7 +223,7 @@ function buildDefaultDistribution(db: Db): Record<SubjectArea, { questions: numb
       const timeLimit = Math.max(1, Math.round((questions * totalTimeLimit) / Math.max(1, totalQuestions)));
       return [subject, { questions, timeLimit }];
     }),
-    ) as Record<SubjectArea, { questions: number; timeLimit: number }>;
+  ) as Record<SubjectArea, { questions: number; timeLimit: number }>;
 }
 
 function buildDefaultDifficultyMix(db: Db): Record<ExamDifficulty, number> {
@@ -247,8 +247,9 @@ function isDuplicateKeyError(error: unknown): boolean {
   if (Number(maybe.errorResponse?.code) === 11000) return true;
   return Array.isArray(maybe.writeErrors) && maybe.writeErrors.some((w) => Number(w?.code) === 11000);
 }
-* If no set configuration exists yet, bootstrap one entry per discovered setId.
-*/
+/**
+ * If no set configuration exists yet, bootstrap one entry per discovered setId.
+ */
 export async function ensureQuestionSetConfigs(db: Db): Promise<QuestionSetConfigDoc[]> {
   const setsCol = db.collection<QuestionSetConfigDoc>('question_sets');
   const existing = await setsCol.find({ isActive: { $ne: false } }).toArray();
@@ -284,7 +285,7 @@ export async function ensureQuestionSetConfigs(db: Db): Promise<QuestionSetConfi
       difficultyMix: buildDefaultDifficultyMix(db),
       createdAt: now,
       updatedAt: now,
-    });
+    }));
 
   if (existing.length > 0 && docs.length === 0) {
     return existing.map((doc) => ({

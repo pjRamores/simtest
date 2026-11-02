@@ -145,7 +145,7 @@ export function listVisibleExams(filter?: ExamVisibilityFilter | null): ExamDefi
  * Provider grouping order for the professional-certification catalog, so each
  * vendor's exams (AWS, Azure, Google, ...) render next to each other.
  */
-const CERT_PROVIDER ORDER = ['aws', 'azure', 'google', 'oracle', 'comptia', 'cisco', 'ibm', 'nvidia', 'databricks', 'hashicorp', 'cncf', 'neutral'];
+const CERT_PROVIDER_ORDER = ['aws', 'azure', 'google', 'oracle', 'comptia', 'cisco', 'ibm', 'nvidia', 'databricks', 'hashicorp', 'cncf', 'neutral'];
 
 function certProviderRank(slug: string): number {
   const provider = slug.startsWith('aws-')
@@ -171,7 +171,7 @@ function certProviderRank(slug: string): number {
       : slug.startsWith('cncf-')
       ? 'cncf'
       : 'neutral';
-  return CERT_PROVIDER ORDER.indexOf(provider);
+  return CERT_PROVIDER_ORDER.indexOf(provider);
 }
 
 /**

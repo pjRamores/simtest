@@ -158,7 +158,7 @@ export async function updateBlogPost(db: Db, id: string, patch: UpdateBlogPostIn
     const slug = patch.slug.trim().toLowerCase();
     if (!isValidBlogSlug(slug)) throw new BlogValidationError('Invalid slug.');
     if (slug !== current.slug) {
-      const dup = await coll.findOne({ slug, _id: { $ne: current. _id } });
+      const dup = await coll.findOne({ slug, _id: { $ne: current._id } });
       if (dup) throw new BlogConflictError(`Slug "${slug}" already exists.`);
       next.slug = slug;
     }
@@ -181,7 +181,7 @@ export async function updateBlogPost(db: Db, id: string, patch: UpdateBlogPostIn
   }
   next.updatedAt = new Date();
 
-  await coll.updateOne({ _id: current. _id }, { $set: next });
+  await coll.updateOne({ _id: current._id }, { $set: next });
   const merged = { ...current, ...next };
   return toBlogPost(merged);
 }

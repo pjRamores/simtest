@@ -12,7 +12,7 @@ vi.mock('../../src/auth.js', () => ({
   extractToken: vi.fn(),
 }));
 vi.mock('../../src/db.js', () => ({ getDb: vi.fn() }));
-vi.mock('../../src/activityLog.js', () => ({ logActivity: vi.fn() })');
+vi.mock('../../src/activityLog.js', () => ({ logActivity: vi.fn() }));
 
 const mockRequireAdmin = vi.mocked(requireAdmin);
 const mockGetDb = vi.mocked(getDb);
@@ -30,7 +30,7 @@ describe('admin SEO handler', () => {
       isVerified: true,
     } as never);
   });
-}
+});
 it('rejects unknown resource', async () => {
   mockGetDb.mockResolvedValue(makeMockDb() as never);
   const req = makeMockRequest({ method: 'GET', query: { resource: 'bogus' } });
@@ -82,7 +82,7 @@ it("PUT overrides validates that path starts with '/'", async () => {
 
 it('POST redirects rejects duplicate sources', async () => {
   const findOne = vi.fn().mockResolvedValue({ _id: new ObjectId(), source: '/old' });
-  const insertOne = vi_fn();
+  const insertOne = vi.fn();
   const redirectsColl = makeCollection({ findOne, insertOne });
   mockGetDb.mockResolvedValue(makeMockDb({ url_redirects: redirectsColl }) as never);
   const req = makeMockRequest({
@@ -97,8 +97,8 @@ it('POST redirects rejects duplicate sources', async () => {
 });
 
 it('POST redirects creates a 301 by default with normalized source', async () => {
-  const findOne = vi_fn().mockResolvedValue(null);
-  const insertOne = vi_fn().mockResolvedValue({ insertedId: new ObjectId() });
+  const findOne = vi.fn().mockResolvedValue(null);
+  const insertOne = vi.fn().mockResolvedValue({ insertedId: new ObjectId() });
   const redirectsColl = makeCollection({ findOne, insertOne });
   mockGetDb.mockResolvedValue(makeMockDb({ url_redirects: redirectsColl }) as never);
   const req = makeMockRequest({
@@ -115,7 +115,6 @@ it('POST redirects creates a 301 by default with normalized source', async () =>
   expect(inserted.type).toBe(301);
   expect(inserted.isActive).toBe(true);
 });
-```
 it('POST redirects rejects when source and destination collapse to same path', async () => {
   mockGetDb.mockResolvedValue(makeMockDb() as never);
   const req = makeMockRequest({
@@ -147,12 +146,11 @@ it('GET sitemap-status returns counts', async () => {
   const req = makeMockRequest({
     method: 'GET',
     query: { resource: 'sitemap-status' },
-    const res = makeMockResponse();
-    await handler(req, res);
-    expect(res.statusCode).toBe(200);
-    const body = res.body as { data: { totalIndexablePages: number; pagesInSitemap: number } };
-    expect(body.data.totalIndexablePages).toBeGreaterThan(5);
-    expect(body.data.pagesInSitemap).toBe(body.data.totalIndexablePages);
   });
+  const res = makeMockResponse();
+  await handler(req, res);
+  expect(res.statusCode).toBe(200);
+  const body = res.body as { data: { totalIndexablePages: number; pagesInSitemap: number } };
+  expect(body.data.totalIndexablePages).toBeGreaterThan(5);
+  expect(body.data.pagesInSitemap).toBe(body.data.totalIndexablePages);
 });
-}} ) ;

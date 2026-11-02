@@ -11,7 +11,7 @@ import { studyPlanApi } from '@/lib/studyPlanApi';
 import { API_ROUTES, type GamificationProfile } from '@simtest/shared';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
- import Modal from '@/components/Modal';
+import Modal from '@/components/Modal';
 
 interface SessionSummary {
   _id: string;
@@ -156,8 +156,8 @@ return (
 
 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
   <StatCard label="Total Exams" value={stats.totalExams} />
-  <StatCard label="Average Score" value={${stats.averageScore}%} />
-  <StatCard label="Best Score" value={${stats.bestScore}%} />
+  <StatCard label="Average Score" value={`${stats.averageScore}%`} />
+  <StatCard label="Best Score" value={`${stats.bestScore}%`} />
 </div>
 
 {profile && (
@@ -172,7 +172,7 @@ return (
         {profile.level.level}
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-xs font-sembold uppercase tracking-wide text-sky-700">{profile.level.title}</div>
+        <div className="text-xs font-semibold uppercase tracking-wide text-sky-700">{profile.level.title}</div>
         <div className="font-bold text-slate-900">{profile.level.xp.toLocaleString()} XP</div>
         <div className="mt-1 h-2 overflow-hidden rounded-full bg-white">
           <div className="h-full bg-gradient-to-r from-sky-500 to-purple-500" style={{ width: `${profile.level.progressPct}%` }} />
@@ -184,16 +184,16 @@ return (
       <div className="text-right">
         <div className="text-2x1">❤ {profile.streak.current}</div>
         <div className="text-[10px] uppercase tracking-wide text-slate-500">day streak</div>
-        <div className="text-[10px] font-sembold text-amber-700">×{profile.streak.multiplier.toFixed(2)} XP</div>
+        <div className="text-[10px] font-semibold text-amber-700">×{profile.streak.multiplier.toFixed(2)} XP</div>
       </div>
     </div>
   </Link>
-))
+)}
 
 <div className="mt-6 rounded-xl border border-primary-200 bg-gradient-to-br from-primary-50 to-secondary-50 p-5 shadow-sm">
   <div>
     <div>
-      <h2 className="text-lg font-sembold text-primary-900">Choose Your Study Mode</h2>
+      <h2 className="text-lg font-semibold text-primary-900">Choose Your Study Mode</h2>
       <p className="mt-1 text-sm text-primary-700">Pick a quick drill session or a full timed simulation based on what you need today.</p>
     </div>
   </div>
@@ -210,16 +210,16 @@ return (
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-sembold text-primary-900">Mock Exam</h3>
+          <h3 className="text-base font-semibold text-primary-900">Mock Exam</h3>
           <p className="mt-1 text-sm text-slate-600">Take a full timed exam to simulate real test conditions and measure your current readiness.</p>
         </div>
         {starting ? (
-          <div className="flex items-center gap-2 rounded-full bg-secondary-100 px-2 py-1 text-xs font-sembold text-secondary-700">
+          <div className="flex items-center gap-2 rounded-full bg-secondary-100 px-2 py-1 text-xs font-semibold text-secondary-700">
             <Spinner />
             <span>Loading</span>
           </div>
         ) : (
-          <div className="rounded-full bg-secondary-100 px-2 py-1 text-xs font-sembold text-secondary-700">Timed</div>
+          <div className="rounded-full bg-secondary-100 px-2 py-1 text-xs font-semibold text-secondary-700">Timed</div>
         )
       </div>
       {starting ? (
@@ -236,10 +236,10 @@ return (
     <Link to="/practice" data-tour="review-card" className="block rounded-xl border border-primary-200 bg-white/80 p-4 shadow-sm transition hover:bg-white">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-base font-sembold text-primary-900">Review</h3>
+          <h3 className="text-base font-semibold text-primary-900">Review</h3>
           <p className="mt-1 text-sm text-slate-600">Review cards at your own pace, focus on weak areas, and build retention with quick sessions.</p>
         </div>
-        <div className="rounded-full bg-primary-100 px-2 py-1 text-xs font-sembold text-primary-700">Flexible</div>
+        <div className="rounded-full bg-primary-100 px-2 py-1 text-xs font-semibold text-primary-700">Flexible</div>
         <div>
           <div className="mt-4">
             <p className="text-xs text-slate-500">
@@ -250,8 +250,8 @@ return (
       </div>
     </Link>
   </div>
-```
-```
+</div>
+
 {studyToday && (
   <Link
     to={`/study-plan?from=dashboard&plan=${studyToday.planId}`}
@@ -270,9 +270,8 @@ return (
       <div className="mt-1 text-xs text-slate-600">Open Plan →</div>
     </div>
     <div className="text-right text-sm font-semibold text-emerald-700">Open Plan →</div>
-  </div>
   </Link>
-)
+)}
 
 <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm" data-help="me_attempts">
   <h2 className="text-lg font-semibold text-gray-900">Recent Exams</h2>
@@ -361,7 +360,7 @@ function SessionRow({ session }: { session: SessionSummary }) {
   const target = session.status === 'completed' ? `/results/${session._id}` : session.status === 'in_progress' ? `/exam/${session._id}?resume=1` : `/results/${session._id}`;
 
   return (
-    <li className="flex Items-center justify-between py-3">
+    <li className="flex items-center justify-between py-3">
       <div>
         <p className="text-sm font-medium text-gray-900">{formatted}</p>
         <p className="text-xs text-gray-500">{session.totalQuestions} questions</p>

@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import * as bcrypt from '@node-rs/bcrypt';
 import jwt from 'jsonwebtoken';
 import { type Db, ObjectId, type WithId } from 'mongodb';
-import { RECOVERY_CODE_ALPHABET, RECOVERY_CODE_COUNT, RECOVERY_TOKEN_TTL_SECONDS, SECURITY QUESTIONS_REQUIRED } from '@simtest/shared';
+import { RECOVERY_CODE_ALPHABET, RECOVERY_CODE_COUNT, RECOVERY_TOKEN_TTL_SECONDS, SECURITY_QUESTIONS_REQUIRED } from '@simtest/shared';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
 
@@ -63,15 +63,15 @@ export async function consumeRecoveryCode(db: Db, userId: ObjectId, submitted: s
 
     const normalized = normalizeCode(submitted);
     for (let i = 0; i < doc.codes.length; i++) {
-        const entry = doc.codes[i]!
-        if (entry.useAt) continue;
+        const entry = doc.codes[i]!;
+        if (entry.usedAt) continue;
         // bcrypt.compare returns true only for the matching hash.
         // We hash the *normalized* candidate against each stored hash.
         // (Stored hashes were created over normalized codes.)
         // eslint-disable-next-line no-await-in-loop
         const ok = await bcrypt.verify(normalized, entry.code);
         if (ok) {
-            await db.collection<Rec RecoveryCodesDoc>('recovery_codes').updateOne({ _id: doc._id }, { $set: { [`codes.${i}.usedAt`]: new Date() } });
+            await db.collection<RecoveryCodesDoc>('recovery_codes').updateOne({ _id: doc._id }, { $set: { [`codes.${i}.usedAt`]: new Date() } });
             return true;
         }
     }
@@ -83,7 +83,7 @@ export async function countUnusedRecoveryCodes(db: Db, userId: ObjectId): Promis
     if (!doc) return { total: 0, unused: 0, generatedAt: null };
     return {
         total: doc.codes.length,
-        unused: doc.codes.filter((c) => !c.useAt).length,
+        unused: doc.codes.filter((c) => !c.usedAt).length,
         generatedAt: doc.generatedAt,
     };
 }
@@ -146,7 +146,7 @@ export function tryGetUserSecurity(user: WithId<Record<string, unknown>>>): {
   lockedUntil: Date | null;
   loginAttempts: number;
 } {
-  const sec = (user.security ?? ()) as {
+  const sec = (user.security ?? {}) as {
     hasRecoveryCodes?: boolean;
     recoveryCodesGeneratedAt?: Date | null;
     securityQuestions?: StoredSecurityQuestion[] | null;

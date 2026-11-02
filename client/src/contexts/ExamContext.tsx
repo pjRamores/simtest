@@ -144,7 +144,7 @@ export function ExamProvider({ exam, children }): ExamProviderProps {
     }
   }, [exam]);
 
-  return <ExamContext.Provider value={exam}>{children}</ExamContext.Provider};
+  return <ExamContext.Provider value={exam}>{children}</ExamContext.Provider>;
 }
 
 /** The active exam, or `null` when outside an exam context (e.g. the hub). */

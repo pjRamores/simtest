@@ -49,7 +49,7 @@ if (type === 'multiple_response') {
             aria-pressed={isOn}
             className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${
                 isOn ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
-            } ${disabled ? 'cursor-not-allowed opacity-60' : ''}}
+            } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
           >
             <span
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold ${
@@ -140,23 +140,23 @@ if (type === 'matching') {
               <MathText inline>{prompt.text}</MathText>
             </span>
           </div>
+          <select
+            value={matches[prompt.key] ?? ''}
+            onChange={(e) => setMatch(prompt.key, e.target.value)}
+            disabled={disabled}
+            className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-primary-500 focus:outline-none focus:ring-1
+            focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60 sm:w-64"
+          >
+            <option value="">Select...</option>
+            {choices.map((choice) => (
+              <option key={choice.label} value={choice.label}>
+                {choice.label}. {choice.text}
+              </option>
+            ))}
+          </select>
         </div>
-        <select
-          value={matches[prompt.key] ?? ''}
-          onChange={(e) => setMatch(prompt.key, e.target.value)}
-          disabled={disabled}
-          className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-primary-500 focus:outline-none focus:ring-1
-          focus:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-60 sm:w-64"
-        >
-          <option value="">Select...</option>
-          {choices.map((choice) => (
-            <option key={choice.label} value={choice.label}>
-              {choice.label}. {choice.text}
-            </option>
-          ))}
-        </select>
-      </div>
-    ))}
+      ))}
+    </div>
   );
 }
 
@@ -175,7 +175,7 @@ return (
             aria-pressed={selected}
             className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${
                 selected ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
-            }}${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
+            } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
           >
             <LabelBadge label={choice.label} active={selected} />
             <span className="flex-1 text-gray-800">

@@ -81,11 +81,12 @@ const difficultyCounts = await db
         ],
       },
       { $group: { _id: { subject: '$subjectArea', difficulty: '$difficulty' }, count: { $sum: 1 } } },
-    ])
+    }
+  ])
   .toArray();
 
 const difficultyTotals = emptyDifficultyCounts();
-const assignedBySubject = new Map<string, Record<DificultyKey, number>>();
+const assignedBySubject = new Map<string, Record<DifficultyKey, number>>();
 
 for (const row of difficultyCounts) {
   const id = (row as { _id?: { subject?: unknown; difficulty?: unknown } })._id ?? {};
@@ -127,7 +128,6 @@ const nextDistribution = Object.fromEntries(
       },
     ];
   }));
-);
 const totalQuestions = subjectKeys.reduce(
   (sum, subject) =>
     sum +

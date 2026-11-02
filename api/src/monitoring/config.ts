@@ -21,13 +21,13 @@ export interface MonitoringConfig {
       '1day': number;
     };
     standardMetrics: Record<string, boolean>;
-    customMetrics: Array<
+    customMetrics: Array<{
       name: string;
       type: string;
       description: string;
       unit: string;
       dimensions: string[];
-    };
+    }>;
   };
   healthChecks: {
     enabled: boolean;
@@ -67,7 +67,7 @@ export interface MonitoringConfig {
   updatedBy: ObjectId | null;
 }
 export const DEFAULT_MONITORING_CONFIG: MonitoringConfig = {
-  _id: 'global',
+  id: 'global',
   logging: {
     defaultLevel: (process.env.LOG_LEVEL as MonitoringConfig['logging']['defaultLevel'])) || 'info',
     levelOverrides: {
@@ -170,7 +170,7 @@ function deepMerge<T>(base: T, incoming: Partial<T> | null | undefined): T {
   for (const [key, value] of Object.entries(incoming)) {
     const baseValue = output[key];
     if (value && typeof value === 'object' && !Array.isArray(value) && baseValue && typeof baseValue === 'object' && !Array.isArray(baseValue)) {
-      output[key] = deepMerge(baseValue as Record<string, unknown>, value as Record<string, unknown]);
+      output[key] = deepMerge(baseValue as Record<string, unknown>, value as Record<string, unknown>);
     } else {
       output[key] = value;
     }

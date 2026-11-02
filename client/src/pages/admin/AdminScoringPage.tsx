@@ -36,13 +36,13 @@ useEffect(() => {
       const settings = await adminApi.getSettings();
       setGlobalCfg(withDefaults(settings.scoring));
       const cat: OverrideMap = {};
-      for (const [k, v] of Object.entries(settings.scoringByCategory ?? {}) cat[k] = withDefaults(v);
+      for (const [k, v] of Object.entries(settings.scoringByCategory ?? {})) cat[k] = withDefaults(v);
       setByCategory(cat);
       const ex: OverrideMap = {};
-      for (const [k, v] of Object.entries(settings.scoringByExam ?? {}) ex[k] = withDefaults(v);
+      for (const [k, v] of Object.entries(settings.scoringByExam ?? {})) ex[k] = withDefaults(v);
       setByExam(ex);
     } catch (e) {
-      const msg = (e as { response?: { data?: { error?: string } } }).responses?.data?.error;
+      const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
       addToast('error', msg ?? 'Could not load scoring settings.');
     } finally {
       setLoading(false);
@@ -60,7 +60,7 @@ const save = async () => {
     });
     addToast('success', 'Scoring settings saved.');
   } catch (e) {
-    const msg = (e as { response?: { data?: { error?: string } } }).responses?.data?.error;
+    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
     addToast('error', msg ?? 'Save failed.');
   } finally {
     setSaving(false);
@@ -108,42 +108,42 @@ return (
                   onChange={(e) => {
                     setByCategory((prev) => {
                       const next = { ...prev };
-                      if (e.target checked) next[category] = { ...globalCfg };
+                      if (e.target.checked) next[category] = { ...globalCfg };
                       else delete next[category];
                       return next;
-                });
-              }}
+                    });
+                  }}
                 />
-              <span className="text-sm font-medium text-slate-700">{EXAM_CATEGORY_LABELS[category]}</span>
-            </label>
-            {catCfg && <ScoringEditor value={catCfg} onChange={(cfg) => setByCategory((prev) => ({ ...prev, [category]: cfg }))} />}
-          </div>
-        });
-      })
-    </div>
-  </section>
+                <span className="text-sm font-medium text-slate-700">{EXAM_CATEGORY_LABELS[category]}</span>
+              </label>
+              {catCfg && <ScoringEditor value={catCfg} onChange={(cfg) => setByCategory((prev) => ({ ...prev, [category]: cfg }))} />}
+            </div>
+          );
+        })}
+      </div>
+    </section>
 
-  <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-    <h2 className="text-sm font-semibold text-slate-900">Per-exam overrides</h2>
-    <div className="mt-3 flex flex-wrap gap-2">
-      <select value={examToAdd} onChange={(e) => setExamToAdd(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
-        <option value="">Add an exam...</option>
-        {exams
-          .filter((e) => !(e.slug in byExam))
-          .map((e) => (
-            <option key={e.slug} value={e.slug}>
-              {e.name}
-            </option>
-          ))}
-      </select>
-      <button
-        type="button"
-        disabled={!examToAdd}
-        onClick={() => {
-          setByExam((prev) => ({ ...prev, [examToAdd]: { ...globalCfg } }));
-          setExamToAdd('');
-        }}
-        className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 className="text-sm font-semibold text-slate-900">Per-exam overrides</h2>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <select value={examToAdd} onChange={(e) => setExamToAdd(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1.5 text-sm">
+          <option value="">Add an exam...</option>
+          {exams
+            .filter((e) => !(e.slug in byExam))
+            .map((e) => (
+              <option key={e.slug} value={e.slug}>
+                {e.name}
+              </option>
+            ))}
+        </select>
+        <button
+          type="button"
+          disabled={!examToAdd}
+          onClick={() => {
+            setByExam((prev) => ({ ...prev, [examToAdd]: { ...globalCfg } }));
+            setExamToAdd('');
+          }}
+          className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
         >
           Add
         </button>
@@ -164,19 +164,20 @@ return (
                   })
                 }
                 className="rounded-md border border-primary-200 px-2 py-1 text-xs text-primary-600 hover:bg-primary-50"
-            >
-              Remove
-            </button>
+              >
+                Remove
+              </button>
+            </div>
+            <ScoringEditor value={exCfg} onChange={(cfg) => setByExam((prev) => ({ ...prev, [slug]: cfg }))} />
           </div>
-          <ScoringEditor value={exCfg} onChange={(cfg) => setByExam((prev) => ({ ...prev, [slug]: cfg }))} />
-        </div>
-      ))}
-    </div>
-  </section>
-</div>
+        ))}
+      </div>
+    </section>
+  </div>
 );
-```
-function NumberField({ label, value, onChange, step = 1 }, { label: string; value: number; onChange: (n: number) => void; step?: number }) {
+}
+
+function NumberField({ label, value, onChange, step = 1 }: { label: string; value: number; onChange: (n: number) => void; step?: number }) {
   return (
     <label className="text-xs text-slate-600">
       {label}

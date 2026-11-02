@@ -69,15 +69,15 @@ export const paymentApi = {
   config: () => unwrap<PaymentConfigResponse>(apiClient.get(API_ROUTES.PAYMENT.CONFIG)),
 
   submitManual: async (formData: FormData) => {
-    const { data } = await apiClient.post({ data: { submissionNumber: string; status: string; message: string } }>(API_ROUTES.PAYMENT.MANUAL_SUBMIT, formData, {
+    const { data } = await apiClient.post<{ submissionNumber: string; status: string; message: string }>(API_ROUTES.PAYMENT.MANUAL_SUBMIT, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data.data;
   },
 
   mySubmissions: (page = 1, limit = 20) => {
-    unwrap({
-      items: Array<
+    return unwrap<{
+      items: Array<{
         submissionNumber: string;
         planName: string;
         amount: number;
@@ -90,7 +90,9 @@ export const paymentApi = {
       page: number;
       limit: number;
       totalPages: number;
-    }>(apiClient.get(`${API_ROUTES.PAYMENT.MANUAL_SUBMISSIONS}?page=${page}&limit=${limit}`)),
+    }>(apiClient.get(`${API_ROUTES.PAYMENT.MANUAL_SUBMISSIONS}?page=${page}&limit=${limit}`));
+
+  },
 
   submissionDetail: (submissionNumber: string) => unwrap<Record<string, unknown>>(apiClient.get(API_ROUTES.PAYMENT.MANUAL_SUBMISSION(submissionNumber))),
 
@@ -115,7 +117,7 @@ export const paymentApi = {
   trackFeature: (featureId: string) => unwrap<{ tracked: boolean; count: number; period: string }>(apiClient.post(API_ROUTES.FEATURES.TRACK_USAGE, { featureId })),
 
   subscriptionStatus: () =>
-    unwrap<
+    unwrap<{
       tier: 'free' | 'premium';
       isPremium: boolean;
       isLifetime: boolean;
@@ -127,7 +129,7 @@ export const paymentApi = {
       isExpiringSoon: boolean;
       renewalOptions: Array<Record<string, unknown>>;
       history: Array<Record<string, unknown>>;
-    >>(apiClient.get(API_ROUTES.SUBSCRIPTION.STATUS)),
+    }>(apiClient.get(API_ROUTES.SUBSCRIPTION.STATUS)),
 
   cancelSubscription: () => unwrap<{ cancelled: true; premiumEndsAt: string | null }>(apiClient.post(API_ROUTES.SUBSCRIPTION.CANCEL));
 };

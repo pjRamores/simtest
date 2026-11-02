@@ -85,33 +85,33 @@ export default function LeaderboardPage() {
                     <th className="px-4 py-2 text-right">❖</th>
                   </tr>
                 </thead>
-                <tbody>
-                    <tbody className="divide-y divide-slate-100 text-sm">
-                      {data.entry.map((e) => (
-                        <LeaderboardRow key={e.userId} entry={e} />
-                        ))}
-                    </tbody>
-                </table>
-              )}
-            </div>
+                <tbody className="divide-y divide-slate-100 text-sm">
+                  {data.entry.map((e) => (
+                    <LeaderboardRow key={e.userId} entry={e} />
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
 
-            {data.currentUser && !data.entry.some((e) => e.isCurrentUser) && (
-              <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
-                <div className="text-xs font-sembold uppercase tracking-wide text-sky-700">Your position</div>
-                <div className="mt-2 grid grid-cols-5 items-center text-sm">
-                  <span className="font-mono font-bold text-sky-900">#{data.currentUser.rank}</span>
-                  <span className="col-span-2 text-slate-700">{data.currentUser.displayName}</span>
-                  <span className="text-right font-medium text-slate-700">Lv {data.currentUser.level}</span>
-                  <span className="text-right font-mono text-sky-700">{data.currentUser.xp.toLocaleString()}</span>
-                </div>
+          {data.currentUser && !data.entry.some((e) => e.isCurrentUser) && (
+            <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
+              <div className="text-xs font-sembold uppercase tracking-wide text-sky-700">Your position</div>
+              <div className="mt-2 grid grid-cols-5 items-center text-sm">
+                <span className="font-mono font-bold text-sky-900">#{data.currentUser.rank}</span>
+                <span className="col-span-2 text-slate-700">{data.currentUser.displayName}</span>
+                <span className="text-right font-medium text-slate-700">Lv {data.currentUser.level}</span>
+                <span className="text-right font-mono text-sky-700">{data.currentUser.xp.toLocaleString()}</span>
               </div>
-        )}
+            </div>
+          )}
 
-        <p className="mt-4 text-center text-xs text-slate-400">Updated {new Date(data.generatedAt).toLocaleString()}</p>
-      </>
-    )}
-  </div>
-);
+          <p className="mt-4 text-center text-xs text-slate-400">Updated {new Date(data.generatedAt).toLocaleString()}</p>
+        </>
+      )}
+    </div>
+  );
+}
 function LeaderboardRow({ entry }: { entry: LeaderboardEntry }) {
   const medal = entry.rank === 1 ? '❤' : entry.rank === 2 ? '❤' : entry.rank === 3 ? '❤' : null;
   return (

@@ -25,9 +25,9 @@ export default function ProfilePage() {
   const addToast = useToastStore((s) => s.addToast);
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<GamificationProfile | null>(null);
-  const [achievements, setAchievements] = useState<UserAchievement[]>(([]));
+  const [achievements, setAchievements] = useState<UserAchievement[]>([]);
   const [weekly, setWeekly] = useState<ActiveWeeklyChallenge | null>(null);
-  const [activeCategory, setActiveCategory] = useState<AchievementCategory | 'all'>()('all');
+  const [activeCategory, setActiveCategory] = useState<AchievementCategory | 'all'>('all');
 const load = useCallback(async () => {
   setLoading(true);
   try {
@@ -49,7 +49,7 @@ const load = useCallback(async () => {
   } finally {
     setLoading(false);
   }
-}, [addToast]));
+}, [addToast]);
 
 useEffect(() => {
   void load();
@@ -79,16 +79,16 @@ return (
       </div>
     </div>
     <div className="flex items-center gap-4">
-      <StatPill label="Streak" value={'${profile.streak.current}d'} />
-      <StatPill label="Multiplier" value={`×${profile.streak.multiplier.toFixed(2)}` />
-      <StatPill label="Achievements" value={`${unlockedCount}/${achievements.length}` />
+      <StatPill label="Streak" value={`${profile.streak.current}d`} />
+      <StatPill label="Multiplier" value={`×${profile.streak.multiplier.toFixed(2)}`} />
+      <StatPill label="Achievements" value={`${unlockedCount}/${achievements.length}`} />
     </div>
   </div>
 
   <div className="mt-6">
     <div className="mb-1 flex justify-between text-xs opacity-90">
       <span>
-        {profile.level.xp - profile.level.xpForCurrent).toLocaleString()} / {profile.level.xpForNext - profile_level.xpForCurrent).toLocaleString()} XP
+        {profile.level.xp - profile.level.xpForCurrent).toLocaleString()} / {profile.level.xpForNext - profile.level.xpForCurrent).toLocaleString()} XP
       </span>
       <span>{profile.level.xpToNextLevel.toLocaleString()} XP to next level</span>
     </div>
@@ -174,11 +174,9 @@ return (
     ))}
   </div>
 </section>
-{
-  </div>
-};
+</div>
 }
-function StatPill({ label, value }): { label: string; value: string } {
+function StatPill({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-white/15 px-3 py-2 text-center backdrop-blur">
       <div className="text-xs uppercase tracking-wide opacity-80">{label}</div>
@@ -213,8 +211,8 @@ function AchievementCard({ achievement }: { achievement: UserAchievement }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="truncate font-sembold text-slate-900">{achievement.title}</h3>
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-sembold uppercase tracking-wide ${styles.badgeBg} ${styles.badgeText}`}>
+            <h3 className="truncate font-semibold text-slate-900">{achievement.title}</h3>
+            <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${styles.badgeBg} ${styles.badgeText}`}>
               {ACHIEVEMENT_RARITY_META[achievement.rarity].label}
             </span>
           </div>
@@ -235,9 +233,9 @@ function AchievementCard({ achievement }: { achievement: UserAchievement }) {
             </div>
           )}
         </div>
-        </div>
       </div>
-    );
+    </div>
+  );
 }
 // Tailwind needs literal class names at scan time; map rarity → static classes.
 const RARITY_STYLES: Record<

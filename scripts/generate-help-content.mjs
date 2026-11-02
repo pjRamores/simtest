@@ -68,7 +68,7 @@ function buildSnapshot(exam) {
       helpfulCount: 0,
       notHelpfulCount: 0,
       wordCount: words,
-      estimatedReadingMinutes: Math.max(1, Math ceil(words / 220)),
+      estimatedReadingMinutes: Math.max(1, Math.ceil(words / 220)),
     };
   });
 

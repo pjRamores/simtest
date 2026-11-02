@@ -84,7 +84,7 @@ export async function notifyAlert(alert: WithId<AlertDocument>, channels: string
   }
 }
 export async function fireAlert(
-  input: Pick<AlertDocument, 'source' | 'severity' | 'title' | 'description' | 'context'>
+  input: Pick<AlertDocument, 'source' | 'severity' | 'title' | 'description' | 'context'>,
   channels: string[] = ['admin_email', 'admin_push'],
   db?: Db,
 ) : Promise<WithId<AlertDocument> | null> {
@@ -129,7 +129,7 @@ export async function upsertHealthAlert(checkId: string, status: 'healthy' | 'de
 
   if (status === 'healthy') {
     if (existing) {
-      await targetDb.collection<AlertDocument>('alerts').updateOne({
+      await targetDb.collection<AlertDocument>('alerts').updateOne(
         { _id: existing._id },
         {
           $set: {
@@ -144,13 +144,13 @@ export async function upsertHealthAlert(checkId: string, status: 'healthy' | 'de
             },
           },
         }
-      });
+      );
     }
     return;
   }
 
   if (existing) {
-    await targetDb.collection<AlertDocument>('alerts').updateOne({
+    await targetDb.collection<AlertDocument>('alerts').updateOne(
       { _id: existing._id },
       {
         $inc: { occurrenceCount: 1 },
@@ -165,7 +165,7 @@ export async function upsertHealthAlert(checkId: string, status: 'healthy' | 'de
           },
         },
       },
-    });
+    );
     return;
   }
 
@@ -211,12 +211,12 @@ async function evaluateThreshold(rule: AlertRuleDocument, db: Db): Promise<{ fir
         name: condition.metric,
         timestamp: { $gte: since },
     };
-    for (const [key, value] of Object.entries(condition.dimensions ?? {}}) {
-        filters[dimensions.${key}] = value;
+    for (const [key, value] of Object.entries(condition.dimensions ?? {})) {
+        filters[`dimensions.${key}`] = value;
     }
     const points = await db.collection('metrics').find(filters).project({ value: 1 }).toArray();
     if (!points.length) return { firing: false, value: null };
-    const avg = points.reduce((sum, item) => sum + Number(item as { value?: number }).value ?? 0), 0) / points.length;
+    const avg = points.reduce((sum, item) => sum + Number(item as { value?: number }).value ?? 0, 0) / points.length;
     return { firing: compare(avg, condition.operator, condition.value), value: avg };
 }
 
@@ -238,7 +238,7 @@ async function evaluatePattern(rule: AlertRuleDocument, db: Db): Promise<{ firin
     const count = await db.collection('application_logs').countDocuments({
         timestamp: { $gte: since },
         message: regex,
-        ...(rule.condition.logLevel ? { level: rule.condition.logLevel } : { }),
+        ...(rule.condition.logLevel ? { level: rule.condition.logLevel } : {}),
     });
     return { firing: count >= rule.condition.countThreshold, value: count };
 }
@@ -398,7 +398,7 @@ export async function resolveAlert(alertId: string, resolvedBy: ObjectId | 'syst
   );
 }
 
-export async function silenceAlert(alertId: string, silenceMinutes: number,notes?: string, db?: Db) {
+export async function silenceAlert(alertId: string, silenceMinutes: number, notes?: string, db?: Db) {
   const targetDb = db ?? (await getRawDb());
   const silencedUntil = new Date(Date.now() + Math.max(1, silenceMinutes) * 60 * 1000);
   await targetDb.collection<AlertDocument>('alerts').updateOne(
@@ -427,122 +427,123 @@ export function defaultAlertRulesSeed(createdBy: ObjectId): AlertRuleDocument[] 
   });
 
   return [
-make({
-  ruleId: 'rule_high_error_rate',
-  name: 'High Error Rate',
-  description: 'API error rate exceeds 5% for 5 minutes',
-  isActive: true,
-  condition: {
-    type: 'threshold',
-    metric: 'api.request.error',
-    operator: 'gt',
-    value: 5,
-    duration: 300,
-    dimensions: null,
-    changePercent: null,
-    comparedTo: null,
-    expectedMetric: null,
-    maxAbsenceSeconds: null,
-    logLevel: null,
-    logPattern: null,
-    countThreshold: null,
-    windowSeconds: null,
-  },
-  severity: 'critical',
-  notifyChannels: ['admin_email', 'admin_push'],
-  cooldownMinutes: 5,
-  autoResolve: true,
-  autoResolveAfterMinutes: null,
-  escalation: null,
-  tags: ['api', 'errors'],
-}),
+    make({
+      ruleId: 'rule_high_error_rate',
+      name: 'High Error Rate',
+      description: 'API error rate exceeds 5% for 5 minutes',
+      isActive: true,
+      condition: {
+        type: 'threshold',
+        metric: 'api.request.error',
+        operator: 'gt',
+        value: 5,
+        duration: 300,
+        dimensions: null,
+        changePercent: null,
+        comparedTo: null,
+        expectedMetric: null,
+        maxAbsenceSeconds: null,
+        logLevel: null,
+        logPattern: null,
+        countThreshold: null,
+        windowSeconds: null,
+      },
+      severity: 'critical',
+      notifyChannels: ['admin_email', 'admin_push'],
+      cooldownMinutes: 5,
+      autoResolve: true,
+      autoResolveAfterMinutes: null,
+      escalation: null,
+      tags: ['api', 'errors'],
+    }),
 
-make({
-  ruleId: 'rule_slow_api',
-  name: 'Slow API Response',
-  description: 'API p95 duration greater than 5000ms',
-  isActive: true,
-  condition:
-    type: 'threshold',
-    metric: 'api.request.duration',
-    operator: 'gt',
-    value: 5000,
-    duration: 300,
-    dimensions: null,
-    changePercent: null,
-    comparedTo: null,
-    expectedMetric: null,
-    maxAbsenceSeconds: null,
-    logLevel: null,
-    logPattern: null,
-    countThreshold: null,
-    windowSeconds: null,
-  },
-  severity: 'warning',
-  notifyChannels: ['admin_email'],
-  cooldownMinutes: 10,
-  autoResolve: true,
-  autoResolveAfterMinutes: null,
-  escalation: null,
-  tags: ['api', 'latency'],
-})
+    make({
+      ruleId: 'rule_slow_api',
+      name: 'Slow API Response',
+      description: 'API p95 duration greater than 5000ms',
+      isActive: true,
+      condition: {
+        type: 'threshold',
+        metric: 'api.request.duration',
+        operator: 'gt',
+        value: 5000,
+        duration: 300,
+        dimensions: null,
+        changePercent: null,
+        comparedTo: null,
+        expectedMetric: null,
+        maxAbsenceSeconds: null,
+        logLevel: null,
+        logPattern: null,
+        countThreshold: null,
+        windowSeconds: null,
+      },
+      severity: 'warning',
+      notifyChannels: ['admin_email'],
+      cooldownMinutes: 10,
+      autoResolve: true,
+      autoResolveAfterMinutes: null,
+      escalation: null,
+      tags: ['api', 'latency'],
+    }),
 
-make({
-  ruleId: 'rule_db_absence',
-  name: 'Database metrics absence',
-  description: 'No database query metrics in expected interval',
-  isActive: true,
-  condition:
-    type: 'absence',
-    metric: null,
-    operator: 'gt',
-    value: 0,
-    duration: 0,
-    dimensions: null,
-    changePercent: null,
-    comparedTo: null,
-    expectedMetric: 'db.query.count',
-    maxAbsenceSeconds: 600,
-    logLevel: null,
-    logPattern: null,
-    countThreshold: null,
-    windowSeconds: null,
-  },
-  severity: 'critical',
-  notifyChannels: ['admin_email', 'admin_push'],
-  cooldownMinutes: 15,
-  autoResolve: true,
-  autoResolveAfterMinutes: null,
-  escalation: null,
-  tags: ['db', 'metrics'],
-})
-make({
-  ruleId: 'rule_subscription_errors',
-  name: 'Subscription expiry processing errors',
-  description: 'Subscription expiry cron emits repeated errors',
-  isActive: true,
-  condition: {
-    type: 'pattern',
-    metric: 'null',
-    operator: 'gt',
-    value: 0,
-    duration: 0,
-    dimensions: 'null',
-    changePercent: 'null',
-    comparedTo: 'null',
-    expectedMetric: 'null',
-    maxAbsenceSeconds: 'null',
-    logLevel: 'error',
-    logPattern: 'subscription|expiry',
-    countThreshold: 3,
-    windowSeconds: 3600,
-  },
-  severity: 'critical',
-  notifyChannels: ['admin_email', 'admin_push'],
-  cooldownMinutes: 30,
-  autoResolve: true,
-  autoResolveAfterMinutes: null,
-  escalation: null,
-  tags: ['subscription', 'cron'],
-})
-```
+    make({
+      ruleId: 'rule_db_absence',
+      name: 'Database metrics absence',
+      description: 'No database query metrics in expected interval',
+      isActive: true,
+      condition: {
+        type: 'absence',
+        metric: null,
+        operator: 'gt',
+        value: 0,
+        duration: 0,
+        dimensions: null,
+        changePercent: null,
+        comparedTo: null,
+        expectedMetric: 'db.query.count',
+        maxAbsenceSeconds: 600,
+        logLevel: null,
+        logPattern: null,
+        countThreshold: null,
+        windowSeconds: null,
+      },
+      severity: 'critical',
+      notifyChannels: ['admin_email', 'admin_push'],
+      cooldownMinutes: 15,
+      autoResolve: true,
+      autoResolveAfterMinutes: null,
+      escalation: null,
+      tags: ['db', 'metrics'],
+    }),
+    make({
+      ruleId: 'rule_subscription_errors',
+      name: 'Subscription expiry processing errors',
+      description: 'Subscription expiry cron emits repeated errors',
+      isActive: true,
+      condition: {
+        type: 'pattern',
+        metric: 'null',
+        operator: 'gt',
+        value: 0,
+        duration: 0,
+        dimensions: 'null',
+        changePercent: 'null',
+        comparedTo: 'null',
+        expectedMetric: 'null',
+        maxAbsenceSeconds: 'null',
+        logLevel: 'error',
+        logPattern: 'subscription|expiry',
+        countThreshold: 3,
+        windowSeconds: 3600,
+      },
+      severity: 'critical',
+      notifyChannels: ['admin_email', 'admin_push'],
+      cooldownMinutes: 30,
+      autoResolve: true,
+      autoResolveAfterMinutes: null,
+      escalation: null,
+      tags: ['subscription', 'cron'],
+    })
+  ];
+}

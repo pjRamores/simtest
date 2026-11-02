@@ -87,7 +87,8 @@ async function syncHelpContent() {
 
       ok++;
       console.log(
-        `√ ${exam.slug.padEnd(22)} articles=${payload.meta.totalArticles} + `categories=${payload.meta.totalCategories} (`(data.contentSize / 1024).toFixed(1))` KB)`,
+        `√ ${exam.slug.padEnd(22)} articles=${payload.meta.totalArticles} + ` +
+        `categories=${payload.meta.totalCategories} (${(data.contentSize / 1024).toFixed(1)} KB)`,
       );
     } catch (error) {
       failed++;
@@ -95,7 +96,7 @@ async function syncHelpContent() {
     }
   }
 
-  console.log(`\nSynced ${ok} exam snapshot(s)${failed ? }, ${failed} failed : ''`.`);
+  console.log(`\nSynced ${ok} exam snapshot(s)${failed ? `, ${failed} failed` : ''}.`);
   console.log(`    Output: ${path.relative(rootDir, helpDir)}${path.sep}help-content.<slug>.json`);
   if (failed && ok === 0) {
     process.exit(1);

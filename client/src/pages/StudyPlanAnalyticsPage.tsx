@@ -85,29 +85,30 @@ export default function StudyPlanAnalyticsPage() {
                 </button>
               )}
             </section>
-          }}>
+          )}
           <section className="rounded-x1 border border-slate-200 bg-white p-4">
             <h2 className="font-semibold text-slate-900">Subject Progress</h2>
             <div className="mt-3 space-y-2">
-              {{analytics.subjectProgress ?? []}).map((s: any) => (
+              {(analytics.subjectProgress ?? []).map((s: any) => (
                 <div key={s.subject} className="rounded border border-slate-200 p-2 text-sm">
                   <div className="flex justify-between">
                     <span>{s.subject}</span>
                     <span>
-                      {s.modulesCompleted}/${s.modulesTotal}
+                      {s.modulesCompleted}/{s.modulesTotal}
                     </span>
-                    </div>
                   </div>
                   <div className="mt-1 h-2 rounded bg-slate-100">
-                    <div className="h-2 rounded bg-emerald-500" style={{ width: `${Math.min(100, (s.modulesCompleted / Math.max(1, s.modulesTotal)) * 100)}` }} />
+                    <div 
+                      className="h-2 rounded bg-emerald-500" 
+                      style={{ width: `${Math.min(100, (s.modulesCompleted / Math.max(1, s.modulesTotal)) * 100)}%` }} 
+                    />
                   </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </div>
-        )}
-      </>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

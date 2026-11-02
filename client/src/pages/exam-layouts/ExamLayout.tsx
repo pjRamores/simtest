@@ -82,11 +82,11 @@ export default function ExamLayout({
   submitting,
   onCancelSubmit,
   onConfirmSubmit
-}): ExamLayoutProps) {
+}: ExamLayoutProps) {
   const subjectMeta = useSubjectMeta();
   const AnswerInput = isCertification ? InteractiveQuestionInput : QuestionAnswerInput;
-return (
-  <div className="flex min-h-screen flex-col bg-slate-50">
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50">
 <Seo title="Exam in Progress" description="Active UPCAT practice exam." noindex /> {/* — Top bar -------------- */}
 <header className="sticky top-0 z-30 border-b border-gray-200 bg-white shadow-sm">
   {!isOnline && <div className="bg-amber-500 px-4 py-1 text-center text-xs font-medium text-white">{offlineBannerText}</div>}
@@ -149,13 +149,13 @@ return (
   <div className="mx-auto mt-4 w-full max-w-7x1 px-4">
     <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Exam is paused. Timer is stopped until you resume.</div>
   </div>
-)}}
+)}
 {
     /* Main grid ------------------------------- */}
     <div className={`mx-auto flex w-full max-w-7x1 flex-1 flex-col px-4 lg:flex-row ${compact ? 'gap-4 py-4' : 'gap-6 py-6'} ${hideNavigator ? 'lg:justify-center' : ''}`}>
         {/* Question column */}
         <div className={`flex-1 ${hideNavigator ? 'lg:max-w-3x1' : ''}`}>
-            <curQuestion ? (
+            {curQuestion ? (
                 <article
                     key={curQuestion._id}
                     className={`rounded-xl border border-gray-200 bg-white ${compact ? 'p-4' : 'p-6'} shadow-sm animate-fade-in transition ${shouldBlurExamBody ? 'blur-sm' : ''}`}
@@ -172,68 +172,26 @@ return (
                             {QUESTION_TYPE_LABELS[curQuestion.type] ?? curQuestion.type}
                         </span>
                     )}
-                </AnswerInput>
-
-                <type={curQuestion.type}>
-                choices={curQuestion.choices}
-                matchPrompts={(curQuestion as unknown as { matchPrompts?: MatchPrompt[] })).matchPrompts}
-                value={currentAnswer}
-                onChange={onAnswerChange}
-                disabled={isPaused}
-                />
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-                    <button
-                        type="button"
-                        onClick={onToggleFlag}
-                        disabled={isPaused}
-                        data-help="ex_flag"
-                        className={` rounded-lg border px-3 py-1.5 text-sm font-medium ${currentFlagged ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}$}
-                        ${isPaused ? 'opacity-60' : ''}}
-                        aria-pressed={currentFlagged}
-                    >
-                        {currentFlagged ? 'Marked for review' : 'Mark for review'}
-                    </button>
-
-                    <div className="flex gap-2">
-                        <button
-                            type="button"
-                            disabled={isPaused || currentIndex === 0}
-                            onClick={() => onJump(currentIndex - 1)}
-                            className="rounded-lg border border-gray-200 px-4 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-40"
-                        >
-                            ← Previous
-                        </button>
-                        <button
-                            type="button"
-                            disabled={isPaused || currentIndex === totalQuestions - 1}
-                            onClick={() => onJump(currentIndex + 1)}
-                            className="rounded-lg bg-primary-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-40"
-                        >
-                            Next →
-                        </button>
-                    </div>
+                </article>
+            ) : (
+                <div className="flex justify-center py-20">
+                    <Spinner />
                 </div>
-            </article>
-        ) : (
-            <div className="flex justify-center py-20">
-                <Spinner />
-            </div>
+            )}
+        </div>
+
+        {/* Question navigator */}
+        {!hideNavigator && (
+            <aside className="lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)] lg:w-72 lg:flex-shrink-0">
+                <div className={`transition ${shouldBlurExamBody ? 'blur-sm' : ''}`}>
+                    <QuestionNavigator states={states} currentIndex={currentIndex} onJump={isPaused ? () => undefined : onJump} />
+                </div>
+            </aside>
         )}
     </div>
-
-    {/* Question navigator */}
-    ({!hideNavigator && (
-        <aside className="lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)] lg:w-72 lg:flex-shrink-0">
-            <div className={`transition ${shouldBlurExamBody ? 'blur-sm' : ''}`}>
-                <QuestionNavigator states={states} currentIndex={currentIndex} onJump={isPaused ? () => undefined : onJump} />
-            </div>
-        </aside>
-    )}
-    </div>
     {/* Submit confirmation ------------------------------- */}
-    ({confirmSubmit && (
-        <isCertification ? (
+    {confirmSubmit && (
+        isCertification ? (
             <ReviewSummary
                 states={states}
                 totalQuestions={totalQuestions}
@@ -253,7 +211,7 @@ return (
                 onCancel={onCancelSubmit}
                 onConfirm={onConfirmSubmit}
             />
-        ))
+        )
     )}
 </div>
     );
@@ -323,7 +281,7 @@ function Legend() {
   return (
     <div className="hidden flex-wrap gap-x-3 gap-y-1 text-[10px] text-gray-500 lg:flex">
       {items.map((it) => (
-        `<span key={it.label} className="flex items-center gap-1">
+        <span key={it.label} className="flex items-center gap-1">
           <span className={`inline-block h-2.5 w-2.5 rounded-sm ${it.color}`} />
           {it.label}
         </span>
@@ -356,7 +314,7 @@ function SubmitConfirmModal({
             {' '}
             <span className="text-orange-600">{unanswered} unanswered</span> will be marked incorrect.
             </>
-          ))
+          )}
         </p>
         <p className="mt-2 text-sm text-gray-500">This action is final and cannot be undone.</p>
         <div className="mt-6 flex justify-end gap-2">
@@ -400,7 +358,7 @@ function ReviewSummary({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
-  const answeredCount = states.filter((s) => isAnswerProvided(s answered)).length;
+  const answeredCount = states.filter((s) => isAnswerProvided(s.answer)).length;
   const flaggedCount = states.filter((s) => s.flagged).length;
   const unanswered = totalQuestions - answeredCount;
   return (
@@ -409,7 +367,7 @@ function ReviewSummary({
         <h2 className="text-lg font-semibold text-gray-900">Review before submitting</h2>
         <p className="mt-1 text-sm text-gray-600">
           <strong>{answeredCount}</strong> answered · <span className="text-orange-600">{unanswered} unanswered</span>
-          <flaggedCount > 0 && (
+          {flaggedCount > 0 && (
             <>
               { ' ' }
               · <span className="text-amber-600">{flaggedCount} flagged</span>
@@ -422,7 +380,7 @@ function ReviewSummary({
         {states.map((s, i) => {
           const cls = s.flagged
             ? 'bg-orange-500 text-white'
-            : isAnswerProvided(s answered)
+            : isAnswerProvided(s.answer)
             ? 'bg-green-500 text-white'
             : s.visited
               ? 'bg-blue-500 text-white'
@@ -484,7 +442,7 @@ export function ExamSkeleton() {
                     <div className="h-6 w-3/4 animate-pulse rounded bg-gray-200" />
                     <div className="h-6 w-2/3 animate-pulse rounded bg-gray-200" />
                     <div className="mt-6 space-y-3">
-                        [(0, 1, 2, 3]).map((i) => (
+                        {[0, 1, 2, 3].map((i) => (
                             <div key={i} className="h-14 animate-pulse rounded-lg bg-gray-100" />
                         ))}
                     </div>

@@ -154,8 +154,8 @@ export async function autoFillSet(db: Db, setId: string, subjects: readonly stri
   const result: AutoFillResult = { assigned: 0, bySubject: {} };
 
   for (const subject of subjects) {
-    const targets = normalizeDiff(distribution[subject].?.targets);
-    const assignedNow = availability[subject].?.assignedToSet ?? emptyDiff();
+    const targets = normalizeDiff(distribution[subject]?.targets);
+    const assignedNow = availability[subject]?.assignedToSet ?? emptyDiff();
     result.bySubject[subject] = { assigned: emptyDiff(), shortfall: emptyDiff() };
 
     // Seed subtopic usage from questions already in the set so new picks
@@ -182,7 +182,7 @@ export async function autoFillSet(db: Db, setId: string, subjects: readonly stri
           difficulty: diff,
           $and: [PUBLISHED_MATCH, UNASSIGNED_MATCH],
         })
-        .project<{ _id: ObjectId; subtopic?: string; createdAt?: Date }>{ { _id: 1, subtopic: 1, createdAt: 1 }}
+        .project<{ _id: ObjectId; subtopic?: string; createdAt?: Date }>({ _id: 1, subtopic: 1, createdAt: 1 })
         .toArray();
 
       const pickedIds = pickDiverseBySubtopic(candidates, need, subtopicCount);
@@ -215,7 +215,7 @@ export async function assignQuestionsToSet(db: Db, setId: string, ids: string[])
   const eligible = await db
     .collection('questions')
     .find({ _id: { $in: oids }, isDeleted: { $ne: true }, $and: [PUBLISHED_MATCH, UNASSIGNED_MATCH] })
-    .project<{ _id: ObjectId }>{ { _id: 1 }}
+    .project<{ _id: ObjectId }>({ _id: 1 })
     .toArray();
 
   const eligibleIds = new Set(eligible.map((d) => d._id.toString()));
@@ -249,9 +249,7 @@ export async function unassignAllFromSet(db: Db, setId: string): Promise<number>
   const r = await db.collection('questions').updateMany({ ...setIdMatch(setId) }, { $set: { setId: null, updatedAt: new Date() } });
   return r.modifiedCount;
 }
-```
-
-//**
+/**
  * Unassigns the newest questions that exceed the set's per-subject,
  * per-difficulty targets, returning them to the pool. Does not re-sync
  * counts — the caller is expected to call syncQuestionSetPublishedCounts.

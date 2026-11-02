@@ -37,9 +37,7 @@ async function killPort3001() {
           });
         } else {
           // Unix-like
-          const proc = spawn('lsof', ['-i', ':${PORT}', '-t'],
-            stdio: 'pipe',
-          });
+          const proc = spawn('lsof', ['-i', ':${PORT}', '-t'], { stdio: 'pipe' });
           let pid = '';
           proc.stdout.on('data', (data) => {
             pid += data.toString().trim();
