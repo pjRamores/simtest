@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../src/auth.js';
@@ -30,7 +31,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .collection('questions')
     .find({ _id: { $in: oids }, isDeleted: { $ne: true } }, { projection: { setId: 1 } })
     .toArray();
-  const affectedSetIds = new Set(affected.map((q) => String(q.setId ?? '')).trim()).filter(Boolean));
+  const affectedSetIds = new Set(affected
+    .map((q) => String(q.setId ?? ''))
+    .filter(Boolean));
 
   const result = await db
     .collection('questions')

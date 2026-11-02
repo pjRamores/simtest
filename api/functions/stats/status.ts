@@ -33,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (req.method === 'POST') {
-    const url = String(req.url || '';
+    const url = String(req.url || '');
     const isCancel = url.includes('/cancel') || String(req.query.action || '') === 'cancel';
     if (!isCancel) {
       return res.status(405).json({ success: false, error: 'Method not allowed' });

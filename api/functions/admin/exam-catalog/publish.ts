@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
- import { getPlatformSettings } from '../../../src/platformSettings.js';
+import { getPlatformSettings } from '../../../src/platformSettings.js';
 
 /**
  * POST /api/admin/exam-catalog/publish

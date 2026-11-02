@@ -14,14 +14,14 @@ export default async function handler(req, res) {
   if (!admin) return;
 
   const db = await getDb();
-  const url = String(req.url || '';
+  const url = String(req.url || '');
   const featureId = getFeatureId(req);
 
   if (req.method === 'GET') {
     const config = await getPaymentConfig(db);
-    const users = await db.collection('users').find({{}}).limit(500).toArray();
+    const users = await db.collection('users').find({}).limit(500).toArray();
 
-    const usageStats = new Map<string, { totalUsersHitting: number; avgUsage: number; count: number }}();
+    const usageStats = new Map<string, { totalUsersHitting: number; avgUsage: number; count: number }>();
     for (const f of config.featureGating.features) {
       usageStats.set(f.id, { totalUsersHitting: 0, avgUsage: 0, count: 0 });
     }
@@ -61,12 +61,12 @@ export default async function handler(req, res) {
     accessLevel?: 'all' | 'premium' | 'disabled';
     limits?: { free?: number | null; premium?: number | null };
     limitPeriod?: 'daily' | 'weekly' | 'monthly' | 'total' | null;
-    features?: Array<
+    features?: Array<{
       id: string;
       accessLevel?: 'all' | 'premium' | 'disabled';
       limits?: { free?: number | null; premium?: number | null };
       limitPeriod?: 'daily' | 'weekly' | 'monthly' | 'total' | null;
-    >;
+    }>;
     userId?: string;
     tier?: 'free' | 'premium';
   };
@@ -90,7 +90,7 @@ export default async function handler(req, res) {
         limit,
         used: 0,
         remaining: limit,
-        period: features.limitPeriod,
+        period: feature.limitPeriod,
         upgradeRequired: feature.accessLevel === 'premium' && tier === 'free',
       };
     }
@@ -98,50 +98,49 @@ export default async function handler(req, res) {
   }
 
   const config = await getPaymentConfig(db);
-if (url.includes('/bulk') || Array.isArray(body.features)) {
-  const updates = body.features ?? [];
-  const next = config.featureGating.features.map((feature) => {
-    const update = updates.find((u) => u.id === feature.id);
-    if (!update) return feature;
-    return {
-      ...feature,
-      accessLevel: update.accessLevel ?? feature.accessLevel,
-      limits: update.limits
-        ? {
-          free: update.limits.free ?? feature.limits?.free ?? null,
-          premium: update.limits.premium ?? feature.limits?.premium ?? null,
-        }
-        : feature.limits,
-      limitPeriod: update.limitPeriod ?? feature.limitPeriod,
-    };
-  });
+  if (url.includes('/bulk') || Array.isArray(body.features)) {
+    const updates = body.features ?? [];
+    const next = config.featureGating.features.map((feature) => {
+      const update = updates.find((u) => u.id === feature.id);
+      if (!update) return feature;
+      return {
+        ...feature,
+        accessLevel: update.accessLevel ?? feature.accessLevel,
+        limits: update.limits
+          ? {
+            free: update.limits.free ?? feature.limits?.free ?? null,
+            premium: update.limits.premium ?? feature.limits?.premium ?? null,
+          }
+          : feature.limits,
+        limitPeriod: update.limitPeriod ?? feature.limitPeriod,
+      };
+    });
 
-  const saved = await savePaymentConfig(db, { featureGating: { features: next } }, admin._id);
-  return res.status(200).json({ success: true, data: saved.featureGating.features });
-}
+    const saved = await savePaymentConfig(db, { featureGating: { features: next } }, admin._id);
+    return res.status(200).json({ success: true, data: saved.featureGating.features });
+  }
 
-if (!featureId) return res.status(400).json({ success: false, error: 'featureId is required' });
-const target = config.featureGating.features.find((f) => f.id === featureId);
-if (!target) return res.status(404).json({ success: false, error: 'Feature not found' });
+  if (!featureId) return res.status(400).json({ success: false, error: 'featureId is required' });
+  const target = config.featureGating.features.find((f) => f.id === featureId);
+  if (!target) return res.status(404).json({ success: false, error: 'Feature not found' });
 
-const nextFeatures = config.featureGating.features.map((feature) =>
-  feature.id === featureId
-    ? {
-      ...
-      ...feature,
-      accessLevel: body.accessLevel ?? feature.accessLevel,
-      limits: body.limits
-        ? {
-          free: body.limits.free ?? feature.limits?.free ?? null,
-          premium: body.limits.premium ?? feature.limits?.premium ?? null,
-        }
-        : feature.limits,
-      limitPeriod: body.limitPeriod ?? feature.limitPeriod,
-    }
-    : feature,
+  const nextFeatures = config.featureGating.features.map((feature) =>
+    feature.id === featureId
+      ? {
+        ...feature,
+        accessLevel: body.accessLevel ?? feature.accessLevel,
+        limits: body.limits
+          ? {
+            free: body.limits.free ?? feature.limits?.free ?? null,
+            premium: body.limits.premium ?? feature.limits?.premium ?? null,
+          }
+          : feature.limits,
+        limitPeriod: body.limitPeriod ?? feature.limitPeriod,
+      }
+      : feature,
   );
 
-const saved = await savePaymentConfig(db, { featureGeting: { features: nextFeatures } }, admin._id);
-const updated = saved.featureGating.features.find((f) => f.id === featureId);
-return res.status(200).json({ success: true, data: updated });
+  const saved = await savePaymentConfig(db, { featureGating: { features: nextFeatures } }, admin._id);
+  const updated = saved.featureGating.features.find((f) => f.id === featureId);
+  return res.status(200).json({ success: true, data: updated });
 }

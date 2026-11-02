@@ -3,7 +3,7 @@ import { requireSessionAccess } from '../../src/examHelpers.js';
 
 function parseDate(value: unknown): Date | null {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
-  if (typeof value === 'string') || typeof value === 'number') {
+  if (typeof value === 'string' && typeof value === 'number') {
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? null : d;
   }
@@ -40,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const now = new Date();
-  const eventAt = clampEventDate((req.body as Record<string, unknown>) | undefined)?.at);
+  const eventAt = clampEventDate((req.body as Record<string, unknown>)?.at);
   const currentTotalPausedMs = Math.max(0, Number(session.timerState?.totalPausedMs ?? 0));
   const currentPausedAt = parseDate(session.timerState?.pausedAt);
 

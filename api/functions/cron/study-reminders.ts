@@ -11,9 +11,9 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { ObjectId } from 'mongodb';
-import { requireCronAuth } from "../../src/cronAuth.js";
-import { getDb } from "../../src/db.js";
-import { sendPushTo } from "../../src/push.js";
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { getDb } from '../../src/db.js';
+import { sendPushTo } from '../../src/push.js';
 
 const TOLERANCE_MIN = 30;
 

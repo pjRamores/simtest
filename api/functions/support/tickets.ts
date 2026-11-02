@@ -13,10 +13,10 @@ import { SUPPORT_TICKET_PRIORITIES, SUPPORT_TICKET_TYPES, type SupportTicketingP
 import { getDb } from '../../../src/db.js';
 import { requireUser } from '../../../src/auth.js';
 import { logActivity } from '../../../src/activityLog.js';
-import { emptyResolution, emptyVerification, nextTicketNumber, type SupportTicketDoc, toSupportTicketDTO } from '../../src/support.js';
-import { sendTicketReceivedEmail, sendTicketUpdateEmail } from '../../src/email.js';
-import { getPaymentConfig } from '../../src/paymentConfig.js';
-import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
+import { emptyResolution, emptyVerification, nextTicketNumber, type SupportTicketDoc, toSupportTicketDTO } from '../src/support.js';
+import { sendTicketReceivedEmail, sendTicketUpdateEmail } from '../src/email.js';
+import { getPaymentConfig } from '../src/paymentConfig.js';
+import { isPremiumActive, normalizeSubscription } from '../src/subscription.js';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 
@@ -111,29 +111,25 @@ async function create(req: VercelRequest, res: VercelResponse) {
 
   return res.status(201).json({ success: true, data: { ticketNumber, ticketId: inserted.insertedId.toString() } });
 }
-```
-
-{
-  async function getOne(req: VercelRequest, res: VercelResponse, ticketNumber: string) {
-    const user = await requireUser(req, res);
-    if (!user) return;
-    const db = await getDb();
-    const doc = await db.collection<SupportTicketDoc>('support_tickets').findOne({ ticketNumber });
-    if (!doc) {
-      return res.status(404).json({ success: false, error: 'Ticket not found.' });
-    }
-    const isAdmin = (user.role ?? 'reviewee') === 'admin';
-    if (!isAdmin && doc.userId?.toString() !== user._id.toString()) {
-      return res.status(403).json({ success: false, error: 'Forbidden.' });
-    }
-    return res.status(200).json({
-      success: true,
-      data: toSupportTicketDTO(doc, { includeInternal: isAdmin }),
-    });
+async function getOne(req: VercelRequest, res: VercelResponse, ticketNumber: string) {
+  const user = await requireUser(req, res);
+  if (!user) return;
+  const db = await getDb();
+  const doc = await db.collection<SupportTicketDoc>('support_tickets').findOne({ ticketNumber });
+  if (!doc) {
+    return res.status(404).json({ success: false, error: 'Ticket not found.' });
   }
+  const isAdmin = (user.role ?? 'reviewee') === 'admin';
+  if (!isAdmin && doc.userId?.toString() !== user._id.toString()) {
+    return res.status(403).json({ success: false, error: 'Forbidden.' });
+  }
+  return res.status(200).json({
+    success: true,
+    data: toSupportTicketDTO(doc, { includeInternal: isAdmin }),
+  });
 }
 async function postMessage(req: VercelRequest, res: VercelResponse, ticketNumber: string) {
-  if (reg.method !== 'POST') {
+  if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 

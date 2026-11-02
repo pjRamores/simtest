@@ -26,9 +26,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const sessionId = new ObjectId(body.sessionId);
   const current = await db.collection('session_recovery').findOne({
-    userId: user._id, sessionId,
-  },
-  {
+    userId: user._id,
+    sessionId,
+  }, {
     $set: {
       userId: user._id,
       sessionId,
@@ -48,9 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     $setOnInsert: {
       createdAt: new Date(),
     },
-  },
-  { upsert: true },
-);
+  }, { upsert: true });
 
-return res.status(200).json({ success: true, data: { saved: true, version: nextVersion } });
+  return res.status(200).json({ success: true, data: { saved: true, version: nextVersion } });
 }

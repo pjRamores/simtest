@@ -22,168 +22,168 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const db = await getDb();
 
   const submissionNumber = getSubmissionNumber(req);
-if (req.method === 'POST' && !submissionNumber) {
-  const userLimit = await checkAndIncrement({
-    scope: 'user',
-    identifier: user._id.toHexString(),
-    endpoint: 'POST /api/payment/manual/submit',
-    limit: 3,
-    windowMs: RATE_WINDOWS.perHour,
-  });
-}
-if (userLimit.limited) {
-  return res.status(429).json({
-    success: false,
-    error: 'Too many payment submissions. Try again later.'
-  });
-}
+  if (req.method === 'POST' && !submissionNumber) {
+    const userLimit = await checkAndIncrement({
+      scope: 'user',
+      identifier: user._id.toHexString(),
+      endpoint: 'POST /api/payment/manual/submit',
+      limit: 3,
+      windowMs: RATE_WINDOWS.perHour,
+    });
+    if (userLimit.limited) {
+      return res.status(429).json({
+        success: false,
+        error: 'Too many payment submissions. Try again later.'
+      });
+    }
+  }
 
-const contentType = String(req.headers['content-type'] || '');
-if (!contentType.toLowerCase().includes('multipart/form-data')) {
-  return res.status(400).json({
-    success: false,
-    error: 'Content-Type must be multipart/form-data'
-  });
-}
-
-const parsed = await parseMultipart(req);
-const fields = parsed.fields;
-const screenshot = parsed.files.screenshot;
-if (!screenshot) {
-  return res.status(400).json({ success: false, error: 'screenshot is required' });
-}
-
-const planId = String(fields.planId || '').trim();
-const channelId = String(fields.channelId || '').trim();
-const referenceNumber = String(fields.referenceNumber || '').trim();
-const promoCode = String(fields.promoCode || '').trim();
-
-if (!planId || !channelId || !referenceNumber) {
-  return res.status(400).json({
-    success: false,
-    error: 'planId, channelId, and referenceNumber are required',
-  });
-}
-
-const config = await getPaymentConfig(db);
-if (config.activePaymentType !== 'manual') {
-  return res.status(400).json({ success: false, error: 'Manual payment is not active' });
-}
-
-const plan = getPlanById(config, planId);
-if (!plan || !plan.isActive) {
-  return res.status(400).json({ success: false, error: 'Invalid or inactive plan' });
-}
-
-const channel = getChannelById(config, channelId);
-if (!channel || !channel.enabled || channel.autoDisabled) {
-  return res.status(400).json({ success: false, error: 'Selected channel is not available' });
-}
-
-const hasPending = await db.collection('payment_submissions').findOne({
-  userId: user._id,
-  status: 'pending'
-});
-if (hasPending) {
-  return res.status(409).json({
-    success: false,
-    error: 'You already have a pending payment submission'
-  });
-}
-
-assertPaymentImage({
-  mimeType: screenshot.mimeType,
-  size: screenshot.size,
-  buffer: screenshot.buffer
-});
-
-if (promoCode) {
-  const promo = await validatePromoCode(db, user._id, promoCode);
-  if (!promo.valid) {
+  const contentType = String(req.headers['content-type'] || '');
+  if (!contentType.toLowerCase().includes('multipart/form-data')) {
     return res.status(400).json({
       success: false,
-      error: promo.reason ?? 'Invalid promo code',
+      error: 'Content-Type must be multipart/form-data'
     });
   }
-}
 
-const uploaded = await uploadPaymentScreenshot({
-  userId: user._id.toHexString(),
-  filename: screenshot.filename,
-  mimeType: screenshot.mimeType,
-  buffer: screenshot.buffer
-});
+  const parsed = await parseMultipart(req);
+  const fields = parsed.fields;
+  const screenshot = parsed.files.screenshot;
+  if (!screenshot) {
+    return res.status(400).json({ success: false, error: 'screenshot is required' });
+  }
 
-const submissionNumberValue = await nextPaymentSubmissionNumber(db);
-const now = new Date();
-const expiresAt = new Date(now.getTime() + 48 * 60 * 60 * 1000);
-await db.collection('payment_submissions').insertOne({
-  submissionNumber: submissionNumberValue,
-  userId: user._id,
-  planId: plan.id,
-  planName: plan.name,
-  amount: plan.price,
-  currency: 'PHP',
-  channel: channel.id,
-  channelName: channel.name,
-  referenceNumber,
-  screenshot: {
-    url: uploaded.url,
-    key: uploaded.key,
-    filename: uploaded.filename,
-    mimeType: uploaded.mimeType,
-    uploadedAt: now,
-    fileSize: uploaded.fileSize,
-  },
-  senderName: fields.senderName ? String(fields.senderName) : null,
-  senderNumber: fields.senderNumber ? String(fields.senderNumber) : null,
-  notes: fields.notes ? String(fields.notes) : null,
-  promoCode: promoCode || null,
-  status: 'pending',
-  review: {
-    reviewedBy: null,
-    reviewedAt: null,
-    decision: null,
-    rejectionReason: null,
-    adminNotes: null,
-  },
-  subscriptionGranted: {
-    startDate: null,
-    endDate: null,
-    applied: false,
-  },
-  expiresAt,
-  createdAt: now,
-  updatedAt: now,
-} as never);
+  const planId = String(fields.planId || '').trim();
+  const channelId = String(fields.channelId || '').trim();
+  const referenceNumber = String(fields.referenceNumber || '').trim();
+  const promoCode = String(fields.promoCode || '').trim();
 
-await sendPaymentSubmissionReceivedEmail(user.email, {
-  subscriptionNumber: submissionNumberValue,
-  amount: plan.price,
-  processingMessage: config.manual.processingTimeMessage,
-}).catch(() => undefined);
+  if (!planId || !channelId || !referenceNumber) {
+    return res.status(400).json({
+      success: false,
+      error: 'planId, channelId, and referenceNumber are required',
+    });
+  }
 
-await logActivity(db, {
-  actorId: user._id,
-  actorRole: 'reviewee',
-  action: 'payment.manual.submitted',
-  targetType: 'payment_submission',
-  targetId: null,
-  metadata: {
+  const config = await getPaymentConfig(db);
+  if (config.activePaymentType !== 'manual') {
+    return res.status(400).json({ success: false, error: 'Manual payment is not active' });
+  }
+
+  const plan = getPlanById(config, planId);
+  if (!plan || !plan.isActive) {
+    return res.status(400).json({ success: false, error: 'Invalid or inactive plan' });
+  }
+
+  const channel = getChannelById(config, channelId);
+  if (!channel || !channel.enabled || channel.autoDisabled) {
+    return res.status(400).json({ success: false, error: 'Selected channel is not available' });
+  }
+
+  const hasPending = await db.collection('payment_submissions').findOne({
+    userId: user._id,
+    status: 'pending'
+  });
+  if (hasPending) {
+    return res.status(409).json({
+      success: false,
+      error: 'You already have a pending payment submission'
+    });
+  }
+
+  assertPaymentImage({
+    mimeType: screenshot.mimeType,
+    size: screenshot.size,
+    buffer: screenshot.buffer
+  });
+
+  if (promoCode) {
+    const promo = await validatePromoCode(db, user._id, promoCode);
+    if (!promo.valid) {
+      return res.status(400).json({
+        success: false,
+        error: promo.reason ?? 'Invalid promo code',
+      });
+    }
+  }
+
+  const uploaded = await uploadPaymentScreenshot({
+    userId: user._id.toHexString(),
+    filename: screenshot.filename,
+    mimeType: screenshot.mimeType,
+    buffer: screenshot.buffer
+  });
+
+  const submissionNumberValue = await nextPaymentSubmissionNumber(db);
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + 48 * 60 * 60 * 1000);
+  await db.collection('payment_submissions').insertOne({
     submissionNumber: submissionNumberValue,
-    planId,
-    channelId,
-  },
-});
-
-return res.status(201).json({
-  success: true,
-  data: {
-    submissionNumber: submissionNumberValue,
+    userId: user._id,
+    planId: plan.id,
+    planName: plan.name,
+    amount: plan.price,
+    currency: 'PHP',
+    channel: channel.id,
+    channelName: channel.name,
+    referenceNumber,
+    screenshot: {
+      url: uploaded.url,
+      key: uploaded.key,
+      filename: uploaded.filename,
+      mimeType: uploaded.mimeType,
+      uploadedAt: now,
+      fileSize: uploaded.fileSize,
+    },
+    senderName: fields.senderName ? String(fields.senderName) : null,
+    senderNumber: fields.senderNumber ? String(fields.senderNumber) : null,
+    notes: fields.notes ? String(fields.notes) : null,
+    promoCode: promoCode || null,
     status: 'pending',
-    message: config.manual.processingTimeMessage,
-  },
-});
+    review: {
+      reviewedBy: null,
+      reviewedAt: null,
+      decision: null,
+      rejectionReason: null,
+      adminNotes: null,
+    },
+    subscriptionGranted: {
+      startDate: null,
+      endDate: null,
+      applied: false,
+    },
+    expiresAt,
+    createdAt: now,
+    updatedAt: now,
+  } as never);
+
+  await sendPaymentSubmissionReceivedEmail(user.email, {
+    subscriptionNumber: submissionNumberValue,
+    amount: plan.price,
+    processingMessage: config.manual.processingTimeMessage,
+  }).catch(() => undefined);
+
+  await logActivity(db, {
+    actorId: user._id,
+    actorRole: 'reviewee',
+    action: 'payment.manual.submitted',
+    targetType: 'payment_submission',
+    targetId: null,
+    metadata: {
+      submissionNumber: submissionNumberValue,
+      planId,
+      channelId,
+    },
+  });
+
+  return res.status(201).json({
+    success: true,
+    data: {
+      submissionNumber: submissionNumberValue,
+      status: 'pending',
+      message: config.manual.processingTimeMessage,
+    },
+  });
 }
 if (req.method === 'GET' && !submissionNumber) {
   const page = Math.max(1, Number(req.query.page || 1));
@@ -230,22 +230,21 @@ if (req.method === 'GET' && !submissionNumber) {
     },
   });
 }
-}
 if (req.method === 'GET' && submissionNumber) {
- const submisslon = await db.collection('payment_submissions').findOne({
-  submisslonNumber,
+ const submission = await db.collection('payment_submissions').findOne({
+  submissionNumber,
   userId: user._id,
  });
- if (!submisslon) {
+ if (!submission) {
   return res.status(404).json({ success: false, error: 'Submission not found' });
  }
 
  const sanitized = {
-  ...submisslon,
-  _id: String(submisslon._id),
-  userId: String(submisslon.userId),
+  ...submission,
+  _id: String(submission._id),
+  userId: String(submission.userId),
   review: {
-    ...(submisslon.review as Record<string, unknown>),
+    ...(submission.review as Record<string, unknown>),
     adminNotes: undefined,
   },
  };
@@ -260,19 +259,19 @@ if (req.method === 'POST' && submissionNumber) {
   return res.status(405).json({ success: false, error: 'Method not allowed' });
  }
 
- const submisslon = await db.collection('payment_submissions').findOne({
-  submisslonNumber,
+ const submission = await db.collection('payment_submissions').findOne({
+  submissionNumber,
   userId: user._id,
  });
- if (!submisslon) {
+ if (!submission) {
   return res.status(404).json({ success: false, error: 'Submission not found' });
  }
- if (submisslon.status !== 'pending') {
+ if (submission.status !== 'pending') {
   return res.status(400).json({ success: false, error: 'Only pending submissions can be cancelled' });
  }
 
  await db.collection('payment_submissions').updateOne(
-  { _id: submisslon._id },
+  { _id: submission._id },
   {
     $set: {
       status: 'expired',
@@ -286,5 +285,4 @@ if (req.method === 'POST' && submissionNumber) {
 
 res.setHeader('Allow', 'GET,POST');
 return res.status(405).json({ success: false, error: 'Method not allowed' });
-}
 }

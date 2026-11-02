@@ -24,7 +24,7 @@ const DIFFICULTY_SORT_ORDER = ['easy', 'medium', 'hard', 'very_hard'];
  * computed `difficultyRank` so it orders easy→very_hard.
  */
 function parseSortSpec(sortParam: unknown, legacySortBy: unknown, legacySortOrder: unknown): Record<string, 1 | -1> {
-  const specs: Array<string, 1 | -1> = [];
+  const specs: Array<[string, 1 | -1]> = [];
   const raw = typeof sortParam === 'string' ? sortParam : '';
   for (const token of raw.split(',')) {
     const [field, dir] = token.split(':');
@@ -60,7 +60,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 }
 async function listQuestions(req: VercelRequest, res: VercelResponse, col: ReturnType<Awaited<ReturnType<typeof getDb>>['collection']>) {
     const page = Math.max(1, Number(req.query.page) || 1);
-    const limit = Math.max(1, Math.min(100, Number(req.query.limit) || 20)));
+    const limit = Math.max(1, Math.min(100, Number(req.query.limit) || 20));
     const search = (req.query.search as string | undefined).trim();
     const subjectArea = req.query.subjectArea as string | undefined;
     const setId = (req.query.setId as string | undefined).trim();
@@ -131,14 +131,12 @@ const [items, total, subjectCounts, difficultyCounts] = await Promise.all([
           updatedAt: 1,
         },
       },
-    }),
+    ])
     .toArray(),
     col.countDocuments(filter),
     col.aggregate([{ $match: { isDeleted: { $ne: true } } }, { $group: { _id: '$subjectArea', n: { $sum: 1 } } }]).toArray(),
     col.aggregate([{ $match: { isDeleted: { $ne: true } } }, { $group: { _id: '$difficulty', n: { $sum: 1 } } }]).toArray(),
   ]);
-```
-
 return res.status(200).json({
   success: true,
   data: {
@@ -149,7 +147,7 @@ return res.status(200).json({
       subtopic: q.subtopic,
       difficulty: q.difficulty,
       type: q.type,
-      questionTextPreview: String(q questionText ?? '')).slice(0, 120),
+      questionTextPreview: String(q.questionText ?? '').slice(0, 120),
       correctAnswer: q.correctAnswer,
       flagCount: q.flagCount ?? 0,
       usageCount: q.usageCount ?? 0,
@@ -157,13 +155,13 @@ return res.status(200).json({
       publicationStatus: q.publicationStatus ?? 'draft',
       version: q.version ?? 1,
       hasRichContent: Array.isArray(q.contentBlocks) && q.contentBlocks.length > 0,
-      createdAt: q.createAt,
-      updatedAt: q.upatedAt,
+      createdAt: q.createdAt,
+      updatedAt: q.updatedAt,
     })),
     total,
     page,
     limit,
-    totalPages: Math.max(1, Math ceil(total / limit)),
+    totalPages: Math.max(1, Math.ceil(total / limit)),
     filterCounts: {
       bySubject: aggToMap(subjectCounts as { _id: string; n: number }[]),
       byDifficulty: aggToMap(difficultyCounts as { _id: string; n: number }[]),
@@ -288,7 +286,7 @@ function coerceChoices(input: unknown): { label: string; text: string }[] {
   if (input && typeof input === 'object') {
     return Object.entries(input as Record<string, unknown>).map(([k, v]) => ({
       label: String(k).trim().toUpperCase(),
-      text: String(v ??? '').trim(),
+      text: String(v ?? '').trim(),
     }));
   }
   return [];
@@ -305,14 +303,14 @@ function coercePrompts(input: unknown): { key: string; text: string }[] {
       const rawKey = obj.key !== undefined ? String(obj.key).trim() : '';
       return { key: rawKey || String(i + 1), text: String(obj.text ?? '').trim() };
     });
-    }
-    if (input && typeof input === 'object') {
-      return Object.entries(input as Record<string, unknown>).map(([k, v]) => ({
-        key: String(k).trim(),
-        text: String(v ??? '').trim(),
-      }));
-    }
-    return [];
+  }
+  if (input && typeof input === 'object') {
+    return Object.entries(input as Record<string, unknown>).map(([k, v]) => ({
+      key: String(k).trim(),
+      text: String(v ?? '').trim(),
+    }));
+  }
+  return [];
 }
 
 function toLabelArray(input: unknown): string[] {
@@ -428,7 +426,7 @@ const dedupFingerprint = buildQuestionFingerprint({
   questionText,
   choices,
 });
-{
+return {
   ok: true,
   value: {
     subjectArea: subjectArea as SubjectArea,

@@ -30,7 +30,7 @@ const session = await examDb.collection('exam_sessions').findOne({
 if (!session) {
   return res.status(404).json({ success: false, error: 'Session not found' });
 }
-if (session.status === 'completed' && sessionScore) {
+if (session.status === 'completed') {
   return res.status(200).json({
     success: true,
     data: { sessionId: sessionOid.toString(), score: sessionScore, alreadyScored: true },
@@ -109,7 +109,7 @@ const scoringConfig = resolveExamScoring({
 });
 
 const { updatedEntries: scoredEntries, score } = scoreSessionEntries(normalizedEntries, byId, scoringConfig, getExamSubjectKeys(getExamSlug(req)));
-const scoredByQuestionId = new Map(scoedEntries.map((entry) => [entry.questionId, entry]));
+const scoredByQuestionId = new Map(scoredEntries.map((entry) => [entry.questionId, entry]));
 const updatedEntries = entries.map((entry) => {
   const scored = scoredByQuestionId.get(entry.questionId.toString());
   return {
@@ -202,18 +202,17 @@ if (canApplyGamification) {
         questionsCorrect: score.correct,
         perfectScores: score.percentage >= 100 ? 1 : 0,
         scoreAchieved: score.percentage,
-      }));
-      } catch (err) {
-        if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
-          // eslint-disable-next-line no-console
-          console.error('[exam/submit] weekly challenge update failed', err);
-        }
-      }
+      });
     } catch (err) {
       if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
         // eslint-disable-next-line no-console
-        console.error('[exam/submit] gamification update failed', err);
+        console.error('[exam/submit] weekly challenge update failed', err);
       }
+    }
+  } catch (err) {
+    if (process.env.NODE_ENV !== 'test' && !process.env.VITEST) {
+      // eslint-disable-next-line no-console
+      console.error('[exam/submit] gamification update failed', err);
     }
   }
 }

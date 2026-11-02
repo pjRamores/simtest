@@ -6,7 +6,7 @@
  * with source "manual".
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { ObjectId } from 'mongdb';
+import { ObjectId } from 'mongodb';
 import { requireUser } from '../../../src/auth.js';
 import { getExamDbForRequest } from '../../../src/examRequest.js';
 import { addCardsForQuestions } from '../../../src/practice.js';
@@ -40,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .find({ userId: user._id })
       .project({ questionId: 1 })
       .toArray()
-      .then((docs) => docs.map((d) => d questionId));
+      .then((docs) => docs.map((d) => d.questionId));
 
     const existingSet = new Set(existingQuestionIds.map((id) => id.toString()));
 

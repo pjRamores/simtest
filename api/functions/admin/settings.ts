@@ -78,7 +78,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         };
         templates = {
           default: isValidExamTemplateId(rawTemplates.default) ? rawTemplates.default : EXAM_TEMPLATE_IDS[0],
-          byCategory: filterMap(rawTemplates.byCategory, (cat) => validCategories.has(ccat)),
+          byCategory: filterMap(rawTemplates.byCategory, (cat) => validCategories.has(cat)),
           bySlug: filterMap(rawTemplates.bySlug, (slug) => slug in EXAMS),
         };
       }

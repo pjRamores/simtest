@@ -149,7 +149,7 @@ const [items, total] = await Promise.all([
     .find(filter)
     .sort({ [sortField]: -1 })
     .skip((page - 1) * limit)
-    .limit limit)
+    .limit(limit)
     .toArray(),
     db.collection('ip_intelligence').countDocuments(filter),
 ]);
@@ -157,4 +157,4 @@ res.status(200).json({
   success: true,
   data: { items, total, page, limit, totalPages: Math.ceil(total / limit) },
 });
-}}) ;
+}) ;

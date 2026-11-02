@@ -28,7 +28,7 @@ if (mode) filter.mode = mode;
 if (userId && ObjectId.isValid(userId)) filter.userId = new ObjectId(userId);
 
 if (user) {
-  const escaped = user.replace(/[.*+?^${()}|[\]\\\/g, '\\$&')};
+  const escaped = user.replace(/[.*+?^${()}|[\]\\\/g, '\\$&');
   const userRegex = new RegExp(escaped, 'i');
   const userOrClauses: Record<string, unknown>[] = [{ firstName: { $regex: userRegex } }, { lastName: { $regex: userRegex } }, { email: { $regex: userRegex } }];
   if (ObjectId.isValid(user)) {
@@ -98,12 +98,12 @@ const [items, total] = await Promise.all([
           userId: 1,
         },
       }
-    ],
-    ).toArray(),
+    ])
+    .toArray(),
     examDb.collection('practice_sessions').countDocuments(filter),
   ]);
 // Users live in the core DB – hydrate names separately (no cross-DB $lookup).
-const sessionUserIds = [...new Set(items.map((s) => (s.userId instanceof ObjectId ? s.userId.toString() : null))).filter((id): id is string => Boolean(id))]);
+const sessionUserIds = [...new Set(items.map((s) => (s.userId instanceof ObjectId ? s.userId.toString() : null)).filter((id): id is string => Boolean(id)))];
 
 const sessionUsers = sessionUserIds.length
   ? await coreDb
@@ -133,11 +133,11 @@ return res.status(200).json({
       durationMs: typeof s.durationMs === 'number' ? s.durationMs : null,
       user: s.user
         ? {
-            _id: s.user._id?.toString?.() ?? null,
+            _id: s.user._id?.toString() ?? null,
             firstName: s.user.firstName,
             lastName: s.user.lastName,
             email: s.user.email,
-        }
+          }
         : null,
     })),
     total,

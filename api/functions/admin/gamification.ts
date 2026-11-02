@@ -19,8 +19,8 @@ import { requireAdmin } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getExamSlug } from '../../src/examRequest.js';
 import { awardXp } from '../../src/gamification.js';
-import { seedAchievementsCatalog } from '../../../src/achievements.js';
-import { logActivity } from '../../../src/activityLog.js';
+import { seedAchievementsCatalog } from '../../src/achievements.js';
+import { logActivity } from '../../src/activityLog.js';
 import type { AdminAchievementUpsertPayload, AdminGrantXpPayload, AdminWeeklyChallengeUpsertPayload } from '@simtest/shared';
 import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_RARITIES } from '@simtest/shared';
 
@@ -58,11 +58,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // --- Stats overview -------------------------------------------------------------
     if (req.method === 'GET' && resource === 'overview') {
         const [usersCount, activeUsers, achievementsCount, challengesCount, txCount, totalXpAgg] = await Promise.all([
-            db.collection('users').countDocuments {},
+            db.collection('users').countDocuments({}),
             db.collection('users').countDocuments({ gamificationByExam: { $exists: true } }),
-            db.collection('achievements_catalog').countDocuments {},
-            db.collection('weekly_challenges_catalog').countDocuments {},
-            db.collection('xp_transactions').countDocuments {},
+            db.collection('achievements_catalog').countDocuments({}),
+            db.collection('weekly_challenges_catalog').countDocuments({}),
+            db.collection('xp_transactions').countDocuments({}),
             db
             .collection('xp_transactions')
             .aggregate([{ $group: { _id: null, total: { $sum: '$amount' } } }])
@@ -107,9 +107,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         });
         return res.status(200).json({ success: true, data: result });
     }
-}
-//   Achievements catalog 
-if (resource === 'achievements') {
+
+    //   Achievements catalog 
+    if (resource === 'achievements') {
   if (req.method === 'GET') {
     const items = await db.collection('achievements_catalog').find({}).sort({ category: 1, rarity: 1, title: 1 }).toArray();
     return res.status(200).json({ success: true, data: items });
@@ -127,7 +127,7 @@ if (resource === 'achievements') {
       });
       return res.status(200).json({ success: true, data: out });
     }
-    const body = (req.body || {}).as AdminAchievementUpsertPayload;
+    const body = (req.body || {}) as unknown as AdminAchievementUpsertPayload;
     if (!body.id) return badRequest(res, 'id is required');
     if (!ACHIEVEMENT_CATEGORIES.includes(body.category)) return badRequest(res, 'invalid category');
     if (!ACHIEVEMENT_RARITIES.includes(body.rarity)) return badRequest(res, 'invalid rarity');
@@ -146,9 +146,9 @@ if (resource === 'achievements') {
           xpReward: body.xpReward,
           points: body.points,
           condition: body.condition,
-hidden: !!body.hidden,
-isActive: body.isActive !== false,
-updatedAt: now,
+          hidden: !!body.hidden,
+          isActive: body.isActive !== false,
+          updatedAt: now,
         },
         $setOnInsert: { createdAt: now },
       },

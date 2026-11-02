@@ -11,11 +11,11 @@ import { getDb } from '../../../src/db.js';
 import { getExamDbForRequest } from '../../../src/examRequest.js';
 
 function getSessionSetId(session: { setId?: unknown; config?: { setId?: unknown } | null }): string {
-  return String(session.setId ?? session.config?.setId ?? '') .trim();
+  return String(session.setId ?? session.config?.setId ?? '').trim();
 }
 
 async function loadQuestionSetNameMap(db: Db, setIds: string[]): Promise<Map<string, string>> {
-  const normalizedSetIds = Array.from(new Set(setIds.map((setId) => setIdtrim()).filter(Boolean)));
+  const normalizedSetIds = Array.from(new Set(setIds.map((setId) => setId.trim()).filter(Boolean)));
   if (normalizedSetIds.length === 0) return new Map();
 
   const objectIds = normalizedSetIds.filter((setId) => ObjectId.isValid(setId)).map((setId) => new ObjectId(setId));
@@ -24,7 +24,7 @@ async function loadQuestionSetNameMap(db: Db, setIds: string[]): Promise<Map<str
     .collection('question_sets')
     .find(
       {
-        $or: [{ setId: { $in: normalizedSetIds } }, ...(objectIds.length > 0 ? [{ _id: { $in: objectIds } } ] : [])],
+        $or: [{ setId: { $in: normalizedSetIds } }, ...(objectIds.length > 0 ? [{ _id: { $in: objectIds } }] : [])],
       },
       { projection: { _id: 1, setId: 1, name: 1 } },
     )
@@ -64,7 +64,7 @@ if (sessionId) {
     .collection('questions')
     .find({ _id: { $in: questionIds } })
     .toArray();
-  const qMap = new Map(questions.map((q) => [q._id.toString(), q]]);
+  const qMap = new Map(questions.map((q) => [q._id.toString(), q]));
 
   return res.status(200).json({
     success: true,
@@ -177,8 +177,7 @@ const [items, total] = await Promise.all([
     ])
     .toArray(),
     examDb.collection('exam_sessions').countDocuments(filter),
-    ]);
-}
+]);
 
 // Users live in the core DB – hydrate names separately (no cross-DB $lookup).
 const sessionUserIds = [...new Set(items.map((s) => (s.userId instanceof ObjectId ? s.userId.toString() : null)).filter((id): id is string => Boolean(id)))];
@@ -221,7 +220,7 @@ return res.status(200).json({
         }
         : null,
       };
-    });
+    }),
     total,
     page,
     limit,

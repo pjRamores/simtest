@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node`;
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
@@ -135,5 +135,4 @@ if (hasPath(url, '/config/pangmeryenda/test') || body.action === 'pangmeryenda-t
 }
 
 return res.status(400).json({ success: false, error: 'Unknown payment config action' });
-}
 }

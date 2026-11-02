@@ -23,7 +23,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let started = 0;
   let activeSessions = 0;
   let sessionsExtended = 0;
-  const errors: Array<{ id: string; error: string }} = [];
+  const errors: Array<{ id: string; error: string }> = [];
 
   for (const win of dueWindows) {
     try {

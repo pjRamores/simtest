@@ -22,7 +22,7 @@ if (req.method === 'GET') {
   const filter: Record<string, unknown> = { isDeleted: { $ne: true } };
   if (subjectArea) filter.subjectArea = subjectArea;
   if (search) {
-    const r = new RegExp.search.replace(/[.*+?^${}()|[$$\\]/g, '\\$&'), 'i');
+    const r = new RegExp(search.replace(/[.*+?^${}()|[$$\\]/g, '\\$&'), 'i');
     filter.$or = [{ title: r }, { source: r }];
   }
 

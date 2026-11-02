@@ -93,7 +93,7 @@ if (format === 'csv') {
     'updatedAt'
   ];
 
-  const lines = [header.join(',')];
+  const lines = [header.join(',}];
   for (const q of questions) {
     const choices = Array.isArray(q.choices) ? q.choices : [];
     const row = [
@@ -104,10 +104,10 @@ if (format === 'csv') {
       safeCsv(q.type),
       safeCsv(q.passageId ? q.passageId.toString() : ''),
       safeCsv(q.questionText),
-      safeCsv(choices[0]?.text ?? '',
-      safeCsv(choices[1]?.text ?? '',
-      safeCsv(choices[2]?.text ?? '',
-      safeCsv(choices[3]?.text ?? '',
+      safeCsv(choices[0]?.text ?? ''),
+      safeCsv(choices[1]?.text ?? ''),
+      safeCsv(choices[2]?.text ?? ''),
+      safeCsv(choices[3]?.text ?? ''),
       safeCsv(q.correctAnswer),
       safeCsv(q.rationale),
       safeCsv(Array.isArray(q.tags) ? q.tags.join(';') : ''),
@@ -116,7 +116,7 @@ if (format === 'csv') {
       safeCsv(q.dedupFingerprint ?? ''),
       safeCsv(Array.isArray(q.contentBlocks) && q.contentBlocks.length > 0 ? 'true' : 'false'),
       safeCsv(Array.isArray(q.mediaAssetIds) ? q.mediaAssetIds.map((id: { toString(): string }) => id.toString()).join(';') : ''),
-      safeCsv(q.createdAt ? new Date(q.createAt).toISOString() : '',
+      safeCsv(q.createdAt ? new Date(q.createdAt).toISOString() : ''),
       safeCsv(q.updatedAt ? new Date(q.updatedAt).toISOString() : ''),
     ];
     lines.push(row.join(','));
@@ -130,7 +130,7 @@ if (format === 'csv') {
 
 // Collect unique passageIds so we can embed referenced passages in the export.
 const { ObjectId } = await import('mongodb');
-const uniquePassageIds = [...new Set(questions.filter((q) => q.passageId).map((q) => String(q.passageId)))).filter((id) => ObjectId.isValid(id));
+const uniquePassageIds = [...new Set(questions.filter((q) => q.passageId).map((q) => String(q.passageId)))].filter((id) => ObjectId.isValid(id));
 
 const passageDocs =
   uniquePassageIds.length > 0

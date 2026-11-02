@@ -161,20 +161,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         scopes: next.scopes,
       },
     });
-}
-// POST (test) 
-if (req.method === 'POST') {
-  if (!isSupportedProvider(provider)) {
-    return res.status(400).json({ success: false, error: 'Unsupported provider.' });
   }
-  if (action !== 'test') {
-    return res.status(400).json({ success: false, error: 'Unsupported action.' });
-  }
-  const db = await getDb();
-  const cfg = (await getAuthProviderSettings(db)).providers[provider];
-  const result = validateProviderConfig(provider, cfg);
-  return res.status(200).json({ success: true, data: result });
-}
 
-return res.status(405).json({ success: false, error: 'Method not allowed' });
+  // POST (test) 
+  if (req.method === 'POST') {
+    if (!isSupportedProvider(provider)) {
+      return res.status(400).json({ success: false, error: 'Unsupported provider.' });
+    }
+    if (action !== 'test') {
+      return res.status(400).json({ success: false, error: 'Unsupported action.' });
+    }
+    const db = await getDb();
+    const cfg = (await getAuthProviderSettings(db)).providers[provider];
+    const result = validateProviderConfig(provider, cfg);
+    return res.status(200).json({ success: true, data: result });
+  }
+
+  return res.status(405).json({ success: false, error: 'Method not allowed' });
 }

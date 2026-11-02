@@ -12,7 +12,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
   if (!user) return;
 
-  const sessionId = String(req.query.sessionId || '';
+  const sessionId = String(req.query.sessionId || '');
   if (!ObjectId.isValid(sessionId)) {
     return res.status(200).json({
       success: true,

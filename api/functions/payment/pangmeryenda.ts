@@ -24,13 +24,13 @@ function buildServiceFromConfig(config: Awaited<ReturnType<typeof getPaymentConf
     merchantId: config.pangmeryenda.merchantId ?? '',
   });
 }
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VervcelResponse) {
   const db = await getDb();
   const config = await getPaymentConfig(db);
 
   const url = String(req.url || '');
   const transactionId = String(req.query.transactionId ?? req.query.id ?? '');
-if (req.method === 'POST' && (url.includes('/webhook')) || req.query.action === 'webhook')) {
+if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === 'webhook')) {
   const raw = (req as unknown as { rawBody?: string }).rawBody ?? JSON.stringify(req.body ?? {});
   const signature = String(req.headers['x-pangmeryenda-signature'] || '');
   
@@ -120,7 +120,7 @@ if (req.method === 'POST' && (url.includes('/webhook')) || req.query.action === 
   return res.status(200).json({ received: true });
 }
 
-if (req.method === 'GET' && (url.endsWith('/success')) || req.query.action === 'success')) {
+if (req.method === 'GET' && (url.endsWith('/success') || req.query.action === 'success')) {
   if (!transactionId) return redirect(res, '/payment/processing');
   const tx = await db.collection('pangmeryenda_transactions').findOne({
     pangmeryendaTransactionId: transactionId,
@@ -156,7 +156,7 @@ if (req.method === 'POST' && !transactionId) {
   }
 
   const body = (req.body ?? {}) as { planId?: string; promoCode?: string };
-  const planId = String(body.planId || '')`.trim();
+  const planId = String(body.planId || '').trim();
   const plan = getPlanById(config, planId);
   if (!plan || !plan.isActive) {
     return res.status(400).json({ success: false, error: 'Invalid plan' });

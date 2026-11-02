@@ -52,8 +52,8 @@ const [open, inProgress, awaitingUser, unassigned, today, week, typeAgg, priorit
   col.countDocuments({ assignedTo: null, status: { $in: ['open', 'in_progress'] } }),
   col.countDocuments({ createdAt: { $gte: startOfDay() } }),
   col.countDocuments({ createdAt: { $gte: startOfWeek() } }),
-  col.aggregate([[ $group: { _id: '$type', c: { $sum: 1 } } ]]).toArray(),
-  col.aggregate([[ $group: { _id: '$priority', c: { $sum: 1 } } ]]).toArray(),
+  col.aggregate([{ $group: { _id: '$type', c: { $sum: 1 } } }]).toArray(),
+  col.aggregate([{ $group: { _id: '$priority', c: { $sum: 1 } } }]).toArray(),
   col
     .find({ status: { $in: ['open', 'in_progress', 'awaiting_user'] } })
     .sort({ createdAt: 1 })
@@ -89,7 +89,7 @@ const [open, inProgress, awaitingUser, unassigned, today, week, typeAgg, priorit
       }
     ])
     .toArray(),
-  col.find($()).sort({ updatedAt: -1 }).limit(10).toArray(),
+  col.find({}).sort({ updatedAt: -1 }).limit(10).toArray(),
 ]);
 
 const byType = Object.fromEntries(SUPPORT_TICKET_TYPES.map((t) => [t, 0])) as Record<SupportTicketType, number>;
@@ -179,8 +179,11 @@ async function listTickets(req: VercelRequest, res: VercelResponse) {
 
   const search = (req.query.search ?? '').toString().trim();
   if (search) {
-    filter.$or = [{ ticketNumber: { $regex: search, $options: 'i' } }, { requesterEmail: { $regex: search, $options: 'i' } }];
-    { subject: { $regex: search, $options: 'i' } }
+    filter.$or = [
+      { ticketNumber: { $regex: search, $options: 'i' } },
+      { requesterEmail: { $regex: search, $options: 'i' } },
+      { subject: { $regex: search, $options: 'i' } }
+    ];
   }
   const sortBy = (req.query.sortBy ?? 'updated').toString();
   const sort: Record<string, 1 | -1> = sortBy === 'created' ? { createdAt: -1 } : sortBy === 'priority' ? { priority: -1, createdAt: 1 } : { updatedAt: -1 };
@@ -195,7 +198,7 @@ async function listTickets(req: VercelRequest, res: VercelResponse) {
     .toArray();
 
   // Resolve assignee names in a single batch.
-  const assigneeIds = Array.from(new Set(docs.map((d) => d ASSignedTo?.toString()).filter((id): id is string => !!id))).map((id) => new ObjectId(id));
+  const assigneeIds = Array.from(new Set(docs.map((d) => d.assignedTo?.toString()).filter((id): id is string => !!id))).map((id) => new ObjectId(id));
   const admins =
     assigneeIds.length === 0
       ? []
@@ -207,7 +210,7 @@ async function listTickets(req: VercelRequest, res: VercelResponse) {
   const nameById = new Map(
     admins.map((a) => [
       a._id.toString(),
-      `${a as { firstName?: string }}.$firstName ?? ''}${a as { lastName?: string }}.$lastName ?? ''}`.trim() || ((a as { email?: string }).email ?? 'Admin'),
+      `${(a as { firstName?: string }).firstName ?? ''} ${(a as { lastName?: string }).lastName ?? ''}`.trim() || ((a as { email?: string }).email ?? 'Admin'),
     ]),
   );
 
@@ -236,7 +239,7 @@ async function getOne(req: VercelRequest, res: VercelResponse, ticketNumber: str
   if (doc.assignedTo) {
     const a = await db.collection('users').findOne({ _id: doc.assignedTo }, { projection: { firstName: 1, lastName: 1, email: 1 } });
     if (a) {
-      assignedToName = `${a as { firstName?: string }}.$firstName ?? ''}${a as { lastName?: string }}.$lastName ?? ''}`.trim() ||
+      assignedToName = `${(a as { firstName?: string }).firstName ?? ''} ${(a as { lastName?: string }).lastName ?? ''}`.trim() ||
         ((a as { email?: string }).email ?? 'Admin');
     }
   }
@@ -296,7 +299,7 @@ async function updateStatus(req: VercelRequest, res: VercelResponse, ticketNumbe
   };
 
   const set: Record<string, unknown> = { updatedAt: new Date() };
-  const push: Record<string, unknown[] = [];
+  const push: Record<string, unknown[]> = [];
 
   if (status) {
     if (!SUPPORT_TICKET_STATUSES.includes(status)) {
@@ -337,7 +340,7 @@ async function updateStatus(req: VercelRequest, res: VercelResponse, ticketNumbe
   if (push.length > 0) {
     update.$push = { messages: { $each: push } };
   }
-  const r = await db.collection<SupportTicketDoc>('support_tickets').findOneAndUpdate({ ticketNumber }, update as never, { returnDocument: 'after' });
+  const r = await db.collection<SupportTicketDoc>('support_tickets').findOneAndUpdate({ ticketNumber }, update, { returnDocument: 'after' });
 
   // mongodb v6 driver returns the document directly (not wrapped in {value}).
   const doc = r as unknown as SupportTicketDoc | { value: SupportTicketDoc | null } | null;
@@ -371,7 +374,7 @@ async function verifyIdentity(req: VercelRequest, res: VercelResponse, ticketNum
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
   const { method, notes } = (req.body ?? {}) as { method?: string; notes?: string };
-  const finalMethod = method === 'admin_override' ? 'admin_override' : 'admin_override';
+  const finalMethod = method === 'admin_override' ? 'admin_override' : 'email';
   const db = await getDb();
   const now = new Date();
   const r = await db.collection<SupportTicketDoc>('support_tickets').updateOne(
@@ -386,7 +389,7 @@ async function verifyIdentity(req: VercelRequest, res: VercelResponse, ticketNum
       },
       $push: {
         messages: {
-          ...systemMessage(`Identity verified by ${admin.email}. ${notes ?? ''}`).trim(),
+          ...systemMessage(`Identity verified by ${admin.email}. ${notes ?? ''}`),
           isInternal: true,
         },
       },
@@ -417,4 +420,3 @@ function startOfWeek(): Date {
   d.setUTCDate(d.getUTCDate() - 7);
   return d;
 }
-```

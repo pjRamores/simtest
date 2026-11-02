@@ -56,7 +56,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       context: {
         service: 'client',
         environment: process.env.NODE_ENV || 'development',
-        version: process.env APP_VERSION || 'dev',
+        version: process.env.APP_VERSION || 'dev',
         instance: 'browser',
         region: null,
       },

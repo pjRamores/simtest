@@ -179,7 +179,7 @@ return res.status(200).json({
       completionRate: Math.round(completionRate * 1000) / 10,
       abandonmentRate: Math.round(abandonmentRate * 1000) / 10,
       averageTimePerQuestionSec: Math.round(((avgDurationAgg[0] as { avgPerQuestion?: number } | undefined)?.avgPerQuestion ?? 0) * 10) / 10,
-      averageExamDurationSec: Math.round(((avgDurationAgg[0] as { avgTotal?: number } | undefined)?.avgTotal ?? 0),
+      averageExamDurationSec: Math.round(((avgDurationAgg[0] as { avgTotal?: number } | undefined)?.avgTotal ?? 0)),
       scoreDistribution: bucketize(scoreHistogram as { _id: number | 'other'; n: number }[]),
     },
     questionMetrics: questionStats,
@@ -248,7 +248,7 @@ async function questionPerformance(db: Awaited<ReturnType<typeof getDb>>, since:
   const all = trim(filtered);
   const hardest = trim(filtered.filter((q) => q.accuracy < 30).sort((a, b) => a.accuracy - b.accuracy)).slice(0, 25);
   const easiest = trim(filtered.filter((q) => q.accuracy > 90).sort((a, b) => b.accuracy - a.accuracy)).slice(0, 25);
-  const mostUsed = trim([...filtered].sort((a, b) => b.attempts - a.attempts)).slice(0, 25);
+  const mostUsed = trim([...filtered].sort((a, b) => b.attempts - a attempts))).slice(0, 25);
   const mostFlagged = trim([...filtered].sort((a, b) => (b.flagCount as number) - (a.flagCount as number))).slice(0, 25);
 
   // "Never used" requires checking against the questions collection.

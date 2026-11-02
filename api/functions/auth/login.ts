@@ -11,7 +11,7 @@ import { sendAccountLockedEmail } from '../../../src/email.js';
 import { awardXp, updateDailyStreak } from '../../../src/gamification.js';
 import { evaluateAchievements } from '../../../src/achievements.js';
 import { isPremiumActive, normalizeSubscription } from '../../../src/subscription.js';
-import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../src/help.js';
+import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../../src/help.js';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 

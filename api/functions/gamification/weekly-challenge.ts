@@ -9,8 +9,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { type Db, ObjectId } from 'mongodb';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
-import { awardXp, ensureGamification, gp } from '../../../src/gamification.js';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
+import { awardXp, ensureGamification, gp } from '../../src/gamification.js';
 import { evaluateAchievements } from '../../src/achievements.js';
 import type { WeeklyChallengeDef } from '@simtest/shared';
 
@@ -80,7 +80,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         success: true,
         data: {
           challenge: fresh.challenge,
-          assignedAt: fresh.assignAt,
+          assignedAt: fresh.assignedAt,
           expiresAt: fresh.expiresAt,
           progress: 0,
           target: fresh.challenge.target,
@@ -109,7 +109,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const award = await awardXp(db, user._id, slug, {
       reason: 'weekly_challenge',
       baseAmount: def.xpReward,
-      description: 'Weekly challenge:${def.title}',
+      description: 'Weekly challenge: ${def.title}',
       skipMultiplier: true,
     });
     await db.collection('users').updateOne({ _id: user._id }, { $set: { [gp(slug, 'weeklyChallenge.rewardClaimed')]: true } });
@@ -130,7 +130,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     success: true,
     data: {
       challenge: def,
-      assignedAt: existing.assignAt,
+      assignedAt: existing.assignedAt,
       expiresAt: existing.expiresAt,
       progress: existing.progress,
       target: existing.target,

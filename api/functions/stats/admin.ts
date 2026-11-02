@@ -17,7 +17,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
 if (action === 'templates') {
   if (req.method === 'GET' && !id) {
-    const templates = await db.collection('study_plan_templates').find({}, sort({ createdAt: -1 }).toArray());
+    const templates = await db.collection('study_plan_templates').find({}, { sort: { createdAt: -1 } }).toArray();
     const data = await Promise.all(
       templates.map(async (t) => ({
         ...t,
@@ -27,7 +27,6 @@ if (action === 'templates') {
             status: 'active',
         }),
       })));
-    );
     return res.status(200).json({ success: true, data });
   }
 
@@ -40,7 +39,7 @@ if (action === 'templates') {
     const now = new Date().toISOString();
     const insert = await db.collection('study_plan_templates').insertOne({
       ...payload,
-      structure: body structure ?? { phases: [] },
+      structure: body.structure ?? { phases: [] },
       status: body.status ?? 'draft',
       createdBy: admin._id.toString(),
       createdAt: now,
@@ -99,7 +98,7 @@ if (action === 'lessons') {
     }
     const body = (req.body ?? {}) as Record<string, unknown>;
     await db.collection('study_lessons').updateOne({
-      { _id: new ObjectId(id) },
+      _id: new ObjectId(id),
       {
         $set: {
           ...body,

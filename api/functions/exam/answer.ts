@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { ObjectId } from 'mongodb';
+import { ObjectId, ObjectId as objectId } from 'mongodb';
 import { requireSessionAccess, sanitizeUserAnswer } from '../../src/examHelpers.js';
 import type { UserAnswer } from '@simtest/shared';
 

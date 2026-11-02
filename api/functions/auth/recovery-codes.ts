@@ -103,7 +103,7 @@ async function verify(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
-  const { email, recoveryCode } = (req.body ?? {}).as {
+  const { email, recoveryCode } = (req.body ?? {}) as {
     email?: string;
     recoveryCode?: string;
   };

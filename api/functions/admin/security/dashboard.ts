@@ -19,15 +19,15 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/dashboard' })(a
 
   const db = await getDb();
   const cfg = await getSecurityConfig();
-  const now = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+  const now = new Date();
 
   const [activeThreats, blockedIps, eventsToday, avgScoreAgg, recentEvents, topThreats, timelineAgg, geoAgg] = await Promise.all([
     db.collection('ip_intelligence').countDocuments({ threatScore: { $gte: 50 } }),
     db.collection('blocked_entities').countDocuments({ type: { $in: ['ip', 'ip_range'] }, isActive: true }),
-    db.collection('security_events').countDocuments({ timestamp: { $gte: dayAgo } }),
+    db.collection('security_events').countDocuments({ timestamp: { $gte: now } }),
     db
       .collection('ip_intelligence')
-      .aggregate([{ $match: { 'activity.lastSeenAt': { $gte: dayAgo } } }, { $group: { _id: null, avg: { $avg: '$threatScore' } } } ])
+      .aggregate([{ $match: { 'activity.lastSeenAt': { $gte: now } } }, { $group: { _id: null, avg: { $avg: '$threatScore' } } } ])
       .toArray(),
     db
       .collection('security_events')
@@ -52,7 +52,7 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/dashboard' })(a
     db
       .collection('security_events')
       .aggregate([
-        { $match: { timestamp: { $gte: dayAgo } } },
+        { $match: { timestamp: { $gte: now } } },
         {
           $group: {
             _id: {
@@ -77,9 +77,10 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/dashboard' })(a
           },
         },
         {
-          $sort: { requestCount: -1 } },
-          { $limit: 15 },
-        ])
+          $sort: { requestCount: -1 }
+        },
+        { $limit: 15 },
+      ])
       .toArray(),
     ]);
 

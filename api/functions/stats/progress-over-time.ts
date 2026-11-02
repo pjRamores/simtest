@@ -63,7 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     b.examsTaken++;
     b.scoreSum += s.score?.percentage ?? 0;
     for (const q of s.questions) {
-      if (!meta.get(qQUESTIONId.toString())) continue;
+      if (!meta.get(q.questionId.toString())) continue;
       if (q.userAnswer !== null && q.userAnswer !== '') {
         b.answered++;
         if (q.isCorrect) b.correct++;

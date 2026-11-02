@@ -39,7 +39,7 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/reports' })(asy
     db
       .collection('security_events')
       .aggregate([
-        { $match: { timestamp: { $gt: since } }, 'source.country': { $ne: null } } },
+        { $match: { timestamp: { $gt: since }, 'source.country': { $ne: null } } },
         { $group: { _id: '$source.country', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: 10 },
@@ -48,7 +48,7 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/reports' })(asy
     db
       .collection('security_events')
       .aggregate([
-        { $match: { timestamp: { $gt: since } }, 'source.country': { $ne: null } } },
+        { $match: { timestamp: { $gt: since }, 'source.country': { $ne: null } } },
         { $group: { _id: '$source.ip', count: { $sum: 1 } } }, { $sort: { count: -1 } }, { $limit: 20 } ])
       .toArray(),
     db.collection('blocked_entities').countDocuments({ blockedAt: { $gt: since }, isActive: true }),

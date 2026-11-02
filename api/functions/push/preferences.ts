@@ -67,6 +67,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         lastUsedAt: d.lastUsedAt instanceof Date ? d.lastUsedAt.toISOString() : (d.lastUsedAt ?? null),
       })
     ),
-  );
+  };
   return res.status(200).json({ success: true, data });
 }

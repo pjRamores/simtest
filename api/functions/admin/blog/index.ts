@@ -89,29 +89,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
       return res.status(200).json(updated);
     }
+    
+    if (req.method === 'DELETE') {
+      const ok = await deleteBlogPost(db, id);
+      if (!ok) return res.status(404).json({ error: 'Not found' });
+      await logActivity(db, {
+        actorId: String(admin._id),
+        actorRole: 'admin',
+        action: 'admin.blog.delete',
+        targetType: 'blog_post',
+        targetId: id,
+      });
+      return res.status(204).end();
+    }
+  } catch (err) {
+    if (err instanceof BlogValidationError) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (err instanceof BlogConflictError) {
+      return res.status(409).json({ error: err.message });
+    }
+    console.error('[admin/blog] failed:', err);
+    return res.status(500).json({ error: 'Internal error' });
   }
-}
-if (req.method === 'DELETE') {
-  const ok = await deleteBlogPost(db, id);
-  if (!ok) return res.status(404).json({ error: 'Not found' });
-  await logActivity(db, {
-    actorId: String(admin._id),
-    actorRole: 'admin',
-    action: 'admin.blog.delete',
-    targetType: 'blog_post',
-    targetId: id,
-  });
-  return res.status(204).end();
-}
-res.setHeader('Allow', 'GET, PUT, DELETE');
-return res.status(405).json({ error: 'Method not allowed' });
-} catch (err) {
-  if (err instanceof BlogValidationError) {
-    return res.status(400).json({ error: err.message });
-  }
-  if (err instanceof BlogConflictError) {
-    return res.status(409).json({ error: err.message });
-  }
-  console.error('[admin/blog] failed:', err);
-  return res.status(500).json({ error: 'Internal error' });
+  
+  res.setHeader('Allow', 'GET, PUT, DELETE');
+  return res.status(405).json({ error: 'Method not allowed' });
 }

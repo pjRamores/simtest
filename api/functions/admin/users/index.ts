@@ -34,7 +34,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 }
 async function listUsers(req: VercelRequest, res: VercelResponse, db: Awaited<ReturnType<typeof getDb>>) {
   const page = Math.max(1, Number(req.query.page) || 1);
-  const limit = Math.max(1, Math.min(200, Number(req.query.limit) || 20)));
+  const limit = Math.max(1, Math.min(200, Number(req.query.limit) || 20));
   const search = (req.query.search as string | undefined).trim();
   const role = req.query.role as string | undefined;
   const isActive = req.query.isActive;
@@ -42,7 +42,7 @@ async function listUsers(req: VercelRequest, res: VercelResponse, db: Awaited<Re
   const sortBy = SORT_FIELDS.has(String(req.query.sortBy)) ? String(req.query.sortBy) : 'createdAt';
   const sortOrder = req.query.sortOrder === 'asc' ? 1 : -1;
 const match: Record<string, unknown> = {};
-if (role && (role === 'admin' || role === 'rewiewee')) match.role = role;
+if (role && (role === 'admin' || role === 'reviewee')) match.role = role;
 if (isActive === 'true') match.isActive = true;
 if (isActive === 'false') match.isActive = false;
 if (isVerified === 'true') match.isVerified = true;
@@ -131,7 +131,7 @@ return res.status(200).json({
       firstName: u.firstName,
       lastName: u.lastName,
       email: u.email,
-      role: u.role ?? 'reviiewe',
+      role: u.role ?? 'reviewee',
       isActive: u.isActive ?? true,
       isVerified: u.isVerified ?? false,
       createdAt: u.createdAt,
@@ -156,7 +156,7 @@ async function createUser(req: VercelRequest, res: VercelResponse, adminId: Obje
   const email = String(body.email ?? '')
     .trim()
     .toLowerCase();
-  const role = body.role === 'admin' ? 'admin' : 're viewee';
+  const role = body.role === 'admin' ? 'admin' : 'reviewee';
   const sendInvite = Boolean(body.sendInviteEmail);
 
   if (!firstName || !lastName || !email) {

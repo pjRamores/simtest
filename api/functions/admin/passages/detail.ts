@@ -58,7 +58,7 @@ if (req.method === 'PUT') {
     if (typeof body[k] === 'string') set[k] = String(body[k]).trim();
   }
   if (typeof body.subjectArea === 'string') {
-    if (!getExamSubjectKeys(getExamSlug(req)).includes(body.subjectArea)) {
+    if (!getExamSubjectKeys(getExamsSlug(req)).includes(body.subjectArea)) {
       return res.status(400).json({ success: false, error: 'Invalid subjectArea' });
     }
     set.subjectArea = body.subjectArea;

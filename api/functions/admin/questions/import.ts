@@ -21,7 +21,7 @@ import { validateQuestionPayload } from './index.js';
 const CSV_HEADERS = ['subjectArea', 'subtopic', 'difficulty', 'type', 'questionText', 'choiceA', 'choiceB', 'choiceC', 'choiceD', 'correctAnswer', 'rationale', 'tags'] as const;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== ' POST') {
+  if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
   const admin = await requireAdmin(req, res);
@@ -142,15 +142,15 @@ function parseCsvRow(line: string): string[] {
   for (let i = 0; i < line.length; i++) {
     const ch = line[i];
     if (inQuotes) {
-      if (ch === "" && line[i + 1] === "") {
+      if (ch === '"' && line[i + 1] === '"') {
         cur += '"';
         i++;
-      } else if (ch === "") {
+      } else if (ch === '"') {
         inQuotes = false;
       } else {
         cur += ch;
       }
-    } else if (ch === "") {
+    } else if (ch === '"') {
       inQuotes = true;
     } else if (ch === ',') {
       out.push(cur);

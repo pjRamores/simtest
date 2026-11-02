@@ -65,7 +65,7 @@ const questions: (ExamQuestion & {
     const doc = byId.get(entry.questionId.toString());
     if (!doc) return null;
     const passageId = doc.passageId ? doc.passageId.toString() : null;
-    const passage = passageId ? passageById.get(p passageId) : null;
+    const passage = passageId ? passageById.get(p.passageId) : null;
     return {
       _id: doc._id.toString(),
       setId: String(doc.setId ?? 'set-default'),
@@ -98,8 +98,6 @@ const questions: (ExamQuestion & {
   orderIndex: number;
   userAnswer: UserAnswer;
   })[];
-```
-
 // Preserve session order
 questions.sort((a, b) => a.orderIndex - b.orderIndex);
 return res.status(200).json({

@@ -50,7 +50,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .filter((a) => a && ObjectId.isValid(a.questionId))
     .map((a) => ({ a, sanitized: sanitizeUserAnswer(a.answer) }))
     .filter((x): x is { a: BulkAnswer; sanitized: UserAnswer } => x.sanitized !== undefined)
-    .map(((a, sanitized )) => ({
+    .map(((a, sanitized) => ({
       updateOne: {
         filter: {
           _id: sessionOid,
@@ -60,12 +60,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           $set: {
             'questions.$.userAnswer': sanitized,
             'questions.$.answeredAt': now,
-            ...(typeof a.timeSpent === 'number' ? { 'questions.$.timeSpent': Math.max(0, Math.round(a.timeSpent)) } : { }),
+            ...(typeof a.timeSpent === 'number' ? { 'questions.$.timeSpent': Math.max(0, Math.round(a.timeSpent)) } : {}),
           },
         },
       },
-    }))
-  );
+    })))
 
   if (ops.length === 0) {
     return res.status(400).json({ success: false, error: 'No valid answers in payload' });

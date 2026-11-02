@@ -21,7 +21,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   for (const s of sessions) for (const q of s.questions) allIds.push(q.questionId);
   const meta = await loadQuestionMeta(db, allIds);
 
-  const tally: Record<Difficulty, { totalQuestions: number; correct: number }} = {
+  const tally: Record<Difficulty, { totalQuestions: number; correct: number }> = {
     easy: { totalQuestions: 0, correct: 0 },
     medium: { totalQuestions: 0, correct: 0 },
     hard: { totalQuestions: 0, correct: 0 },

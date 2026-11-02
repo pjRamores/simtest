@@ -91,7 +91,7 @@ const enrichedArticles = articles.map((raw) => {
   const body = String((article as { content?: { body?: string } }).content?.body ?? '');
   const plainText = stripMarkdown(body);
   const wordCount = plainText.split(/\s+/).filter(Boolean).length;
-  const estimatedReadingMinutes = Math.max(1, Math ceil(wordCount / 220));
+  const estimatedReadingMinutes = Math.max(1, Math.ceil(wordCount / 220));
 
   return {
     ...article,

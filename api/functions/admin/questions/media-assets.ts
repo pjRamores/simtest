@@ -12,7 +12,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!admin) return;
 
   if (req.method === 'GET') {
-    if (String(req.query.id ?? '')).trim()) return serveAsset(req, res);
+    if (String(req.query.id ?? '').trim()) return serveAsset(req, res);
     return listAssets(req, res);
   }
   if (req.method === 'POST') return createAsset(req, res, admin._id);
@@ -71,29 +71,29 @@ async function listAssets(req: VercelRequest, res: VercelResponse) {
       })
       .toArray(),
       db.collection('question_media_assets').countDocuments(filter),
-    ]);
+  ]);
 
-    return res.status(200).json({
-      success: true,
-      data: {
-        items: items.map((asset) => ({
-          _id: asset._id.toString(),
-          filename: asset.filename,
-          mimeType: asset.mimeType,
-          size: asset.size,
-          sha256: assetsha256,
-          kind: asset.kind,
-          altText: asset.altText,
-          caption: asset.caption,
-          createdAt: asset.createdAt,
-          isDeleted: asset.isDeleted ?? false,
-        })),
-        total,
-        page,
-        limit,
-        totalPages: Math.max(1, Math.ceil(total / limit)),
-      },
-    }));
+  return res.status(200).json({
+    success: true,
+    data: {
+      items: items.map((asset) => ({
+        _id: asset._id.toString(),
+        filename: asset.filename,
+        mimeType: asset.mimeType,
+        size: asset.size,
+        sha256: asset.sha256,
+        kind: asset.kind,
+        altText: asset.altText,
+        caption: asset.caption,
+        createdAt: asset.createdAt,
+        isDeleted: asset.isDeleted ?? false,
+      })),
+      total,
+      page,
+      limit,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    },
+  });
 }
 async function serveAsset(req: VercelRequest, res: VercelResponse) {
   const id = String(req.query.id ?? '').trim();
@@ -118,12 +118,12 @@ async function serveAsset(req: VercelRequest, res: VercelResponse) {
   });
 }
 async function createAsset(req: VercelRequest, res: VercelResponse, adminId: ObjectId) {
-  const filename = String(req.body?.filename ?? '') .trim();
-  const mimeType = String(req.body?.mimeType ?? '') .trim();
-  const base64Data = String(req.body?.base64Data ?? '') .trim();
+  const filename = String(req.body?.filename ?? '').trim();
+  const mimeType = String(req.body?.mimeType ?? '').trim();
+  const base64Data = String(req.body?.base64Data ?? '').trim();
   const kind = String(req.body?.kind ?? 'other').trim();
-  const altText = String(req.body?.altText ?? '') .trim();
-  const caption = String(req.body?.caption ?? '') .trim();
+  const altText = String(req.body?.altText ?? '').trim();
+  const caption = String(req.body?.caption ?? '').trim();
 
   if (!filename || !mimeType || !base64Data) {
     return res.status(400).json({ success: false, error: 'filename, mimeType, and base64Data are required' });

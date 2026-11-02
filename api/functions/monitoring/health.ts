@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from './../../src/db.js';
+import { getDb } from '../../src/db.js';
 import { healthCheckRunner, summarizeHealth } from '../../src/monitoring/health.js';
 
 function readMode(req: VercelRequest): 'basic' | 'detailed' | 'public' {

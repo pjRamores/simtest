@@ -90,26 +90,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const updated = await col.findOne({ _id: oid });
     return res.status(200).json({ success: true, data: campaignToDto(updated!) });
   }
-}
-if (req.method === 'DELETE') {
-  const existing = await col.findOne({ _id: oid });
-  if (!existing) return res.status(404).json({ success: false, error: 'Not found' });
-  if (existing.status === 'sending') {
-    return res.status(409).json({ success: false, error: 'Cannot delete a sending campaign' });
-  }
-  await col.deleteOne({ _id: oid });
-  await db.collection('email_campaign_recipients').deleteMany({ campaignId: id });
-  await logActivity(db, {
-    actorId: admin._id,
-    actorRole: 'admin',
-    action: 'admin.email_campaign_deleted',
-    targetType: 'email_campaign',
-    targetId: oid,
-    metadata: { name: existing.name },
-  });
-  return res.status(200).json({ success: true, data: { deleted: true } });
-}
 
-res.setHeader('Allow', 'GET,POST,PUT,DELETE');
-return res.status(405).json({ success: false, error: 'Method not allowed' });
+  if (req.method === 'DELETE') {
+    const existing = await col.findOne({ _id: oid });
+    if (!existing) return res.status(404).json({ success: false, error: 'Not found' });
+    if (existing.status === 'sending') {
+      return res.status(409).json({ success: false, error: 'Cannot delete a sending campaign' });
+    }
+    await col.deleteOne({ _id: oid });
+    await db.collection('email_campaign_recipients').deleteMany({ campaignId: id });
+    await logActivity(db, {
+      actorId: admin._id,
+      actorRole: 'admin',
+      action: 'admin.email_campaign_deleted',
+      targetType: 'email_campaign',
+      targetId: oid,
+      metadata: { name: existing.name },
+    });
+    return res.status(200).json({ success: true, data: { deleted: true } });
+  }
+
+  res.setHeader('Allow', 'GET,POST,PUT,DELETE');
+  return res.status(405).json({ success: false, error: 'Method not allowed' });
 }

@@ -36,7 +36,7 @@ if (!body.cardId || !ObjectId.isValid(body.cardId)) {
 if (!body.rating || !VALID_RATINGS.includes(body.rating)) {
   return res.status(400).json({
     success: false,
-    error: 'Invalid rating. Expected one of: ${VALID_RATINGS.join(',')}',
+    error: 'Invalid rating. Expected one of: ${VALID_RATINGS.join(",")}',
   });
 }
 const cardOid = new ObjectId(body.cardId);
@@ -119,11 +119,9 @@ await db.collection('practice_sessions').updateOne(
       [`cards.${idx}.postStatus`]: post.status,
       [`cards.${idx}.postNextReviewDate`]: post.nextReviewDate,
     },
-  },
-  );
-```
+  }
+);
 
-```json
 const data: PracticeRateResponse = {
   cardId: cardOid.toString(),
   status: post.status,
@@ -132,8 +130,5 @@ const data: PracticeRateResponse = {
   repetitions: post.repetitions,
   nextReviewDate: post.nextReviewDate.toISOString(),
 };
-```
 
-```json
 return res.status(200).json({ success: true, data });
-}

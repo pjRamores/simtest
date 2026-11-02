@@ -11,7 +11,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const url = String(req.url || '');
 
   if (req.method === 'GET') {
-    const data = await computeFeatureAccess(db, user_.id);
+    const data = await computeFeatureAccess(db, user.id);
     return res.status(200).json({ success: true, data });
   }
 
@@ -35,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!feature || !feature.limitPeriod) {
       return res.status(200).json({ success: true, data: { tracked: false, reason: 'No usage period' } });
     }
-    const count = await trackFeatureUsage(db, user_.id, featureId, feature.limitPeriod);
+    const count = await trackFeatureUsage(db, user.id, featureId, feature.limitPeriod);
     return res.status(200).json({
       success: true,
       data: {
@@ -69,7 +69,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           success: false,
           data: {
             allowed: false,
-            reason: `You've used ${err.used} of ${err.limit} ${featureId.replace(/_/g, ' ')} ${periodPhrase}. Upgrade to Premium for higher limits.$\
+            reason: `You've used ${err.used} of ${err.limit} ${featureId.replace(/_/g, ' ')} ${periodPhrase}. Upgrade to Premium for higher limits.`,
             featureId: err.featureId,
             used: err.used,
             limit: err.limit,

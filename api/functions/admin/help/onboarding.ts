@@ -33,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     return res.status(200).json({
       success: true,
-      data: { updated: true, upserted: !!result.upsortedCount },
+      data: { updated: true, upserted: !!result.upsertedCount },
     });
   }
 

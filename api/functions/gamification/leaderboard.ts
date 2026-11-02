@@ -38,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!['weekly', 'monthly', 'all_time'].includes(scope)) {
     return res.status(400).json({ success: false, error: 'Invalid scope' });
   }
-const slug = getExamSlug(req);
+  const slug = getExamSlug(req);
   const db = await getDb();
   const settings = await getPlatformSettings(db);
   if (settings.leaderboard?.isEnabled === false) {
@@ -51,7 +51,7 @@ const slug = getExamSlug(req);
 
   let entries: LeaderboardEntry[] = [];
   let currentUserEntry: LeaderboardEntry | null = null;
-if (scope === 'all_time') {
+  if (scope === 'all_time') {
     const cursor = db
     .collection('users')
     .find(

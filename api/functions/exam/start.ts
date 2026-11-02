@@ -126,185 +126,185 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
-}
-const payload = extractToken(req);
-if (!payload) {
-  return res.status(401).json({ success: false, error: 'Unauthorized' });
-}
 
-const coreDb = await getDb();
-const examDb = await getExamDbForRequest(req);
-const userOid = new ObjectId(payload.userId);
-
-const questionSet = await pickQuestionSetForUser(examDb, userOid);
-const examSubjectKeys = getExamSubjectKeys(getExamSlug(req));
-const { distribution, subjectTimeLimits, totalQuestions, totalTimeLimit } = normalizeExamConfigFromSet(questionSet, examSubjectKeys);
-
-if (totalQuestions <= 0 || totalTimeLimit <= 0) {
-  return res.status(400).json({
-    success: false,
-    error: `Question set '${questionSet.setId}' has invalid configuration.`,
-  });
-}
-
-const difficultyMix: Record<ExamDifficulty, number> = {
-  easy: Number(questionSet.difficultyMix.easy ?? 0),
-  medium: Number(questionSet.difficultyMix.medium ?? 0),
-  hard: Number(questionSet.difficultyMix.hard ?? 0),
-  very_hard: Number(questionSet.difficultyMix.very_hard ?? 0),
-};
-
-const config: SessionConfig & { setId: string } = {
-  setId: questionSet.setId,
-  totalQuestions,
-  distribution,
-  subjectTimeLimits,
-  difficultyMix,
-  timeLimit: totalTimeLimit,
-};
-
-// One active mock exam at a time: require resume of existing in-progress session.
-const existingInProgress = await examDb.collection('exam_sessions').findOne({ userId: userOid, status: 'in_progress' }, { projection: { _id: 1 } });
-if (existingInProgress?._id) {
-  return res.status(409).json({
-    success: false,
-    error: 'You already have an in-progress mock exam. Resume it before starting a new one.',
-    sessionId: existingInProgress._id.toString(),
-  });
-}
-
-const userExists = await coreDb.collection('users').findOne({ _id: userOid }, { projection: { _id: 1 } });
-
-if (userExists) {
-  try {
-    await requireFeature(coreDb, userOid, 'mock_exam_access');
-  } catch (err) {
-    if (err instanceof PaywallError) {
-      return res.status(403).json({
-        success: false,
-        error: 'This feature requires Premium.',
-        featureId: err.featureId,
-        upgradeUrl: '/pricing',
-      });
-    }
-    if (err instanceof LimitReachedError) {
-      const periodPhrase = err.period === 'daily' ? 'today' : err.period === 'weekly' ? 'this week' : err.period === 'monthly' ? 'this month' : 'in total';
-      return res.status(429).json({
-        success: false,
-        error: `You've used ${err.used} of ${err.limit} mock exams ${periodPhrase}. Upgrade to Premium for unlimited access.",
-        featureId: err.featureId,
-        used: err.used,
-        limit: err.limit,
-        period: err.period,
-        upgradeUrl: '/pricing',
-      });
-    }
-    return res.status(403).json({ success: false, error: (err as Error).message });
+  const payload = extractToken(req);
+  if (!payload) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
   }
-}
-// Include all published questions from the assigned set.
-const sampledQuestionDocs = await examDb
-  .collection('questions')
-  .find({
-    setId: questionSet.setId,
-    isDeleted: { $ne: true },
-    publicationStatus: 'published',
-  })
-  .project<QuestionSamplingDoc>({
-    _id: 1,
-    subjectArea: 1,
-    version: 1,
-    passageId: 1,
-    createdAt: 1,
-    type: 1,
-    choices: 1,
-    correctAnswer: 1,
-    correctAnswers: 1,
-    correctOrder: 1,
-    correctMatches: 1,
-    matchPrompts: 1,
-  })
-  .toArray();
 
-const sampledMeta = buildOrderedQuestionMeta(sampledQuestionDocs, getExamSubjectKeys(getExamSlug(req)));
+  const coreDb = await getDb();
+  const examDb = await getExamDbForRequest(req);
+  const userOid = new ObjectId(payload.userId);
 
-// Keep config aligned with the actual session question count.
-config.totalQuestions = sampledMeta.length;
+  const questionSet = await pickQuestionSetForUser(examDb, userOid);
+  const examSubjectKeys = getExamSubjectKeys(getExamSlug(req));
+  const { distribution, subjectTimeLimits, totalQuestions, totalTimeLimit } = normalizeExamConfigFromSet(questionSet, examSubjectKeys);
 
-if (sampledMeta.length === 0) {
-  return res.status(503).json({
-    success: false,
-    error: 'No eligible questions found for set '${questionSet.setId}'. Assign questions to this set or activate a set with published questions.',
-  });
-}
-
-const randomizedById = new Map(
-  sampledQuestionDocs
-  .map((doc) => {
-    const randomized = randomizeQuestionForSession({
-      type: doc.type,
-      choices: (doc.choices ?? []) as QuestionChoice[],
-      correctAnswer: doc.correctAnswer ?? null,
-      correctAnswers: doc.correctAnswers,
-      correctOrder: doc.correctOrder,
-      correctMatches: doc.correctMatches,
-      matchPrompts: doc.matchPrompts,
+  if (totalQuestions <= 0 || totalTimeLimit <= 0) {
+    return res.status(400).json({
+      success: false,
+      error: `Question set '${questionSet.setId}' has invalid configuration.`,
     });
-    if (randomized.choices.length === 0) return null;
-    return [doc._id.toString(), randomized] as const;
-  })
-  .filter((entry): entry is readonly [string, ReturnType<typeof randomizeQuestionForSession>] => Boolean(entry)),
-);
+  }
 
-const sessionQuestions: SessionQuestionEntry[] = sampledMeta.map((q, idx) => ({
-  questionId: q._id.toString(),
-  questionVersion: Math.max(1, Number(q.version ?? 1)),
-  orderIndex: idx,
-  userAnswer: null,
-  isCorrect: null,
-  answeredAt: null,
-  timeSpent: null,
-}));
+  const difficultyMix: Record<ExamDifficulty, number> = {
+    easy: Number(questionSet.difficultyMix.easy ?? 0),
+    medium: Number(questionSet.difficultyMix.medium ?? 0),
+    hard: Number(questionSet.difficultyMix.hard ?? 0),
+    very_hard: Number(questionSet.difficultyMix.very_hard ?? 0),
+  };
 
-const now = new Date();
-const sessionDoc = {
-  userId: userOid,
-  setId: questionSet.setId,
-  status: 'in_progress' as const,
-  config,
-  questions: sampledMeta.map((q, idx) => ({
-    ...(randomizedById.get(q._id.toString()) ?? {}),
-    questionId: q._id,
+  const config: SessionConfig & { setId: string } = {
+    setId: questionSet.setId,
+    totalQuestions,
+    distribution,
+    subjectTimeLimits,
+    difficultyMix,
+    timeLimit: totalTimeLimit,
+  };
+
+  // One active mock exam at a time: require resume of existing in-progress session.
+  const existingInProgress = await examDb.collection('exam_sessions').findOne({ userId: userOid, status: 'in_progress' }, { projection: { _id: 1 } });
+  if (existingInProgress?._id) {
+    return res.status(409).json({
+      success: false,
+      error: 'You already have an in-progress mock exam. Resume it before starting a new one.',
+      sessionId: existingInProgress._id.toString(),
+    });
+  }
+
+  const userExists = await coreDb.collection('users').findOne({ _id: userOid }, { projection: { _id: 1 } });
+
+  if (userExists) {
+    try {
+      await requireFeature(coreDb, userOid, 'mock_exam_access');
+    } catch (err) {
+      if (err instanceof PaywallError) {
+        return res.status(403).json({
+          success: false,
+          error: 'This feature requires Premium.',
+          featureId: err.featureId,
+          upgradeUrl: '/pricing',
+        });
+      }
+      if (err instanceof LimitReachedError) {
+        const periodPhrase = err.period === 'daily' ? 'today' : err.period === 'weekly' ? 'this week' : err.period === 'monthly' ? 'this month' : 'in total';
+        return res.status(429).json({
+          success: false,
+          error: `You've used ${err.used} of ${err.limit} mock exams ${periodPhrase}. Upgrade to Premium for unlimited access.`,
+          featureId: err.featureId,
+          used: err.used,
+          limit: err.limit,
+          period: err.period,
+          upgradeUrl: '/pricing',
+        });
+      }
+      return res.status(403).json({ success: false, error: (err as Error).message });
+    }
+  }
+  // Include all published questions from the assigned set.
+  const sampledQuestionDocs = await examDb
+    .collection('questions')
+    .find({
+      setId: questionSet.setId,
+      isDeleted: { $ne: true },
+      publicationStatus: 'published',
+    })
+    .project<QuestionSamplingDoc>({
+      _id: 1,
+      subjectArea: 1,
+      version: 1,
+      passageId: 1,
+      createdAt: 1,
+      type: 1,
+      choices: 1,
+      correctAnswer: 1,
+      correctAnswers: 1,
+      correctOrder: 1,
+      correctMatches: 1,
+      matchPrompts: 1,
+    })
+    .toArray();
+
+  const sampledMeta = buildOrderedQuestionMeta(sampledQuestionDocs, getExamSubjectKeys(getExamSlug(req)));
+
+  // Keep config aligned with the actual session question count.
+  config.totalQuestions = sampledMeta.length;
+
+  if (sampledMeta.length === 0) {
+    return res.status(503).json({
+      success: false,
+      error: 'No eligible questions found for set '${questionSet.setId}'. Assign questions to this set or activate a set with published questions.',
+    });
+  }
+
+  const randomizedById = new Map(
+    sampledQuestionDocs
+    .map((doc) => {
+      const randomized = randomizeQuestionForSession({
+        type: doc.type,
+        choices: (doc.choices ?? []) as QuestionChoice[],
+        correctAnswer: doc.correctAnswer ?? null,
+        correctAnswers: doc.correctAnswers,
+        correctOrder: doc.correctOrder,
+        correctMatches: doc.correctMatches,
+        matchPrompts: doc.matchPrompts,
+      });
+      if (randomized.choices.length === 0) return null;
+      return [doc._id.toString(), randomized] as const;
+    })
+    .filter((entry): entry is readonly [string, ReturnType<typeof randomizeQuestionForSession>] => Boolean(entry)),
+  );
+
+  const sessionQuestions: SessionQuestionEntry[] = sampledMeta.map((q, idx) => ({
+    questionId: q._id.toString(),
     questionVersion: Math.max(1, Number(q.version ?? 1)),
     orderIndex: idx,
-    userAnswer: null as string | null,
-    isCorrect: null as boolean | null,
-    answeredAt: null as Date | null,
-    timeSpent: null as number | null,
+    userAnswer: null,
+    isCorrect: null,
+    answeredAt: null,
+    timeSpent: null,
   }));
-  score: null,
-  timerState: {
-    totalPausedMs: 0,
-    pausedAt: null as Date | null,
-  },
-  startedAt: now,
-  completedAt: null as Date | null,
-  createdAt: now,
-});
 
-const result = await examDb.collection('exam_sessions').insertOne(sessionDoc);
-await registerQuestionSetAssignment(examDb, userOid, questionSet.setId, result.insertedId);
-if (userExists) {
-  await trackFeatureUsage(coreDb, userOid, 'mock_exam_access', 'monthly');
-}
-return res.status(201).json({
-  success: true,
-  data: {
-    sessionId: result.insertedId.toString(),
+  const now = new Date();
+  const sessionDoc = {
+    userId: userOid,
     setId: questionSet.setId,
-    totalQuestions: sessionQuestions.length,
-    timeLimit: config.timeLimit,
-    startedAt: now.toISOString(),
-  },
-});
+    status: 'in_progress' as const,
+    config,
+    questions: sampledMeta.map((q, idx) => ({
+      ...(randomizedById.get(q._id.toString()) ?? {}),
+      questionId: q._id,
+      questionVersion: Math.max(1, Number(q.version ?? 1)),
+      orderIndex: idx,
+      userAnswer: null as string | null,
+      isCorrect: null as boolean | null,
+      answeredAt: null as Date | null,
+      timeSpent: null as number | null,
+    })),
+    score: null,
+    timerState: {
+      totalPausedMs: 0,
+      pausedAt: null as Date | null,
+    },
+    startedAt: now,
+    completedAt: null as Date | null,
+    createdAt: now,
+  };
+
+  const result = await examDb.collection('exam_sessions').insertOne(sessionDoc);
+  await registerQuestionSetAssignment(examDb, userOid, questionSet.setId, result.insertedId);
+  if (userExists) {
+    await trackFeatureUsage(coreDb, userOid, 'mock_exam_access', 'monthly');
+  }
+  return res.status(201).json({
+    success: true,
+    data: {
+      sessionId: result.insertedId.toString(),
+      setId: questionSet.setId,
+      totalQuestions: sessionQuestions.length,
+      timeLimit: config.timeLimit,
+      startedAt: now.toISOString(),
+    },
+  });
 }

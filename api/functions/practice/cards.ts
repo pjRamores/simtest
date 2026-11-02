@@ -66,7 +66,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         questionId: (c.questionId as ObjectId).toString(),
         subjectArea: c.subjectArea,
         status: c.status as PracticeCardStatus,
-        nextReviewDate: c.next ReviewDate instanceof Date ? c.next ReviewDate.toISOString() : String(c.next ReviewDate),
+        nextReviewDate: c.nextReviewDate instanceof Date ? c.nextReviewDate.toISOString() : String(c.nextReviewDate),
         intervalDays: Number(c.intervalDays),
         easeFactor: Number(c.easeFactor),
         correctCount: Number(c.correctCount ?? 0),

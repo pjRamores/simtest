@@ -45,13 +45,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const subs = (await db
     .collection('push_subscriptions')
-    .find({ ...userFilter, [ preferences.${type} }: true })
+    .find({ ...userFilter, ['preferences.' + type]: true })
     .project({ endpoint: 1, keys: 1 })
-    .toArray() as unknown as Array<
+    .toArray() as unknown as Array<{
       _id: ObjectId;
-    endpoint: string;
-    keys: { p256dh: string; auth: string };
-  });
+      endpoint: string;
+      keys: { p256dh: string; auth: string };
+    }>;
 
   const results = await Promise.all(
     subs.map((s) =>

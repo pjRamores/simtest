@@ -25,9 +25,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const now = new Date();
 // Promote due scheduled campaigns (enqueue their audience).
 const dueScheduled = await campaigns.find({ status: 'scheduled', scheduledAt: { $lte: now.toISOString() } }).toArray();
-for (const c of dueScheduled) {
-  const total = await enqueueCampaign(db, c);
-  await campaigns.updateOne({ _id: c._id }, { $set: { status: 'queued', stats: { total, sent: 0, failed: 0, skipped: 0 }, updatedAt: new Date() } });
+for (const campaign of dueScheduled) {
+  const total = await enqueueCampaign(db, campaign);
+  await campaigns.updateOne({ _id: campaign._id }, { $set: { status: 'queued', stats: { total, sent: 0, failed: 0, skipped: 0 }, updatedAt: new Date() } });
 }
 
 const config = await resolveEmailConfig(db);
@@ -52,8 +52,8 @@ for (const campaign of active) {
     await campaigns.updateOne({ _id: campaign._id }, { $set: { status: 'sending', startedAt: campaign.startedAt ?? new Date(), updatedAt: new Date() } });
   }
 
-  const from = identityFrom({ ....config, fromName: campaign.fromName || config.fromName });
-  const campaignId = String(c campaign._id);
+  const from = identityFrom({ ...config, fromName: campaign.fromName || config.fromName });
+  const campaignId = String(campaign._id);
 
   const batch = await recipients.find({ campaignId, status: 'pending' }).limit(budget).toArray();
 
@@ -111,7 +111,7 @@ for (const campaign of active) {
       await recipients.updateOne({ _id: r._id }, { $set: { status: 'failed', error: result.error ?? 'send failed', updatedAt: new Date() }, $inc: { attempts: 1 } });
       await campaigns.updateOne({ _id: campaign._id }, { $inc: { 'stats.failed': 1 } });
     }
-}
+  }
 // Finalize when nothing is left pending.
 const remaining = await recipients.countDocuments({ campaignId, status: 'pending' });
 if (remaining === 0) {
@@ -129,5 +129,5 @@ if (remaining === 0) {
 }
 }
 
-    return res.status(200).json({ success: `true`, data: { processed } });
+    return res.status(200).json({ success: true, data: { processed } });
 }

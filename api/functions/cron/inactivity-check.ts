@@ -17,8 +17,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!requireCronAuth(req, res)) return;
   const db = await getDb();
   const now = Date.now();
-  const reminderCutoff = new Date(今 - INACTIVITY_REMINDER_DAYS * 86400 * 1000);
-  const flagCutoff = new Date(今 - INACTIVITY_FLAG_DAYS * 86400 * 1000);
+  const reminderCutoff = new Date(now - INACTIVITY_REMINDER_DAYS * 86400 * 1000);
+  const flagCutoff = new Date(now - INACTIVITY_FLAG_DAYS * 86400 * 1000);
 
   // Reminder pass
   const remindCandidates = await db

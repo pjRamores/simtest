@@ -15,7 +15,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const filter: Record<string, unknown> = {};
-  const emailHash = (req.query.emailHash ?? '')).toString().toLowerCase();
+  const emailHash = (req.query.emailHash ?? '').toString().toLowerCase();
   if (emailHash) filter.emailHash = emailHash;
   const page = Math.max(1, Number(req.query.page ?? 1));
   const limit = Math.min(100, Math.max(1, Number(req.query.limit ?? 25)));

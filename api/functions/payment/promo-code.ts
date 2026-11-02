@@ -25,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     identifier: user._id.toHexString(),
     endpoint: isRedeem ? 'POST /api/payment/promo-code/redeem' : 'POST /api/payment/promo-code/validate',
     limit: isRedeem ? 5 : 10,
-    windowMs: isR redeem ? RATE_WINDOWS.perDay : RATE_WINDOWS.perHour,
+    windowMs: isRedeem ? RATE_WINDOWS.perDay : RATE_WINDOWS.perHour,
   });
   if (limit.limited) {
     return res.status(429).json({ success: false, error: 'Too many promo-code attempts' });
@@ -33,7 +33,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (isRedeem) {
     const redeemed = await redeemPromoCode(db, user._id, code);
-    if (!reDEEMED.redeemed) {
+    if (!redeemed.redeemed) {
       return res.status(400).json({
         success: false,
         data: { redeemed: false, reason: redeemed.reason ?? 'Invalid code' },
@@ -59,9 +59,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       grant: {
         description:
           promo.type === 'discount'
-            ? `Discount code ${promo.grant.discountPercent ?? 0}% off``
+            ? `Discount code ${promo.grant.discountPercent ?? 0}% off`
             : promo.type === 'extended_trial'
-            ? `Extended trial ${promo.grant.durationDays ?? 0} days``
+            ? `Extended trial ${promo.grant.durationDays ?? 0} days`
             : 'Premium grant',
         discountPercent: promo.grant.discountPercent,
         durationDays: promo.grant.durationDays,

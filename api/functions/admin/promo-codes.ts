@@ -13,7 +13,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!admin) return;
 
   const db = await getDb();
-  const url = String(req.url || '';
+  const url = String(req.url || '');
   const id = req.query.id ? String(req.query.id) : null;
 
   if (req.method === 'GET') {
@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const skip = (page - 1) * limit;
 
     const [items, total] = await Promise.all([
-      db.collection('promo_codes').find({}, sort({ createdAt: -1 }).skip(skip).limit(limit).toArray(),
+      db.collection('promo_codes').find({}).sort({ createdAt: -1 }).skip(skip).limit(limit).toArray(),
       db.collection('promo_codes').countDocuments({}),
     ]);
 
@@ -73,11 +73,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
-    await db.collection('promo_codes').insertMany(items as never());
+    await db.collection('promo_codes').insertMany(items as never);
     return res.status(201).json({ success: true, data: items });
 }
 if (req.method === 'POST') {
-  const body = (req.body ? {} ) as Record<string, unknown>;
+  const body = (req.body ?? {}) as Record<string, unknown>;
   const code = String(body.code || randomCode())
     .toUpperCase()
     .replace(/[^A-Z0-9-]/g, '');
@@ -112,7 +112,7 @@ if (req.method === 'PUT') {
   if (!id || !ObjectId.isValid(id)) {
     return res.status(400).json({ success: false, error: 'Invalid id' });
   }
-  const body = (req.body ? {} ) as Record<string, unknown>;
+  const body = (req.body ?? {}) as Record<string, unknown>;
   const patch = { ...body };
   delete patch.code;
 

@@ -31,7 +31,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const streakByUser = new Map<string, number>();
   for (const u of candidates) {
     let best = 0;
-    for (const block of Object.values(u.gamificationByExam ?? {}}) {
+    for (const block of Object.values(u.gamificationByExam ?? {})) {
       const current = block?.streak?.current ?? 0;
       const last = block?.streak?.lastActiveDate ?? null;
       if (current > 0 && (last == null || last < todayUtc)) {
@@ -84,5 +84,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       delivered: results.filter((r) => r.ok).length,
       pruned: results.filter((r) => r.pruned).length,
     },
-  }));
+  });
 }

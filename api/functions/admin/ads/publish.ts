@@ -40,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         contentSize: JSON.stringify(payload).length,
         payload,
       },
-    }));
+    });
   } catch (error) {
     console.error('Ads config publish error:', error);
     return res.status(500).json({

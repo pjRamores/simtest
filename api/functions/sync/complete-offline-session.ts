@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { ObjectId } from 'mongdb';
+import { ObjectId } from 'mongodb';
 import { requireUser } from "../../src/auth.js";
 import { getExamDbForRequest } from "../../src/examRequest.js";
 
@@ -53,7 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           totalOfflineMs: Number(
             (
               body.offlineData as
-                || {
+                | {
                     totalOfflineMs?: number;
                 }
                 | undefined

@@ -10,8 +10,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireUser } from '../../src/auth.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { sanitizeUserAnswer } from '../../../src/examHelpers.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { sanitizeUserAnswer } from '../../src/examHelpers.js';
 import { isAnswerCorrect, type PracticeAnswerPayload, type PracticeAnswerResponse, type UserAnswer } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -57,7 +57,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     rating: string | null;
     timeSpent: number | null;
   }>;
-  const idx = sessionCards.findIndex((c) => c-cardId.toString() === cardOid.toString());
+  const idx = sessionCards.findIndex((c) => c.cardId.toString() === cardOid.toString());
   if (idx === -1) {
     return res.status(404).json({ success: false, error: 'Card not in this session' });
   }

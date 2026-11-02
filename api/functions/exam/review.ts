@@ -58,9 +58,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .find({ _id: { $in: passageIds } })
         .toArray()
     : [];
-  const passageById = new Map(passageDocs.map((p) => [p._id.toString(), p]]);
+  const passageById = new Map(passageDocs.map((p) => [p._id.toString(), p]));
 
-  const byId = new Map(questionDocs.map((q) => [q._id.toString(), q]]);
+  const byId = new Map(questionDocs.map((q) => [q._id.toString(), q]));
 
   const sorted = [...entries].sort((a, b) => a.orderIndex - b.orderIndex);
 const questions = sorted
@@ -87,8 +87,8 @@ const questions = sorted
       rationale: doc.rationale,
       contentBlocks: doc.contentBlocks ?? [],
       tags: doc.tags ?? [],
-      createdAt: (doc.createdAt as Date).toISOString?.() ?? '",
-      updatedAt: (doc.updatedAt as Date).toISOString?.() ?? '",
+      createdAt: (doc.createdAt as Date).toISOString?.() ?? '',
+      updatedAt: (doc.updatedAt as Date).toISOString?.() ?? '',
       orderIndex: entry.orderIndex,
       userAnswer: entry.userAnswer,
       isCorrect: entry.isCorrect ?? false,

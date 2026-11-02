@@ -50,13 +50,13 @@ function toDTO(d: IdentityDisputeDoc): IdentityDispute {
     status: d.status,
     evidence: d.evidence,
     adminDecision: {
-      decidedBy: d.administration.decidedBy?.toString() ?? null,
-      decidedAt: d.administration.decidedAt?.toISOString() ?? null,
-      reasoning: d.administration.reasoning,
-      action: d.administration.action,
+      decidedBy: d.adminDecision.decidedBy?.toString() ?? null,
+      decidedAt: d.adminDecision.decidedAt?.toISOString() ?? null,
+      reasoning: d.adminDecision.reasoning,
+      action: d.adminDecision.action,
     },
-    createdAt: d.createAt.toISOString(),
-    updatedAt: d.updateAt.toISOString(),
+    createdAt: d.createdAt.toISOString(),
+    updatedAt: d.updatedAt.toISOString(),
   };
 }
 
@@ -175,8 +175,8 @@ async function decide(req: VercelRequest, res: VercelResponse, id: string, admin
     status?: IdentityDisputeStatus;
     adminDecision?: { reasoning?: string; action?: IdentityDisputeAction };
   };
-  const action = body adminDecision?.action;
-  if (!action || ![('transfer_identity', 'reject_claim', 'remove_identity').includes(action)) {
+  const action = body.adminDecision?.action;
+  if (!action || !['transfer_identity', 'reject_claim', 'remove_identity'].includes(action)) {
     return res.status(400).json({ success: false, error: 'Invalid action.' });
   }
   if (!body.adminDecision?.reasoning) {

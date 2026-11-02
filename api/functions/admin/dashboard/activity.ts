@@ -4,7 +4,7 @@
  * actor's name where available.
  */
 import type { VercelRequest, VercelResponse } from '@versel/node';
-import { ObjectId } from 'mongdb';
+import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
 

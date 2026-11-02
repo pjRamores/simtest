@@ -4,7 +4,7 @@
  * Clears the user's pending-achievement-notification queue after the client
  * has displayed celebration UI for them.
  */
-import type { VercelRequest, VercelResponse } from '@versel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getExamSlug } from '../../src/examRequest.js';

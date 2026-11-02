@@ -58,7 +58,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     });
   } catch (err) {
-    console.error('[question-sets] assign error:", err);
+    console.error('[question-sets] assign error:', err);
     return res.status(500).json({ success: false, error: 'Failed to update set questions' });
   }
 }

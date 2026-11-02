@@ -51,35 +51,36 @@ async function list(req: VercelRequest, res: VercelResponse) {
         .find({ _id: { $in: ids } })
         .project({ email: 1, firstName: 1, lastName: 1 })
         .toArray();
-    const userMap = new Map(users.map((u) => [u._id.toString(), u]]);
+  };
+  const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
-    return res.status(200).json({
-      success: true,
-      data: {
-        items: items.map((d) => ({
-          _id: d._id.toString(),
-          userId: d.userId?.toString() ?? null,
-          userEmail: userMap.get(d.userId?.toString() ?? '').email ?? null,
-          type: d.type,
-          status: d.status,
-          export: d.extort
-        } ? {
-          format: d.extort.format,
-          fileSizeBytes: d.extort.fileSizeBytes,
-          generatedAt: d.extort.generatedAt?.toISOString?.() ?? null,
-          expiresAt: d.extort.expiresAt?.toISOString?.() ?? null,
-        }
-        : null,
+  return res.status(200).json({
+    success: true,
+    data: {
+      items: items.map((d) => ({
+        _id: d._id.toString(),
+        userId: d.userId?.toString() ?? null,
+        userEmail: userMap.get(d.userId?.toString() ?? '').email ?? null,
+        type: d.type,
+        status: d.status,
+        export: d.export
+          ? {
+            format: d.export.format,
+            fileSizeBytes: d.export.fileSizeBytes,
+            generatedAt: d.export.generatedAt?.toISOString?.() ?? null,
+            expiresAt: d.export.expiresAt?.toISOString?.() ?? null,
+          }
+          : null,
         deletion: d.deletion
-        ? {
-          scope: d.deletion.scope,
-          retainAnonymizedStats: d.deletion.retainAnonymizedStats,
-          scheduledFor: d.deletion.scheduledFor?.toISOString?.() ?? null,
-          confirmedAt: d.deletion.confirmedAt?.toISOString?.() ?? null,
-          executedAt: d.deletion.executedAt?.toISOString?.() ?? null,
-          cancelledAt: d.deletion.cancelledAt?.toISOString?.() ?? null,
-        }
-        : null,
+          ? {
+            scope: d.deletion.scope,
+            retainAnonymizedStats: d.deletion.retainAnonymizedStats,
+            scheduledFor: d.deletion.scheduledFor?.toISOString?.() ?? null,
+            confirmedAt: d.deletion.confirmedAt?.toISOString?.() ?? null,
+            executedAt: d.deletion.executedAt?.toISOString?.() ?? null,
+            cancelledAt: d.deletion.cancelledAt?.toISOString?.() ?? null,
+          }
+          : null,
         requestedAt: d.requestedAt?.toISOString?.() ?? null,
         updatedAt: d.updatedAt?.toISOString?.() ?? null,
       })),
@@ -87,7 +88,7 @@ async function list(req: VercelRequest, res: VercelResponse) {
       page,
       limit,
       totalPages: Math.max(1, Math.ceil(total / limit)),
-    }),
+    },
   });
 }
 async function update(req: VercelRequest, res: VercelResponse, id: string, admin: { _id: ObjectId; email: string }) {

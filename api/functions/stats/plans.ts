@@ -3,9 +3,9 @@ import { ObjectId } from 'mongodb';
 import type { StudyPlanTemplate } from '@simtest/shared';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
-import { awardXp, updateDailyStreak } from '../../../src/gamification.js';
-import { isPremiumActive, normalizeSubscription } from '../../../src/subscription.js';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
+import { awardXp, updateDailyStreak } from '../../src/gamification.js';
+import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
 import {
   applyAdaptation,
   computeSchedule,
@@ -21,7 +21,7 @@ import {
   summaryFromPlan,
   toApiStudyPlan,
   validateStudyPlanParameters,
-} from '../../../src/studyPlan.js';
+} from '../../src/studyPlan.js';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
   if (!user) return;
@@ -36,7 +36,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
 if (req.method === 'GET' && action === 'templates') {
-  const templates = await db.collection<TudyPlanTemplate>('study_plan_templates').find({ status: 'active' }).sort({ targetDuration: 1 }).toArray();
+  const templates = await db.collection<StudyPlanTemplate>('study_plan_templates').find({ status: 'active' }).sort({ targetDuration: 1 }).toArray();
   return res.status(200).json({ success: true, data: templates.map(getTemplateSummary) });
 }
 
@@ -62,19 +62,19 @@ if (req.method === 'POST' && action === 'generate') {
 
   let template: StudyPlanTemplate | null = null;
   if (body.templateId && ObjectId.isValid(body.templateId)) {
-    template = await db.collection<TudyPlanTemplate>('study_plan_templates').findOne({
+    template = await db.collection<StudyPlanTemplate>('study_plan_templates').findOne({
       _id: new ObjectId(body.templateId) as never,
       status: 'active',
     });
   }
   if (!template) {
-    template = await db.collection<TudyPlanTemplate>('study_plan_templates').find({ status: 'active' }).sort({ targetDuration: 1 }).limit(1).next();
+    template = await db.collection<StudyPlanTemplate>('study_plan_templates').find({ status: 'active' }).sort({ targetDuration: 1 }).limit(1).next();
   }
   if (!template) {
     return res.status(500).json({ success: false, error: 'No active study plan template found' });
   }
 
-  const subscription = normalizeSubscription(user as unknown as Record<string, unknown]);
+  const subscription = normalizeSubscription(user as unknown as Record<string, unknown>);
   const premium = isPremiumActive(subscription);
   if (!premium && template.targetDuration > 4) {
     return res.status(403).json({
@@ -212,9 +212,9 @@ if (req.method === 'GET' && planId && action === 'today') {
       streak: plan.progress.studyStreak,
       motivationalMessage:
         plan.schedule.daysAhead >= 0 ? `You're ${plan.schedule.daysAhead} day(s) ahead of schedule.` : `You're ${Math.abs(plan.schedule.daysAhead)} day(s) behind. Keep going!`,
-      },
-    });
-  })
+    },
+  });
+}
 if (req.method === 'GET' && planId && sessionId && action === 'session') {
   const plan = await loadPlan(db, user._id, planId, res);
   if (!plan) return;
@@ -228,7 +228,7 @@ if (req.method === 'GET' && planId && sessionId && action === 'session') {
     .find({
       _id: {
         $in: found.session.activities
-        .map((a) => a.content.leasonId)
+        .map((a) => a.content.lessonId)
         .filter((id): id is string => typeof id === 'string' && id.length > 0 && ObjectId.isValid(id))
         .map((id) => new ObjectId(id)),
       },
@@ -242,7 +242,7 @@ if (req.method === 'GET' && planId && sessionId && action === 'session') {
       ...found.session,
       activities: found.session.activities.map((activity) => ({
         ...activity,
-        lessonContent: activity.content.leasonId ? (lessonMap.get(activity.content.leasonId) ?? null) : null,
+        lessonContent: activity.content.lessonId ? (lessonMap.get(activity.content.lessonId) ?? null) : null,
       })),
     },
   });
@@ -271,8 +271,8 @@ if (req.method === 'POST' && planId && sessionId && activityId && action === 'ac
 
   await persistPlan(db, planId, plan);
 
-  if (activity.type === 'lesson' && activity.content.leasonId && ObjectId.isValid(activity.content.leasonId)) {
-    const lesson = await db.collection('study_lessons').findOne({ _id: new ObjectId(activity.content.leasonId) });
+  if (activity.type === 'lesson' && activity.content.lessonId && ObjectId.isValid(activity.content.lessonId)) {
+    const lesson = await db.collection('study_lessons').findOne({ _id: new ObjectId(activity.content.lessonId) });
     return res.status(200).json({ success: true, data: { activityStarted: true, lessonContent: lesson } });
   }
 
@@ -341,7 +341,7 @@ if (activity.type === 'assessment') {
       if (next.status === 'locked') {
         next.status = 'active';
         if (next.sessions[0]) next.sessions[0].status = 'available';
-        next.asessment.status = 'available';
+        next.assessment.status = 'available';
       }
     }
   } else {
@@ -569,9 +569,9 @@ if (req.method === 'GET' && planId && action === 'analytics') {
         },
         ],
         readinessEstimate: {
-          overall: Math.min(100, Math.round(plan.progress overallProgress * 0.6 + avgAssessmentScore * 0.4)),
+          overall: Math.min(100, Math.round(plan.progress.overallProgress * 0.6 + avgAssessmentScore * 0.4)),
           bySubject: plan.progress.subjectProgress,
-          recommendation: avgAssessmentScore >= 75 && plan.progress overallProgress >= 70 ? 'Take a mock exam' : 'Keep studying',
+          recommendation: avgAssessmentScore >= 75 && plan.progress.overallProgress >= 70 ? 'Take a mock exam' : 'Keep studying',
         },
       },
     }));
@@ -581,7 +581,6 @@ return res.status(405).json({ success: false, error: 'Method not allowed' });
 } catch (error) {
 console.error('[study-plan/plans] failed', error);
 return res.status(500).json({ success: false, error: 'Internal server error' });
-}
 }
 if (!ObjectId.isValid(planId)) {
     res.status(400).json({ success: false, error: 'Invalid plan id' });

@@ -5,9 +5,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { logActivity } from '../../../src/activityLog.js';
+import { getDb } from '../../src/db.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { logActivity } from '../../src/activityLog.js';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -29,7 +29,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (isVerified === 'true') match.isVerified = true;
   if (isVerified === 'false') match.isVerified = false;
   if (search) {
-    const r = new RegExp(seARCH.replace(/[.*+?^${()}|[\]\\]/g, '\\$&'), 'i');
+    const r = new RegExp(search.replace(/[.*+?^${()}|[\]\\]/g, '\\$&'), 'i');
     match.$or = [{ email: r }, { firstName: r }, { lastName: r }];
   }
 
@@ -79,7 +79,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     String(u.isVerified ?? false),
     u.createdAt instanceof Date ? u.createdAt.toISOString() : String(u.createdAt ?? ''),
     u.lastLoginAt instanceof Date ? u.lastLoginAt.toISOString() : String(u.lastLoginAt ?? ''),
-    String(u.examCount ? 0),
+    String(u.examCount ?? 0),
     typeof u.averageScore === 'number' ? String(Math.round(u.averageScore * 10) / 10) : '',
  ]);
 
@@ -101,6 +101,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
 function csvCell(value: string): string {
   const needsQuote = /[",\n]/.test(value);
-  const escaped = value.replace(/"/g, '"''');
-  return needsQuote ? "${escaped}" : escaped;
+  const escaped = value.replace(/"/g, '""');
+  return needsQuote ? `"${escaped}"` : escaped;
 }

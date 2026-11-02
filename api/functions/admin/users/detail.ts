@@ -9,7 +9,7 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { type Db, ObjectId } from 'mongodb';
-import { requireAdmin } from '../../../src/auth.js';
+import { requireAdmin } from '../../src/auth.js';
 import { getDb } from '../../../src/db.js';
 import { getExamDbForRequest } from '../../../src/examRequest.js';
 import { logActivity } from '../../../src/activityLog.js';
@@ -111,57 +111,55 @@ if (req.method === 'GET') {
       .toArray(),
       db.collection('activity_log').find({ actorId: oid, action: 'user.login' }).sort({ createdAt: -1 }).limit(5).toArray(),
     ]);
-```
-
-const stats = statsAgg[0] as { total?: number; avg?: number; best?: number } | undefined;
-const questionSetNameMap = await loadQuestionSetNameMap(
-  examDb,
-  examHistory.map((session) =>
-    getSessionSetId(
-      session as {
-        setId?: unknown;
-        config?: { setId?: unknown } | null;
-      },
+  const stats = statsAgg[0] as { total?: number; avg?: number; best?: number } | undefined;
+  const questionSetNameMap = await loadQuestionSetNameMap(
+    examDb,
+    examHistory.map((session) =>
+      getSessionSetId(
+        session as {
+          setId?: unknown;
+          config?: { setId?: unknown } | null;
+        },
+      ),
     ),
-  ),
-);
-return res.status(200).json({
-  success: true,
-  data: {
-    ...doc,
-    _id: doc._id.toString(),
-    deactivatedBy: doc.deactivatedBy?.toString?.() ?? doc.deactivatedBy ?? null,
-    examHistory: examHistory.map((e) => {
-      const rawSetId = getSessionSetId(e as { setId?: unknown; config?: { setId?: unknown } | null });
-      return {
-        _id: e._id.toString(),
-        status: e.status,
-        startedAt: e.startedAt,
-        completedAt: e.completedAt,
-        totalQuestions: e.config?.totalQuestions ?? 0,
-        setName: rawSetId ? (questionSetNameMap.get(rawSetId) ?? null) : null,
-        percentage: e.score?.percentage ?? null,
-      };
-    }),
-    stats: {
-      totalExams: stats?.total ?? 0,
-      averageScore: stats?.avg ? Math.round(stats.avg * 10) / 10 : 0,
-      bestScore: stats?.best ?? 0,
+  );
+  return res.status(200).json({
+    success: true,
+    data: {
+      ...doc,
+      _id: doc._id.toString(),
+      deactivatedBy: doc.deactivatedBy?.toString?.() ?? doc.deactivatedBy ?? null,
+      examHistory: examHistory.map((e) => {
+        const rawSetId = getSessionSetId(e as { setId?: unknown; config?: { setId?: unknown } | null });
+        return {
+          _id: e._id.toString(),
+          status: e.status,
+          startedAt: e.startedAt,
+          completedAt: e.completedAt,
+          totalQuestions: e.config?.totalQuestions ?? 0,
+          setName: rawSetId ? (questionSetNameMap.get(rawSetId) ?? null) : null,
+          percentage: e.score?.percentage ?? null,
+        };
+      }),
+      stats: {
+        totalExams: stats?.total ?? 0,
+        averageScore: stats?.avg ? Math.round(stats.avg * 10) / 10 : 0,
+        bestScore: stats?.best ?? 0,
+      },
+      contactMessages: contactMessages.map((m) => ({
+        _id: m._id.toString(),
+        subject: m.subject,
+        message: String(m.message ?? '').slice(0, 200),
+        status: m.status,
+        createdAt: m.createdAt,
+      })),
+      recentLogins: recentLogins.map((l) => ({
+        createdAt: l.createdAt,
+        metadata: l.metadata ?? {},
+      })),
     },
-    contactMessages: contactMessages.map((m) => ({
-      _id: m._id.toString(),
-      subject: m.subject,
-      message: String(m.message ?? '').slice(0, 200),
-      status: m.status,
-      createdAt: m.createdAt,
-    ))),
-    recentLogins: recentLogins.map((l) => ({
-      createdAt: l.createdAt,
-      metadata: l.metadata ?? {},
-    })),
-  },
+  });
 }
-- }
 if (req.method === 'PUT') {
   const body = req.body ?? {};
   const set: Record<string, unknown> = { updatedAt: new Date() };

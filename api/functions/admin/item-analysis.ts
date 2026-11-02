@@ -130,7 +130,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
   allItems.sort((left, right) => right.exposures - left.exposures || left.preview.localeCompare(right.preview));
-const warningCounts: ItemAnalysisResponse['summary']['warningCounts'] = {};
+  const warningCounts: ItemAnalysisResponse['summary']['warningCounts'] = {};
   for (const item of allItems) {
     for (const itemWarning of item.warnings) {
       warningCounts[itemWarning.code] = (warningCounts[itemWarning.code] ?? 0) + 1;
