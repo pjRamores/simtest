@@ -29,7 +29,7 @@ export default withSecurity({ endpoint: 'POST /api/aptcha/verify' })(async (req:
     return;
   }
 
-  const result = await verifyCaptcha(body.captchaId, body answer, {
+  const result = await verifyCaptcha(body.captchaId, body.answer, {
     elapsedMs: typeof body.elapsedMs === 'number' ? body.elapsedMs : undefined,
   });
 
