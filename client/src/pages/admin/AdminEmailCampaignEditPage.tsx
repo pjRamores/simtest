@@ -139,7 +139,7 @@ const save = async () => {
     const result = isNew ? await adminApi.createCampaign(payload) : await adminApi.updateCampaign(id!, payload);
     setCampaign(result);
     addToast('success', 'Campaign saved');
-    if (isNew) navigate('/admin/email-campaigns/${result._id}', { replace: true });
+    if (isNew) navigate(`/admin/email-campaigns/${result._id}`, { replace: true });
     return result;
   } catch (err) {
     addToast('error', err instanceof Error ? err.message : 'Save failed');
@@ -197,7 +197,7 @@ if (loading)
   );
 return (
   <div className="space-y-6">
-<div className="flexItems-center justify-between">
+<div className="flex items-center justify-between">
   <h1 className="text-xl font-bold text-slate-900">{isNew ? 'New Campaign' : 'Edit Campaign'}</h1>
   <div className="flex gap-2">
     <button
@@ -272,7 +272,7 @@ return (
     </Field>
   </div>
 </div>
-//* Right: preview + audience + actions */
+{/* Right: preview + audience + actions */}
 <div className="space-y-4">
 <div className="rounded-xl border border-slate-200 bg-white p-4">
   <h2 className="mb-2 text-sm font-semibold text-slate-700">Preview</h2>
@@ -392,11 +392,15 @@ return (
         >
             Cancel campaign
         </button>
-    )}
+    )
 }
-{
-    "text": "raw, literal pixel-for-pixel character copy. Do not refactor, fix, or format code."
-}
+</div>
+</div>
+<div>
+</div>
+</div>
+);
+
 function Field({ label, children }): { label: string; children: React.ReactNode } {
   return (
     <label className="block">

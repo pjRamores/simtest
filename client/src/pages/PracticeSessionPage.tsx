@@ -280,12 +280,11 @@ if (!currentCard) {
   );
 }
 return (
-  <div className="mx-auto max-w-6x1 px-4 py-8">
+  <div className="mx-auto max-w-6xl px-4 py-8">
     <Seo title="Practice • SimTest" noindex />
     
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
       <div className="min-w-0">
-```
 {/* — Exit Confirmation Dialog ------------------- */}
 {showExitConfirm && (
   <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
@@ -330,7 +329,7 @@ return (
   </div>
 </div>
 {/* --- Card ------------------- */}
-<article className="rounded-2x1 border border-slate-200 bg-white p-6 shadow-sm">
+<article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
   <div className="mb-3 flex items-center justify-between text-xs">
     <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">{currentCard.question.subjectArea}</span>
     <span className="text-slate-400 capitalize">
@@ -422,21 +421,21 @@ return (
           ))}
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          {rating ? (completing ? 'Wrapping up your session...' : 'Loading next card...') : PRACTICE_RATING_HINTS[rating ?? 'good']}
+          {rating ? (completing ? 'Wrapping up your session...' : 'Loading next card...') : PRACTICE_RATING_HINTS['good']}
         </p>
       </div>
     </div>
   )}
 </article>
-```
 <aside className="lg:sticky lg:top-4">
   <AdSlot slotId="practice_sidebar" />
 </aside>
-```
+</div>
+
 function Stat({ label, value }) {
   return (
     <div>
-      <div className="text-3x1 font-bold text-slate-900">{value}</div>
+      <div className="text-3xl font-bold text-slate-900">{value}</div>
       <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>
     </div>
   );

@@ -139,7 +139,7 @@ itemAnalysis: (
 auditLog: (params: Record<string, string | number | undefined> = {}) => unwrap<PaginatedResult<ActivityLogEntry>>(apiClient.get(API_ROUTES.ADMIN.AUDIT_LOG, { params })), // Fixed: removed semicolon
 // -- Questions ----------------------------------------------------------------------
 
-listQuestions: (params: Record<string, string | number | boolean | undefined) => {
+listQuestions: (params: Record<string, string | number | boolean | undefined>) => {
   const sanitized = { ...params };
   // Support both setId (legacy) and id
   if (params.id && !params.setId) {
@@ -183,7 +183,7 @@ previewQuestionImport: (
 confirmQuestionImport: (batchId: string, mode: 'skip_duplicates' | 'insert_all' | 'replace_exact', includeRowNumbers?: number[]) =>
   unwrap<{ inserted: number; updated: number; skipped: number; mode: string }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_CONFIRM, { batchId, mode, includeRowNumbers }));
 getQuestionImportBatch: (id: string) => unwrap<QuestionImportBatch>(apiClient.get(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH(id)));
-undoQuestionImportBatch: (id: string) => unwrap<{ revertedInserts: number; revertedUpdates: number }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH_UNDO(id)));
+undoQuestionImportBatch: (id: string) => unwrap<{ revertedInserts: number; revertedUpdates: number }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH_UNDO(id))),
 exportQuestions: async (
   params:
     { format?: 'json' | 'csv';

@@ -257,8 +257,16 @@ return (
     </p>
   </form>
 );
-raw, literal pixel-for-pixel character copy.
-function Field({ label, error, required, children }): { label: string; error?: string; required?: boolean; children: ReactNode } {
+}
+
+interface FieldProps {
+  label: string;
+  error?: string;
+  required?: boolean;
+  children: ReactNode;
+}
+
+function Field({ label, error, required, children }: FieldProps) {
   return (
     <label className="block">
       <span className="block text-sm font-medium text-gray-700">

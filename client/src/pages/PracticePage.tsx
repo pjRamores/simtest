@@ -153,7 +153,7 @@ return (
   title="Practice Test | SimTest – Customize Your Review"
   description="Configure your own practice test. Choose subjects, topics, difficulty, and timing. Learn at your own pace with instant feedback."
   bare
->
+/>
 <VideoAdModal
   open={videoOpen}
   trigger="start_practice"
@@ -234,6 +234,7 @@ return (
         }`}
       >
         {subjectEnabled ? 'Active' : 'Subject Focus only'}
+      </span>
       </span>
     </div>
 

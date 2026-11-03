@@ -47,7 +47,7 @@ describe('resilience hooks', () => {
   });
 });
 it('registers online/offline listeners on install', async () => {
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];
@@ -68,7 +68,7 @@ it('registers online/offline listeners on install', async () => {
 });
 
 it('updates subscribed state on offline and online events', async () => {
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];
@@ -96,7 +96,7 @@ it('updates subscribed state on offline and online events', async () => {
 });
 
 it('does not register duplicate listeners on repeated install', () => {
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];
@@ -116,7 +116,7 @@ it('does not register duplicate listeners on repeated install', () => {
 });
 
 it('does not register beforeunload cleanup handler', () => {
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];
@@ -132,7 +132,7 @@ it('does not register beforeunload cleanup handler', () => {
 });
 it('does not send heartbeat when initialized offline', async () => {
   __resilienceTestOnly.resetState(false);
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];
@@ -151,7 +151,7 @@ it('does not send heartbeat when initialized offline', async () => {
 });
 it('does not send heartbeat without auth token', async () => {
   localStorage.removeItem('token');
-  const listeners = new Map<string, Array<? => void>>();
+  const listeners = new Map<string, Array<() => void>>();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const list = listeners.get(name) ?? [];

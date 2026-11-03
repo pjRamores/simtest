@@ -57,8 +57,8 @@ it('does not expose deprecated syncOfflineAnswers API', () => {
       useExamStore.getState() as unknown as {
         syncOfflineAnswers?: unknown;
       }
-    ).syncOfflineAnswers,
-  }).toBeUndefined();
+    ).syncOfflineAnswers
+  ).toBeUndefined();
 });
 
 it('init applies maintenance extension', async () => {

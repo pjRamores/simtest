@@ -27,7 +27,7 @@ export default function ResultsPage() {
   const navigate = useNavigate();
   const exam = useExam();
   const [session, setSession] = useState<ReviewSession | null>(null);
-  const [questions, setQuestions] = useState<{ timeSpent: number | null }[]>(([]);
+  const [questions, setQuestions] = useState<{ timeSpent: number | null }[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reward, setReward] = useState<GamificationReward | null>(null);
@@ -60,7 +60,7 @@ useEffect(() => {
           }
         }
       }
-      } catch {
+      catch {
         /* ignore */
       }
     } catch (e) {
@@ -113,25 +113,24 @@ const totalSecondsTaken =
   session.startedAt && session.completedAt ? Math.max(0, Math.floor((new Date(session.completedAt).getTime()) / 1000)) : 0;
 const totalSecondsAllowed = session.config.timeLimit * 60;
 const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.total) : 0;
-{
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
-      <Seo title="Exam Results" description="View the results of your practice exam." noindex />
-      <VideoAdModal
-        open={videoOpen}
-        trigger="review_answers"
-        config={adsConfig.video}
-        testMode={adsConfig.testMode}
-        onClose={() => {
-          setVideoOpen(false);
-          if (pendingReviewNavigation && sessionId) {
-            setPendingReviewNavigation(false);
-            navigate(`/review/${sessionId}`, { state: { adCleared: true } });
-          }
-        }}
-      />
-    </div>
-    <showOverlay && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
+
+return (
+  <div className="mx-auto max-w-4xl px-4 py-10">
+    <Seo title="Exam Results" description="View the results of your practice exam." noindex />
+    <VideoAdModal
+      open={videoOpen}
+      trigger="review_answers"
+      config={adsConfig.video}
+      testMode={adsConfig.testMode}
+      onClose={() => {
+        setVideoOpen(false);
+        if (pendingReviewNavigation && sessionId) {
+          setPendingReviewNavigation(false);
+          navigate(`/review/${sessionId}`, { state: { adCleared: true } });
+        }
+      }}
+    />
+    {showOverlay && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
     {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null}
     <div className="text-center">
       <p className="text-sm font-medium text-primary-600">Exam Complete</p>
@@ -152,13 +151,13 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
     {score.passed !== undefined && (
       <div className="mt-4 flex justify-center">
         <span
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-битьbold ${score.passed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${score.passed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
         >
           {score.passed ? 'Passed' : 'Did not pass'}
           {score.scaledScore !== undefined ? (
             <span className="font-normal">
               .{score.scaledScore}
-              {score.scaledPassing !== undefined ? `${pass ≥ ${score.scaledPassing})}` : ''}
+              {score.scaledPassing !== undefined ? `pass ≥ ${score.scaledPassing}` : ''}
             </span>
           ) : score.passingPercentage !== undefined ? (
             <span className="font-normal">· pass ≥ {score.passingPercentage}%</span>
@@ -168,10 +167,10 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
     )}
     {/* -- Score breakdown (if rawScore available) --- */}
     {score.rawScore !== undefined && (
-      <div className="mt-6 rounded-x1 border border-slate-200 bg-slate-50 p-4">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
         <p className="text-center text-xs font-medium text-slate-600 uppercase">Score Breakdown</p>
         <p className="mt-2 text-center text-sm text-slate-700">
-          {score.correct} correct + {score.incorrect} incorrect + {score.unanswered} unanswered = <span className="font-битьbold">{score.rawScore} points</span>
+          {score.correct} correct + {score.incorrect} incorrect + {score.unanswered} unanswered = <span className="font-bold">{score.rawScore} points</span>
         </p>
       </div>
     )}
@@ -189,8 +188,8 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
     </div>
 
     {/* -- Per-subject breakdown ------------------ */}
-    <div className="mt-8 rounded-x1 border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-битьbold text-gray-900">By Subject</h2>
+    <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 className="text-lg font-bold text-gray-900">By Subject</h2>
       <div className="mt-4 space-y-4">
         {exam.subjects.map((s) => (
           <SubjectBar key={s.key} subject={s.key} stats={score.bySubject[s.key] || { correct: 0, total: 0, percentage: 0 }} />
@@ -211,8 +210,8 @@ const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.to
     {/* -- Use questions length for a tiny footer note (avoids unused-var) */}
     <p className="mt-6 text-center text-xs text-gray-400">{questions.length} questions reviewed.</p>
   </div>
-};
-}$$
+);
+
 function Stat({ label, value, tone }: { label: string; value: string | number; tone: 'green' | 'red' | 'gray' | 'indigo' }) {
   const styles: Record<string, string> = {
     green: 'border-green-200 bg-green-50 text-green-700',

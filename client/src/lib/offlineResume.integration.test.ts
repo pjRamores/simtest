@@ -44,13 +44,14 @@ describe('offline to online resume integration', () => {
   });
 
   it('flushes sync queue entries when online event is dispatched', async () => {
-    const listeners = new Map<string, Array<? => void>>();
-    vi.stubGlobal('window', (
+    const listeners = new Map<string, Array<() => void>>();
+    vi.stubGlobal('window', {
       addEventListener: (name: string, fn: () => void) => {
         const list = listeners.get(name) ?? [];
         list.push(fn);
         listeners.set(name, list);
       },
+      removeEventListener: vi.fn(),
     });
     vi.stubGlobal(
       'setInterval',

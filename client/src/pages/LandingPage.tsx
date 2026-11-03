@@ -86,7 +86,7 @@ export default function LandingPage() {
         description="Prepare for the UPCAT with thousands of realistic practice questions. Track your progress, identify weak areas, and boost your confidence."
         keywords={['UPCAT reviewer', 'UPCAT practice test', 'UPCAT simulator', 'UPCAT online review', 'UPCAT reviewer online', 'UP admission test reviewer']}
         bareTitle
-        structuredData={[organizationSchema(), webApplicationSchema(), faqSchema(LANDING_FAQ)]}>
+        structuredData={[organizationSchema(), webApplicationSchema(), faqSchema(LANDING_FAQ)]}
       />
       <Hero />
       <Features />
@@ -205,7 +205,7 @@ function StudentIllustration() {
           If <span className="font-mono">f(x) = 3x² - 2x + 5</span>, find <span className="font-mono">f(2)</span>.
         </p>
         <ul className="mt-4 space-y-2 text-sm">
-          [
+          {[
             { letter: 'A', text: '9', state: 'default' },
             { letter: 'B', text: '13', state: 'selected' },
             { letter: 'C', text: '15', state: 'default' },

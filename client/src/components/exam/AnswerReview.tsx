@@ -62,7 +62,9 @@ if (type === 'ordering') {
         return (
           <li
             key={`${label}-${i}`}
-            className={`flex items-center gap-2 rounded-md border p-2 text-sm ${i + 1}</span>
+            className={`flex items-center gap-2 rounded-md border p-2 text-sm ${ok ? 'border-green-300 bg-green-50 text-green-800' : 'border-amber-300 bg-amber-50 text-amber-800'}`}
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-xs font-bold text-gray-700">{i + 1}</span>
             <span className="flex-1">
               <MathText inline>{textByLabel.get(label) ?? label}</MathText>
             </span>

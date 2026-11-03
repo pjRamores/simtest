@@ -7,7 +7,7 @@ import Seo from '@/components/Seo';
 import InteractiveQuestionInput from '@/components/exam/InteractiveQuestionInput';
 import type { ExamLayoutProps } from './ExamLayout';
 
-type Props = Omit<ExamLayoutProps, 'isCertification';
+type Props = Omit<ExamLayoutProps, 'isCertification'>;
 
 /** Which subset the sequential review navigation is currently stepping through. */
 type ReviewFilter = 'all' | 'incomplete' | 'marked';
@@ -131,7 +131,7 @@ export default function CertificationLinearExamLayout({
             aria-live="polite"
             aria-label={`Time remaining ${minutes}:${seconds}`}
           >
-            {String(minutes).padStart(2, '0'))}:{String(seconds).padStart(2, '0')}
+            {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
           </div>
 
           <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ export default function CertificationLinearExamLayout({
           <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Exam is paused. Timer is stopped until you resume.</div>
         </div>
       )}
-      <main className="mx-auto w-full max-w-5x1 flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
         {view === 'review' ? (
           <ReviewScreen
             answeredCount={answeredCount}
@@ -273,7 +273,7 @@ export default function CertificationLinearExamLayout({
                     )}
                   </div>
                 </article>
-              </div>
+              </>
             ) : (
               <div className="flex justify-center py-20">
                 <Spinner />
@@ -465,7 +465,7 @@ function FinalSubmitModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
-        <h2 className="text-lg font-sembold text-slate-900">End the exam?</h2>
+        <h2 className="text-lg font-semibold text-slate-900">End the exam?</h2>
         <p className="mt-2 text-sm text-slate-600">
           You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.
           {unanswered > 0 && (

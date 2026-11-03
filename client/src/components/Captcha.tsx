@@ -183,7 +183,7 @@ function ImagePrompt({ challenge, onSubmit, disabled }: { challenge: CaptchaImag
     <div>
       <p className="text-sm font-medium text-slate-800">{challenge.prompt}</p>
       <div className="mt-3 grid grid-cols-3 gap-2">
-        {challenge.options.map((opt) => (
+        {challenge.options.map((opt) => {
           const isOn = selected.has(opt.id);
           return (
             <button
@@ -198,13 +198,13 @@ function ImagePrompt({ challenge, onSubmit, disabled }: { challenge: CaptchaImag
               dangerouslySetInnerHTML={{ __html: opt.svg }}
             />
           );
-        }))
+        })}
       </div>
       <button
         type="button"
         onClick={() => onSubmit(Array.from(selected))}
         disabled={disabled || selected.size === 0}
-        className="mt-3 rounded-md bg-primary-600px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 disabled:opacity-50"
+        className="mt-3 rounded-md bg-primary-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 disabled:opacity-50"
       >
         Verify ({selected.size})
       </button>

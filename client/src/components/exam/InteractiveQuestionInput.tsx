@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import { closestCenter, DndContext, type DragEndEvent, KeyboardSensor, PointerSensor, useDraggable, useDroppable, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -95,17 +96,17 @@ function MultipleResponse({ choices, value, onChange, disabled }: ChoiceInputPro
             disabled={disabled}
             aria-pressed={isOn}
             className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-all ${{
-              isOn ? 'border-primary-600 bg-primary-50 ring-2 ring-primary-600' : 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
+              isOn: 'border-primary-600 bg-primary-50 ring-2 ring-primary-600',
+              isOff: 'border-gray-200 bg-white hover:border-primary-300 hover:bg-primary-50/40'
             }} ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
           >
             <span
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 text-xs font-bold ${{
-                isOn ? 'border-primary-600 bg-primary-600 text-white' : 'border-gray-300 text-transparent'
+                isOn: 'border-primary-600 bg-primary-600 text-white',
+                isOff: 'border-gray-300 text-transparent'
               }}`}
             >
-              aria-hidden
-            >
-              ∨
+              <span aria-hidden="true">∨</span>
             </span>
             <LabelBadge label={choice.label} active={isOn} />
             <span className="flex-1 text-gray-800">

@@ -123,7 +123,7 @@ useEffect(() => {
 }, [pinnedCategory]);
 return (
   <div>
-<SEOHead>
+<SEOHead
   title="SimTest – Practice Exams for Students & Professionals"
   description="Realistic, timed mock exams for college admission tests, licensure and board exams, civil service, professional certifications, and more."
   keywords={['mock exam', 'reviewer online', 'online practice test', 'board exam reviewer', 'civil service exam reviewer']}
@@ -160,7 +160,10 @@ return (
         <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 shadow-sm focus-within:border-sky-400 focus-within:ring-2
           focus-within:ring-sky-100">
           <span aria-hidden className="text-slate-400">
-            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+            </svg>
+          </span>
             <input
               type="search"
               value={query}
@@ -295,7 +298,7 @@ return (
     ) : (
       <div className="py-24 text-center">
         <p className="text-4x1" aria-hidden>
-          {'\u000A'}
+          {'\n'}
         </p>
         <p className="mt-3 text-slate-600">No exams match "{query}". Try a different keyword.</p>
       </div>

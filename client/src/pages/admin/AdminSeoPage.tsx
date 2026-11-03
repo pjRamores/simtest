@@ -498,11 +498,11 @@ function SitemapPanel() {
         <Stat label="Site URL" value={status.siteUrl} />
         <Stat
           label="Sitemap URL"
-          value={{
+          value={
             <a href={status.sitemapUrl} target="_blank" rel="noreferrer" className="text-primary-600 underline">
               {status.sitemapUrl}
             </a>
-          }}
+          }
         />
         <Stat label="Indexable pages (static)" value={status.totalIndexablePages} />
         <Stat label="URLs currently in sitemap" value={status.pagesInSitemap} />

@@ -108,11 +108,9 @@ return (
             <li key={e._id} className="px-3 py-2 text-sm">
               <div className="flex items-center justify-between">
                 <span className="font-medium text-gray-800">{e.type.replace(/_/g, ' ')}</span>
-                <span>
-                  className={
-                    e.severity === 'critical' || e.severity === 'high' ? 'text-xs text-red-600' : e.severity === 'medium' ? 'text-xs text-amber-600' : 'text-xs text-gray-500'
-                  }
-                >
+                <span className={
+                  e.severity === 'critical' || e.severity === 'high' ? 'text-xs text-red-600' : e.severity === 'medium' ? 'text-xs text-amber-600' : 'text-xs text-gray-500'
+                }>
                   {e.severity}
                 </span>
               </div>
@@ -125,5 +123,6 @@ return (
         </ul>
       )}
     </div>
-  );
+  </div>
+);
 }

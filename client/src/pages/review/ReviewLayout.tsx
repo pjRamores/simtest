@@ -118,7 +118,7 @@ return (
     <QuestionCard
       key={activeQuestion._id}
       q={activeQuestion}
-      displayNumber={subjectNumberById.get(activeQuestion._id)} ?? activeQuestion.orderIndex + 1}
+      displayNumber={(subjectNumberById.get(activeQuestion._id)) ?? (activeQuestion.orderIndex + 1)}
       isFlagged={flaggedQuestionIds.has(activeQuestion._id)}
       isReported={reportedQuestionIds.has(activeQuestion._id)}
       onReport={() => onReport(activeQuestion._id)}
@@ -149,7 +149,7 @@ return (
       ))}
     </select>
   </div>
-)})
+)};
 
 {/* Status filter */}
 <div>
@@ -239,13 +239,12 @@ return (
         { chip: 'bg-green-100 text-green-700', label: 'Correct' },
         { chip: 'bg-amber-100 text-amber-700', label: 'Incorrect' },
         { chip: 'bg-gray-100 text-gray-600', label: 'Unanswered' },
-      ] as { chip: string; label: string }[]
-    ).map(({ chip, label }) => (
-      <div key={label} className="flex items-center gap-2">
-        <span className={`inline-flex h-5 w-7 items-center justify-center rounded ${chip}`} />
-        <span className="text-xs text-gray-600">{label}</span>
-      </div>
-    ))}
+      ].map(({ chip, label }) => (
+        <div key={label} className="flex items-center gap-2">
+          <span className={`inline-flex h-5 w-7 items-center justify-center rounded ${chip}`} />
+          <span className="text-xs text-gray-600">{label}</span>
+        </div>
+      ))}
     <div className="flex items-center gap-2">
       <span className="relative inline-flex h-5 w-7 items-center justify-center rounded bg-gray-100">
         <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber-500 ring-1 ring-white" aria-hidden />

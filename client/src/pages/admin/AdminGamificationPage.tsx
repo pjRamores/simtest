@@ -1,4 +1,3 @@
-<FIXED_CODE>
 /**
  * Phase 12 – Admin gamification management page.
  *
@@ -40,7 +39,7 @@ export default function AdminGamificationPage() {
             ['achievements', 'Achievements'],
             ['challenges', 'Challenges'],
             ['grant', 'Grant XP'],
-          ] as [Tab, string][];
+          ] as [Tab, string][]
         ).map(([k, label]) => (
           <button
             key={k}
@@ -106,7 +105,7 @@ function AchievementsTab() {
     } finally {
       setLoading(false);
     }
-    }, [addToast]);
+  }, [addToast]);
 
   useEffect(() => {
     void load();
@@ -162,21 +161,21 @@ function AchievementsTab() {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {items.map((a) => (
-                <tr key={String(a.id)} className="hover:bg-slate-50">
-                  <td className="px-3 py-2 font-mono text-xs">{String(a.id)}</td>
-                  <td className="px-3 py-2 font-medium">{String(a.title)}</td>
-                  <td className="px-3 py-2 text-slate-600">{String(a.category)}</td>
-                  <td className="px-3 py-2 text-slate-600">{String(a.rarity)}</td>
-                  <td className="px-3 py-2 text-right">{String(a.xpReward)}</td>
-                  <td className="px-3 py-2 text-right">{String(a.points)}</td>
-                  <td className="px-3 py-2 text-center">{a.isActive ? '√' : '-'}</td>
-                  <td className="px-3 py-2 text-right">
-                    {a.isActive ? (
-                      <button type="button" onClick={() => deactivate(String(a.id))} className="text-xs text-rose-600 hover:underline">
-                        Deactivate
-                      </button>
-                    ) : null}
-                  </td>
+              <tr key={String(a.id)} className="hover:bg-slate-50">
+                <td className="px-3 py-2 font-mono text-xs">{String(a.id)}</td>
+                <td className="px-3 py-2 font-medium">{String(a.title)}</td>
+                <td className="px-3 py-2 text-slate-600">{String(a.category)}</td>
+                <td className="px-3 py-2 text-slate-600">{String(a.rarity)}</td>
+                <td className="px-3 py-2 text-right">{String(a.xpReward)}</td>
+                <td className="px-3 py-2 text-right">{String(a.points)}</td>
+                <td className="px-3 py-2 text-center">{a.isActive ? '√' : '-'}</td>
+                <td className="px-3 py-2 text-right">
+                  {a.isActive ? (
+                    <button type="button" onClick={() => deactivate(String(a.id))} className="text-xs text-rose-600 hover:underline">
+                      Deactivate
+                    </button>
+                  ) : null}
+                </td>
               </tr>
             ))}
           </tbody>

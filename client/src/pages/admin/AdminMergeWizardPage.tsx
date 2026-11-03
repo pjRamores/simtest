@@ -196,7 +196,8 @@ return (
       </button>
     </div>
   </Card>
-)}}
+)}
+
 {step === 6 && result && (
   <Card title="6. Done">
     <div className="rounded-md bg-emerald-50 p-3 text-sm text-emerald-900">

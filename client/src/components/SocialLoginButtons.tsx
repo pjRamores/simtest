@@ -92,11 +92,12 @@ export default function SocialLoginButtons({ purpose, redirectPath, divider = 'o
             disabled={loadingProvider !== null}
             onClick={() => start(p)}
             className="flex w-full items-center justify-center gap-3 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50 disabled:opacity-60"
-        >
-          {loadingProvider === p ? <Spinner className="h-4 w-4" /> : <span className="flex h-4 w-4 items-center justify-center">{ICONS[p]}</span>}
-          {purpose === 'link' ? 'Link' : 'Continue with'} {SOCIAL_PROVIDER_META[p].label}
-        </button>
-      ))}
+          >
+            {loadingProvider === p ? <Spinner className="h-4 w-4" /> : <span className="flex h-4 w-4 items-center justify-center">{ICONS[p]}</span>}
+            {purpose === 'link' ? 'Link' : 'Continue with'} {SOCIAL_PROVIDER_META[p].label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
@@ -436,7 +437,7 @@ return (
 
 {/* Active toggle */
 <div className="flex items-center gap-2">
-  <input id="set-active" type="checkbox" checked={form.isActive} onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))) />
+  <input id="set-active" type="checkbox" checked={form.isActive} onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))} />
   <label htmlFor="set-active" className="text-xs font-semibold text-slate-700">
     Active (visible for exam selection)
   </label>

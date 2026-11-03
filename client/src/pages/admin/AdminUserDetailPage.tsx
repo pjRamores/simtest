@@ -174,7 +174,7 @@ return (
                     >
                         Deactivate
                     </button>
-                )}
+                ) : null}
                 {!user.isVerified && (
                     <button type="button" onClick={() => setConfirm('verify')} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-50">
                         Verify email
@@ -192,8 +192,7 @@ return (
 </div>
 
 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-    <form className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
-        onSubmit={(e) => {
+    <form className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2" onSubmit={(e) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
             save({
@@ -202,8 +201,7 @@ return (
                 role: fd.get('role') as UserRole,
                 notes: String(fd.get('notes') ?? ''),
             });
-        }}
-    >
+        }}>
         <div className="grid grid-cols-2 gap-3">
             <Field label="First name">
                 <input name="firstName" defaultValue={user.firstName} className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm" />
@@ -338,7 +336,10 @@ return (
     onClose={() => setConfirm(null)}
     onConfirm={runAction}
   />
+
 </div>
+);
+
 function todayDateInput(): string {
   const now = new Date();
   const yyyy = now.getFullYear();

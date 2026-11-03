@@ -375,7 +375,9 @@ export const helpApi = {
     }
 
     // Fetch from API
-    const response = await unwrap<{ items: Array<{ flowId: string; triggerCondition: string; reason: string } }>(
+    const response = await unwrap<{ 
+      items: Array<{ flowId: string; triggerCondition: string; reason: string }> 
+    }>(
       apiClient.get(API_ROUTES.HELP.ONBOARDING_CHECK, { params: { page: normalizedPage } }),
     );
 

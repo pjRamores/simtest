@@ -34,7 +34,7 @@ const todaySession = useMemo(() => {
             phase,
             module,
             session,
-        })),
+          })),
         ),
       )
     .find(({ session }) => session.status === 'available' || session.status === 'in_progress') ?? null
@@ -97,11 +97,11 @@ return (
     </section>
 
     <section className="grid gap-4 md:grid-cols-3">
-      <Card title="Progress" value={`${plan.progress.overallProgress}%`} hint={`${plan.progress.completedDays} of ${plan.progress.totalDays} days`})
+      <Card title="Progress" value={`${plan.progress.overallProgress}%`} hint={`${plan.progress.completedDays} of ${plan.progress.totalDays} days`} />
       <Card title="Modules" value={`${plan.progress.completedModules}/${plan.progress.totalModules}`} hint="Modules completed" />
       <Card
         title="Pace"
-        value={{plan.schedule.daysAhead >= 0 ? `${plan.schedule.daysAhead}` : `${plan.schedule.daysAhead}`}}
+        value={plan.schedule.daysAhead >= 0 ? `${plan.schedule.daysAhead}` : `${plan.schedule.daysAhead}`}
         hint={plan.schedule.daysAhead >= 0 ? 'Ahead of schedule' : 'Behind schedule'}
       />
     </section>
@@ -123,10 +123,11 @@ return (
         </Link>
       </div>
     </section>
-  );
+  </div>
+);
 }
 
-function Step({ title, body }: { title: 'string; body: string' }) {
+function Step({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-xl border border-sky-200 bg-white p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">{title}</p>
@@ -135,7 +136,7 @@ function Step({ title, body }: { title: 'string; body: string' }) {
   );
 }
 
-function Card({ title, value, hint }: { title: 'string; value: string; hint: string' }) {
+function Card({ title, value, hint }: { title: string; value: string; hint: string }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-xs uppercase tracking-wide text-slate-500">{title}</p>

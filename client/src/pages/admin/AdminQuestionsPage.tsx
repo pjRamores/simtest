@@ -5,7 +5,7 @@ import Badge from '@/components/admin/Badge';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
-import { useSetFilter } from '@/hooks/useSetFilter';
+import { useSetFilter } = useSetFilter();
 
 import {
   type AdminQuestionListEntry,
@@ -426,3 +426,4 @@ return (
     refresh();
   }}
 />
+</div>

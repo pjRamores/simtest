@@ -193,7 +193,7 @@ return (
     </>
   )}
 
-  {sampleQuestions.length > 0 && <SampleQuestionSection questions={sampleQuestions} subjectLabel={subject.label} />
+  {sampleQuestions.length > 0 && <SampleQuestionSection questions={sampleQuestions} subjectLabel={subject.label} />}
 
   {otherSubjects.length > 0 &&
     <section className="mt-12">
@@ -219,6 +219,7 @@ return (
   </>
 );
 }
+
 /**
  * "Sample question" preview section for a subject page. Renders one or more
  * representative multiple-choice items; visitors pick an option to reveal the

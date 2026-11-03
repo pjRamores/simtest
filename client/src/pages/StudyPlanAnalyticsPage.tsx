@@ -53,7 +53,7 @@ export default function StudyPlanAnalyticsPage() {
       addToast('error', msg);
       setStartingMockExam(false);
     }
-  });
+  };
 
   return (
     <div className="mx-auto max-w-5x1 space-y-4 px-4 py-8">

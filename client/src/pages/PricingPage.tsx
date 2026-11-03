@@ -68,7 +68,7 @@ return (
           </ul>
           <button
             type="button"
-            onClick={() => navigate('/payment/${plan.id}${promoCode ? '?promo=${encodeURIComponent(promoCode)}': ''}')}
+            onClick={() => navigate(`/payment/${plan.id}${promoCode ? '?promo=' + encodeURIComponent(promoCode) : ''}`)}
             className="mt-5 w-full rounded-md bg-primary-600 px-3 py-2 text-sm font-semibold text-white hover:bg-primary-700"
           >
             Choose Plan

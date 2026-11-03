@@ -29,7 +29,7 @@ export default function ExamLandingPage() {
   const featureCards = home.features && home.features.length > 0 ? home.features.map((f) => ({ icon: f.icon ?? '*', title: f.title, desc: f.description })) : DEFAULT_FEATURES;
   return (
     <div className="overflow-hidden">
-      <SEOHead>
+      <SEOHead
         title={seo.landingTitle}
         description={seo.defaultDescription}
         keywords={seo.keywords}

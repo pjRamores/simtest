@@ -670,7 +670,7 @@ return (
                     </button>
                 </div>
             ))}
-            <button type="button" onClick={() => setForm((f) => addPrompt(f))} className="rounded-md border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50">
+            <button type="button" onClick={() => setForm((f) => addPrompt(f))} className="rounded-md border border-slate-300 px-2 py-1.5 text-xs text-slate-600 hover:bg-slate-50">
                 + Add prompt
             </button>
         </div>

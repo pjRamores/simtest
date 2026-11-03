@@ -14,13 +14,13 @@ interface ModalProps {
   /** Maximum width preset. Defaults to "md". */
   size?: ModalSize;
   /** Close on backdrop click. Defaults to true. */
-  closeOnBackdrop = true,
+  closeOnBackdrop?: boolean;
   /** Close when ESC is pressed. Defaults to true. */
-  closeOnEsc = true,
+  closeOnEsc?: boolean;
   /** ARIA label when no visible title is provided. */
   ariaLabel?: string;
   /** Hide the X close button. Useful for modals that require an explicit action. */
-  hideCloseButton = false,
+  hideCloseButton?: boolean;
 }
 
 const SIZE_CLASS: Record<ModalSize, string> = {
@@ -137,7 +137,7 @@ return createPortal(
       tabIndex={-1}
       className={['relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 animate-scale-in', SIZE_CLASS[size]].join(' ')}
     >
-      {title || !hideCloseButton} && (
+      {(title || !hideCloseButton) && (
         <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">
           <div className="min-w-0">
             {title && <h2 className="text-lg font-semibold text-gray-900">{title}</h2>}
@@ -158,11 +158,11 @@ return createPortal(
           )}
         </div>
       )}
-    <div className="flex-1 overflow-y-auto px-6 py-5 text-sm text-gray-700">{children}</div>
+      <div className="flex-1 overflow-y-auto px-6 py-5 text-sm text-gray-700">{children}</div>
 
-    {footer && <div className="flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50 px-6 py-4 sm:flex-row sm:justify-end">{footer}</div>}
-  </div>
-</div>,
-document.body,
+      {footer && <div className="flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50 px-6 py-4 sm:flex-row sm:justify-end">{footer}</div>}
+    </div>
+  </div>,
+  document.body,
 );
 }

@@ -12,7 +12,7 @@ const ANSWER_KEYS: AnswerLetter[] = ['A', 'B', 'C', 'D'];
 
 export function formatOfflineBannerText(isOnline: boolean, pendingSyncCount: number): string | null {
     if (isOnline) return null;
-    return `You are offline — answers are saved locally${pendingSyncCount > 0 ? `${pendingSyncCount} pending}` : ''`;
+    return `You are offline — answers are saved locally${pendingSyncCount > 0 ? `${pendingSyncCount} pending` : ''}`;
 }
 
 export function derivePendingSyncCount(isOnline: boolean, dirtyCount: number, currentPending: number): number {
@@ -184,7 +184,7 @@ useEffect(() => {
       if (currentIndex < totalQuestions - 1) setCurrent(currentIndex + 1);
     } else if (e.key === 'ArrowLeft') {
       if (currentIndex > 0) setCurrent(currentIndex - 1);
-    } else if ([['1', '2', '3', '4']].includes(e.key)) {
+    } else if (['1', '2', '3', '4'].includes(e.key)) {
       // Number keys only pick an option for single-answer questions;
       // they must not clobber multi-response/ordering/matching answers.
       const store = useExamStore.getState();

@@ -206,7 +206,7 @@ function EventRow({ ev, onChange }: { ev: Record<string, unknown>; onChange: () 
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const id = String(ev._id);
-  const src = (ev.source as { ip?: string }) || undefined) ?? {};
+  const src = (ev.source as { ip?: string }) || undefined;
 
   async function review(action?: string) {
     setBusy(true);
@@ -224,7 +224,7 @@ function EventRow({ ev, onChange }: { ev: Record<string, unknown>; onChange: () 
         <td className="px-2 py-1 text-xs">{new Date(String(ev.timestamp)).toLocaleString()}</td>
         <td className="px-2 py-1">{String(ev.type)}</td>
         <td className="px-2 py-1">{String(ev.severity)}</td>
-        <td className="px-2 py-1 font-mono text-xs">{src.ip ?? ''}</td>
+        <td className="px-2 py-1 font-mono text-xs">{src?.ip ?? ''}</td>
         <td className="px-2 py-1">{(ev as { reviewed?: boolean }).reviewed ? '√' : ''}</td>
         <td className="px-2 py-1 text-right">
           <button type="button" onClick={() => setOpen(!open)} className="text-xs text-primary-600">
@@ -241,7 +241,7 @@ function EventRow({ ev, onChange }: { ev: Record<string, unknown>; onChange: () 
                 <button type="button" disabled={busy} onClick={() => review('dismiss')} className="rounded border border-gray-300 px-3 py-1 text-xs">
                   Dismiss
                 </button>
-                {src.ip && (
+                {src?.ip && (
                   <button type="button" disabled={busy} onClick={() => review('block_ip')} className="rounded border border-red-300 px-3 py-1 text-xs text-red-700">
                     Block IP
                   </button>
@@ -310,14 +310,14 @@ function IpsTab() {
             <tbody className="divide-y divide-gray-200">
               {data.items.map((row, i) => {
                 const ip = String(row._id);
-                const activity = (row.activity as { totalRequests?: number }) || undefined) ?? {};
+                const activity = (row.activity as { totalRequests?: number }) || undefined;
                 return (
                   <tr key={i}>
                     <td className="px-2 py-1 font-mono text-xs">{ip}</td>
                     <td className="px-2 py-1">{String(row.reputation)}</td>
                     <td className="px-2 py-1">{String(row.threatScore)}</td>
                     <td className="px-2 py-1">{String(row.country ?? '')}</td>
-                    <td className="px-2 py-1">{activity.totalRequests ?? 0}</td>
+                    <td className="px-2 py-1">{activity?.totalRequests ?? 0}</td>
                     <td className="px-2 py-1 text-right">
                       <button type="button" onClick={() => block(ip)} className="mr-2 text-xs text-red-600">
                         Block

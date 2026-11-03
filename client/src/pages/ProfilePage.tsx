@@ -88,7 +88,7 @@ return (
   <div className="mt-6">
     <div className="mb-1 flex justify-between text-xs opacity-90">
       <span>
-        {profile.level.xp - profile.level.xpForCurrent).toLocaleString()} / {profile.level.xpForNext - profile.level.xpForCurrent).toLocaleString()} XP
+        {profile.level.xp - profile.level.xpForCurrent}.toLocaleString()} / {profile.level.xpForNext - profile.level.xpForCurrent}.toLocaleString()} XP
       </span>
       <span>{profile.level.xpToNextLevel.toLocaleString()} XP to next level</span>
     </div>

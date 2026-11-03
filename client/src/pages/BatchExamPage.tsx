@@ -294,7 +294,7 @@ const doSubmit = useCallback(async () => {
   try {
     await submit();
     clearBatchRuntime(sessionId);
-    addToast('success', 'Exam submitted!");
+    addToast('success', 'Exam submitted!');
     reset();
     navigate(`/results/${sessionId}`, { replace: true });
   } catch {

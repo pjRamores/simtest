@@ -176,7 +176,7 @@ function outsideMathSegments(segments: string[]): string[] {
 }
 
 function looksLikeStandaloneMath(value: string): boolean {
-  if (/^\\+{[\s\S]*\+}/.test(value)) return true;
+  if (/^\\{[\s\S]*\\}/.test(value)) return true;
   if (!/[^\^_]/.test(value)) return false;
   if (/^[A-Za-z][A-Za-z0-9\s.,!?'-]*$/.test(value)) return false;
 

@@ -199,7 +199,7 @@ export default function AdminExamDetailPage() {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          [{'', ...sessionSubjects].map((subject) => (
+          {['', ...sessionSubjects].map((subject) => (
             <button
               key={subject || 'all-subjects'}
               type="button"

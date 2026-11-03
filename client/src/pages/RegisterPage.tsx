@@ -112,7 +112,7 @@ const validateAll = (): boolean => {
   else if (!validateEmail(form.email)) e.email = 'Invalid email format.';
 
   const pw = validatePassword(form.password);
-  if (!pw.isValid) pw.errors[0] ?? 'Invalid password.';
+  if (!pw.isValid) e.password = pw.errors[0] ?? 'Invalid password.';
 
   if (!form.confirmPassword) e.confirmPassword = 'Please confirm your password.';
   else if (form.confirmPassword !== form.password) e.confirmPassword = 'Passwords do not match.';
@@ -176,55 +176,54 @@ return (
         <div className="mt-8 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">New sign-ups are temporarily disabled. Please check back later.</div>
       ) : emailSignupEnabled ? (
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-{
-    /* Names */
-    <div className="grid grid-cols-2 gap-4">
-        <div>
-            <label className="block text-sm font-medium text-gray-700">First name</label>
-            <input
+          {/* Names */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">First name</label>
+              <input
                 required
                 className={fieldClass('firstName')}
                 value={form.firstName}
                 onChange={(e) => update('firstName', e.target.value)}
                 onBlur={() => markTouched('firstName')}
                 placeholder="Juan"
-            />
-            {touched.firstName && errors.firstName && <p className="mt-1 text-xs text-amber-500">{errors.firstName}</p>}
-        </div>
-        <div>
-            <label className="block text-sm font-medium text-gray-700">Last name</label>
-            <input
+              />
+              {touched.firstName && errors.firstName && <p className="mt-1 text-xs text-amber-500">{errors.firstName}</p>}
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Last name</label>
+              <input
                 required
                 className={fieldClass('lastName')}
                 value={form.lastName}
                 onChange={(e) => update('lastName', e.target.value)}
                 onBlur={() => markTouched('lastName')}
                 placeholder="Dela Cruz"
-            />
-            {touched.lastName && errors.lastName && <p className="mt-1 text-xs text-amber-500">{errors.lastName}</p>}
-        </div>
-    </div>
+              />
+              {touched.lastName && errors.lastName && <p className="mt-1 text-xs text-amber-500">{errors.lastName}</p>}
+            </div>
+          </div>
 
-    /* Email */
-    <div>
-        <label className="block text-sm font-medium text-gray-700">Email</label>
-        <input
-            type="email"
-            required
-            className={fieldClass('email')}
-            value={form.email}
-            onChange={(e) => update('email', e.target.value)}
-            onBlur={() => markTouched('email')}
-            placeholder="juan@example.com"
-        />
-        {touched.email && errors.email && <p className="mt-1 text-xs text-amber-500">{errors.email}</p>}
-    </div>
-
-    /* Password */
-    <div>
-        <label className="block text-sm font-medium text-gray-700">Password</label>
-        <div className="relative mt-1">
+          {/* Email */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Email</label>
             <input
+              type="email"
+              required
+              className={fieldClass('email')}
+              value={form.email}
+              onChange={(e) => update('email', e.target.value)}
+              onBlur={() => markTouched('email')}
+              placeholder="juan@example.com"
+            />
+            {touched.email && errors.email && <p className="mt-1 text-xs text-amber-500">{errors.email}</p>}
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Password</label>
+            <div className="relative mt-1">
+              <input
                 type={showPassword ? 'text' : 'password'}
                 required
                 className={`${fieldClass('password')} pr-10`}
@@ -232,102 +231,127 @@ return (
                 onChange={(e) => update('password', e.target.value)}
                 onBlur={() => markTouched('password')}
                 placeholder="********"
-            />
-            <button
+              />
+              <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                 tabIndex={-1}
-            >
+              >
                 {showPassword ? (
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0 013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0 013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
                           01-4.168 4.477M6.343 6.343L3 3m3.343 3.343l2.829 2.829M17.657 17.657L21 21m-3.343-3.343l-2.829-2.829M9.878 9.878a3 3 0 004.243 4.243"
-                        />
-                    </svg>
+                    />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M2.458 12C3.732 7.943 8.07 5 12 5c3.93 0 8.268 2.943 9.542 7-1.274 4.057-5.612 7-9.542 7-3.93 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
                 )}
-            </button>
+              </button>
+            </div>
+            <PasswordStrengthBar password={form.password} />
+          </div>
+
+          {/* Confirm password */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Confirm password</label>
+            <div className="relative mt-1">
+              <input
+                type={showConfirm ? 'text' : 'password'}
+                required
+                className={`${fieldClass('confirmPassword')} pr-10`}
+                value={form.confirmPassword}
+                onChange={(e) => update('confirmPassword', e.target.value)}
+                onBlur={() => markTouched('confirmPassword')}
+                placeholder="********"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm(!showConfirm)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                tabIndex={-1}
+              >
+                {showConfirm ? (
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0
+                        013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
+                        01-4.168 4.477M6.343 6.343L3 3m3.343 3.343l2.829 2.829M17.657 17.657L21 21m-3.343-3.343l-2.829-2.829M9.878 9.878a3 3 0 004.243 4.243"
+                    />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M2.458 12C3.732 7.943 8.07 5 12 5c3.93 0 8.268 2.943 9.542 7-1.274 4.057-5.612 7-9.542 7-3.93 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                )}
+              </button>
+            </div>
+            {touched.confirmPassword && errors.confirmPassword && <p className="mt-1 text-xs text-amber-500">{errors.confirmPassword}</p>}
+          </div>
+
+          {/* Submit */}
+          <button type="submit" disabled={isLoading} className="btn-primary w-full">
+            {isLoading ? (
+              <span className="flex items-center gap-2">
+                <Spinner className="h-4 w-4 text-white" /> Creating account...
+              </span>
+            ) : (
+              'Create account'
+            )}
+          </button>
+        </form>
+      ) : (
+        <div className="mt-8 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+          Email sign-up is disabled.{' '}
+          <Link to="/login" className="font-medium underline">
+            Sign in with a social account
+          </Link>{' '}
+          instead.
         </div>
-        <PasswordStrengthBar password={form.password} />
-    </div>
-}
-{
-  /* Confirm password */}
-<div>
-  <label className="block text-sm font-medium text-gray-700">Confirm password</label>
-  <div className="relative mt-1">
-    <input
-      type={showConfirm ? 'text' : 'password'}
-      required
-      className={`${fieldClass('confirmPassword')} pr-10`}
-      value={form.confirmPassword}
-      onChange={(e) => update('confirmPassword', e.target.value)}
-      onBlur={() => markTouched('confirmPassword')}
-      placeholder="********"
-    />
-    <button
-      type="button"
-      onClick={() => setShowConfirm(!showConfirm)}
-      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-      tabIndex={-1}
-    >
-      {showConfirm ? (
-        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0
-            013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0
-            01-4.168 4.477M6.343 6.343L3 3m3.343 3.34312.829 2.829M17.657 17.657L21 21m-3.343-3.3431-2.829-2.829M9.878 9.878a3 3 0 004.243 4.243"
-          />
-        </svg>
-      ) }
-    </button>
-  </div>
-  {touched.confirmPassword && errors.confirmPassword && <p className="mt-1 text-xs text-amber-500">{errors.confirmPassword}</p>}
-</div>
+      )}
+      <p className="mt-6 text-center text-sm text-gray-500">
+        Already have an account?{' '}
+        <Link to="/login" className="font-medium text-primary-600 hover:underline">
+          Sign in
+        </Link>
+      </p>
 
-{/* Submit */}
-<button type="submit" disabled={isLoading} className="btn-primary w-full">
-  {isLoading ? (
-    <span className="flex items-center gap-2">
-      <Spinner className="h-4 w-4 text-white" /> Creating account...
-    </span>
-    ) : (
-      'Create account'
-    )}
-</button>
-</form>
-) : (
-  <div className="mt-8 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-    Email sign-up is disabled.{' '}
-    <Link to="/login" className="font-medium underline">
-      Sign in with a social account
-    </Link>{' '}
-    instead.
-  </div>
-)}
-<p className="mt-6 text-center text-sm text-gray-500">
-  Already have an account?{' '}
-  <Link to="/login" className="font-medium text-primary-600 hover:underline">
-    Sign in
-  </Link>
-</p>
-
-<p className="mt-4 text-center text-xs text-gray-400">
-  By registering, you agree to our{' '}
-  <Link to={xp('/terms')} className="underline hover:text-gray-600">
-    Terms
-  </Link>{' '}
-  and{' '}
-  <Link to={xp('/privacy')} className="underline hover:text-gray-600">
-    Privacy Policy
-  </Link>
-</p>
-</div>
+      <p className="mt-4 text-center text-xs text-gray-400">
+        By registering, you agree to our{' '}
+        <Link to={xp('/terms')} className="underline hover:text-gray-600">
+          Terms
+        </Link>{' '}
+        and{' '}
+        <Link to={xp('/privacy')} className="underline hover:text-gray-600">
+          Privacy Policy
+        </Link>
+      </p>
     </div>
+  </div>
 );
 }

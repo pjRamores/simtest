@@ -211,6 +211,8 @@ export default function DefaultPrivacy({ exam }: ExamPageContentProps) {
 <p className="mt-12 text-center text-xs text-gray-400">End of Privacy Policy</p>
 </div>
 );
+}
+
 function Section({ id, title, children }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">

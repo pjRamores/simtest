@@ -220,7 +220,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-slate-300 px-2 py-1 text-xs"
                       onClick={() => {
-                      void adminApi.monitoringAcknowledgeAlert(String(alert.alertId ?? ''), 'Acknowledged from UI').then(load);
+                        void adminApi.monitoringAcknowledgeAlert(String(alert.alertId ?? ''), 'Acknowledged from UI').then(load);
                       }}
                     >
                       Ack
@@ -229,17 +229,18 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700"
                       onClick={() => {
-                      void adminApi.monitoringResolveAlert(String(alert.alertId ?? ''), 'Resolved from UI').then(load);
+                        void adminApi.monitoringResolveAlert(String(alert.alertId ?? ''), 'Resolved from UI').then(load);
                       }}
                     >
-                    Resolve
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                      Resolve
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

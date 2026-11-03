@@ -358,7 +358,8 @@ return (
           Add
         </button>
       </div>
-    </form>
+    </Field>
+  </form>
   </Modal>
 );
 }

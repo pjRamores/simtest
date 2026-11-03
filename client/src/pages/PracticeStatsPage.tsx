@@ -142,7 +142,7 @@ return (
       ))}
     </div>
   </section>
-)
+)}
 
 {/* --- Subject breakdown ------------------------------------------------------------------- */}
 {stats.bySubject.length > 0 && (
@@ -174,36 +174,34 @@ return (
     </div>
   </section>
 )}
-{
-    /* --- Recent sessions ------------------- */}
-    {stats.recentSessions.length > 0 && (
-        <section className="mb-8">
-            <h2 className="mb-3 text-lg font-semibold text-slate-900">Recent sessions</h2>
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                <table className="min-w-full divide-y divide-slate-200 text-sm">
-                    <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
-                        <tr>
-                            <th className="px-4 py-2">Date</th>
-                            <th className="px-4 py-2">Mode</th>
-                            <th className="px-4 py-2">Cards</th>
-                            <th className="px-4 py-2">Accuracy</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {stats.recentSessions.map((s) => (
-                            <tr key={s.sessionId}>
-                                <td className="px-4 py-2 text-slate-700">{new Date(s.completedAt).toLocaleString()}</td>
-                                <td className="px-4 py-2 text-slate-700">{PRACTICE_MODE_LABELS[s.mode]}</td>
-                                <td className="px-4 py-2 text-slate-700">{s.totalAnswered}</td>
-                                <td className="px-4 py-2 font-medium text-slate-900">{s.accuracyPct.toFixed(0)}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    )}
-}
+{/* --- Recent sessions ------------------- */}
+{stats.recentSessions.length > 0 && (
+  <section className="mb-8">
+    <h2 className="mb-3 text-lg font-semibold text-slate-900">Recent sessions</h2>
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <table className="min-w-full divide-y divide-slate-200 text-sm">
+        <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th className="px-4 py-2">Date</th>
+            <th className="px-4 py-2">Mode</th>
+            <th className="px-4 py-2">Cards</th>
+            <th className="px-4 py-2">Accuracy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stats.recentSessions.map((s) => (
+            <tr key={s.sessionId}>
+              <td className="px-4 py-2 text-slate-700">{new Date(s.completedAt).toLocaleString()}</td>
+              <td className="px-4 py-2 text-slate-700">{PRACTICE_MODE_LABELS[s.mode]}</td>
+              <td className="px-4 py-2 text-slate-700">{s.totalAnswered}</td>
+              <td className="px-4 py-2 font-medium text-slate-900">{s.accuracyPct.toFixed(0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
 {/* --- Cards browser ------------------ */}
 <section className="mb-12">
   <h2 className="mb-3 text-lg font-semibold text-slate-900">Browse cards</h2>
