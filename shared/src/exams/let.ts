@@ -5,7 +5,7 @@ import { ACCENT, EMERALD, TEAL } from './palettes.js';
 export const LET_EXAM: ExamDefinition = {
   id: 'let',
   slug: 'let',
-  dbName: 'me_let',
+  dbName: 'simtest_let',
   category: 'licensure',
   name: 'LET Simulator',
   shortName: 'LET',

@@ -5,7 +5,7 @@ import { ACCENT, CRIMSON, RED } from './palettes.js';
 export const IELTS_EXAM: ExamDefinition = {
   id: 'ielts',
   slug: 'ielts',
-  dbName: 'me_ielts',
+  dbName: 'simtest_ielts',
   category: 'language_proficiency',
   name: 'IELTS Academic Simulator',
   shortName: 'IELTS',

@@ -5,7 +5,7 @@ import { ACCENT, NAVY, SKY } from './palettes.js';
 export const ACET_EXAM: ExamDefinition = {
   id: 'acet',
   slug: 'acet',
-  dbName: 'me_acet',
+  dbName: 'simtest_acet',
   category: 'college_admission',
   name: 'ACET Simulator',
   shortName: 'ACET',

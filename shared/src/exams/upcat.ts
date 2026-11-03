@@ -12,7 +12,7 @@ import { ACCENT, FOREST, MAROON } from './palettes.js';
 export const UPCAT_EXAM: ExamDefinition = {
   id: 'upcat',
   slug: 'upcat',
-  dbName: 'me_upcat',
+  dbName: 'simtest_upcat',
   category: 'college_admission',
   name: 'UPCAT Simulator',
   shortName: 'UPCAT',

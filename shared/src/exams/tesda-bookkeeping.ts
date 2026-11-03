@@ -5,7 +5,7 @@ import { ACCENT, CYAN, TEAL } from './palettes.js';
 export const TESDA_BOOKKEEPING_EXAM: ExamDefinition = {
     id: 'tesda-bookkeeping',
     slug: 'tesda-bookkeeping',
-    dbName: 'me_tesda_bookkeeping',
+    dbName: 'simtest_tesda_bookkeeping',
     category: 'skills_certification',
     name: 'Bookkeeping NC III Simulator',
     shortName: 'Bookkeeping NC III',

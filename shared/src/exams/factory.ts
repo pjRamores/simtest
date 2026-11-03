@@ -52,7 +52,7 @@ export function defineExam(spec: ExamSpec): ExamDefinition {
   return {
     id: spec.slug,
     slug: spec.slug,
-    dbName: `me_${spec.slug.replace(/-/g, '_')}`,
+    dbName: `simtest_${spec.slug.replace(/-/g, '_')}`,
     category: spec.category,
     name: spec.name,
     shortName: spec.shortName,

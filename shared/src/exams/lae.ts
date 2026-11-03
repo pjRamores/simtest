@@ -5,7 +5,7 @@ import { ACCENT, PLUM, VIOLET } from './palettes.js';
 export const LAE_EXAM: ExamDefinition = {
   id: 'lae',
   slug: 'lae',
-  dbName: 'me_lae',
+  dbName: 'simtest_lae',
   category: 'graduate_admission',
   name: 'Law Aptitude Exam Simulator',
   shortName: 'LAE',

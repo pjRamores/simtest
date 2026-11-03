@@ -164,7 +164,7 @@ return (
   <Link
     to="/profile"
     data-tour="xp-summary"
-    data-help="me_percentile"
+    data-help="simtest_percentile"
     className="mt-6 block rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50 to-sky-100 p-5 shadow-sm transition hover:from-sky-100 hover:to-sky-200"
   >
     <div className="flex flex-wrap items-center gap-4">
@@ -273,7 +273,7 @@ return (
   </Link>
 )}
 
-<div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm" data-help="me_attempts">
+<div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm" data-help="simtest_attempts">
   <h2 className="text-lg font-semibold text-gray-900">Recent Exams</h2>
   {loadingList ? (
     <div className="flex justify-center py-8">

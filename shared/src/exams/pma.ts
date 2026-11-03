@@ -5,7 +5,7 @@ import { ACCENT, OLIVE, STONE } from './palettes.js';
 export const PMA_EXAM: ExamDefinition = {
   id: 'pma',
   slug: 'pma',
-  dbName: 'me_pma',
+  dbName: 'simtest_pma',
   category: 'government_entrance',
   name: 'PMA Entrance Exam Simulator',
   shortName: 'PMAEE',

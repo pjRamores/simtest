@@ -7,7 +7,7 @@
  * those questions show as Unassigned and stay out of mock-exam sets until an admin
  * assigns them via the Question Sets page. They remain available to practice.
  *
- * Runs against every exam database (`me_<slug>`) in the registry.
+ * Runs against every exam database (`simtest_<slug>`) in the registry.
  *
  * Usage:
  *   node scripts/unassign-default-set-questions.mjs          # dry run (counts only)

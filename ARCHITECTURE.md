@@ -53,7 +53,7 @@ Core DB
 • payments
 • platform_settings
 Per-exam DBs
-(me_<slug>):
+(simtest_<slug>):
 • questions
 • exam_sessions
 • practice_*
@@ -98,7 +98,7 @@ Find user, verify pwd
 6. Client redirects to /results/:sessionId
 7. User can review answers at /review/:sessionId
 
-> Exam, practice, and results routes are scoped to the active exam (`/:examSlug/...`). The exam slug determines which per-exam database (``me_<slug>``) the API reads and writes, and which subject set is used for sampling and scoring.
+> Exam, practice, and results routes are scoped to the active exam (`/:examSlug/...`). The exam slug determines which per-exam database (``simtest_<slug>``) the API reads and writes, and which subject set is used for sampling and scoring.
 
 ## Key Design Decisions
 
@@ -108,7 +108,7 @@ Find user, verify pwd
 - **MongoDB Atlas**: Managed cloud database. Connection pooling handled by serverless function warm instances.
 - **Static SPA**: React app is pre-built and served as static files. All routing is client-side via React Router.
 - **Multi-exam by design**: a single typed **exam registry** (``shared/src/exams``) is the source of truth for every exam's identity, subjects, scoring config, theme, branding, and home content. Both the client and the API import it.
-- **Per-exam databases**: exam content and attempts are physically isolated in a database per exam (``me_<slug>``); cross-exam data lives in a shared core database (``simtest_core``). A single MongoClient serves all of them.
+- **Per-exam databases**: exam content and attempts are physically isolated in a database per exam (``simtest_<slug>``); cross-exam data lives in a shared core database (``simtest_core``). A single MongoClient serves all of them.
 - **Runtime theming**: each exam's palette is written to CSS custom properties on the document root, so Tailwind utilities re-theme instantly per exam.
 
 ## Multi-Exam Platform
@@ -126,7 +126,7 @@ Nine Philippine-focused `ExamCategory` values: college admission, secondary & sc
 ### Databases (core vs per-exam)
 
 - **`simtest_core`** holds: users & auth, subscriptions & payments, platform settings, SEO, announcements, support, data requests, audit/security.
-- **`me_<slug>`** holds: questions & versions/media/flags, passages, question sets & assignments, exam sessions, practice cards/sessions, study-plan data, gamification & leaderboards, blog & help content.
+- **`simtest_<slug>`** holds: questions & versions/media/flags, passages, question sets & assignments, exam sessions, practice cards/sessions, study-plan data, gamification & leaderboards, blog & help content.
 
 `api/src/db.ts` exposes `getCoreDb()` and `getExamDb(slug)`, both backed by one cached `MongoClient` with per-database-name caching.
 

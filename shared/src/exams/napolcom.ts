@@ -5,7 +5,7 @@ import { ACCENT, BLUE, SLATE } from './palettes.js';
 export const NAPOLCOM_EXAM: ExamDefinition = {
   id: 'napolcom',
   slug: 'napolcom',
-  dbName: 'me_napolcom',
+  dbName: 'simtest_napolcom',
   category: 'government_entreprise',
   name: 'NAPOLCOM Exam Simulator',
   shortName: 'NAPOLCOM',

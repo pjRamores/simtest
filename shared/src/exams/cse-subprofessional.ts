@@ -5,7 +5,7 @@ import { ACCENT, AMBER, ORANGE } from './palettes.js';
 export const CSE_SUBPROF_EXAM: ExamDefinition = {
   id: 'cse-subprofessional',
   slug: 'cse-subprofessional',
-  dbName: 'me_cse_subprofessional',
+  dbName: 'simtest_cse_subprofessional',
   category: 'civil_service',
   name: 'CSE Subprofessional Simulator',
   shortName: 'CSE Subprof',

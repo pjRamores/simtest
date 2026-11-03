@@ -204,7 +204,7 @@ async function loadUserSessionSetCounts(
   };
 }
 
-/** Resolve the exam definition for a per-exam database (`me_<slug>`). */
+/** Resolve the exam definition for a per-exam database (`simtest_<slug>`). */
 function examForDb(db: Db) {
   return listExams().find((exam) => exam.dbName === db.databaseName);
 }

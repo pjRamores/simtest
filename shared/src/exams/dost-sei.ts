@@ -5,7 +5,7 @@ import { ACCENT, GREEN, LIME } from './palettes.js';
 export const DOST_SEI_EXAM: ExamDefinition = {
   id: 'dost-sei',
   slug: 'dost-sei',
-  dbName: 'me_dost_sei',
+  dbName: 'simtest_dost_sei',
   category: 'college_admission',
   name: 'DOST-SEI Scholarship Simulator',
   shortName: 'DOST-SEI',

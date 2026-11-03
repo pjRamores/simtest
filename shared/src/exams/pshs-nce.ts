@@ -5,7 +5,7 @@ import { ACCENT, BLUE, SKY } from './palettes.js';
 export const PSHS_NCE_EXAM: ExamDefinition = {
   id: 'pshs-nce',
   slug: 'pshs-nce',
-  dbName: 'me_pshs_nce',
+  dbName: 'simtest_pshs_nce',
   category: 'secondary_admission',
   name: 'PSHS-NCE Simulator',
   shortName: 'PSHS-NCE',

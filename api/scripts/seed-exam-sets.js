@@ -2,7 +2,7 @@
 /**
  * Per-exam default question-set seeder.
  *
- * Every exam in the registry lives in its own database ({@link me_<slug>}).
+ * Every exam in the registry lives in its own database ({@link simtest_<slug>}).
  * This module seeds a canonical "default" question set – plus published,
  * realistic questions drawn from a curated {@link BANK} and matched to each
  * exam's own subjects – into that exam's database, so each exam type ships

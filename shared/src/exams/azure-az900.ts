@@ -5,7 +5,7 @@ import { ACCENT, BLUE, SKY } from './palettes.js';
 export const AZURE_FUNDAMENTALS_EXAM: ExamDefinition = {
   id: 'azure-az900',
   slug: 'azure-az900',
-  dbName: 'me_azure_az900',
+  dbName: 'simtest_azure_az900',
   category: 'professional_certification',
   name: 'Azure Fundamentals Simulator',
   shortName: 'AZ-900',

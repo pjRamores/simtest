@@ -5,7 +5,7 @@ import { ACCENT, ORANGE, SLATE } from './palettes.js';
 export const AWS_CCP_EXAM: ExamDefinition = {
   id: 'aws-ccp',
   slug: 'aws-ccp',
-  dbName: 'me_aws_ccp',
+  dbName: 'simtest_aws_ccp',
   category: 'professional_certification',
   name: 'AWS Cloud Practitioner Simulator',
   shortName: 'AWS CCP',

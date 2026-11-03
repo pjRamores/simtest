@@ -5,7 +5,7 @@ import { ACCENT, PINK, ROSE } from './palettes.js';
 export const JLPT_EXAM: ExamDefinition = {
     id: 'jlpt',
     slug: 'jlpt',
-    dbName: 'me_jlpt',
+    dbName: 'simtest_jlpt',
     category: 'language_proficiency',
     name: 'JLPT Simulator',
     shortName: 'JLPT',

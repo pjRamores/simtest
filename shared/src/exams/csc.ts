@@ -5,7 +5,7 @@ import { ACCENT, BLUE, INDIGO } from './palettes.js';
 export const CSC_EXAM: ExamDefinition = {
   id: 'csc',
   slug: 'csc',
-  dbName: 'me_csc',
+  dbName: 'simtest_csc',
   category: 'civil_service',
   name: 'Civil Service Exam Simulator',
   shortName: 'CSC',

@@ -5,7 +5,7 @@ import { ACCENT, FUCHSIA, VIOLET } from './palettes.js';
 export const NMAT_EXAM: ExamDefinition = {
     id: 'nmat',
     slug: 'nmat',
-    dbName: 'me_nmat',
+    dbName: 'simtest_nmat',
     category: 'graduate_admission',
     name: 'NMAT Simulator',
     shortName: 'NMAT',

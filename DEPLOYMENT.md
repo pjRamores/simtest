@@ -404,7 +404,7 @@ All deployments require these secrets:
 
 | Variable       | Description                             | Default |
 |---------------|----------------------------------------|------------|
-| `MONGODB_CORE_DB` | Shared core database name (users, payments, platform settings). Per-exam databases (`me__<slug>`) are derived from the exam registry | `simtest_core` |
+| `MONGODB_CORE_DB` | Shared core database name (users, payments, platform settings). Per-exam databases (`simtest__<slug>`) are derived from the exam registry | `simtest_core` |
 | `MONGODB_DB_NAME` | Fallback core database name (used when `MONGODB_CORE_DB` is unset) | `simtest` |
 | `JWT_EXPIRY` | JWT token expiry                        | `7d` |
 | `ADMIN_SEED_PASSWORD` | Admin user password for seed script       | (randomly generated) |

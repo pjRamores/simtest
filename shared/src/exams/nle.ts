@@ -5,7 +5,7 @@ import { ACCENT, RED, ROSE } from './palettes.js';
 export const NLE_EXAM: ExamDefinition = {
   id: 'nle',
   slug: 'nle',
-  dbName: 'me_nle',
+  dbName: 'simtest_nle',
   category: 'licensure',
   name: 'Nursing Licensure Exam Simulator',
   shortName: 'NLE',

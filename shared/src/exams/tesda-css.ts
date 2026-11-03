@@ -5,7 +5,7 @@ import { ACCENT, CYAN, TEAL } from './palettes.js';
 export const TESDA_CSS_EXAM: ExamDefinition = {
   id: 'tesda-css',
   slug: 'tesda-css',
-  dbName: 'me_tesda_css',
+  dbName: 'simtest_tesda_css',
   category: 'skills_certification',
   name: 'CSS NC II Simulator',
   shortName: 'CSS NC II',

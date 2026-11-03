@@ -2,7 +2,7 @@
 /**
  * Generate the pool of exam slugs eligible for load testing.
  *
- * An exam is eligible when its database (`me_<slug>`) has at least one published,
+ * An exam is eligible when its database (`simtest_<slug>`) has at least one published,
  * non-deleted question assigned to a real (non-default) set - i.e. `/exam/start`
  * will return questions rather than 503. Writes the eligible slugs to
  * loadtest/data/exam-slugs.json for the k6 script to consume when EXAM_SLUG=random.
