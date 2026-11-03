@@ -72,12 +72,12 @@ cron = "0 0 * * *"
 
 [env.production.vars]
 NODE_ENV = "production"
-MONGODB_DB_NAME = "upcat_simulator"
+MONGODB_DB_NAME = "simtest"
 JWT_EXPIRY = "7d"
 
 [env.staging.vars]
 NODE_ENV = "staging"
-MONGODB_DB_NAME = "upcat_simulator_staging"
+MONGODB_DB_NAME = "simtest_staging"
 JWT_EXPIRY = "7d"
 
 # --- KV Namespace Bindings ---
@@ -96,7 +96,7 @@ preview_id = "YOUR_PREVIEW_SESSIONS_KV_NAMESPACE_ID"
 ┌─ # ┬─ D1 Database Binding (optional, for future use) ┐
 │ # [[d1_databases]]
 │ # binding = "DB"
-│ # database_name = "upcat_simulator"
+│ # database_name = "simtest"
 │ # database_id = "YOUR_D1_ID"
 ├── # ┬─ Build Configuration ┐
 │ [build]

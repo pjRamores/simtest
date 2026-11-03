@@ -90,8 +90,8 @@ Open `<http://localhost:5173>`.
 ```bash
 API_BASE_URL=http://localhost:3001/api \
 MONGODB_URI=mongodb+srv://... \
-MONGODB_CORE_DB=me_core \
-MONGODB_DB_NAME=upcat_simulator \
+MONGODB_CORE_DB=simtest_core \
+MONGODB_DB_NAME=simtest \
 npm run test:integration
 ## Deployment
 

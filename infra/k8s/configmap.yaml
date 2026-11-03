@@ -7,8 +7,8 @@ data:
   NODE_ENV: 'production'
   PORT: '3001'
   # Databases
-  MONGODB_DB_NAME: 'upcat_simulator'
-  MONGODB_CORE_DB: 'me_core'
+  MONGODB_DB_NAME: 'simtest'
+  MONGODB_CORE_DB: 'simtest_core'
   # Auth / URLs
   JWT_EXPIRY: '7d'
   FRONTEND_URL: 'https://simtest.example.com'

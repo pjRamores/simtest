@@ -71,7 +71,7 @@ async function main() {
     await client.connect();
 
     try {
-        // Users live in the core database – the URI's default db (me_core).
+        // Users live in the core database – the URI's default db (simtest_core).
         const users = client.db().collection('users');
         const now = new Date();
         const emailRegex = new RegExp(`^${opts.prefix.replace(/[.*+?^$()|[\ ]\\]/g, '\\$&')}$$\d+@${opts.domain.replace(/[.*+?^$()|[\ ]\\]/g, '\\$&')}$$`, 'i');

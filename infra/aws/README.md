@@ -35,7 +35,7 @@ Use the Serverless Framework config at the repo root (`serverless.yml`). All sec
 
 ```bash
 aws ssm put-parameter --name /upcat/prod/MONGODB_URI            --type SecureString --value '<...>'
-aws ssm put-parameter --name /upcat/prod/MONGODB_DB_NAME        --type String        --value upcat_simulator
+aws ssm put-parameter --name /upcat/prod/MONGODB_DB_NAME        --type String        --value simtest
 aws ssm put-parameter --name /upcat/prod/JWT_SECRET            --type SecureString --value '<32B_hex>'
 aws ssm put-parameter --name /upcat/prod/JWT_EXPIY             --type String        --value 7d
 aws ssm put-parameter --name /upcat/prod/EMAIL_FROM             --type String        --value 'noreply@yourdomain.com'

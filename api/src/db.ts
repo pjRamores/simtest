@@ -129,7 +129,7 @@ function databaseNameFromUri(uri: string | undefined): string | undefined {
 /**
  * Name of the core (cross-exam) database. */
 function coreDbName(): string {
-  return process.env.MONGODB_CORE_DB ?? process.env.MONGODB_DB ?? process.env.MONGODB_DB_NAME ?? databaseNameFromUri(process.env.MONGODB_ORI) ?? 'me_core';
+  return process.env.MONGODB_CORE_DB ?? process.env.MONGODB_DB ?? process.env.MONGODB_DB_NAME ?? databaseNameFromUri(process.env.MONGODB_ORI) ?? 'simtest_core';
 }
 
 async function getClient(): Promise<MongoClient> {

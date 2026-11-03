@@ -45,7 +45,7 @@ function databaseNameFromUri(uri) {
 
 /** Resolve the core (cross-exam) database name the same way the API does. */
 function coreDbName(uri) {
-  return process.env.MONGODB_CORE_DB ?? process.env.MONGODB_DB ?? process.env.MONGODB_DB_NAME ?? databaseNameFromUri(uri) ?? 'me_core';
+  return process.env.MONGODB_CORE_DB ?? process.env.MONGODB_DB ?? process.env.MONGODB_DB_NAME ?? databaseNameFromUri(uri) ?? 'simtest_core';
 }
 async function setupIndexes() {
   loadEnvFile();

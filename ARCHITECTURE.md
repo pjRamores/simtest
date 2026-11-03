@@ -47,7 +47,7 @@ HTTPS
 
 MONGODB ATLAS
 Core DB
-(me_core):
+(simtest_core):
 • users
 • subscriptions
 • payments
@@ -108,7 +108,7 @@ Find user, verify pwd
 - **MongoDB Atlas**: Managed cloud database. Connection pooling handled by serverless function warm instances.
 - **Static SPA**: React app is pre-built and served as static files. All routing is client-side via React Router.
 - **Multi-exam by design**: a single typed **exam registry** (``shared/src/exams``) is the source of truth for every exam's identity, subjects, scoring config, theme, branding, and home content. Both the client and the API import it.
-- **Per-exam databases**: exam content and attempts are physically isolated in a database per exam (``me_<slug>``); cross-exam data lives in a shared core database (``me_core``). A single MongoClient serves all of them.
+- **Per-exam databases**: exam content and attempts are physically isolated in a database per exam (``me_<slug>``); cross-exam data lives in a shared core database (``simtest_core``). A single MongoClient serves all of them.
 - **Runtime theming**: each exam's palette is written to CSS custom properties on the document root, so Tailwind utilities re-theme instantly per exam.
 
 ## Multi-Exam Platform
@@ -125,7 +125,7 @@ Nine Philippine-focused `ExamCategory` values: college admission, secondary & sc
 
 ### Databases (core vs per-exam)
 
-- **`me_core`** holds: users & auth, subscriptions & payments, platform settings, SEO, announcements, support, data requests, audit/security.
+- **`simtest_core`** holds: users & auth, subscriptions & payments, platform settings, SEO, announcements, support, data requests, audit/security.
 - **`me_<slug>`** holds: questions & versions/media/flags, passages, question sets & assignments, exam sessions, practice cards/sessions, study-plan data, gamification & leaderboards, blog & help content.
 
 `api/src/db.ts` exposes `getCoreDb()` and `getExamDb(slug)`, both backed by one cached `MongoClient` with per-database-name caching.

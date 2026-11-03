@@ -395,7 +395,7 @@ All deployments require these secrets:
 
 | Variable       | Description                             | Example |
 |---------------|----------------------------------------|------------|
-| `MONGODB_URL` | MongoDB Atlas connection string           | `mongodb+srv://user:pass@cluster.mongodb.net/upcat_simulator?retryWrites=true&w=majority` |
+| `MONGODB_URL` | MongoDB Atlas connection string           | `mongodb+srv://user:pass@cluster.mongodb.net/simtest?retryWrites=true&w=majority` |
 | `JWT_SECRET`  | Secret for signing JWTs (256-bit hex minimum) | `$(openssl rand -hex 32)` |
 | `EMAIL_SERVICE_API_KEY` | Resend or SendGrid API key                 | `re_xxx...` |
 | `FRONTEND_URL` | Public URL of the web app                  | `https://simtest.example.com` |
@@ -404,8 +404,8 @@ All deployments require these secrets:
 
 | Variable       | Description                             | Default |
 |---------------|----------------------------------------|------------|
-| `MONGODB_CORE_DB` | Shared core database name (users, payments, platform settings). Per-exam databases (`me__<slug>`) are derived from the exam registry | `me_core` |
-| `MONGODB_DB_NAME` | Fallback core database name (used when `MONGODB_CORE_DB` is unset) | `upcat_simulator` |
+| `MONGODB_CORE_DB` | Shared core database name (users, payments, platform settings). Per-exam databases (`me__<slug>`) are derived from the exam registry | `simtest_core` |
+| `MONGODB_DB_NAME` | Fallback core database name (used when `MONGODB_CORE_DB` is unset) | `simtest` |
 | `JWT_EXPIRY` | JWT token expiry                        | `7d` |
 | `ADMIN_SEED_PASSWORD` | Admin user password for seed script       | (randomly generated) |
 | `NODE_ENV` | Environment mode                        | `production` |
