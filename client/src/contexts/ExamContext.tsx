@@ -88,7 +88,7 @@ export function applyExamFavicon(exam: ExamDefinition): () => void {
     `<text x='50' y='54' dominant-baseline='central' text-anchor='middle'` +
     `font-size='${fontSize}' font-weight='700'` +
     `font-family='Inter, \"Apple Color Emoji\", \"Segoe UI Emoji\", sans-serif'` +
-    `fill='${textFill}'>`${label}</text>` +
+    `fill='${textFill}'>${label}</text>` +
     `</svg>`;
   const href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 

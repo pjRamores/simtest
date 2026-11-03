@@ -166,7 +166,6 @@ return (
       </tr>
     </thead>
     <tbody>
-      <tbody className="divide-y divide-slate-100">
         {(SOCIAL_PROVIDERS as readonly SocialProvider[]).map((p) => {
           const cfg = providers[p];
           return (

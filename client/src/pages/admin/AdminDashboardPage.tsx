@@ -85,7 +85,7 @@ export default function AdminDashboardPage() {
                 <div className="min-w-0">
                   <p className="truncate font-medium text-slate-800">{a.action}</p>
                   <p className="truncate text-xs text-slate-500">
-                    (
+                    {(
                       a as ActivityLogEntry & {
                         actorName?: string;
                       }

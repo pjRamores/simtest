@@ -89,7 +89,7 @@ function SEOHeadImpl({
       <title>{finalTitle}</title>
       <meta name="description" content={effectiveDescription} />
       {effectiveKeywords && effectiveKeywords.length > 0 && <meta name="keywords" content={effectiveKeywords.join(', ')} />}
-      <meta name="robots" content={effectiveNoIndex ? 'noindex, nofollow' : 'index, follow' />}
+      <meta name="robots" content={effectiveNoIndex ? 'noindex, nofollow' : 'index, follow'} />
       <link rel="canonical" href={fullCanonical} />
 
       {/* Open Graph */}

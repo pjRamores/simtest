@@ -91,6 +91,7 @@ export default function AdminIdentityDisputesPage() {
     </div>
   );
 }
+
 function DisputeDecideModal({ dispute, onClose, onSaved }: { dispute: IdentityDispute | null; onClose: () => void; onSaved: () => Promise<void> }) {
   const addToast = useToastStore((s) => s.addToast);
   const [action, setAction] = useState<IdentityDisputeAction>('reject_claim');

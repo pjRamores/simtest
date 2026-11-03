@@ -72,7 +72,7 @@ return (
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && query.trim()) {
-                navigate(`/help/search?q={encodeURIComponent(query.trim())}`);
+                navigate(`/help/search?q=${encodeURIComponent(query.trim())}`);
               }
             }}
             placeholder="Search for help..."

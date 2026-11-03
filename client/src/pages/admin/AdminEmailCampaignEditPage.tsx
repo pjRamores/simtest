@@ -282,9 +282,9 @@ return (
 <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
   <h2 className="text-sm font-semibold text-slate-700">Recipients</h2>
   <div className="grid grid-cols-2 gap-3 text-sm">
-    <Checkbox label="Verified only" checked={!!form.filters.onlyVerified} onChange={(v) => patchFilter({ onlyVerified: v }))}
-    <Checkbox label="Active only" checked={!!form.filters.onlyActive} onChange={(v) => patchFilter({ onlyActive: v }))}
-    <Checkbox label="Submitted a mock exam" checked={!!form.filters.submittedMockExam} onChange={(v) => patchFilter({ submittedMockExam: v }))}
+    <Checkbox label="Verified only" checked={!!form.filters.onlyVerified} onChange={(v) => patchFilter({ onlyVerified: v })} />
+    <Checkbox label="Active only" checked={!!form.filters.onlyActive} onChange={(v) => patchFilter({ onlyActive: v })} />
+    <Checkbox label="Submitted a mock exam" checked={!!form.filters.submittedMockExam} onChange={(v) => patchFilter({ submittedMockExam: v })} />
   </div>
   <div className="grid grid-cols-2 gap-3">
     <Field label="Role">

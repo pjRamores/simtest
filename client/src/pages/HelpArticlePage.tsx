@@ -1,3 +1,4 @@
+<FIXED_CODE>
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Seo from '@/components/Seo';
@@ -39,7 +40,7 @@ function extractHeadings(markdown: string): HeadingItem[] {
 }
 
 function addHeadingAnchors(html: string): string {
-    return html.replace(/<h([2-3])>(.*?)</h\1>/g, (_full, level, content) => {
+    return html.replace(/<h([2-3])>(.*?)<\/h\1>/g, (_full, level, content) => {
         const plain = String(content).replace(/<[^>]+>/g, '');
         const id = slugifyHeading(plain);
         return `<h${level} id="${id}">${content}</h${level}>`;

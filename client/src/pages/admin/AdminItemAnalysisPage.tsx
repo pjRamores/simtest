@@ -148,7 +148,7 @@ return (
             <option key={set._id} value={set._id}>
               {set.name}
             </option>
-          )))}
+          ))}
         </Filter>
         <Filter label="Subject" value={subjectArea} onChange={(value) => updateFilter(() => setSubjectArea(value))}>
           <option value="">All subjects</option>
@@ -156,7 +156,7 @@ return (
             <option key={subject.key} value={subject.key}>
               {subject.label}
             </option>
-          )))}
+          ))}
         </Filter>
         <Filter label="Difficulty" value={difficulty} onChange={(value) => updateFilter(() => setDifficulty(value as Difficulty | ''))}>
           <option value="">All difficulties</option>
@@ -164,7 +164,7 @@ return (
             <option key={value} value={value}>
               {DIFFICULTY_LABELS[value]}
             </option>
-          )))}
+          ))}
         </Filter>
         <Filter label="Warning" value={warning} onChange={(value) => updateFilter(() => setWarning(value as ItemAnalysisWarningCode | ''))}>
           <option value="">All items</option>
@@ -172,7 +172,7 @@ return (
             <option key={value} value={value}>
               {label}
             </option>
-          )))}
+          ))}
         </Filter>
       </div>
     </section>

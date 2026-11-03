@@ -117,7 +117,7 @@ function MediaPlaceholder({ block, failed }) {
       <span className="font-semibold">{label}</span>
       {failed && <span className="ml-2 text-xs text-red-500">(failed to load)</span>}
       {block.altText && <span className="ml-2">- {block.altText}</span>}
-      {block.assetId && <span className="ml-2 text-xs text-slate-400">{{block.assetId}}</span>}
+      {block.assetId && <span className="ml-2 text-xs text-slate-400">{block.assetId}</span>}
       {block.caption && <div className="mt-1 text-xs italic text-slate-500">{block.caption}</div>}
     </div>
   );

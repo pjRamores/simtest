@@ -220,8 +220,8 @@ return (
             Open merge wizard
           </Link>
         )}
-      </aside>
-    </div>
+      </SidePanel>
+    )}
   </aside>
 </div>
 <VerifyIdentityModal

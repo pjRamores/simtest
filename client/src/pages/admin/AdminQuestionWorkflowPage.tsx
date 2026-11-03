@@ -200,8 +200,7 @@ return (
       </tr>
     </thead>
     <tbody>
-      <tbody className="divide-y divide-slate-100">
-        {loading && (
+      {loading && (
           <tr>
             <td className="px-3 py-4 text-slate-500" colSpan={6}>
               Loading workflow queue...

@@ -136,7 +136,7 @@ itemAnalysis: (
     warning?: ItemAnalysisWarningCode | '';
   } = {},
 ) => unwrap<ItemAnalysisResponse>(apiClient.get(API_ROUTES.ADMIN.ITEM_ANALYSIS, { params })),
-auditLog: (params: Record<string, string | number | undefined> = {}) => unwrap<PaginatedResult<ActivityLogEntry>>(apiClient.get(API_ROUTES.ADMIN.AUDIT_LOG, { params }));
+auditLog: (params: Record<string, string | number | undefined> = {}) => unwrap<PaginatedResult<ActivityLogEntry>>(apiClient.get(API_ROUTES.ADMIN.AUDIT_LOG, { params })), // Fixed: removed semicolon
 // -- Questions ----------------------------------------------------------------------
 
 listQuestions: (params: Record<string, string | number | boolean | undefined) => {

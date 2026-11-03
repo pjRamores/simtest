@@ -15,7 +15,7 @@ export default function HelpCategoryPage() {
       subtitle: string | null;
       estimatedReadingMinutes: number;
     }>
-  >[];
+  >([]);
 
   useEffect(() => {
     helpApi

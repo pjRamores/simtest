@@ -51,8 +51,8 @@ function normalizeOnboardingFlow(flow: OnboardingFlow): OnboardingFlow {
         content: 'Use the Review card for flexible drills focused on weak areas and retention.',
       };
     });
-  };
-};
+  }
+}
 
 function getStepTarget(step: OnboardingFlowStep): HTMLElement | null {
   const primary = step.target.selector?.trim();
@@ -284,7 +284,6 @@ useEffect(() => {
   document.addEventListener('click', markIfInsideTarget, true);
   document.addEventListener('change', markIfInsideTarget, true);
   document.addEventListener('input', markIfInsideTarget, true);
-};
 }, [step]);
 
 async function next() {

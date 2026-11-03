@@ -97,7 +97,7 @@ return (
             {campaigns.map((c) => (
               <tr key={c._id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
-                  <Link to={`\/admin/email-campaigns/${c._id}`} className="font-medium text-sky-700 hover:underline">
+                  <Link to={`/admin/email-campaigns/${c._id}`} className="font-medium text-sky-700 hover:underline">
                     {c.name}
                   </Link>
                   <div className="text-xs text-slate-500">{c.subject}</div>
@@ -113,7 +113,7 @@ return (
                   {c.stats?.failed ? <span className="text-rose-600">/ {c.stats.failed} failed</span> : null}
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <Link to={`\/admin/email-campaigns/${c._id}`} className="text-xs font-medium text-slate-600 hover:text-sky-700">
+                  <Link to={`/admin/email-campaigns/${c._id}`} className="text-xs font-medium text-slate-600 hover:text-sky-700">
                     Edit
                   </Link>
                   {c.status !== 'sending' && (

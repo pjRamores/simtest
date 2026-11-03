@@ -38,8 +38,7 @@ if (!subject) {
         </Link>
       </div>
     );
-  );
-}
+  }
 
 const path = `/${exam.slug}/subjects/${subject.slug}`;
 // Domain-based exams (certifications) use self-descriptive domain names, so

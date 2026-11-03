@@ -165,7 +165,6 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
 /**
  * Resolve a config footer link: absolute global paths pass through; others are exam-scoped. */
 function resolveFooterTo(to: string, base: string): string {
-  if (//^https?:\/\///.test(to)) return to;
   if (to.startsWith('#')) return `${base}${to}`;
   // Treat known global roots as absolute; everything else is exam-scoped.
   const globalRoots = ['/blog', '/help', '/login', '/register', '/pricing', '/support', '/profile', '/settings'];

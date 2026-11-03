@@ -295,7 +295,7 @@ return (
     ) : (
       <div className="py-24 text-center">
         <p className="text-4x1" aria-hidden>
-          ↵
+          {'\u000A'}
         </p>
         <p className="mt-3 text-slate-600">No exams match "{query}". Try a different keyword.</p>
       </div>

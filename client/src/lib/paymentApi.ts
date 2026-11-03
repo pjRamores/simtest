@@ -131,5 +131,5 @@ export const paymentApi = {
       history: Array<Record<string, unknown>>;
     }>(apiClient.get(API_ROUTES.SUBSCRIPTION.STATUS)),
 
-  cancelSubscription: () => unwrap<{ cancelled: true; premiumEndsAt: string | null }>(apiClient.post(API_ROUTES.SUBSCRIPTION.CANCEL));
+  cancelSubscription: () => unwrap<{ cancelled: true; premiumEndsAt: string | null }>(apiClient.post(API_ROUTES.SUBSCRIPTION.CANCEL))
 };

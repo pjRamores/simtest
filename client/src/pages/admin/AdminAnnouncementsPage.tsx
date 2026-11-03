@@ -147,7 +147,7 @@ return (
           <p className="font-semibold text-slate-900">{a.title}</p>
           <p className="mt-1 text-sm text-slate-700">{a.message}</p>
           <div className="mt-2 flex flex-wrap gap-2 text-xs">
-            <Badge variant={a.type === 'maintenance' ? 'danger' : a.type === 'warning' ? 'warning' : 'info'}}>{a.type}</Badge>
+            <Badge variant={a.type === 'maintenance' ? 'danger' : a.type === 'warning' ? 'warning' : 'info'}>{a.type}</Badge>
             <Badge variant={a.isActive ? 'success' : 'neutral'}}>{a.isActive ? 'Active' : 'Hidden'}</Badge>
             {a.startsAt && <span className="text-slate-500">From {new Date(a.startsAt).toLocaleString()}</span>}
             {a.expiresAt && <span className="text-slate-500">Until {new Date(a.expiresAt).toLocaleString()}</span>}

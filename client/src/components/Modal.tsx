@@ -14,13 +14,13 @@ interface ModalProps {
   /** Maximum width preset. Defaults to "md". */
   size?: ModalSize;
   /** Close on backdrop click. Defaults to true. */
-  closeOnBackdrop?: boolean;
+  closeOnBackdrop = true,
   /** Close when ESC is pressed. Defaults to true. */
-  closeOnEsc?: boolean;
+  closeOnEsc = true,
   /** ARIA label when no visible title is provided. */
   ariaLabel?: string;
   /** Hide the X close button. Useful for modals that require an explicit action. */
-  hideCloseButton?: boolean;
+  hideCloseButton = false,
 }
 
 const SIZE_CLASS: Record<ModalSize, string> = {
@@ -135,7 +135,7 @@ return createPortal(
     <div
       ref={panelRef}
       tabIndex={-1}
-      className={[['relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 animate-scale-in', SIZE_CLASS[size]].join(' ')}
+      className={['relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 animate-scale-in', SIZE_CLASS[size]].join(' ')}
     >
       {title || !hideCloseButton} && (
         <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-6 py-4">

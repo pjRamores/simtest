@@ -135,11 +135,11 @@ function statusTone(s: string): 'ok' | 'warn' | 'danger' {
 function EventsTab() {
   const [filters, setFilters] = useState({ type: '', severity: '', ip: '', reviewed: '' });
   const [page, setPage] = useState(1);
-  const [data, setData] = useState({
+  const [data, setData] = useState<{
     items: Array<Record<string, unknown>>;
     total: number;
     totalPages: number;
-  } | null)(null);
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -255,11 +255,11 @@ function EventRow({ ev, onChange }: { ev: Record<string, unknown>; onChange: () 
   );
 }
 function IpsTab() {
-  const [data, setData] = useState({
+  const [data, setData] = useState<{
     items: Array<Record<string, unknown>>;
     total: number;
     totalPages: number;
-  } | null)(null);
+  } | null>(null);
   const [page, setPage] = useState(1);
   const [minScore, setMinScore] = useState('50');
 
@@ -368,10 +368,10 @@ function BlockRangeForm({ onDone }: { onDone: () => void }) {
 
 // — Blocked —
 function BlockedTab() {
-  const [data, setData] = useState({
+  const [data, setData] = useState<{
     items: Array<Record<string, unknown>>;
     total: number;
-  } | null)(null);
+  } | null>(null);
   const [filterActive, setFilterActive] = useState('true');
   const [form, setForm] = useState({ type: 'ip', value: '', reason: '' });
 

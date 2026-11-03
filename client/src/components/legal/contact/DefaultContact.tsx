@@ -89,8 +89,7 @@ function DeveloperCard() {
         <>
           <p className="mt-6 text-sm leading-relaxed text-gray-600">
             We built {brand} after seeing too many {exam.shortName} takers struggle with outdated, confusing review materials. Our mission is simple: give every {exam.fullExamName} {
-            '}
-            candidate a focused, modern platform to practice effectively and prepare with confidence.
+            ' '} candidate a focused, modern platform to practice effectively and prepare with confidence.
           </p>
 
           <p className="mt-3 text-sm leading-relaxed text-gray-600">

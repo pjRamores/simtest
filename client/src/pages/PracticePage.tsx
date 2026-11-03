@@ -166,8 +166,6 @@ return (
       void startPracticeSession();
     }
   }}>
->
-
 {isNewUser && (
   <div className="mb-6 rounded-lg border border-primary-200 bg-gradient-to-r from-primary-50 to-primary-100 p-4 text-sm">
     <div className="flex gap-3">
@@ -180,7 +178,7 @@ return (
       </div>
     </div>
   </div>
-)})
+)}
 
 <header className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
   <div>
@@ -349,7 +347,7 @@ return (
     {starting ? 'Starting...' : 'Start practice'}
   </button>
 </div>
-</Seo>
+</VideoAdModal>
 {/* — Recent sessions ----------------- */}
 {stats && stats.recentSessions.length > 0 && (
   <section className="mt-8">

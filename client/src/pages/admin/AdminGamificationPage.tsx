@@ -1,3 +1,4 @@
+<FIXED_CODE>
 /**
  * Phase 12 – Admin gamification management page.
  *
@@ -33,7 +34,7 @@ export default function AdminGamificationPage() {
       </header>
 
       <nav className="border-b border-slate-200">
-        (
+        {(
           [
             ['overview', 'Overview'],
             ['achievements', 'Achievements'],

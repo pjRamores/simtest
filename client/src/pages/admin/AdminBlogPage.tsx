@@ -72,71 +72,73 @@ return (
     {loading ? (
       <Spinner />
     ) : (
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-        <table className="min-w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-600">
-            <tr>
-              <th className="px-3 py-2">Title</th>
-              <th className="px-3 py-2">Slug</th>
-              <th className="px-3 py-2">Status</th>
-              <th className="px-3 py-2">Updated</th>
-              <th className="px-3 py-2"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {(items ?? []).length === 0 && (
+      <>
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="min-w-full text-sm">
+            <thead className="bg-slate-50 text-left text-xs uppercase text-slate-600">
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-sm text-slate-500">
-                  No posts.
-                </td>
+                <th className="px-3 py-2">Title</th>
+                <th className="px-3 py-2">Slug</th>
+                <th className="px-3 py-2">Status</th>
+                <th className="px-3 py-2">Updated</th>
+                <th className="px-3 py-2"></th>
               </tr>
-            )}
-            {(items ?? []).map((p) => {
-              const isPublished = Boolean(p.publishedAt);
-              return (
-                <tr key={p._id} className="border-t border-slate-100">
-                  <td className="px-3 py-2 font-medium text-slate-800">{p.title}</td>
-                  <td className="px-3 py-2 font-mono text-xs text-slate-500">{p.slug}</td>
-                  <td className="px-3 py-2">
-                    {isPublished ? (
-                        <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">published</span>
-                    ) : (
-                        <span className="rounded bg-slate-200 px-2 py-0.5 text-xs text-slate-700">draft</span>
-                    )}
-                </td>
-                <td className="px-3 py-2 text-xs text-slate-500">{new Date(p.updatedAt).toLocaleDateString()}</td>
-                <td className="px-3 py-2 text-right">
-                  <Link to={`/admin/blog/${p._id}`} className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium hover:bg-slate-50">
-                    Edit
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => remove(p._id, p.title)}
-                    className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            );
-            })}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {(items ?? []).length === 0 && (
+                <tr>
+                  <td colSpan={5} className="px-3 py-6 text-center text-sm text-slate-500">
+                    No posts.
+                  </td>
+                </tr>
+              )}
+              {(items ?? []).map((p) => {
+                const isPublished = Boolean(p.publishedAt);
+                return (
+                  <tr key={p._id} className="border-t border-slate-100">
+                    <td className="px-3 py-2 font-medium text-slate-800">{p.title}</td>
+                    <td className="px-3 py-2 font-mono text-xs text-slate-500">{p.slug}</td>
+                    <td className="px-3 py-2">
+                      {isPublished ? (
+                          <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">published</span>
+                      ) : (
+                          <span className="rounded bg-slate-200 px-2 py-0.5 text-xs text-slate-700">draft</span>
+                      )}
+                  </td>
+                  <td className="px-3 py-2 text-xs text-slate-500">{new Date(p.updatedAt).toLocaleDateString()}</td>
+                  <td className="px-3 py-2 text-right">
+                    <Link to={`/admin/blog/${p._id}`} className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium hover:bg-slate-50">
+                      Edit
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => remove(p._id, p.title)}
+                      className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-slate-500">
+            {total} post{total === 1 ? '' : 's'} · page {page} of {totalPages}
+          </span>
+          <div className="flex gap-1">
+            <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
+              Prev
+            </button>
+            <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
+              Next
+            </button>
+          </div>
+        </div>
+      </>
     )}
   </div>
-
-<div className="flex items-center justify-between text-sm">
-  <span className="text-slate-500">
-    {total} post{total === 1 ? '' : 's'} · page {page} of {totalPages}
-  </span>
-  <div className="flex gap-1">
-    <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
-      Prev
-    </button>
-    <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)} className="rounded-md border border-slate-300 px-3 py-1 disabled:opacity-50">
-      Next
-    </button>
-  </div>
-</div>
+)
 }

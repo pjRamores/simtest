@@ -144,10 +144,10 @@ const handleStart = async () => {
 
 const hasInProgress = sessions.some((s) => s.status === 'in_progress');
 return (
-  <div className="mx-auto max-w-5x1 px-4 py-10" data-tour="dashboard-main">
+  <div className="mx-auto max-w-5xl px-4 py-10" data-tour="dashboard-main">
 <Seo title="Dashboard" description="Your SimTest dashboard. Start a new practice exam or review recent sessions." noindex />
 <div>
-  <h1 className="text-3x1 font-bold text-gray-900">Welcome back, {user?.firstName ?? 'Student'}!</h1>
+  <h1 className="text-3xl font-bold text-gray-900">Welcome back, {user?.firstName ?? 'Student'}!</h1>
   <p className="mt-1 text-gray-500">Ready to take the next mock exam?</p>
   <Link to="/help" data-tour="help-link" className="mt-2 inline-block text-sm font-medium text-primary-700 hover:underline">
     Need help? Open Help Center →
@@ -168,7 +168,7 @@ return (
     className="mt-6 block rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50 to-sky-100 p-5 shadow-sm transition hover:from-sky-100 hover:to-sky-200"
   >
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-2x1 font-bold text-white shadow-md">
+      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-2xl font-bold text-white shadow-md">
         {profile.level.level}
       </div>
       <div className="flex-1 min-w-0">
@@ -182,7 +182,7 @@ return (
         </div>
       </div>
       <div className="text-right">
-        <div className="text-2x1">❤ {profile.streak.current}</div>
+        <div className="text-2xl">❤ {profile.streak.current}</div>
         <div className="text-[10px] uppercase tracking-wide text-slate-500">day streak</div>
         <div className="text-[10px] font-semibold text-amber-700">×{profile.streak.multiplier.toFixed(2)} XP</div>
       </div>
@@ -259,7 +259,7 @@ return (
     className="mt-6 block rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 shadow-sm transition hover:from-emerald-100 hover:to-teal-100"
   >
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-2x1 text-white shadow-md">🎧</div>
+      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-2xl text-white shadow-md">🎧</div>
       <div className="flex-1 min-w-0">
         <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Today's Study Session</div>
         <div className="font-bold text-slate-900">
@@ -340,7 +340,7 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="mt-1 text-2x1 font-bold text-gray-900">{value}</p>
+      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
     </div>
   );
 }

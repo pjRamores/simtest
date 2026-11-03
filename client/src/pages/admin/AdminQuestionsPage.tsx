@@ -48,11 +48,11 @@ const [hasFlaggedReports, setHasFlaggedReports] = usePersistedState('questions.f
  const [sortState, setSortState] = usePersistedState<SortSpec[]>('questions.sort', DEFAULT_SORT);
  const sortKey = sortState.map((s) => `${s.key}:${s.order}`).join(',');
 
- const [data, setData] = useState({
+ const [data, setData] = useState<{
   items: AdminQuestionListEntry[];
   total: number;
   totalPages: number;
-  } | null>(null);
+} | null>(null);
  const [loading, setLoading] = useState(true);
  const [selected, setSelected] = useState<Set<string>>(new Set());
  const [confirmBulk, setConfirmBulk] = useState(false);

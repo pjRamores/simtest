@@ -165,7 +165,7 @@ return (
 
     {/* Register link */}
     <p className="text-sm text-gray-500">
-      Don't have an account?{'}
+      Don't have an account?{' '}
       <a href="/register" className="font-medium text-primary-600 hover:underline">
         Register
       </a>

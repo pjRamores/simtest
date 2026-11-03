@@ -35,29 +35,28 @@ export default function DeletionConfirmPage() {
       });
     }, [id, token]);
 
-    return (
-      <div className="mx-auto max-w-md px-4 py-12 text-center">
-        <Seo title="Confirm account deletion" noindex />
-        {state === 'loading' && <Spinner />}
-        {state === 'ok' && (
-          <>
-            <h1 className="text-2x1 font-bold text-gray-900">Deletion confirmed</h1>
-            <p className="mt-2 text-sm text-gray-600">Your account is scheduled for deletion. You'll still receive a final email once the deletion has been executed.</p>
-            <Link to="/" className="btn-primary mt-4 inline-block">
-              Back to home
-            </Link>
-          </>
-        )}
-        {state === 'error' && (
-          <>
-            <h1 className="text-2x1 font-bold text-red-700">Could not confirm</h1>
-            <p className="mt-2 text-sm text-gray-600">{errorMsg}</p>
-            <Link to="/settings" className="btn-primary mt-4 inline-block">
-              Back to settings
-            </Link>
-          </>
-        )}
-      </div>
-    );
-  }
+  return (
+    <div className="mx-auto max-w-md px-4 py-12 text-center">
+      <Seo title="Confirm account deletion" noindex />
+      {state === 'loading' && <Spinner />}
+      {state === 'ok' && (
+        <>
+          <h1 className="text-2x1 font-bold text-gray-900">Deletion confirmed</h1>
+          <p className="mt-2 text-sm text-gray-600">Your account is scheduled for deletion. You'll still receive a final email once the deletion has been executed.</p>
+          <Link to="/" className="btn-primary mt-4 inline-block">
+            Back to home
+          </Link>
+        </>
+      )}
+      {state === 'error' && (
+        <>
+          <h1 className="text-2x1 font-bold text-red-700">Could not confirm</h1>
+          <p className="mt-2 text-sm text-gray-600">{errorMsg}</p>
+          <Link to="/settings" className="btn-primary mt-4 inline-block">
+            Back to settings
+          </Link>
+        </>
+      )}
+    </div>
+  );
 }

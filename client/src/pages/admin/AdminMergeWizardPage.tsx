@@ -118,7 +118,7 @@ return (
       Look up
     </button>
   </Card>
-)}}
+)}
 
 {step === 2 && primary && (
   <>
@@ -136,7 +136,7 @@ return (
       </div>
     </Card>
   </>
-)}}
+)}
 
 {step === 3 && primary && secondary && (
   <>
@@ -165,7 +165,7 @@ return (
       </div>
     </Card>
   </>
-)}}
+)}
 
 {step === 4 && (
   <Card title="4. Re-authenticate">
@@ -180,7 +180,7 @@ return (
       </button>
     </div>
   </Card>
-)}}
+)}
 
 {step === 5 && primary && secondary && (
   <Card title="5. Confirm">

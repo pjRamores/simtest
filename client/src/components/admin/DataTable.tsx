@@ -90,18 +90,18 @@ return (
               {col.sortable ? (
                 <button type="button" onClick={(e) => onSort?.(col.key, e.shiftKey)} className="inline-flex items-center gap-1 hover:text-primary-700">
                   {col.header}
-                  {sortState
-                    ? () => {
-                        const i = sortState.findIndex((s) => s.key === col.key);
-                        if (i < 0) return null;
-                        return (
-                          <span aria-hidden>
-                            {sortState[i]!.order === 'asc' ? '▲' : '▼'}
-                            {sortState.length > 1 ? <sup className="ml-0.5">{i + 1}</sup> : null}
-                          </span>
-                        );
-                      }()
-                    : sortBy === col.key && <span aria-hidden>{sortOrder === 'asc' ? '▲' : '▼'}</span>
+                  {sortState ? (
+                    (() => {
+                      const i = sortState.findIndex((s) => s.key === col.key);
+                      if (i < 0) return null;
+                      return (
+                        <span aria-hidden>
+                          {sortState[i]!.order === 'asc' ? '▲' : '▼'}
+                          {sortState.length > 1 ? <sup className="ml-0.5">{i + 1}</sup> : null}
+                        </span>
+                      );
+                    })()
+                  ) : sortBy === col.key && <span aria-hidden>{sortOrder === 'asc' ? '▲' : '▼'}</span>
                   }
                 </button>
               ) : (

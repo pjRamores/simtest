@@ -13,7 +13,7 @@ interface AnchorPosition {
 function mapPage(pathname: string): string | null {
   if (pathname === '/practice' || pathname === '/practice-test/configure') return '/practice-test/configure';
   if (pathname === '/dashboard' || pathname.startsWith('/mock-exam')) return '/mock-exam';
-  if (/^\exam\///.test(pathname)) return '/exam/:id';
+  if (/^\/exam\//.test(pathname)) return '/exam/:id';
   if (pathname === '/stats') return '/stats';
   if (pathname.startsWith('/study-plan')) return '/study-plan';
   if (pathname === '/profile' || pathname === '/achievements') return '/profile';

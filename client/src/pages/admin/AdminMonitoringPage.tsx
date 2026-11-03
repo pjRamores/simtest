@@ -108,7 +108,7 @@ function DashboardTab() {
   );
 }
 function LogsTab() {
-  const [logs, setLogs] = useState<Array<Record<string, unknown>>>([]);
+  const [logs, setLogs] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [level, setLevel] = useState('');
@@ -171,7 +171,7 @@ function LogsTab() {
   );
 }
 function AlertsTab() {
-  const [alerts, setAlerts] = useState<Array<Record<string, unknown>>>([]);
+  const [alerts, setAlerts] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -244,7 +244,7 @@ function AlertsTab() {
   );
 }
 function HealthChecksTab() {
-  const [checks, setChecks] = useState<Array<Record<string, unknown>>>([]);
+  const [checks, setChecks] = useState<Record<string, unknown>[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 

@@ -161,10 +161,9 @@ return (
             </h2>
             <p className="text-sm text-slate-500">{user.email}</p>
             <div className="mt-2 flex flex-wrap gap-2">
-                <Badge variant={user.role === 'admin' ? 'violet' : 'neutral'}>
-                    <Badge variant={user.isActive ? 'success' : 'danger'}>{user.isActive ? 'Active' : 'Deactivated'}</Badge>
-                    <Badge variant={user.isVerified ? 'success' : 'warning'}>{user.isVerified ? 'Verified' : 'Unverified'}</Badge>
-                </div>
+                <Badge variant={user.role === 'admin' ? 'violet' : 'neutral'}></Badge>
+                <Badge variant={user.isActive ? 'success' : 'danger'}>{user.isActive ? 'Active' : 'Deactivated'}</Badge>
+                <Badge variant={user.isVerified ? 'success' : 'warning'}>{user.isVerified ? 'Verified' : 'Unverified'}</Badge>
             </div>
             <div className="flex flex-wrap gap-2">
                 {user.isActive ? (

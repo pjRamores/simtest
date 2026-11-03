@@ -156,7 +156,7 @@ const subjectBatches: SubjectBatch[] = useMemo(() => {
   const totalCount = Math.max(1, states.length);
   const totalSeconds = Math.max(0, Math.round(timeLimit * 60));
 
-  return Array.from(grouped.entries()).map(((subject, indices]) => {
+  return Array.from(grouped.entries()).map((subject, indices) => {
     // Prefer admin-configured per-subject time; fall back to proportional
     // allocation for legacy sessions without per-subject limits.
     const configuredMinutes = Number(subjectTimeLimits?.[subject] ?? 0);

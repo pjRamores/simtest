@@ -1,5 +1,5 @@
-** AdSense script loader. Idempotent: only injects the `<script>` tag the first time it's called for a given publisher id, and rejects gracefully when the publisher id is missing or already loaded with a different id.
-**/
+/* AdSense script loader. Idempotent: only injects the `<script>` tag the first time it's called for a given publisher id, and rejects gracefully when the publisher id is missing or already loaded with a different id.
+*/
 
 const SCRIPT_BASE = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 

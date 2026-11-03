@@ -30,7 +30,7 @@ export default function ExamPage() {
   const exam = useOptionalExam();
   const templateId = useResolvedExamTemplateId(exam?.slug, exam?.category);
 // Certification headers hide the domain (it hints the answer) and show the exam title.
-const examTitle = (exam?.name ?? 'Exam').replace(`\s*Simulator$/i`, '').trim();
+const examTitle = (exam?.name ?? 'Exam').replace(/\s*Simulator$/i, '').trim();
 const {
   init,
   reset,

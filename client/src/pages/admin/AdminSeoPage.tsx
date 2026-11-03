@@ -200,7 +200,7 @@ return (
 }
 function OverrideEditor({ row, onClose, onSaved }: { row: SeoOverridePageRow; onClose: () => void; onSaved: () => void }) {
   const addToast = useToastStore((s) => s.addToast);
-  const initial = row.override ?? ({ as Partial<SeoOverride> });
+  const initial = row.override ?? ({ title: undefined, description: undefined, keywords: [], ogImage: undefined, noIndex: undefined } as Partial<SeoOverride>);
   const [title, setTitle] = useState(initial.title ?? '');
   const [description, setDescription] = useState(initial.description ?? '');
   const [keywords, setKeywords] = useState((initial.keywords ?? []).join(', '));

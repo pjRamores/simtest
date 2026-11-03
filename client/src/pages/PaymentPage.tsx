@@ -1,11 +1,10 @@
-{
-  import { useEffect, useMemo, useState } from 'react';
-  import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-  import Seo from '@/components/Seo';
-  import Spinner from '@/components/Spinner';
-  import { paymentApi, type PaymentConfigResponse } from '@/lib/paymentApi';
-  import { useAuthStore } from '@/stores/authStore';
-}
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import Seo from '@/components/Seo';
+import Spinner from '@/components/Spinner';
+import { paymentApi, type PaymentConfigResponse } from '@/lib/paymentApi';
+import { useAuthStore } from '@/stores/authStore';
+
 export default function PaymentPage() {
     const { planId = '' } = useParams<{ planId: string }>();
     const [search] = useSearchParams();
