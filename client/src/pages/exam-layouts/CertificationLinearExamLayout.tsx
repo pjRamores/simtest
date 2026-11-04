@@ -236,7 +236,7 @@ export default function CertificationLinearExamLayout({
                   <div className="flex gap-2">
                     <button
                       type="button"
-                      onClick={openReview}
+                      onClick={goPrev}
                       disabled={isPaused}
                       className="rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-40"
                     >

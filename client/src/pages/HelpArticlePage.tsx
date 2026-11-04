@@ -1,4 +1,3 @@
-<FIXED_CODE>
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Seo from '@/components/Seo';

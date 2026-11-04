@@ -153,7 +153,7 @@ return (
             className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Unlink
-            </button>
+          </button>
         </li>
       ))}
     </ul>
@@ -169,9 +169,9 @@ return (
 
 {/* — Password — */}
 {emailSignupEnabled &&
-  <Section title={hasPassword ? 'Change password' : 'Set a password'}}
+  <Section title={hasPassword ? 'Change password' : 'Set a password'}>
     <PasswordSection hasPassword={!!hasPassword} onChanged={reload} />
-</Section>
+  </Section>
 }
 
 {/* — Recovery codes — */}
@@ -208,8 +208,8 @@ return (
     My support tickets
   </Link>
 </Section>
-{
-/* — Email preferences — */
+
+{/* — Email preferences — */}
 <Section title="Email preferences">
   <EmailPreferencesSection />
 </Section>
@@ -457,31 +457,30 @@ function HelpGuidanceSection() {
             Reset all dismissed help
           </button>
         </div>
-        </div>
       </div>
-    );
-  }
+    </div>
+  );
+}
 
-  function ReplayButton({ flowId, label }: { flowId: string; label: string }) {
-    const addToast = useToastStore((s) => s.addToast);
-    return (
-      <button
-        type="button"
-        className="rounded-md border border-sky-300 px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
-        onClick={async () => {
-          try {
-            await helpApi.onboardingFlow(flowId, { manual: true });
-            localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] }));
-            window.location.href = '/dashboard';
-          } catch {
-            addToast('error', 'Unable to start this tour right now.');
-          }
-        }}
-      >
-        {label}
-      </button>
-    );
-  }
+function ReplayButton({ flowId, label }: { flowId: string; label: string }) {
+  const addToast = useToastStore((s) => s.addToast);
+  return (
+    <button
+      type="button"
+      className="rounded-md border border-sky-300 px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
+      onClick={async () => {
+        try {
+          await helpApi.onboardingFlow(flowId, { manual: true });
+          localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] }));
+          window.location.href = '/dashboard';
+        } catch {
+          addToast('error', 'Unable to start this tour right now.');
+        }
+      }}
+    >
+      {label}
+    </button>
+  );
 }
 function Toggle({ label, description, checked, onChange }: { label: string; description: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
@@ -761,11 +760,11 @@ return (
               <li key={r._id} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
                 <div>
                 <p className="font-medium text-gray-800">
-                  {r.export?.format.toUpperCase() ?? 'JSON'} ` {new Date(r.requestedAt).toLocaleString()}`
+                  {r.export?.format.toUpperCase() ?? 'JSON'} `{ new Date(r.requestedAt).toLocaleString() }`
                 </p>
                 <p className="text-gray-500">
                   {r.status}
-                  {r.export?.expiresAt ? ' ` expires ${new Date(r.export.expiresAt).toLocaleString()} ` : ''}
+                  {r.export?.expiresAt ? ` expires ${new Date(r.export.expiresAt).toLocaleString()} ` : ''}
                 </p>
                 </div>
                 {ready && r.export && (
@@ -776,10 +775,10 @@ return (
             </li>
           );
         })}
-      </ul>
-    </div>
-  )}
-</div>
+        </ul>
+      </div>
+    )}
+  </div>
 );
 }
 /* === Scheduled deletion flow -------------------------- */

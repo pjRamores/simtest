@@ -91,7 +91,7 @@ it('flushes queued answers and clears session queue on success', async () => {
           answeredAt: expect.any(String),
         }),
       ]),
-    }));
+    })
   );
   expect(getSessionQueue('s1')).toHaveLength(0);
 });

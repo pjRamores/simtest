@@ -1,4 +1,3 @@
-<FIXED_CODE>
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
@@ -221,7 +220,7 @@ return (
           </div>
         ) : (
           <div className="rounded-full bg-secondary-100 px-2 py-1 text-xs font-semibold text-secondary-700">Timed</div>
-        )
+        )}
       </div>
       {starting ? (
         <div className="mt-4">
@@ -326,13 +325,12 @@ return (
     </>
   }
 >
-
-<div className="space-y-3">
-  <p className="text-sm text-slate-700">{upgradePrompt?.message}</p>
-  <div className="rounded-lg border border-primary-100 bg-primary-50 px-3 py-2 text-xs text-primary-800">
-    Premium gives you unlimited mock exams plus advanced analytics.
+  <div className="space-y-3">
+    <p className="text-sm text-slate-700">{upgradePrompt?.message}</p>
+    <div className="rounded-lg border border-primary-100 bg-primary-50 px-3 py-2 text-xs text-primary-800">
+      Premium gives you unlimited mock exams plus advanced analytics.
+    </div>
   </div>
-</div>
 </Modal>
 </div>
 );

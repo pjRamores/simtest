@@ -1,4 +1,3 @@
-<FIXED_CODE>
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../src/auth.js';

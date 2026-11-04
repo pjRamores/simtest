@@ -246,7 +246,8 @@ function PuzzlePrompt({ challenge, onSubmit, disabled }) {
   return (
     <div>
       <p className="text-sm font-medium text-slate-800">Slide the piece into the highlighted slot.</p>
-      <div ref={trackRef}
+      <div
+        ref={trackRef}
         className="relative mt-3 overflow-hidden rounded-lg border border-slate-300"
         style={{ width: challenge.trackWidth, height: 160 }}
         dangerouslySetInnerHTML={{ __html: challenge.backgroundSvg }}
@@ -256,7 +257,7 @@ function PuzzlePrompt({ challenge, onSubmit, disabled }) {
           role="slider"
           aria-valuemin={0}
           aria-valuemax={maxX}
-          aria-valueow={x}
+          aria-valuenow={x}
           tabIndex={0}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -311,8 +312,7 @@ function PowPrompt({ challenge, onSubmit, disabled }: { challenge: CaptchaPowCha
       <div className="flex-1">
         <p className="text-sm font-medium text-slate-800">Verifying...</p>
         <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full bg-primary-500 transition-all" style={{
-            width: `${progress}%` }} />
+          <div className="h-full bg-primary-500 transition-all" style={{ width: `${progress}%` }} />
         </div>
       </div>
     </div>

@@ -108,7 +108,7 @@ function normalizeSource(input: string): string {
     .replace(/\\\\([%#&_])/g, '\\$1');
 
   // 3. Convert alternate math delimiters to $ / $$ for remark-math.
-  out = out.replace(/\\$$([[\s\S]*?)\$$/g, '$$1$$').replace(/\\$$([[\s\S]*?)\$$/g, '$$1$');
+  out = out.replace(/\\$$(.*?)\$\$/g, '$$1$$').replace(/\\$$(.*?)\$\$/g, '$$1$');
 
   // 3b. Repair inline math whose outer $ delimiters were dropped, leaving
   //     raw LaTeX outside math spans (e.g. `x \le -1$ or $x \ge 6`). Without
@@ -180,5 +180,5 @@ function looksLikeStandaloneMath(value: string): boolean {
   if (!/[^\^_]/.test(value)) return false;
   if (/^[A-Za-z][A-Za-z0-9\s.,!?'-]*$/.test(value)) return false;
 
-  return /\\[A-Za-z]+/.test(value) || /[\d)}$\]/.test(value);
+  return /\\[A-Za-z]+/.test(value) || /[\d)}\$\]/.test(value);
 }

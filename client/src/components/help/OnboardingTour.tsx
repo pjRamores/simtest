@@ -365,6 +365,7 @@ const hasSpotlight = step.target.type === 'element' && spotlightRect;
 const requiresInteraction = step.waitForInteraction && !!step.target.selector;
 const nextDisabled = requiresInteraction && !stepInteracted;
 const nextLabel = flow._id === 'new_user_tour' && step.primaryAction.action === 'navigate' ? 'Finish Tour' : step.primaryAction.label || 'Next';
+
 return createPortal(
   <div className="pointer-events-none fixed inset-0 z-[90]" role="dialog" aria-modal="true" aria-label={flow.name}>
     <div className={`absolute inset-0 bg-black/60 ${step.waitForInteraction ? 'pointer-events-none' : 'pointer-events-auto'}`} />

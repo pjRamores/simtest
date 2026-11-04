@@ -124,9 +124,10 @@ function useScrollReveal() {
     return () => observer.disconnect();
   }, []);
 }
+
 /* ____ HERO ____ */
 
-/* function Hero() {
+function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   const scrollToFeatures = () => {
@@ -417,6 +418,49 @@ function SocialProof() {
           <ProofStat value="500,000+" label="Questions answered" />
           <ProofStat value="4.8*" label="Average rating" />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ProofStat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <div className="text-2x1 font-bold">{value}</div>
+      <div className="text-sm text-primary-100">{label}</div>
+    </div>
+  );
+}
+
+function Faq({ items }: { items: FaqItem[] }) {
+  return (
+    <section className="bg-white py-16">
+      <div className="mx-auto max-w-4x1 px-4" data-reveal>
+        <h2 className="text-3x1 font-bold text-center text-gray-900">Frequently Asked Questions</h2>
+        <dl className="mt-8 space-y-6">
+          {items.map((item) => (
+            <div key={item.question} className="border-b border-gray-200 pb-6" data-reveal>
+              <dt className="text-lg font-semibold text-gray-900">{item.question}</dt>
+              <dd className="mt-2 text-gray-600">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="bg-gradient-to-r from-primary-600 to-primary-700 py-16">
+      <div className="mx-auto max-w-4x1 px-4 text-center text-white" data-reveal>
+        <h2 className="text-3x1 font-bold">Ready to start preparing?</h2>
+        <p className="mx-auto mt-4 max-w-2x1 text-base text-primary-100">
+          Join thousands of students who trust UPCAT Simulator to help them ace the UPCAT.
+        </p>
+        <Link to="/register" className="btn-white mt-8 inline-block">
+          Start Free Trial
+        </Link>
       </div>
     </section>
   );

@@ -147,7 +147,7 @@ return (
         className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur"
       >
         <span className="h-2 w-2 rounded-full bg-sky-500" />
-        Built for Philippine students &amp; professionals
+        Built for Philippine students & professionals
       </span>
       <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
         Pass your next exam with <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">realistic practice</span>
@@ -382,7 +382,7 @@ function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
       <div className="flex items-center justify-between">
         <span
           className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm transition group-hover:scale-110"
-        style={{ backgroundColor: exam.theme.primary[600] }}
+          style={{ backgroundColor: exam.theme.primary[600] }}
         >
           {exam.shortName.slice(0, 2).toUpperCase()}
         </span>

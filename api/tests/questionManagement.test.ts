@@ -1,4 +1,3 @@
-<FIXED_CODE>
 import { describe, expect, it } from 'vitest';
 import { buildQuestionFingerprint, canTransitionQuestionStatus, estimateSimilarity, inferDuplicateTier, normalizeRichContentBlocks } from '../src/questionManagement.js';
 

@@ -335,7 +335,7 @@ return (
             {difficulty.map((d) => (
               <Cell key={d.difficulty} fill={PALETTE.difficulty[d.difficulty]} />
             ))}
-          </Pie>
+            </Pie>
           <Tooltip contentStyle={{ borderRadius: 8, fontSize: 12 }} />
         </PieChart>
       </ResponsiveContainer>
@@ -457,22 +457,21 @@ function OverviewCardCircle({ label, percentage }) {
       <div className="mt-1 flex items-center gap-3">
         <div className="relative" style={{ width: size, height: size }}>
           <svg width={size} height={size} className="-rotate-90">
-            <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none">
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={r}
-                stroke={colorForAccuracy(percentage)}
-                strokeWidth={stroke}
-                fill="none"
-                strokeDasharray={c}
-                strokeDashoffset={offset}
-                strokeLinecap="round"
-                style={{ transition: 'stroke-dashoffset 1s ease-out' }}
-              />
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-[11px] font-bold">{percentage}</span>
-          </div>
+            <circle cx={size / 2} cy={size / 2} r={r} stroke="#e5e7eb" strokeWidth={stroke} fill="none" />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              stroke={colorForAccuracy(percentage)}
+              strokeWidth={stroke}
+              fill="none"
+              strokeDasharray={c}
+              strokeDashoffset={offset}
+              strokeLinecap="round"
+              style={{ transition: 'stroke-dashoffset 1s ease-out' }}
+            />
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center text-[11px] font-bold">{percentage}</span>
         </div>
       </div>
     </div>

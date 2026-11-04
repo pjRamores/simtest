@@ -213,3 +213,7 @@ return (
     </Link>
   </Card>
 )}
+
+</div>
+);
+}

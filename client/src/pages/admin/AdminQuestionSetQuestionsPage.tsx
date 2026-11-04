@@ -99,7 +99,7 @@ const addSelected = async () => {
   try {
     const res = await adminApi.updateSetQuestions(id, { add: [...selectedPool] });
     const skipped = res.skipped.length;
-    addToast(skipped ? 'info' : 'success', `Added ${res.added} question(s)${skipped ? `}, ${skipped} skipped.` : '.'});
+    addToast(skipped ? 'info' : 'success', `Added ${res.added} question(s)${skipped ? `}, ${skipped} skipped.` : '.'}`);
     setSelectedPool(new Set());
     await refreshLists();
   } catch {

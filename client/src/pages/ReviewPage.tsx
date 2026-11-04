@@ -113,6 +113,7 @@ export default function ReviewPage() {
     useEffect(() => {
         setActiveIndex(0);
     }, [jumpSubject, statusFilter]);
+    
     // Sync jumpSubject to first available subject when availableSubjects changes.
     useEffect(() => {
       // Certification review shows all questions (no per-subject filtering).

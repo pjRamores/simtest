@@ -336,7 +336,6 @@ return (
     onClose={() => setConfirm(null)}
     onConfirm={runAction}
   />
-
 </div>
 );
 
