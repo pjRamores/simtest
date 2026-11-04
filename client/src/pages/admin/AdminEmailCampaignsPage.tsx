@@ -127,7 +127,7 @@ export default function AdminEmailCampaignsPage() {
             </tbody>
           </table>
         </div>
-      )
+      )}
     </div>
   );
 }

@@ -1,4 +1,3 @@
-<FIXED_CODE>
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
@@ -232,7 +231,7 @@ const handleAutoFill = async () => {
   try {
     const result = await adminApi.autoFillSet(editTarget._id);
     const shortfall = Object.values(result.bySubject).some((s) => Object.values(s.shortfall).some((n) => n > 0));
-    addToast(shortfall ? 'info' : 'success', `Assigned ${result.assign} question(s)${shortfall ? ' \u2014 some targets could not be fully met (not enough questions).' : '.'}`);
+    addToast(shortfall ? 'info' : 'success', `Assigned ${result.assign} question(s)${shortfall ? ' — some targets could not be fully met (not enough questions).' : '.'}`);
     const fresh = await adminApi.getQuestionSet(editTarget._id);
     setEditTarget(fresh);
     setForm(formFromSet(fresh, subjectKeys));
@@ -333,7 +332,7 @@ const columns: DataTableColumn<AdminQuestionSet>[] = [
     render: (r) => (
       <div className="text-xs">
         <p>
-          <span className="font-termbold">{r.totalQuestions}</span> configured
+          <span className="font-semibold">{r.totalQuestions}</span> configured
         </p>
         {typeof r.questionCount === 'number' && <p className="text-slate-500">{r.questionCount} in bank</p>}
       </div>
@@ -465,7 +464,7 @@ return (
 {/* Subject distribution + difficulty targets */}
 <div className="space-y-2">
 <div className="flex items-center justify-between">
-  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject &amp; Difficulty Targets</p>
+  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subject & Difficulty Targets</p>
   <p className="text-[11px] text-slate-500">Set time + per-difficulty targets, then auto-fill from the published pool.</p>
 </div>
 
@@ -486,7 +485,7 @@ return (
 
 {mode === 'edit' && editTarget?._id ? (
   <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-primary-200 bg-primary-50 px-3 py-2">
-    <p className="text-[11 px] text-primary-800">Auto-fill assigns published, unassigned questions (oldest first) to meet the targets.</p>
+    <p className="text-[11px] text-primary-800">Auto-fill assigns published, unassigned questions (oldest first) to meet the targets.</p>
     <div className="flex gap-2">
       <Link
         to={`/admin/question-sets/${editTarget._id}/questions`}
@@ -496,7 +495,7 @@ return (
       </Link>
       <button
         type="button"
-        onClick={() => void handleAutoFill()}
+        onClick={handleAutoFill}
         disabled={autoFilling}
         className="rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
       >
@@ -508,7 +507,7 @@ return (
   <p className="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
     Save the set to enable auto-fill and manual question assignment.
   </p>
-))
+)}
 
 <div className="space-y-2 rounded-lg border border-slate-200 p-2">
   {examSubjects.map((subjectItem) => {

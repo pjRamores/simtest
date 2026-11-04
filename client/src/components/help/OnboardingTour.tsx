@@ -156,7 +156,7 @@ useEffect(() => {
     .checkOnboarding(location.pathname)
     .then(async (result) => {
       if (cancelled || !result.items.length) return;
-      const candidate = result.items[0]
+      const candidate = result.items[0]; // <-- FIXED: Added semicolon here
       if (!candidate) return;
       const data = await helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
       if (!cancelled) {

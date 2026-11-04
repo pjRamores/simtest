@@ -136,7 +136,7 @@ if (loading)
           <Link to="/admin/question-sets" className="text-xs font-semibold text-primary-600 hover:underline">
             ← Back to Question Sets
           </Link>
-          <h1 className="mt-1 text-xl font-bold text-slate-900">Manage Questions{set ? ` '${set.name}` : ''}</h1>
+          <h1 className="mt-1 text-xl font-bold text-slate-900">Manage Questions{set ? ` '${set.name}'` : ''}</h1>
           <p className="text-sm text-slate-500">Add published, unassigned questions to this set or remove them back to the pool. A question can belong to only one set.</p>
         </div>
       </div>
@@ -212,6 +212,7 @@ if (loading)
       </div>
     );
 }
+
 function QuestionList({
   rows,
   selected,

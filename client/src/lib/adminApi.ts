@@ -249,7 +249,7 @@ getQuestionVersions: (id: string) =>
       editedAt: string;
       note: string;
     }>;
-  }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_VERSIONS(id)), { params: { kind: 'transitions' } }),
+  }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_VERSIONS(id), { params: { kind: 'transitions' } })),
 listQuestionMediaAssets: (params: Record<string, string | number | boolean | undefined> = {}) =>
   unwrap<PaginatedResult<QuestionMediaAsset>>(apiClient.get(API_ROUTES.ADMIN.QUESTION_MEDIA_ASSETS, { params })),
 getMediaAssetContent: (id: string) => unwrap<{ _id: string; mimeType: string; kind: string; dataUrl: string }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_MEDIA_ASSET(id))),

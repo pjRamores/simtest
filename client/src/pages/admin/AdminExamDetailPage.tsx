@@ -220,7 +220,7 @@ export default function AdminExamDetailPage() {
               {q.question && (
                 <Badge
                   variant={
-                    q.question.difficulty === 'easy' ? 'success' : q.question.difficulty === 'very_hard' ? 'danger' : q.question.difficulty === 'hard' ? 'warning' : 'warning'
+                    (q.question.difficulty === 'easy' ? 'success' : q.question.difficulty === 'very_hard' ? 'danger' : q.question.difficulty === 'hard' ? 'warning' : 'warning')
                   }
                 >
                   {DIFFICULTY_LABELS[q.question.difficulty as Difficulty] ?? q.question.difficulty}

@@ -141,7 +141,7 @@ function DisputeDecideModal({ dispute, onClose, onSaved }: { dispute: IdentityDi
                     <li key={i}>
                         {e.type}: {e.description}
                     </li>
-    ))}
+                ))}
               </ul>
             </div>
             <div className="rounded-md border border-primary-200 bg-amber-50 p-3">

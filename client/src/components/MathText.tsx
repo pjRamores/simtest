@@ -122,7 +122,7 @@ function normalizeSource(input: string): string {
   //     (common for answer choices such as `360^\circ` or `${-1, 3}`).
   const outTrimmed = out.trim();
   if (!hasMathDelimiters(out)) {
-    if (/^\\\$\$([\\s\\S]*?)\\\$\$/g.test(outTrimmed) || looksLikeStandaloneMath(outTrimmed)) {
+    if (/^\\\$\\\$([\\s\\S]*?)\\\$\\\$/.test(outTrimmed) || looksLikeStandaloneMath(outTrimmed)) {
       return out.replace(outTrimmed, `$${outTrimmed}$`);
     }
   }

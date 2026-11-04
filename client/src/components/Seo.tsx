@@ -136,7 +136,7 @@ export default SEOHeadImpl;
 /** Resolve a possibly-relative URL against the site origin. */
 function absoluteUrl(input: string | undefined): string {
   if (!input) return SITE_URL.replace(/\/+$/, '') + DEFAULT_OG_IMAGE;
-  if (/^https?:\/\/.test(input)) return input;
+  if (/^https?:\/\//.test(input)) return input;
   const base = SITE_URL.replace(/\/+$/, '');
   const path = input.startsWith('/') ? input : '/' + input;
   return base + path;
