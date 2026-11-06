@@ -22,14 +22,14 @@ export const NMAT_EXAM: ExamDefinition = {
             color: 'violet',
             questions: 25,
             objectives:
-                {
+                [
                     'Solve word analogies and identify relationships',
                     'Determine word meaning through context',
                     'Identify synonyms, antonyms, and precise vocabulary',
                     'Comprehend and interpret written passages',
                     'Identify main ideas, details, and inferences',
                     'Reason logically with verbal information',
-                },
+                ],
             scope: ['Word analogies', 'Vocabulary in context', 'Synonyms and antonyms', 'Reading comprehension', 'Main idea and inference', 'Verbal relationships', 'Sentence logic'],
         },
         {
@@ -40,14 +40,14 @@ export const NMAT_EXAM: ExamDefinition = {
             color: 'fuchsia',
             questions: 25,
             objectives:
-                {
+                [
                     'Identify patterns and rules from given examples',
                     'Classify and group figures by shared properties',
                     'Predict the next term in a figure or number series',
                     'Detect the odd or unrelated item in a set',
                     'Draw generalizations from specific observations',
                     'Reason from specific cases to general rules',
-                },
+                ],
             scope: [
                 'Figure series',
                 'Number series',
@@ -66,7 +66,7 @@ export const NMAT_EXAM: ExamDefinition = {
             color: 'purple',
             questions: 25,
             objectives:
-                {
+                [
                     'Perform accurate arithmetic and number operations',
                     'Solve algebraic equations, expressions, and inequalities',
                     'Apply geometric and coordinate relationships',
@@ -74,7 +74,7 @@ export const NMAT_EXAM: ExamDefinition = {
                     'Interpret data from tables, charts, and graphs',
                     'Apply basic statistics and probability',
                     'Solve quantitative word problems accurately and quickly',
-                },
+                ],
             scope: [
                 'Arithmetic and number sense',
                 'Algebra',
@@ -94,14 +94,14 @@ export const NMAT_EXAM: ExamDefinition = {
             color: 'pink',
             questions: 25,
             objectives:
-                {
+                [
                     'Compare figures and detect subtle differences',
                     'Identify mirror and inverted images',
                     'Locate hidden or embedded figures',
                     'Mentally rotate and manipulate shapes',
                     'Match identical patterns and details quickly',
                     'Process fine visual detail accurately under time pressure',
-                },
+                ],
             scope: ['Figure comparison', 'Mirror and inverted images', 'Hidden and embedded figures', 'Spatial rotation', 'Visual matching', 'Attention to detail'],
         },
     ],

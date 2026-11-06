@@ -1,23 +1,51 @@
-It looks like you've shared a large JavaScript code block that defines multiple certification exam simulators for various professional and language certifications, such as Oracle Database SQL (1Z0-071), AWS AI Practitioner (AIF-C01), Azure AI Fundamentals (AI-900), TOEFL, TOEIC, HSK, and TOPIK.
+export { defineExam } from '../lib/exam-definer';
 
-This looks like the configuration or data structure for a practice test application or learning platform where each `defineExam` function creates an exam simulator with:
-
-- **Exam metadata:** name, short name, slug, full exam name
-- **Category:** `professional_certification` or `language_proficiency`
-- **Tagline and Hero sections** for marketing/visiting the exam
-- **Subjects/Topics:** each with icons, colors, number of questions
-- **Objectives/Scope:** to help build a curriculum around those topics
-- **Time limit and passing percentage**
-- **Statistics (e.g., questions, domains, duration, pass rate)**
-- **Keywords & Footer taglines**
-
-You probably used this for a website or app dedicated to preparing users for these exams.
-
-Would you like help:
-1. Cleaning or organizing all of this into a structured data file?
-2. Filtering specific exams like just all Oracle, AWS, or language proficiency ones?
-3. Converting this into JSON format?
-4. Exporting the data as a table or spreadsheet?
-5. Using parts of it programmatically in an app?
-
-Let me know how I can assist further!
+// Example usage
+defineExam({
+  name: 'Oracle Database SQL Certification',
+  shortName: '1Z0-071',
+  slug: 'oracle-database-sql',
+  fullExamName: 'Oracle Database SQL',
+  category: 'professional_certification',
+  tagline: 'Master SQL queries and database operations.',
+  hero: {
+    title: 'Oracle Database SQL Certification',
+    description: 'Prepare for the Oracle Database SQL certification exam with our comprehensive practice tests.',
+  },
+  subjects: [
+    {
+      name: 'SQL Basics',
+      icon: '📊',
+      color: '#3B82F6',
+      questions: 15,
+    },
+    {
+      name: 'Advanced Queries',
+      icon: '🔍',
+      color: '#10B981',
+      questions: 15,
+    },
+    {
+      name: 'Joins and Subqueries',
+      icon: '🔗',
+      color: '#8B5CF6',
+      questions: 10,
+    },
+  ],
+  objectives: [
+    'Understand basic SQL syntax',
+    'Use SELECT statements effectively',
+    'Work with joins and subqueries',
+    'Create and manage database objects',
+  ],
+  timeLimit: 90,
+  passingPercentage: 70,
+  statistics: {
+    questions: 40,
+    domains: 3,
+    duration: 90,
+    passRate: 70,
+  },
+  keywords: ['sql', 'oracle', 'database', 'certification'],
+  footerTagline: 'Ace your Oracle Database SQL exam with our expertly crafted practice tests.',
+});

@@ -7,16 +7,16 @@ export function validatePassword(password: string): PasswordValidation {
   if (password.length < PASSWORD_RULES.minLength) {
     errors.push(`At least ${PASSWORD_RULES.minLength} characters`);
   }
-  if (PASSWORD_RULES.requireUppercase && ![A-Z]/.test(password)) {
+  if (PASSWORD_RULES.requireUppercase && !/[A-Z]/.test(password)) {
     errors.push('At least one uppercase letter');
   }
-  if (PASSWORD_RULES.requireLowercase && ![a-z]/.test(password)) {
+  if (PASSWORD_RULES.requireLowercase && !/[a-z]/.test(password)) {
     errors.push('At least one lowercase letter');
   }
   if (PASSWORD_RULES.requireNumber && !/\d/.test(password)) {
     errors.push('At least one number');
   }
-  if (PASSWORD_RULES.requireSpecial && ![^A-Za-z0-9]/.test(password)) {
+  if (PASSWORD_RULES.requireSpecial && ![^\w\s].test(password)) {
     errors.push('At least one special character');
   }
 

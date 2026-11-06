@@ -34,7 +34,7 @@ export const IELTS_EXAM: ExamDefinition = {
     "Identify the writer's opinion, attitude, and purpose in academic texts.",
     'Answer varied reading question types: multiple choice, True/False/Not Given, Yes/No/Not Given, matching headings/information/features, sentence and summary completion, and diagram labelling.',
     'Describe and summarise visual data (graph, table, chart, diagram, or process) in Writing Task 1.',
-    'Write a clear, well-organised argumentative essay responding to a prompt in Writing Task 2.",
+    'Write a clear, well-organised argumentative essay responding to a prompt in Writing Task 2."',
     'Present, develop, and support ideas with appropriate structure, cohesion, and paragraphing.',
     'Answer familiar personal questions fluently in Speaking Part 1.',
     'Deliver an extended monologue from a cue card in Speaking Part 2.',
@@ -52,8 +52,8 @@ export const IELTS_EXAM: ExamDefinition = {
     'Reading: three long academic passages of increasing difficulty',
     'Reading: skimming, scanning, and reading for detail and gist',
     'Reading: identifying main ideas, opinion, attitude, and purpose',
-    'Reading: question types – multiple choice, True/False/Not Given, Yes/No/NotGiven, matching headings/information/features/sentence endings,
-    sentence/summary/note/table/flow-chart completion, diagram labelling, short-answer',
+    'Reading: question types – multiple choice, True/False/Not Given, Yes/No/NotGiven, matching headings/information/features/sentence endings,',
+    'sentence/summary/note/table/flow-chart completion, diagram labelling, short-answer',
     'Writing Task 1: describing and summarising visual data (line graph, bar chart, pie chart, table, map, process diagram) in at least 150 words',
     'Writing Task 2: argumentative/discursive essay of at least 250 words',
     'Writing: task achievement/response, coherence and cohesion, lexical resource, grammatical range and accuracy',
@@ -108,7 +108,7 @@ export const IELTS_EXAM: ExamDefinition = {
   seo: {
     titleSuffix: ' | IELTS Academic Simulator',
     landingTitle: 'IELTS Simulator – Practice for the IELTS Academic Test',
-    defaultDescription: 'Practice for the IELTS Academic test with realistic, timed Listening, Reading, Writing, and Speaking mock exams.",
+    defaultDescription: 'Practice for the IELTS Academic test with realistic, timed Listening, Reading, Writing, and Speaking mock exams."',
     keywords: ['IELTS reviewer', 'IELTS practice test', 'IELTS Academic reviewer', 'IELTS band score practice'],
   },
 

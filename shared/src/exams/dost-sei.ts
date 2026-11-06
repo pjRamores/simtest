@@ -50,7 +50,7 @@ export const DOST_SEI_EXAM: ExamDefinition = {
       color: 'lime',
       questions: 30,
       description: 'Arithmetic, algebra, geometry, and trigonometry.',
-      objectives:
+      objectives: [
         'Perform accurate operations on integers, fractions, and decimals',
         'Solve problems on ratio, proportion, and percentage',
         'Simplify and evaluate algebraic expressions',
@@ -82,7 +82,7 @@ export const DOST_SEI_EXAM: ExamDefinition = {
       color: 'emerald',
       questions: 20,
       description: 'Pattern recognition and logical reasoning.',
-      objectives:
+      objectives: [
         'Identify patterns in figures and sequences',
         'Predict the next element in a visual series',
         'Solve figural analogies and matrix problems',
@@ -100,7 +100,7 @@ export const DOST_SEI_EXAM: ExamDefinition = {
       color: 'teal',
       questions: 20,
       description: 'Passage analysis and inference.',
-      objectives:
+      objectives: [
         "Identify the main idea and author's purpose",
         'Locate and interpret supporting details',
         'Draw inferences and logical conclusions',
@@ -161,9 +161,8 @@ export const DOST_SEI_EXAM: ExamDefinition = {
     defaultDescription: 'Practice for the DOST-SEI Undergraduate Scholarship Examination with realistic, timed mock tests in science, math, and reasoning.',
     keywords: ['DOST SEI reviewer', 'DOST scholarship exam', 'DOST SEI practice test', 'science scholarship reviewer'],
   },
-  chrome:
-    {
-      brandGlyph: '🚇',
-      footerTagline: 'Realistic DOST-SEI scholarship practice in science, math, and reasoning — built to help future scholars qualify with confidence.'
-    }
+  chrome: {
+    brandGlyph: '🚇',
+    footerTagline: 'Realistic DOST-SEI scholarship practice in science, math, and reasoning — built to help future scholars qualify with confidence.'
+  }
 };

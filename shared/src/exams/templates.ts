@@ -36,43 +36,39 @@ export const EXAM_TEMPLATE_METADATA: readonly ExamTemplateMeta[] = [
     name: 'Certification (one question per screen)',
     description:
       'Certification-exam style: one question per screen with drag-and-drop ordering/matching, question-type badges, flag-for-review, and a review summary before submitting.',
-    },
   },
   {
     id: 'certification_linear',
     name: 'Certification \u00b7 Linear (Pearson VUE style)',
     description:
-      'Certification-exam style with linear Previous/Next navigation only (no question grid). A Review button on the last question opens a summary of unanswered and marked
-      questions, with sequential review and direct jump before submitting.',
-    },
+      'Certification-exam style with linear Previous/Next navigation only (no question grid). A Review button on the last question opens a summary of unanswered and marked questions, with sequential review and direct jump before submitting.',
   },
   {
     id: 'continuous_focus',
     name: 'Focus (distraction-free)',
     description: 'Continuous single-timer flow with a distraction-free, centered question view and no side question navigator.',
-    },
+  },
   {
     id: 'continuous_compact',
     name: 'Compact (high-density)',
     description: 'Continuous single-timer flow with a high-density, compact layout and the question navigator for fast scanning.',
-    },
+  },
   {
     id: 'certification_focus',
     name: 'Certification \u00b7 Focus',
     description: 'Certification style (one question per screen, interactive inputs) with a distraction-free, centered view and no side navigator.',
-    },
+  },
   {
     id: 'certification_compact',
     name: 'Certification \u00b7 Compact',
     description: 'Certification style (one question per screen, interactive inputs) with a high-density, compact layout.',
-    },
+  },
   {
     id: 'focus_minimal',
     name: 'Zen (minimal)',
     description: 'Minimal, zen-mode single-question view \u2014 centered, compact, and free of side navigation.',
-    },
-  ];
-}
+  },
+];
 
 /** Template used when an exam has no explicit assignment. */
 export const DEFAULT_EXAM_TEMPLATE_ID = 'sectioned';

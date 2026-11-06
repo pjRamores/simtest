@@ -88,7 +88,7 @@ export const ACET_EXAM: ExamDefinition = {
       color: 'blue',
       questions: 25,
       description: 'Long-form passages with inference and main-idea items.',
-      objectives:
+      objectives: [
         "Identify the main idea, thesis, and author's purpose",
         'Locate and interpret supporting details',
         'Draw inferences and logical conclusions from the text',
@@ -117,7 +117,7 @@ export const ACET_EXAM: ExamDefinition = {
       color: 'indigo',
       questions: 25,
       description: 'Logic, patterns, and data interpretation.',
-      objectives:
+      objectives: [
         'Recognize and extend numerical and figural patterns',
         'Reason with sequences, series, and progressions',
         'Solve number and figure analogies',
