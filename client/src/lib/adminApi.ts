@@ -159,18 +159,18 @@ updateQuestion: (id: string, body: Partial<Question>) => unwrap<{ updated: boole
 deleteQuestion: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API_ROUTES.ADMIN.QUESTION(id))),
 bulkDeleteQuestions: (ids: string[]) => unwrap<{ deleted: number }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_BULK_DELETE, { ids })),
 importQuestions: (format: 'json' | 'csv', data: string) =>
-  unwrap<{ imported: number; skipped: number; errors: { row: number; reason: string }[] }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT, { format, data }));
+  unwrap<{ imported: number; skipped: number; errors: { row: number; reason: string }[] }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT, { format, data })),
 previewQuestionImport: (
   format: 'json' | 'csv',
   data:
     | string
     | Record<string, unknown>[]
     | {
-      passages: Record<string, unknown>[];
-      questions: Record<string, unknown>[];
-    },
-    source: string,
-  ) =>
+        passages: Record<string, unknown>[];
+        questions: Record<string, unknown>[];
+      },
+  source: string,
+) =>
   unwrap<{
     batchId: string;
     totalRows: number;
@@ -179,24 +179,13 @@ previewQuestionImport: (
     invalidRows: number;
     passagesDetected: number;
     rows: Array<{ rowNumber: number; status: string; error?: string; duplicateQuestionId?: string; payload?: Record<string, unknown> }>;
-  }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_PREVIEW, { format, data, source }));
+  }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_PREVIEW, { format, data, source })),
 confirmQuestionImport: (batchId: string, mode: 'skip_duplicates' | 'insert_all' | 'replace_exact', includeRowNumbers?: number[]) =>
-  unwrap<{ inserted: number; updated: number; skipped: number; mode: string }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_CONFIRM, { batchId, mode, includeRowNumbers }));
-getQuestionImportBatch: (id: string) => unwrap<QuestionImportBatch>(apiClient.get(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH(id)));
+  unwrap<{ inserted: number; updated: number; skipped: number; mode: string }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_CONFIRM, { batchId, mode, includeRowNumbers })),
+getQuestionImportBatch: (id: string) => unwrap<QuestionImportBatch>(apiClient.get(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH(id))),
 undoQuestionImportBatch: (id: string) => unwrap<{ revertedInserts: number; revertedUpdates: number }>(apiClient.post(API_ROUTES.ADMIN.QUESTIONS_IMPORT_BATCH_UNDO(id))),
 exportQuestions: async (
-  params:
-    { format?: 'json' | 'csv';
-      status?: string;
-      includeDeleted?: boolean;
-      search?: string;
-      subjectArea?: string;
-      subtopic?: string;
-      topic?: string;
-      difficulty?: string;
-      type?: string;
-      setId?: string;
-    } = {},
+  params = {},
 ) => {
   const response = await apiClient.get(API_ROUTES.ADMIN.QUESTIONS_EXPORT, {
     params,
@@ -209,18 +198,7 @@ exportQuestions: async (
   };
 },
 exportQuestionsUrl: (
-  params:
-    { format?: 'json' | 'csv';
-      status?: string;
-      includeDeleted?: boolean;
-      search?: string;
-      subjectArea?: string;
-      subtopic?: string;
-      topic?: string;
-      difficulty?: string;
-      type?: string;
-      setId?: string;
-    } = {},
+  params = {}
 ) => {
   const base = `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.QUESTIONS_EXPORT}`;
   const query = new URLSearchParams();
@@ -277,7 +255,7 @@ verifyUserEmail: (id: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUT
 setUserPremium: (id: string, body: { periodDays?: number; planId?: string; reason?: string } = {}) =>
   unwrap<{ upgraded: boolean; subscription: { tier: 'free' | 'premium'; endDate: string | null } }>(apiClient.post(API_ROUTES.ADMIN.USER_UPGRADE(id), body)),
 setUserFree: (id: string, body: { immediate?: boolean; reason?: string } = {}) =>
-  unwrap<{ downgraded: boolean; subscription: Record<string, unknown>>>(apiClient.post(API_ROUTES.ADMIN.USER_DOWNGRADE(id), body)),
+  unwrap<{ downgraded: boolean; subscription: Record<string, unknown> }>(apiClient.post(API_ROUTES.ADMIN.USER_DOWNGRADE(id), body)),
 extendUserPremium: (id: string, body: { days: number; reason?: string }) =>
   unwrap<{ extended: boolean; newEndDate: string | null }>(apiClient.post(API_ROUTES.ADMIN.USER_EXTEND(id), body)),
 exportUsersUrl: () => `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.USERS_EXPORT}`,
@@ -439,7 +417,7 @@ getSetAvailability: (setId?: string) => unwrap<SetAvailabilityResponse>(apiClien
 autoFillSet: (id: string) =>
   unwrap<{
     assigned: number;
-    bySubject: Record<string, { assigned: SetDifficultyCounts; shortfall: SetDifficultyCounts }>,
+    bySubject: Record<string, { assigned: SetDifficultyCounts; shortfall: SetDifficultyCounts }>
   }>(apiClient.post(`/admin/question-sets/${id}/auto-fill`)),
 updateSetQuestions: (id: string, body: { add?: string[]; remove?: string[] }) =>
   unwrap<{ added: number; skipped: { id: string; reason: string }[]; removed: number }>(apiClient.post(`/admin/question-sets/${id}/questions`, body)),

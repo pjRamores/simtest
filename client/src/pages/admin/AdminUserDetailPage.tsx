@@ -338,6 +338,7 @@ return (
   />
 </div>
 );
+}
 
 function todayDateInput(): string {
   const now = new Date();

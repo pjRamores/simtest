@@ -88,6 +88,12 @@ export default function AdminIdentityDisputesPage() {
           </table>
         </div>
       )}
+      {selected && (
+        <DisputeDecideModal 
+          dispute={selected} 
+          onClose={() => setSelected(null)} 
+          onSaved={load} />
+      )}
     </div>
   );
 }
@@ -131,57 +137,64 @@ function DisputeDecideModal({ dispute, onClose, onSaved }: { dispute: IdentityDi
         <form onSubmit={submit} className="space-y-3 text-sm">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-md border border-primary-200 bg-primary-50 p-3">
-              <p className="text-xs font-sembold uppercase tracking-wide text-primary-700">Claimant</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary-700">Claimant</p>
               <p className="font-mono text-xs">{dispute.claimantEmail}</p>
               <p className="text-xs text-gray-600">id={dispute.claimantUserId ?? '-'}</p>
               <p className="mt-2 text-xs">Evidence:</p>
               <ul className="list-inside list-disc text-xs">
-                {dispute.evidence.claimant.length === 0 && <li className="italic">None</li>}
-                {dispute.evidence.claimant.map((e, i) => (
+                {dispute.evidence.claimant.length === 0 ? (
+                  <li className="italic">None</li>
+                ) : (
+                  dispute.evidence.claimant.map((e, i) => (
                     <li key={i}>
-                        {e.type}: {e.description}
+                      {e.type}: {e.description}
                     </li>
-                ))}
+                  ))
+                )}
               </ul>
             </div>
             <div className="rounded-md border border-primary-200 bg-amber-50 p-3">
-            <p className="text-xs font-sembold uppercase tracking-wide text-amber-700">Current owner</p>
-            <p className="font-mono text-xs">id={dispute.currentOwnerUserId}</p>
-            <p className="mt-2 text-xs">Evidence:</p>
-            <ul className="list-inside list-disc text-xs">
-                {dispute.evidence.owner.length === 0 && <li className="italic">None</li>}
-                {dispute.evidence.owner.map((e, i) => (
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Current owner</p>
+              <p className="font-mono text-xs">id={dispute.currentOwnerUserId}</p>
+              <p className="mt-2 text-xs">Evidence:</p>
+              <ul className="list-inside list-disc text-xs">
+                {dispute.evidence.owner.length === 0 ? (
+                  <li className="italic">None</li>
+                ) : (
+                  dispute.evidence.owner.map((e, i) => (
                     <li key={i}>
-                        {e.type}: {e.description}
+                      {e.type}: {e.description}
                     </li>
-                ))}
-            </ul>
+                  ))
+                )}
+              </ul>
+            </div>
           </div>
-        </div>
 
-        <label className="block">
-          <span className="font-medium text-gray-700">Decision</span>
-          <select value={action} onChange={(e) => setAction(e.target.value as IdentityDisputeAction)} className="input-field mt-1">
-            <option value="reject_claim">Reject claim (owner keeps identity)</option>
-            <option value="transfer_identity">Transfer identity to claimant</option>
-            <option value="remove_identity">Remove identity (no one)</option>
-          </select>
-        </label>
+          <label className="block">
+            <span className="font-medium text-gray-700">Decision</span>
+            <select value={action} onChange={(e) => setAction(e.target.value as IdentityDisputeAction)} className="input-field mt-1">
+              <option value="reject_claim">Reject claim (owner keeps identity)</option>
+              <option value="transfer_identity">Transfer identity to claimant</option>
+              <option value="remove_identity">Remove identity (no one)</option>
+            </select>
+          </label>
 
-        <label className="block">
-          <span className="font-medium text-gray-700">Reasoning (required)</span>
-          <textarea rows={4} minLength={10} value={reasoning} onChange={(e) => setReasoning(e.target.value)} className="input-field mt-1" />
-        </label>
+          <label className="block">
+            <span className="font-medium text-gray-700">Reasoning (required)</span>
+            <textarea rows={4} minLength={10} value={reasoning} onChange={(e) => setReasoning(e.target.value)} className="input-field mt-1" />
+          </label>
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="btn-secondary text-xs">
-            Cancel
-          </button>
-          <button type="submit" disabled={busy} className="btn-primary text-xs">
-            {busy ? 'Saving...' : 'Submit decision'}
-          </button>
-        </div>
-      </form>
-    )}
-  </Modal>
+          <div className="flex justify-end gap-2 pt-2">
+            <button type="button" onClick={onClose} className="btn-secondary text-xs">
+              Cancel
+            </button>
+            <button type="submit" disabled={busy} className="btn-primary text-xs">
+              {busy ? 'Saving...' : 'Submit decision'}
+            </button>
+          </div>
+        </form>
+      )}
+    </Modal>
+  );
 }

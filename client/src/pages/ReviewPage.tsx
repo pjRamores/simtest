@@ -8,6 +8,7 @@ import { useExam } from '@/contexts/ExamContext';
 import { useResolvedExamTemplateId } from '@/stores/publicSettingsStore';
 import { type ReviewQ, type StatusFilter } from './review/ReviewLayout';
 import { getReviewLayout } from './review/registry';
+
 export default function ReviewPage() {
     const { sessionId } = useParams<{ sessionId: string }>();
     const exam = useExam();
@@ -48,7 +49,8 @@ export default function ReviewPage() {
     useEffect(() => {
         if (!sessionId) return;
         let cancelled = false;
-        (async () => {
+        
+        const fetchQuestions = async () => {
             try {
                 const { data } = await apiClient.get(API_ROUTES.EXAM.REVIEW(sessionId));
                 if (cancelled) return;
@@ -58,7 +60,7 @@ export default function ReviewPage() {
                 const mergedQuestions = loadedQuestions.map((q) => (reportedQuestionIds.has(q._id) ? {...q, isReported: true} : q));
 
                 setQuestions(mergedQuestions);
-                setFlaggedQuestionIds(new Set(mergedQuestions.filter((q) => q.isFlagged).map((q) => q._id))));
+                setFlaggedQuestionIds(new Set(mergedQuestions.filter((q) => q.isFlagged).map((q) => q._id)));
                 // Keep reportedQuestionIds as is (already set from localStorage)
             } catch (e) {
                 const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error || 'Could not load review';
@@ -66,7 +68,10 @@ export default function ReviewPage() {
             } finally {
                 if (!cancelled) setLoading(false);
             }
-        })();
+        };
+        
+        fetchQuestions();
+        
         return () => {
             cancelled = true;
         };
@@ -82,7 +87,7 @@ export default function ReviewPage() {
                     if (statusFilter === 'unanswered' && isAnswerProvided(q.userAnswer)) return false;
                     return true;
                 })
-                .map((q) => q.subjectArea),
+                .map((q) => q.subjectArea)
         );
         return exam.subjects.map((s) => s.key).filter((s) => subjectSet.has(s));
     }, [questions, statusFilter, exam]);
@@ -138,7 +143,7 @@ export default function ReviewPage() {
     if (error) {
       return (
         <div className="mx-auto max-w-md px-4 py-20 text-center">
-          <p className="text-amber-600">{{error}}</p>
+          <p className="text-amber-600">{error}</p>
           <Link to="/dashboard" className="btn-secondary mt-4 inline-block">
             Back to Dashboard
           </Link>

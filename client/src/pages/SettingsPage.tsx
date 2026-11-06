@@ -59,7 +59,7 @@ const reload = async () => {
   } catch {
     setAccounts([]);
     setHasPassword(true);
-  };
+  }
 };
 
 useEffect(() => {
@@ -74,7 +74,7 @@ useEffect(() => {
 useEffect(() => {
   paymentApi
     .config()
-    .then((config) => setSubscriptionEnabled(config.activePaymentType !== 'free'))
+       .then((config) => setSubscriptionEnabled(config.activePaymentType !== 'free'))
     .catch(() => setSubscriptionEnabled(false));
 }, []);
 
@@ -109,146 +109,147 @@ if (loading) {
   );
 }
 return (
-        <div className="mx-auto max-w-3x1 space-y-8 px-4 py-10">
-<Seo title="Settings" description="Manage your account and linked sign-in providers." noindex />
+  <div className="mx-auto max-w-3x1 space-y-8 px-4 py-10">
+    <Seo title="Settings" description="Manage your account and linked sign-in providers." noindex />
 
-<header>
-  <h1 className="text-2xl font-bold text-gray-900">Account settings</h1>
-  <p className="mt-1 text-sm text-gray-500">Manage how you sign in, your password, and your account data.</p>
-</header>
+    <header>
+      <h1 className="text-2xl font-bold text-gray-900">Account settings</h1>
+      <p className="mt-1 text-sm text-gray-500">Manage how you sign in, your password, and your account data.</p>
+    </header>
 
-{/* — Profile — */}
-<Section title="Profile">
-  <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
-    <Row label="Name">
-      {user?.firstName} {user?.lastName}
-    </Row>
-    <Row label="Email">{user?.email}</Row>
-  </dl>
-  {!hasPassword && emailSignupEnabled &&
-    <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs textamber-800">
-      ☆ You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
-    </p>
-  )}
-</Section>
+    {/* — Profile — */}
+    <Section title="Profile">
+      <dl className="grid grid-cols-1 gap-y-2 text-sm sm:grid-cols-2">
+        <Row label="Name">
+          {user?.firstName} {user?.lastName}
+        </Row>
+        <Row label="Email">{user?.email}</Row>
+      </dl>
+      {!hasPassword && emailSignupEnabled &&
+        <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          ☆ You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
+        </p>
+      )}
+    </Section>
 
-{/* — Linked accounts — */}
-<Section title="Linked accounts">
-  {accounts && accounts.length > 0 ? (
-    <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200">
-      {accounts.map((a) => (
-        <li key={a.provider} className="flex items-center justify-between gap-4 px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-900">{SOCIAL_PROVIDER_META[a.provider].label}</p>
-            <p className="truncate text-xs text-gray-500">
-              {a.email ?? '-'} • linked {new Date(a.linkedAt).toLocaleDateString()}
-              {a.lastLoginAt ? ' ' + `last used ${new Date(a.lastLoginAt).toLocaleDateString()}` : ''}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onUnlink(a.provider)}
-            disabled={lastSocialOnly}
-            title={lastSocialOnly ? 'Set a password before unlinking your only sign-in method.' : ''}
-            className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Unlink
-          </button>
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p className="text-sm text-gray-500">No social accounts linked yet.</p>
-  )}
+    {/* — Linked accounts — */}
+    <Section title="Linked accounts">
+      {accounts && accounts.length > 0 ? (
+        <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200">
+          {accounts.map((a) => (
+            <li key={a.provider} className="flex items-center justify-between gap-4 px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-gray-900">{SOCIAL_PROVIDER_META[a.provider].label}</p>
+                <p className="truncate text-xs text-gray-500">
+                  {a.email ?? '-'} • linked {new Date(a.linkedAt).toLocaleDateString()}
+                  {a.lastLoginAt ? ' ' + `last used ${new Date(a.lastLoginAt).toLocaleDateString()}` : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onUnlink(a.provider)}
+                disabled={lastSocialOnly}
+                title={lastSocialOnly ? 'Set a password before unlinking your only sign-in method.' : ''}
+                className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Unlink
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-gray-500">No social accounts linked yet.</p>
+      )}
 
-<div className="mt-4">
-  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Link another account</p>
-  <SocialLoginButtons purpose="link" divider={null} />
-</div>
-</Section>
+      <div className="mt-4">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Link another account</p>
+        <SocialLoginButtons purpose="link" divider={null} />
+      </div>
+    </Section>
 
-{/* — Password — */}
-{emailSignupEnabled &&
-  <Section title={hasPassword ? 'Change password' : 'Set a password'}>
-    <PasswordSection hasPassword={!!hasPassword} onChanged={reload} />
-  </Section>
+    {/* — Password — */}
+    {emailSignupEnabled &&
+      <Section title={hasPassword ? 'Change password' : 'Set a password'}>
+        <PasswordSection hasPassword={!!hasPassword} onChanged={reload} />
+      </Section>
+    }
+
+    {/* — Recovery codes — */}
+    {emailSignupEnabled &&
+      <Section title="Recovery codes">
+        <RecoveryCodesSection />
+      </Section>
+    }
+
+    {/* — Security questions — */}
+    <Section title="Security questions">
+        <SecurityQuestionsSection />
+    </Section>
+
+    {/* — Data export — */}
+    <Section title="Export your data">
+        <DataExportSection />
+    </Section>
+
+    {/* — Subscription & payments — */}
+    {subscriptionEnabled &&
+      <Section title="Subscription & payments">
+        <p className="text-sm text-gray-600">Review your current plan, payment status, and manual submission history.</p>
+        <Link to="/settings/payments" className="btn-primary mt-3 inline-block">
+          Manage subscription
+        </Link>
+      </Section>
+    }
+
+    {/* — Support tickets shortcut — */}
+    <Section title="Support">
+      <p className="text-sm text-gray-600">Need help? View your open tickets or start a new conversation with our team.</p>
+      <Link to="/support" className="btn-primary mt-3 inline-block">
+        My support tickets
+      </Link>
+    </Section>
+
+    {/* — Email preferences — */}
+    <Section title="Email preferences">
+      <EmailPreferencesSection />
+    </Section>
+
+    {/* — Notifications — */}
+    <Section title="Notifications">
+      <NotificationsSection />
+    </Section>
+
+    {/* — Help & Guidance — */}
+    <Section title="Help & Guidance">
+      <HelpGuidanceSection />
+    </Section>
+
+    {/* — Sessions & activity — */}
+    <Section title="Sessions & activity">
+      <SessionsSection />
+    </Section>
+
+    {/* — Danger zone — */}
+    <Section title="Danger zone" tone="danger">
+      <p className="text-sm text-gray-600">
+        Schedule your account for permanent deletion. You'll receive an email to confirm, and then have {DATA_DELETION_GRACE_DAYS} days to cancel before deletion runs.
+      </p>
+      <DeletionFlow
+        hasPassword={!!hasPassword}
+        onScheduled={() => {
+          addToast('success', 'Check your email to confirm deletion.');
+        }}
+        onExecuted={() => {
+          addToast('success', 'Your account has been deleted.');
+          logout();
+          navigate('/', { replace: true });
+        }}
+      />
+    </Section>
+  </div>
+);
 }
 
-{/* — Recovery codes — */}
-{emailSignupEnabled &&
-  <Section title="Recovery codes">
-    <RecoveryCodesSection />
-  </Section>
-}
-
-{/* — Security questions — */}
-<Section title="Security questions">
-    <SecurityQuestionsSection />
-</Section>
-
-{/* — Data export — */}
-<Section title="Export your data">
-    <DataExportSection />
-</Section>
-
-{/* — Subscription & payments — */}
-{subscriptionEnabled &&
-  <Section title="Subscription & payments">
-    <p className="text-sm text-gray-600">Review your current plan, payment status, and manual submission history.</p>
-    <Link to="/settings/payments" className="btn-primary mt-3 inline-block">
-      Manage subscription
-    </Link>
-  </Section>
-}
-
-{/* — Support tickets shortcut — */}
-<Section title="Support">
-  <p className="text-sm text-gray-600">Need help? View your open tickets or start a new conversation with our team.</p>
-  <Link to="/support" className="btn-primary mt-3 inline-block">
-    My support tickets
-  </Link>
-</Section>
-
-{/* — Email preferences — */}
-<Section title="Email preferences">
-  <EmailPreferencesSection />
-</Section>
-
-{/* — Notifications — */}
-<Section title="Notifications">
-  <NotificationsSection />
-</Section>
-
-{/* — Help & Guidance — */}
-<Section title="Help & Guidance">
-  <HelpGuidanceSection />
-</Section>
-
-{/* — Sessions & activity — */}
-<Section title="Sessions & activity">
-  <SessionsSection />
-</Section>
-
-{/* — Danger zone — */}
-<Section title="Danger zone" tone="danger">
-  <p className="text-sm text-gray-600">
-    Schedule your account for permanent deletion. You'll receive an email to confirm, and then have {DATA_DELETION_GRACE_DAYS} days to cancel before deletion runs.
-  </p>
-  <DeletionFlow
-    hasPassword={!!hasPassword}
-    onScheduled={() => {
-      addToast('success', 'Check your email to confirm deletion.');
-    }}
-    onExecuted={() => {
-      addToast('success', 'Your account has been deleted.');
-      logout();
-      navigate('/', { replace: true });
-    }}
-  />
-</Section>
-</div>
-  );
-}
 /* --- Email preferences -------------------------------------------------- */
 function EmailPreferencesSection() {
   const addToast = useToastStore((s) => s.addToast);
@@ -612,7 +613,7 @@ function SecurityQuestionsSection() {
         questions: picks.map((i, idx) => ({
           question: SECURITY_QUESTION_BANK[i]!, 
           answer: answers[idx]!,
-        }));
+        })),
       });
       addToast('success', 'Security questions saved.');
       setAnswers(['', '', '']);
@@ -725,14 +726,12 @@ return (
     <p className="text-gray-600">Download a copy of your account data. Exports are limited to 1 per 24 hours.</p>
     <fieldset className="space-y-2">
       <legend className="font-semibold text-gray-700">Include</legend>
-      {
-        [
-          ['includePersonalInfo', 'Profile & personal info'],
-          ['includeExamHistory', 'Exam sessions & answers'],
-          ['includeStats', 'Stats & progress'],
-          ['includeActivityLog', 'Activity / audit log'],
-        ] as const
-      ).map(([k, l]) => (
+      {[
+        ['includePersonalInfo', 'Profile & personal info'],
+        ['includeExamHistory', 'Exam sessions & answers'],
+        ['includeStats', 'Stats & progress'],
+        ['includeActivityLog', 'Activity / audit log'],
+      ].map(([k, l]) => (
         <label key={k} className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={opts[k]} onChange={(e) => setOpts((o) => ({ ...o, [k]: e.target.checked }))} />
           {l}
@@ -771,10 +770,10 @@ return (
                   <button onClick={() => download(r._id, r.export!.format)} className="btn-secondary text-xs">
                   Download
                 </button>
-              )
-            </li>
-          );
-        })}
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     )}

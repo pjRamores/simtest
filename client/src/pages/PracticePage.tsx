@@ -348,7 +348,7 @@ return (
     {starting ? 'Starting...' : 'Start practice'}
   </button>
 </div>
-</VideoAdModal>
+</section>
 {/* — Recent sessions ----------------- */}
 {stats && stats.recentSessions.length > 0 && (
   <section className="mt-8">
@@ -379,6 +379,7 @@ return (
     </div>
   </section>
 )}
+</VideoAdModal>
 </div>
     );
 }

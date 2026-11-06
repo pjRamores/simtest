@@ -285,7 +285,7 @@ function UserMenu({
   comingSoon,
   open,
   setOpen,
-  onLogout,
+  onLogout
 }: {
   user: { firstName: string; lastName: string; email: string } | null;
   isAdmin: boolean;
@@ -337,7 +337,7 @@ function UserMenu({
           </div>
           <div className="py-1">
             {!isAdmin &&
-              (comingSoon ? (
+              (comingSoon ?? (
                 <>
                   <MenuLink to="/settings" icon="👈">
                     Settings
@@ -354,7 +354,7 @@ function UserMenu({
                 className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
                 focus:outline-none"
               >
-                <span aria-hidden>$\longarrow$</span> Admin Panel
+                <span aria-hidden>←</span> Admin Panel
               </Link>
             )}
           </div>
@@ -570,7 +570,7 @@ function DrawerLink({ to, onClick, exact, children }: { to: string; onClick: () 
 }
 
 /* --- Branding icon --------------------------------------------- */
-/* function CapIcon({ className = 'h-6 w-6' }: { className?: string }) {
+function CapIcon({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
       <path d="M2 9.5 12 4110 5.5L12 15 2 9.5Z" fill="currentColor" opacity="0.95" />
@@ -579,4 +579,3 @@ function DrawerLink({ to, onClick, exact, children }: { to: string; onClick: () 
     </svg>
   );
 }
-*/

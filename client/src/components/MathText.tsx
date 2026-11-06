@@ -65,18 +65,18 @@ const BASE_COMPONENTS: Components = {
   h4: ({ node: _node, ...props }) => <h4 className="mb-2 text-base font-semibold" {...props} />,
   hr: ({ node: _node, ...props }) => <hr className="my-4 border-gray-200" {...props} />,
   img: ({ node: _node, ...props }) => (
-      // eslint-disable-next-line jsx-a11y/alt-text
-      <img className="my-2 h-auto max-w-full rounded" loading="lazy" {...props} />
-    ),
-    table: ({ node: _node, ...props }) => (
-      <div className="mb-3 overflow-x-auto last:mb-0">
-        <table className="w-full border-collapse text-sm" {...props} />
-      </div>
-    ),
-    thead: ({ node: _node, ...props }) => <thead className="bg-gray-50" {...props} />,
-    th: ({ node: _node, ...props }) => <th className="border border-gray-300 px-3 py-1.5 text-left font-semibold" {...props} />,
-    td: ({ node: _node, ...props }) => <td className="border border-gray-300 px-3 py-1.5" {...props} />
-  };
+    // eslint-disable-next-line jsx-a11y/alt-text
+    <img className="my-2 h-auto max-w-full rounded" loading="lazy" {...props} />
+  ),
+  table: ({ node: _node, ...props }) => (
+    <div className="mb-3 overflow-x-auto last:mb-0">
+      <table className="w-full border-collapse text-sm" {...props} />
+    </div>
+  ),
+  thead: ({ node: _node, ...props }) => <thead className="bg-gray-50" {...props} />,
+  th: ({ node: _node, ...props }) => <th className="border border-gray-300 px-3 py-1.5 text-left font-semibold" {...props} />,
+  td: ({ node: _node, ...props }) => <td className="border border-gray-300 px-3 py-1.5" {...props} />
+};
 
 const BLOCK_COMPONENTS: Components = {
   ...BASE_COMPONENTS,
@@ -99,7 +99,7 @@ function normalizeSource(input: string): string {
   // 2. Repair double-escaped LaTeX so KaTeX can parse it.
   out = out
     // Treat \P inside \text{...} as a peso marker from imported fixtures.
-    .replace(/\\text{\\\\P}/g, '\text{P}')
+    .replace(/\\text{\\\\P}/g, '\\text{P}')
     // Double-escaped commands (e.g. `\frac`, `\begin`) -> single backslash.
     .replace(/\\\\([a-zA-Z]+)/g, '\\$1')
     // Double-escaped braces (e.g. `\{1,2\}` -> \{1,2\}).
@@ -108,7 +108,7 @@ function normalizeSource(input: string): string {
     .replace(/\\\\([%#&_])/g, '\\$1');
 
   // 3. Convert alternate math delimiters to $ / $$ for remark-math.
-  out = out.replace(/\\$$(.*?)\$\$/g, '$$1$$').replace(/\\$$(.*?)\$\$/g, '$$1$');
+  out = out.replace(/\\$$(.*?)\$\$/g, '$$$1$$$').replace(/\\$(.*?)\\$/g, '$$$1$');
 
   // 3b. Repair inline math whose outer $ delimiters were dropped, leaving
   //     raw LaTeX outside math spans (e.g. `x \le -1$ or $x \ge 6`). Without
@@ -122,7 +122,7 @@ function normalizeSource(input: string): string {
   //     (common for answer choices such as `360^\circ` or `${-1, 3}`).
   const outTrimmed = out.trim();
   if (!hasMathDelimiters(out)) {
-    if (/^\\\$\\\$([\\s\\S]*?)\\\$\\\$/.test(outTrimmed) || looksLikeStandaloneMath(outTrimmed)) {
+    if (/^\\$\\$([\\s\\S]*?)\\$\\$/.test(outTrimmed) || looksLikeStandaloneMath(outTrimmed)) {
       return out.replace(outTrimmed, `$${outTrimmed}$`);
     }
   }
@@ -180,5 +180,5 @@ function looksLikeStandaloneMath(value: string): boolean {
   if (!/[^\^_]/.test(value)) return false;
   if (/^[A-Za-z][A-Za-z0-9\s.,!?'-]*$/.test(value)) return false;
 
-  return /\\[A-Za-z]+/.test(value) || /[\d)}\$\]/.test(value);
+  return /\\[a-zA-Z]+/.test(value) || /[\d)}\$]/.test(value);
 }

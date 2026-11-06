@@ -85,7 +85,7 @@ export default function AdminExamDetailPage() {
     );
   if (!data) return null;
   const s = data.session;
-  const sessionSubjects = Array.from(new Set(data.questions.map((q) => q.question?.subjectArea).filter((v): v is string => Boolean(v)))));
+  const sessionSubjects = Array.from(new Set(data.questions.map((q) => q.question?.subjectArea).filter((v): v is string => Boolean(v))));
   const filteredQuestions = subjectFilter ? data.questions.filter((q) => q.question?.subjectArea === subjectFilter) : data.questions;
   const totalQuestionPages = Math.max(1, Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE));
   const clampedQuestionPage = Math.min(questionPage, totalQuestionPages);
@@ -220,9 +220,13 @@ export default function AdminExamDetailPage() {
               {q.question && (
                 <Badge
                   variant={
-                    q.question.difficulty === 'easy' ? 'success' :
-                      q.question.difficulty === 'very_hard' ? 'danger' :
-                        q.question.difficulty === 'hard' ? 'warning' : 'warning'
+                    q.question.difficulty === 'easy'
+                      ? 'success'
+                      : q.question.difficulty === 'very_hard'
+                        ? 'danger'
+                        : q.question.difficulty === 'hard'
+                          ? 'warning'
+                          : 'warning'
                   }
                 >
                   {DIFFICULTY_LABELS[q.question.difficulty as Difficulty] ?? q.question.difficulty}
@@ -273,7 +277,7 @@ export default function AdminExamDetailPage() {
     </div>
   );
 }
-function Stat({ label, value }) {
+function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-xs text-slate-500">{label}</p>

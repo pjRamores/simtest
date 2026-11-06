@@ -175,6 +175,7 @@ return (
   </div>
 </section>
 </div>
+);
 }
 function StatPill({ label, value }: { label: string; value: string }) {
   return (
@@ -196,6 +197,60 @@ function CategoryChip({ label, active, onClick }: { label: string; active: boole
     </button>
   );
 }
+
+// Tailwind needs literal class names at scan time; map rarity → static classes.
+const RARITY_STYLES: Record<
+  UserAchievement['rarity'],
+  {
+    border: string;
+    bg: string;
+    iconBg: string;
+    iconText: string;
+    badgeBg: string;
+    badgeText: string;
+  }
+> = {
+  common: {
+    border: 'border-slate-300',
+    bg: 'bg-slate-50',
+    iconBg: 'bg-slate-200',
+    iconText: 'text-slate-700',
+    badgeBg: 'bg-slate-100',
+    badgeText: 'text-slate-700',
+  },
+  uncommon: {
+    border: 'border-emerald-300',
+    bg: 'bg-emerald-50',
+    iconBg: 'bg-emerald-200',
+    iconText: 'text-emerald-700',
+    badgeBg: 'bg-emerald-100',
+    badgeText: 'text-emerald-700',
+  },
+  rare: {
+    border: 'border-sky-300',
+    bg: 'bg-sky-50',
+    iconBg: 'bg-sky-200',
+    iconText: 'text-sky-700',
+    badgeBg: 'bg-sky-100',
+    badgeText: 'text-sky-700',
+  },
+  epic: {
+    border: 'border-violet-300',
+    bg: 'bg-violet-50',
+    iconBg: 'bg-violet-200',
+    iconText: 'text-violet-700',
+    badgeBg: 'bg-violet-100',
+    badgeText: 'text-violet-700',
+  },
+  legendary: {
+    border: 'border-amber-300',
+    bg: 'bg-amber-50',
+    iconBg: 'bg-amber-200',
+    iconText: 'text-amber-700',
+    badgeBg: 'bg-amber-100',
+    badgeText: 'text-amber-700',
+  },
+};
 
 function AchievementCard({ achievement }: { achievement: UserAchievement }) {
   const styles = RARITY_STYLES[achievement.rarity];
@@ -237,56 +292,3 @@ function AchievementCard({ achievement }: { achievement: UserAchievement }) {
     </div>
   );
 }
-// Tailwind needs literal class names at scan time; map rarity → static classes.
-const RARITY_STYLES: Record<
-  UserAchievement['rarity'],
-  {
-    border: string;
-    bg: string;
-    iconBg: string;
-    iconText: string;
-    badgeBg: string;
-    badgeText: string;
-  }
-> = {
-  common: {
-    border: 'border-slate-300',
-    bg: 'bg-slate-50',
-    iconBg: 'bg-slate-200',
-    iconText: 'text-slate-700',
-    badgeBg: 'bg-slate-100',
-    badgeText: 'text-slate-700',
-  },
-  uncommon: {
-    border: 'border-emerald-300',
-    bg: 'bg-emerald-50',
-   iconBg: 'bg-emerald-200',
-    iconText: 'text-emerald-700',
-    badgeBg: 'bg-emerald-100',
-    badgeText: 'text-emerald-700',
-  },
-  rare: {
-    border: 'border-sky-300',
-    bg: 'bg-sky-50',
-   iconBg: 'bg-sky-200',
-    iconText: 'text-sky-700',
-    badgeBg: 'bg-sky-100',
-    badgeText: 'text-sky-700',
-  },
-  epic: {
-    border: 'border-violet-300',
-    bg: 'bg-violet-50',
-   iconBg: 'bg-violet-200',
-   iconText: 'text-violet-700',
-    badgeBg: 'bg-violet-100',
-    badgeText: 'text-violet-700',
-  },
-  legendary: {
-    border: 'border-amber-300',
-    bg: 'bg-amber-50',
-   iconBg: 'bg-amber-200',
-iconText: 'text-amber-700',
-    badgeBg: 'bg-amber-100',
-    badgeText: 'text-amber-700',
-  },
-};

@@ -37,180 +37,181 @@ export default function ResultsPage() {
   const [pendingReviewNavigation, setPendingReviewNavigation] = useState(false);
   const interstitial = useVideoInterstitial();
   const { config: adsConfig } = useAdsConfig();
-useEffect(() => {
-  if (!sessionId) return;
-  let cancelled = false;
-  (async () => {
-    try {
-      const { data } = await apiClient.get(API_ROUTES.EXAM.REVIEW(sessionId));
-      if (cancelled) return;
-      setSession(data.data.session);
-      setQuestions(data.data.questions ?? []);
-      // Replay the gamification reward (stashed during submit).
+  useEffect(() => {
+    if (!sessionId) return;
+    let cancelled = false;
+    (async () => {
       try {
-        const key = `upcat.gamification.${sessionId}`;
-        const raw = sessionStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw) as GamificationReward;
-          sessionStorage.removeItem(key);
-          setReward(parsed);
-          setShowOverlay(true);
-          if (parsed.achievements?.length) {
-            window.setTimeout(() => setShowAchievements(true), 1200);
+        const { data } = await apiClient.get(API_ROUTES.EXAM.REVIEW(sessionId));
+        if (cancelled) return;
+        setSession(data.data.session);
+        setQuestions(data.data.questions ?? []);
+        // Replay the gamification reward (stashed during submit).
+        try {
+          const key = `upcat.gamification.${sessionId}`;
+          const raw = sessionStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw) as GamificationReward;
+            sessionStorage.removeItem(key);
+            setReward(parsed);
+            setShowOverlay(true);
+            if (parsed.achievements?.length) {
+              window.setTimeout(() => setShowAchievements(true), 1200);
+            }
           }
         }
-      }
-      catch {
-        /* ignore */
-      }
-    } catch (e) {
-      const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error || 'Could not load results';
-      setError(msg);
-    } finally {
-      if (!cancelled) setLoading(false);
-    }
-  })();
-  return () => {
-    cancelled = true;
-  };
-}, [sessionId]);
-
-function handleReviewAnswers() {
-  if (!sessionId) return;
-  if (interstitial.shouldShow('review_answers')) {
-    interstitial.markShown();
-    setPendingReviewNavigation(true);
-    setVideoOpen(true);
-    return;
-  }
-  navigate(`/review/${sessionId}`, { state: { adCleared: true } });
-}
-
-if (loading)
-  return (
-    <div className="py-20 flex justify-center">
-      <Spinner />
-    </div>
-  );
-
-if (error || !session) {
-  return (
-    <div className="mx-auto max-w-md px-4 py-20 text-center">
-      <p className="text-amber-600">{error ?? 'Session not found'}</p>
-      <button onClick={() => navigate('/dashboard')} className="btn-secondary mt-4">
-        Back to Dashboard
-      </button>
-    </div>
-  );
-}
-
-const score = session.score;
-const pct = score.percentage;
-const tone = pct >= 80 ? 'green' : pct >= 60 ? 'yellow' : 'red';
-const ringColor = tone === 'green' ? '#16a34a' : tone === 'yellow' ? '#ca8a04' : '#dc2626';
-
-const totalSecondsTaken =
-  session.startedAt && session.completedAt ? Math.max(0, Math.floor((new Date(session.completedAt).getTime()) / 1000)) : 0;
-const totalSecondsAllowed = session.config.timeLimit * 60;
-const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.total) : 0;
-
-return (
-  <div className="mx-auto max-w-4xl px-4 py-10">
-    <Seo title="Exam Results" description="View the results of your practice exam." noindex />
-    <VideoAdModal
-      open={videoOpen}
-      trigger="review_answers"
-      config={adsConfig.video}
-      testMode={adsConfig.testMode}
-      onClose={() => {
-        setVideoOpen(false);
-        if (pendingReviewNavigation && sessionId) {
-          setPendingReviewNavigation(false);
-          navigate(`/review/${sessionId}`, { state: { adCleared: true } });
+        catch {
+          /* ignore */
         }
-      }}
-    />
-    {showOverlay && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
-    {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null}
-    <div className="text-center">
-      <p className="text-sm font-medium text-primary-600">Exam Complete</p>
-      <h1 className="mt-1 text-3x1 font-bold text-gray-900">Your Results</h1>
-      {session.completedAt && <p className="mt-1 text-sm text-gray-500">Completed {new Date(session.completedAt).toLocaleString()}</p>}
-    </div>
+      } catch (e) {
+        const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error || 'Could not load results';
+        setError(msg);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionId]);
 
-    {/* -- Big circular score ------------------ */}
-    <div className="mt-8 flex flex-col items-center">
-      <CircularScore percentage={pct} color={ringColor} />
-      <p className="mt-3 text-lg font-medium text-gray-700">
-        {score.correct} / {score.total} correct
-      </p>
-      <p className="text-sm text-gray-500">{pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort – keep practicing!' : "Don't give up – review and try again."}</p>
-    </div>
+  function handleReviewAnswers() {
+    if (!sessionId) return;
+    if (interstitial.shouldShow('review_answers')) {
+      interstitial.markShown();
+      setPendingReviewNavigation(true);
+      setVideoOpen(true);
+      return;
+    }
+    navigate(`/review/${sessionId}`, { state: { adCleared: true } });
+  }
 
-    {/* -- Pass / fail + scaled score ------------------ */}
-    {score.passed !== undefined && (
-      <div className="mt-4 flex justify-center">
-        <span
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${score.passed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
-        >
-          {score.passed ? 'Passed' : 'Did not pass'}
-          {score.scaledScore !== undefined ? (
-            <span className="font-normal">
-              .{score.scaledScore}
-              {score.scaledPassing !== undefined ? `pass ≥ ${score.scaledPassing}` : ''}
-            </span>
-          ) : score.passingPercentage !== undefined ? (
-            <span className="font-normal">· pass ≥ {score.passingPercentage}%</span>
-          ) : null}
-        </span>
+  if (loading)
+    return (
+      <div className="py-20 flex justify-center">
+        <Spinner />
       </div>
-    )}
-    {/* -- Score breakdown (if rawScore available) --- */}
-    {score.rawScore !== undefined && (
-      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-center text-xs font-medium text-slate-600 uppercase">Score Breakdown</p>
-        <p className="mt-2 text-center text-sm text-slate-700">
-          {score.correct} correct + {score.incorrect} incorrect + {score.unanswered} unanswered = <span className="font-bold">{score.rawScore} points</span>
+    );
+
+  if (error || !session) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-20 text-center">
+        <p className="text-amber-600">{error ?? 'Session not found'}</p>
+        <button onClick={() => navigate('/dashboard')} className="btn-secondary mt-4">
+          Back to Dashboard
+        </button>
+      </div>
+    );
+  }
+
+  const score = session.score;
+  const pct = score.percentage;
+  const tone = pct >= 80 ? 'green' : pct >= 60 ? 'yellow' : 'red';
+  const ringColor = tone === 'green' ? '#16a34a' : tone === 'yellow' ? '#ca8a04' : '#dc2626';
+
+  const totalSecondsTaken =
+    session.startedAt && session.completedAt ? Math.max(0, Math.floor((new Date(session.completedAt).getTime()) / 1000)) : 0;
+  const totalSecondsAllowed = session.config.timeLimit * 60;
+  const avgPerQuestion = score.total > 0 ? Math.round(totalSecondsTaken / score.total) : 0;
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <Seo title="Exam Results" description="View the results of your practice exam." noindex />
+      <VideoAdModal
+        open={videoOpen}
+        trigger="review_answers"
+        config={adsConfig.video}
+        testMode={adsConfig.testMode}
+        onClose={() => {
+          setVideoOpen(false);
+          if (pendingReviewNavigation && sessionId) {
+            setPendingReviewNavigation(false);
+            navigate(`/review/${sessionId}`, { state: { adCleared: true } });
+          }
+        }}
+      />
+      {showOverlay && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
+      {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null}
+      <div className="text-center">
+        <p className="text-sm font-medium text-primary-600">Exam Complete</p>
+        <h1 className="mt-1 text-3xl font-bold text-gray-900">Your Results</h1>
+        {session.completedAt && <p className="mt-1 text-sm text-gray-500">Completed {new Date(session.completedAt).toLocaleString()}</p>}
+      </div>
+
+      {/* -- Big circular score ------------------ */}
+      <div className="mt-8 flex flex-col items-center">
+        <CircularScore percentage={pct} color={ringColor} />
+        <p className="mt-3 text-lg font-medium text-gray-700">
+          {score.correct} / {score.total} correct
         </p>
+        <p className="text-sm text-gray-500">{pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good effort – keep practicing!' : "Don't give up – review and try again."}</p>
       </div>
-    )}
-    {/* -- Summary cards ---------------------- */}
-    <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <Stat label="Correct" value={score.correct} tone="green" />
-      <Stat label="Incorrect" value={score.incorrect} tone="red" />
-      <Stat label="Unanswered" value={score.unanswered} tone="gray" />
-      <Stat label="Avg/Q" value={`${avgPerQuestion}s`} tone="indigo" />
-    </div>
 
-    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <Stat label="Time Taken" value={formatDuration(totalSecondsTaken)} tone="indigo" />
-      <Stat label="Time Allowed" value={formatDuration(totalSecondsAllowed)} tone="gray" />
-    </div>
-
-    {/* -- Per-subject breakdown ------------------ */}
-    <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-bold text-gray-900">By Subject</h2>
-      <div className="mt-4 space-y-4">
-        {exam.subjects.map((s) => (
-          <SubjectBar key={s.key} subject={s.key} stats={score.bySubject[s.key] || { correct: 0, total: 0, percentage: 0 }} />
-        ))}
+      {/* -- Pass / fail + scaled score ------------------ */}
+      {score.passed !== undefined && (
+        <div className="mt-4 flex justify-center">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold ${score.passed ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
+          >
+            {score.passed ? 'Passed' : 'Did not pass'}
+            {score.scaledScore !== undefined ? (
+              <span className="font-normal">
+                .{score.scaledScore}
+                {score.scaledPassing !== undefined ? `pass ≥ ${score.scaledPassing}` : ''}
+              </span>
+            ) : score.passingPercentage !== undefined ? (
+              <span className="font-normal">· pass ≥ {score.passingPercentage}%</span>
+            ) : null}
+          </span>
+        </div>
+      )}
+      {/* -- Score breakdown (if rawScore available) --- */}
+      {score.rawScore !== undefined && (
+        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p className="text-center text-xs font-medium text-slate-600 uppercase">Score Breakdown</p>
+          <p className="mt-2 text-center text-sm text-slate-700">
+            {score.correct} correct + {score.incorrect} incorrect + {score.unanswered} unanswered = <span className="font-bold">{score.rawScore} points</span>
+          </p>
+        </div>
+      )}
+      {/* -- Summary cards ---------------------- */}
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Correct" value={score.correct} tone="green" />
+        <Stat label="Incorrect" value={score.incorrect} tone="red" />
+        <Stat label="Unanswered" value={score.unanswered} tone="gray" />
+        <Stat label="Avg/Q" value={`${avgPerQuestion}s`} tone="indigo" />
       </div>
-    </div>
 
-    {/* -- CTAs --------------------------------- */}
-    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-      <button type="button" onClick={handleReviewAnswers} className="btn-secondary">
-        Review Answers
-      </button>
-      <Link to="/dashboard" className="btn-primary">
-        Take Another Exam
-      </Link>
-    </div>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Stat label="Time Taken" value={formatDuration(totalSecondsTaken)} tone="indigo" />
+        <Stat label="Time Allowed" value={formatDuration(totalSecondsAllowed)} tone="gray" />
+      </div>
 
-    {/* -- Use questions length for a tiny footer note (avoids unused-var) */}
-    <p className="mt-6 text-center text-xs text-gray-400">{questions.length} questions reviewed.</p>
-  </div>
-);
+      {/* -- Per-subject breakdown ------------------ */}
+      <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-bold text-gray-900">By Subject</h2>
+        <div className="mt-4 space-y-4">
+          {exam.subjects.map((s) => (
+            <SubjectBar key={s.key} subject={s.key} stats={score.bySubject[s.key] || { correct: 0, total: 0, percentage: 0 }} />
+          ))}
+        </div>
+      </div>
+
+      {/* -- CTAs --------------------------------- */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={handleReviewAnswers} className="btn-secondary">
+          Review Answers
+        </button>
+        <Link to="/dashboard" className="btn-primary">
+          Take Another Exam
+        </Link>
+      </div>
+
+      {/* -- Use questions length for a tiny footer note (avoids unused-var) */}
+      <p className="mt-6 text-center text-xs text-gray-400">{questions.length} questions reviewed.</p>
+    </div>
+  );
+}
 
 function Stat({ label, value, tone }: { label: string; value: string | number; tone: 'green' | 'red' | 'gray' | 'indigo' }) {
   const styles: Record<string, string> = {

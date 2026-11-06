@@ -311,6 +311,7 @@ return (
     </div>
   )}
 </Panel>
+
 {/* Difficulty */}
 <Panel title="Difficulty Analysis">
   {difficulty === null ? (
@@ -336,34 +337,35 @@ return (
               <Cell key={d.difficulty} fill={PALETTE.difficulty[d.difficulty]} />
             ))}
             </Pie>
-          <Tooltip contentStyle={{ borderRadius: 8, fontSize: 12 }} />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
-    <div className="space-y-3 self-center">
-      {difficulty.map((d) => (
-        <div key={d.difficulty}>
-          <div className="flex items-center justify-between text-sm">
-            <span className="font-medium text-gray-800">{DIFFICULTY_LABELS[d.difficulty]}</span>
-            <span className="text-gray-600">
-              {d.correct}/{d.totalQuestions} • <strong>{d.accuracy}</strong>
-            </span>
+            <Tooltip contentStyle={{ borderRadius: 8, fontSize: 12 }} />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="space-y-3 self-center">
+        {difficulty.map((d) => (
+          <div key={d.difficulty}>
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-medium text-gray-800">{DIFFICULTY_LABELS[d.difficulty]}</span>
+              <span className="text-gray-600">
+                {d.correct}/{d.totalQuestions} • <strong>{d.accuracy}</strong>
+              </span>
+            </div>
+            <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+              <div
+                className="h-full rounded-full transition-all"
+                style={{
+                  width: `${d.accuracy}%`,
+                  backgroundColor: PALETTE.difficulty[d.difficulty],
+                }}
+              />
+            </div>
           </div>
-          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-100">
-            <div
-              className="h-full rounded-full transition-all"
-              style={{
-                width: `${d.accuracy}%`,
-                backgroundColor: PALETTE.difficulty[d.difficulty],
-              }}
-            />
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
   )}
 </Panel>
+
 </div>
 {/* — Right: panels ------------------- */}
 <div className="space-y-6">
@@ -386,7 +388,7 @@ return (
   <Panel title="Leaderboard">
     <div data-help="st_predicted_score" />
     <div className="mb-3 flex flex-wrap gap-1">
-      {(['week', 'month', 'all']).map((p) => (
+      {['week', 'month', 'all'].map((p) => (
         <PeriodPill key={p} active={leaderboardPeriod === p} onClick={() => setLeaderboardPeriod(p)}>
           {p === 'week' ? 'This Week' : p === 'month' ? 'This Month' : 'All Time'}
         </PeriodPill>
@@ -553,7 +555,7 @@ function LeaderboardTable({ rows, me, myEmail }) {
               </tr>
               <LeaderboardRowItem row={me} />
             </>
-          ))}
+          )}
         </tbody>
       </table>
     </div>
@@ -637,7 +639,7 @@ function RecentActivity() {
             );
           })}
         </ol>
-      )
+      )}
     </Panel>
   );
 }

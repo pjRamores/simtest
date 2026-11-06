@@ -129,7 +129,7 @@ export default function CertificationLinearExamLayout({
             }`}
             data-help="ex_timer"
             aria-live="polite"
-            aria-label={`Time remaining ${minutes}:${seconds}`}
+            aria-label={`Time remaining ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`}
           >
             {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
           </div>
@@ -183,8 +183,8 @@ export default function CertificationLinearExamLayout({
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900">
                 <span>
                   Reviewing {reviewFilter === 'incomplete' ? 'incomplete' : reviewFilter === 'marked' ? 'marked' : 'all'} questions
-                  {reviewFilter === 'incomplete' && ` - ${unansweredIndices.length}` left`}
-                  {reviewFilter === 'marked' && ` - ${markedIndices.length}` marked}
+                  {reviewFilter === 'incomplete' && (' - ' + unansweredIndices.length + ' left')}
+                  {reviewFilter === 'marked' && (' - ' + markedIndices.length + ' marked')}
                 </span>
                 <button
                   type="button"
@@ -272,8 +272,8 @@ export default function CertificationLinearExamLayout({
                       </button>
                     )}
                   </div>
-                </article>
-              </>
+                </div>
+              </article>
             ) : (
               <div className="flex justify-center py-20">
                 <Spinner />
@@ -492,10 +492,10 @@ function FinalSubmitModal({
             className="inline-flex items-center rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
           >
             {submitting ? (
-              <>
+              <span className="inline-flex items-center">
                 <Spinner className="h-4 w-4 text-white" />
                 <span className="ml-2">Submitting...</span>
-              </>
+              </span>
             ) : (
               'End exam'
             )}

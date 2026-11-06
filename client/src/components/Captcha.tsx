@@ -117,10 +117,10 @@ export default function Captcha({ type = 'math', elevated = false, onSolved, onS
 
   return (
     <div className={panelClass(className)}>
-      {challenge.type === 'math' && <MathPrompt challenge={challenge.challenge as CaptchaMathChallenge} onSubmit={verify} disabled={state === 'verifying'}} />
-      {challenge.type === 'image' && <ImagePrompt challenge={challenge.challenge as CaptchaImageChallenge} onSubmit={verify} disabled={state === 'verifying'}} />
-      {challenge.type === 'puzzle' && <PuzzlePrompt challenge={challenge.challenge as CaptchaPuzzleChallenge} onSubmit={verify} disabled={state === 'verifying'}} />
-      {challenge.type === 'pow' && <PowPrompt challenge={challenge.challenge as CaptchaPowChallenge} onSubmit={verify} disabled={state === 'verifying'}} />
+      {challenge.type === 'math' && <MathPrompt challenge={challenge.challenge as CaptchaMathChallenge} onSubmit={verify} disabled={state === 'verifying'} />}
+      {challenge.type === 'image' && <ImagePrompt challenge={challenge.challenge as CaptchaImageChallenge} onSubmit={verify} disabled={state === 'verifying'} />}
+      {challenge.type === 'puzzle' && <PuzzlePrompt challenge={challenge.challenge as CaptchaPuzzleChallenge} onSubmit={verify} disabled={state === 'verifying'} />}
+      {challenge.type === 'pow' && <PowPrompt challenge={challenge.challenge as CaptchaPowChallenge} onSubmit={verify} disabled={state === 'verifying'} />}
       {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
       <button type="button" onClick={load} className="mt-3 text-xs font-medium text-slate-500 hover:text-slate-700">
         Get a new challenge
@@ -211,7 +211,7 @@ function ImagePrompt({ challenge, onSubmit, disabled }: { challenge: CaptchaImag
     </div>
   );
 }
-function PuzzlePrompt({ challenge, onSubmit, disabled }) {
+function PuzzlePrompt({ challenge, onSubmit, disabled }: { challenge: CaptchaPuzzleChallenge; onSubmit: (answer: unknown) => void; disabled: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(0);
   const dragging = useRef(false);
@@ -243,6 +243,9 @@ function PuzzlePrompt({ challenge, onSubmit, disabled }) {
     onSubmit({ x });
   };
 
+  // Workaround for JSX parsing issues with dangerouslySetInnerHTML
+  const backgroundSvgHtml = challenge.backgroundSvg;
+  
   return (
     <div>
       <p className="text-sm font-medium text-slate-800">Slide the piece into the highlighted slot.</p>
@@ -250,7 +253,7 @@ function PuzzlePrompt({ challenge, onSubmit, disabled }) {
         ref={trackRef}
         className="relative mt-3 overflow-hidden rounded-lg border border-slate-300"
         style={{ width: challenge.trackWidth, height: 160 }}
-        dangerouslySetInnerHTML={{ __html: challenge.backgroundSvg }}
+        dangerouslySetInnerHTML={{ __html: backgroundSvgHtml }}
       />
       <div className="relative mt-3 h-8 rounded-full bg-slate-200" style={{ width: challenge.trackWidth }}>
         <div

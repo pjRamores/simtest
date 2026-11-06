@@ -50,8 +50,8 @@ function normalizeOnboardingFlow(flow: OnboardingFlow): OnboardingFlow {
         title: 'Review sessions for daily learning',
         content: 'Use the Review card for flexible drills focused on weak areas and retention.',
       };
-    });
-  }
+    }),
+  };
 }
 
 function getStepTarget(step: OnboardingFlowStep): HTMLElement | null {
@@ -77,14 +77,15 @@ export default function OnboardingTour() {
     const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
     const isAdmin = useAuthStore((s) => s.isAdmin());
     const isAdminPreview = new URLSearchParams(location.search).get('adminPreview') === '1';
-const [isOwnerInstance, setIsOwnerInstance] = useState(false);
-const [storageChecked, setStorageChecked] = useState(false);
-const [flow, setFlow] = useState<OnboardingFlow | null>(null);
-const [stepIndex, setStepIndex] = useState(0);
-const [completedSteps, setCompletedSteps] = useState<string[]>([]);
-const [hidden, setHidden] = useState(false);
-const [spotlightRect, setSpotlightRect] = useState<SpotlightRect | null>(null);
-const [stepInteracted, setStepInteracted] = useState(false);
+
+    const [isOwnerInstance, setIsOwnerInstance] = useState(false);
+    const [storageChecked, setStorageChecked] = useState(false);
+    const [flow, setFlow] = useState<OnboardingFlow | null>(null);
+    const [stepIndex, setStepIndex] = useState(0);
+    const [completedSteps, setCompletedSteps] = useState<string[]>([]);
+    const [hidden, setHidden] = useState(false);
+    const [spotlightRect, setSpotlightRect] = useState<SpotlightRect | null>(null);
+    const [stepInteracted, setStepInteracted] = useState(false);
 
 useEffect(() => {
   const owner = (window as unknown as Record<string, unknown>)[TOUR_OWNER_KEY];
@@ -156,7 +157,7 @@ useEffect(() => {
     .checkOnboarding(location.pathname)
     .then(async (result) => {
       if (cancelled || !result.items.length) return;
-      const candidate = result.items[0]; // <-- FIXED: Added semicolon here
+      const candidate = result.items[0];
       if (!candidate) return;
       const data = await helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
       if (!cancelled) {

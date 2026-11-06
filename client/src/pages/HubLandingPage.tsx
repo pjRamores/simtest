@@ -140,87 +140,74 @@ return (
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:48px_48px]
       opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_70%)] ">
     </div>
+  </div>
 
-    <div className="mx-auto max-w-4x1 px-4 py-20 text-center">
-      <span
-        data-panel-item
-        className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur"
-      >
-        <span className="h-2 w-2 rounded-full bg-sky-500" />
-        Built for Philippine students & professionals
-      </span>
-      <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
-        Pass your next exam with <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">realistic practice</span>
-      </h1>
-      <p data-panel-item style={{ transitionDelay: '160ms' }} className="mx-auto mt-5 max-w-2x1 text-lg leading-relaxed text-slate-600">
-        Choose your exam below to start timed mock tests, track your progress, and target your weak areas – from college admission to professional licensure and certification.
-      </p>
+  <div className="mx-auto max-w-4x1 px-4 py-20 text-center">
+    <span
+      data-panel-item
+      className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur"
+    >
+      <span className="h-2 w-2 rounded-full bg-sky-500" />
+      Built for Philippine students & professionals
+    </span>
+    <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
+      Pass your next exam with <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">realistic practice</span>
+    </h1>
+    <p data-panel-item style={{ transitionDelay: '160ms' }} className="mx-auto mt-5 max-w-2x1 text-lg leading-relaxed text-slate-600">
+      Choose your exam below to start timed mock tests, track your progress, and target your weak areas – from college admission to professional licensure and certification.
+    </p>
 
-      <div data-panel-item style={{ transitionDelay: '240ms' }} className="mx-auto mt-8 w-full max-w-xl">
-        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 shadow-sm focus-within:border-sky-400 focus-within:ring-2
-          focus-within:ring-sky-100">
-          <span aria-hidden className="text-slate-400">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
-            </svg>
-          </span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search 60+ exams – e.g. AWS, nursing, IELTS..."
-              aria-label="Search exams"
-              className="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none"
-            />
-            {query && (
-              <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="text-slate-400 transition hover:text-slate-600">
-                ×
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div data-panel-item style={{ transitionDelay: '320ms' }} className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={sectionIds[0] ? `#${sectionIds[0]}` : '#features'}
-            onClick={(e) => (sectionIds[0] ? selectCategory(e, sectionIds[0]) : undefined)}
-            className="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-700"
-          >
-            Browse exams →
-          </a>
-          {!isAuthenticated && (
-            <Link
-              to="/login"
-              className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50"
-            >
-              Log in
-            </Link>
+    <div data-panel-item style={{ transitionDelay: '240ms' }} className="mx-auto mt-8 w-full max-w-xl">
+      <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 shadow-sm focus-within:border-sky-400 focus-within:ring-2
+        focus-within:ring-sky-100">
+        <span aria-hidden className="text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
+          </svg>
+        </span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search 60+ exams – e.g. AWS, nursing, IELTS..."
+            aria-label="Search exams"
+            className="w-full bg-transparent text-sm text-slate-700 placeholder-slate-400 focus:outline-none"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="text-slate-400 transition hover:text-slate-600">
+              ×
+            </button>
           )}
         </div>
-
-        {/* Animated stats */}
-        <dl data-panel-item style={{ transitionDelay: '400ms' }} className="mx-auto mt-14 grid max-w-lg grid-cols-3 gap-6">
-          <Stat value={totals.exams} label="Mock exams" suffix="+" />
-          <Stat value={totals.categories} label="Categories" />
-          <Stat value={totals.questions} label="Practice items" suffix="+" />
-        </dl>
       </div>
-    </div>
 
-    {/* Scroll cue */}
-    <div className="absolute inset-x-0 bottom-6 flex justify-center">
-      <button
-        type="button"
-        onClick={(e) => jumpTo(e, 'features', 0)}
-        aria-label="Scroll to features"
-        className="group inline-flex items-center justify-center rounded-full p-2 text-slate-400 transition-colors hover:text-sky-600 focus:outline-none focus:ring-2
-        focus:ring-sky-300"
-      >
-        <span className="animate-bounce text-lg transition-transform group-hover:translate-y-0.5"></span>
-      </button>
+      <div data-panel-item style={{ transitionDelay: '320ms' }} className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={sectionIds[0] ? `#${sectionIds[0]}` : '#features'}
+          onClick={(e) => (sectionIds[0] ? selectCategory(e, sectionIds[0]) : undefined)}
+          className="rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-700"
+        >
+          Browse exams →
+        </a>
+        {!isAuthenticated && (
+          <Link
+            to="/login"
+            className="rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-slate-50"
+          >
+            Log in
+          </Link>
+        )}
+      </div>
+
+      {/* Animated stats */}
+      <dl data-panel-item style={{ transitionDelay: '400ms' }} className="mx-auto mt-14 grid max-w-lg grid-cols-3 gap-6">
+        <Stat value={totals.exams} label="Mock exams" suffix="+" />
+        <Stat value={totals.categories} label="Categories" />
+        <Stat value={totals.questions} label="Practice items" suffix="+" />
+      </dl>
     </div>
   </section>
-{/* Features */
+{/* Features */}
 <section id="features" data-panel className="flex flex-col justify-center py-24">
   <div className="mx-auto w-full max-w-6x1 px-4">
     <div data-panel-item className="mb-10 text-center">
@@ -243,7 +230,7 @@ return (
           <div className="text-3x1" aria-hidden>
             {f.icon}
           </div>
-          <h3 className="mt-3 font-sembold text-slate-900">{f.title}</h3>
+          <h3 className="mt-3 font-semibold text-slate-900">{f.title}</h3>
           <p className="mt-1 text-sm text-slate-600">{f.desc}</p>
         </div>
       ))}
@@ -297,9 +284,7 @@ return (
       </div>
     ) : (
       <div className="py-24 text-center">
-        <p className="text-4x1" aria-hidden>
-          {'\n'}
-        </p>
+        <p className="text-4x1" aria-hidden="true">{'>'}</p>
         <p className="mt-3 text-slate-600">No exams match "{query}". Try a different keyword.</p>
       </div>
     )}
@@ -309,7 +294,7 @@ return (
     <section key={category} id={`cat-${category}`} data-panel className={`scroll-mt-6 py-16 ${idx === groups.length - 1 ? 'min-h-screen' : ''}`}>
       <div className="mx-auto w-full max-w-6x1 px-4">
         <div data-panel-item className="mb-8">
-          <p className="text-xs font-sembold uppercase tracking-widest text-sky-600">Category</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Category</p>
           <h2 className="mt-1 text-3x1 font-bold tracking-tight text-slate-900">{EXAM_CATEGORY_LABELS[category]}</h2>
           <p className="mt-1 text-sm text-slate-500">{EXAM_CATEGORY_DESCRIPTIONS[category]}</p>
         </div>

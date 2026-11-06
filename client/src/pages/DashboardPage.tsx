@@ -143,8 +143,8 @@ const handleStart = async () => {
 };
 
 const hasInProgress = sessions.some((s) => s.status === 'in_progress');
-return (
-  <div className="mx-auto max-w-5xl px-4 py-10" data-tour="dashboard-main">
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10" data-tour="dashboard-main">
 <Seo title="Dashboard" description="Your SimTest dashboard. Start a new practice exam or review recent sessions." noindex />
 <div>
   <h1 className="text-3xl font-bold text-gray-900">Welcome back, {user?.firstName ?? 'Student'}!</h1>
@@ -230,7 +230,7 @@ return (
         <div className="mt-4">
           <p className="text-xs text-slate-500">In progress exam detected</p>
         </div>
-      ) : null
+      ) : null}
     </button>
 
     <Link to="/practice" data-tour="review-card" className="block rounded-xl border border-primary-200 bg-white/80 p-4 shadow-sm transition hover:bg-white">

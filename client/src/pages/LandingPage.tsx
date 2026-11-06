@@ -20,32 +20,28 @@ const LANDING_FAQ: FaqItem[] = [
     question: 'What subjects does the UPCAT cover?',
     answer:
       'The exam covers four subject areas: Language Proficiency (English and Filipino grammar and usage), Mathematics (arithmetic through trigonometry), Science (biology, chemistry, physics, and earth science), and Reading Comprehension (long-form passages with inference and main-idea questions).',
-    },
   },
   {
     question: 'How can I prepare for the UPCAT?',
     answer:
       'The most effective preparation combines spaced practice with realistic, timed simulations. Use UPCAT Simulator to take full-length mock exams under exam conditions, then drill weak subtopics with the practice mode and review explanations for every question you missed.',
-    },
   },
   {
     question: 'How do I get started with UPCAT Simulator?',
     answer:
       'Create an account in under a minute to access practice questions, mock exams, analytics, and review tools. You can begin with a quick setup and start practicing right away.',
-    },
   },
   {
     question: 'How is the score calculated?',
     answer:
       'Each mock exam reports raw correct/incorrect counts per subject area and an overall percentage. Your dashboard tracks accuracy trends, time-per-question, and subtopic mastery so you can target your weakest areas.',
-    },
   },
   {
     question: 'Is this affiliated with the University of the Philippines?',
     answer:
       'No. UPCAT Simulator is an independent study tool. It is not affiliated with, endorsed by, or connected to the University of the Philippines or the official UPCAT examination.',
-    },
-  };
+  },
+];
 /* ----------------------------------------------------------------------
  * Landing page
  * - Redirects authenticated users straight to the dashboard
@@ -111,13 +107,13 @@ function useScrollReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('reveal-in');
-              observer.unobserve(entry.target);
-            }
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-in');
+            observer.unobserve(entry.target);
+          }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -210,7 +206,7 @@ function StudentIllustration() {
             { letter: 'A', text: '9', state: 'default' },
             { letter: 'B', text: '13', state: 'selected' },
             { letter: 'C', text: '15', state: 'default' },
-            { letter: 'D', text: '17', state: 'default' },
+            { letter: 'D', text: '17', state: 'default' }
           ].map((opt) => (
             <li
               key={opt.letter}
@@ -263,7 +259,7 @@ const FEATURES = [
     icon: '🔍',
     title: 'Fresh Questions Every Time',
     desc: 'A unique exam is generated each session — no memorization shortcuts, no copy-paste cramming.',
-  },
+  }
 ];
 function Features() {
   return (
@@ -301,20 +297,20 @@ const STEPS = [
     number: '1',
     title: 'Create your account',
     desc: "Sign up in under a minute. Verify your email and you're in.",
-    icon: '☒',
+    icon: '☒'
   },
   {
     number: '2',
     title: 'Take a practice exam',
     desc: 'Choose your settings or jump straight into a full-length simulation.',
-    icon: '☒',
+    icon: '☒'
   },
   {
     number: '3',
     title: 'Review your results and improve',
     desc: 'Read explanations, study your weak subtopics, and try again.',
-   icon: '☒',
-  },
+    icon: '☒'
+  }
 ];
 
 function HowItWorks() {

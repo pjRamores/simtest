@@ -172,6 +172,7 @@ function typeValidationHints(f: FormState): string[] {
   }
   return hints;
 }
+
 export default function AdminQuestionEditPage() {
     const { id } = useParams<{ id: string }>();
     const isNew = !id || id === 'new';
@@ -226,7 +227,7 @@ useEffect(() => {
   let cancelled = false;
   (async () => {
     try {
-      const { question } = await adminApi.getQuestion(id());
+      const { question } = await adminApi.getQuestion(id);
       if (cancelled) return;
       setForm({
         subjectArea: question.subjectArea,
@@ -382,6 +383,8 @@ const archiveNow = async () => {
   } catch (e) {
     const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
     addToast('error', msg ?? 'Archive failed.');
+  } finally {
+    setArchiving(false);
   }
 };
 const draftNow = async () => {
@@ -797,34 +800,9 @@ return (
   </div>
 </div>
 </form>
-
-{preview && (
-  <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-    <h3 className="text-sm font-bold text-slate-700">Preview</h3>
-    <span className="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{QUESTION_TYPE_LABELS[form.type] ?? form.type}</span>
-    <div className="prose pprimary-sm max-w-none text-slate-800">
-      <MathText>{form.questionText}</MathText>
-    </div>
-    <AnswerReview
-      type={form.type}
-      choices={form.choices}
-      matchPrompts={form.matchPrompts}
-      correctAnswer={form.correctAnswer}
-      correctAnswers={form.correctAnswers}
-      correctOrder={form.correctOrder}
-      correctMatches={form.correctMatches}
-      userAnswer={null}
-    />
-    {form.rationale && (
-      <div className="rounded-md bg-primary-50 p-3 text-sm text-primary-900">
-        <strong className="block">Rationale</strong>
-        <MathText>{form.rationale}</MathText>
-      </div>
-    )}
-  </aside>
-)}
 </div>
 );
+}
 
 const PUBLICATION_STATUS_LABELS: Record<QuestionPublicationStatus, string> = {
   draft: 'Draft',
