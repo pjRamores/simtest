@@ -379,7 +379,7 @@ function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold" style={{ color: exam.theme.primary[700] }}>
         {comingSoon ? 'Preview' : 'Start practicing'}
         <span aria-hidden className="transition group-hover:translate-x-0.5">
-          ->
+          →
         </span>
       </span>
     </Link>
