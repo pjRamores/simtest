@@ -774,7 +774,7 @@ export interface Question {
 }
 
 /** Question payload sent to client during an exam (no answer / rationale). */
-export type ExamQuestion = Omit<Question, 'correctAnswer' | 'rationale'];
+export type ExamQuestion = Omit<Question, 'correctAnswer' | 'rationale'>;
 
 export interface SessionConfig {
   totalQuestions: number;
@@ -1206,9 +1206,7 @@ export interface LevelInfo {
   xpToNextLevel: number;
   progressPct: number;
 }
-```
 
-```typescript
 export interface StreakInfo {
   current: number;
   longest: number;
@@ -1217,9 +1215,7 @@ export interface StreakInfo {
   /** Days remaining until streak breaks at midnight UTC (0 means already today). */
   hoursUntilExpiry: number | null;
 }
-```
 
-```typescript
 export type AchievementCategory = 'milestone' | 'performance' | 'streak' | 'dedication' | 'mastery' | 'social';
 
 export type AchievementRarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
@@ -1238,9 +1234,7 @@ export type AchievementCondition =
   | { kind: 'perfectSubject'; subject: string; gte: number }
   | { kind: 'studyMinutes'; gte: number }
   | { kind: 'consecutiveDailyLogins'; gte: number };
-```
 
-```typescript
 export interface AchievementDef {
   _id: string;
   id: string; // stable string id, e.g. "first_exam"
@@ -1259,9 +1253,7 @@ export interface AchievementDef {
   createdAt: string;
   updatedAt: string;
 }
-```
 
-```typescript
 export interface UserAchievement extends AchievementDef {
   unlocked: boolean;
   unlockedAt: string | null;
@@ -1269,13 +1261,9 @@ export interface UserAchievement extends AchievementDef {
   target: number;
   progressPct: number;
 }
-```
 
-```typescript
 export type WeeklyChallengeMetric = 'exams_completed' | 'questions_correct' | 'study_minutes' | 'practice_sessions' | 'perfect_scores' | 'score_above_threshold';
-```
 
-```typescript
 export interface WeeklyChallengeDef {
   _id: string;
   id: string;
@@ -1291,9 +1279,7 @@ export interface WeeklyChallengeDef {
   createdAt: string;
   updatedAt: string;
 }
-```
 
-```typescript
 export interface ActiveWeeklyChallenge {
   challenge: WeeklyChallengeDef;
   assignedAt: string;
@@ -1306,9 +1292,7 @@ export interface ActiveWeeklyChallenge {
   rewardClaimed: boolean;
   msUntilExpiry: number;
 }
-```
 
-```typescript
 export interface GamificationProfile {
   level: LevelInfo;
   streak: StreakInfo;
