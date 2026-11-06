@@ -906,8 +906,8 @@ export function recalculatePlanProgress(plan: StudyPlan): StudyPlan['progress'] 
   const completedDays = sessions.filter((s) => s.status === 'completed').length;
   const completedModules = modules.filter((m) => m.status === 'completed').length;
   const assessments = modules.map((m) => m.assessment);
-  const completedAssessments = assessments.filter((a) => a.status === 'passed' || a.status === 'failed').length;
-  const passedAssessments = assessments.filter((a) => a.status === 'passed').length;
+  const completedAssessments = assessments.filter((a) => a && (a.status === 'passed' || a.status === 'failed')).length;
+  const passedAssessments = assessments.filter((a) => a && a.status === 'passed').length;
 
   const currentPhase = phases.findIndex((p) => p.status === 'active');
   const currentModule = modules.find((m) => m.status === 'active') ?? modules[modules.length - 1];
@@ -954,7 +954,6 @@ export function recalculatePlanProgress(plan: StudyPlan): StudyPlan['progress'] 
       averageAssessmentScore: avgAssessmentScore,
       subjectProgress,
     };
-  }
 }
 
 export function computeSchedule(plan: StudyPlan): StudyPlan['schedule'] {

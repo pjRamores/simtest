@@ -16,7 +16,7 @@ export function validatePassword(password: string): PasswordValidation {
   if (PASSWORD_RULES.requireNumber && !/\d/.test(password)) {
     errors.push('At least one number');
   }
-  if (PASSWORD_RULES.requireSpecial && ![^\w\s].test(password)) {
+  if (PASSWORD_RULES.requireSpecial && !/[^\w\s]/.test(password)) {
     errors.push('At least one special character');
   }
 

@@ -135,7 +135,7 @@ export const ROBOTS_DISALLOW = [
   '/reset-password',
   '/recover-account',
   '/account/',
-  '/support',
+  '/support'
 ];
 
 export function renderRobotsTxt(siteUrl: string): string {
