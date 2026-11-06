@@ -129,7 +129,7 @@ return (
         <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
           ☆ You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
         </p>
-      )}
+      }
     </Section>
 
     {/* — Linked accounts — */}
@@ -759,7 +759,7 @@ return (
               <li key={r._id} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
                 <div>
                 <p className="font-medium text-gray-800">
-                  {r.export?.format.toUpperCase() ?? 'JSON'} `{ new Date(r.requestedAt).toLocaleString() }`
+                  {r.export?.format.toUpperCase() ?? 'JSON'} {new Date(r.requestedAt).toLocaleString()}
                 </p>
                 <p className="text-gray-500">
                   {r.status}
@@ -863,7 +863,7 @@ if (pending && (pending.status === 'pending' || pending.status === 'processing')
         {scheduled && (
             <>
             {' '}
-            .scheduled for <strong>{scheduled.toLocaleString()}</strong>
+            · scheduled for <strong>{scheduled.toLocaleString()}</strong>
             </>
         )}
       </p>
