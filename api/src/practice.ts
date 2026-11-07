@@ -249,115 +249,115 @@ export async function computePracticeStats(
   const startOfTomorrow = new Date(now);
   startOfTomorrow.setUTCHours(24, 0, 0, 0);
   const inSevenDays = new Date(now.getTime() + 7 * 86_400_000);
-const [statusAgg, dueTodayCount, dueWeekCount, subjectAgg, upcomingAgg, retentionAgg, totalReviewsAgg] = await Promise.all([
-  col.aggregate([{ $match: { userId } }, { $group: { _id: '$status', count: { $sum: 1 } } }]).toArray(),
-  col.countDocuments({
-    userId,
-    status: { $in: ['learning', 'review'] },
-    nextReviewDate: { $lte: startOfTomorrow },
-  }),
-  col.countDocuments({
-    userId,
-    status: { $in: ['learning', 'review'] },
-    nextReviewDate: { $lte: inSevenDays },
-  }),
-  col
-    .aggregate([
-      { $match: { userId } },
-      {
-        $group: {
-          _id: '$subjectArea',
-          cards: { $sum: 1 },
-          mastered: {
-            $sum: { $cond: [{ $eq: ['$status', 'mastered'] }, 1, 0] },
-          },
-          correct: { $sum: '$correctCount' },
-          incorrect: { $sum: '$incorrectCount' },
-          dueToday: {
-            $sum: {
-              $cond: [
-                {
-                  $and: [{ $in: ['$status', ['learning', 'review'] }], { $lte: ['$nextReviewDate', startOfTomorrow ] }
-                },
-                1,
-                0,
-              ],
+  const [statusAgg, dueTodayCount, dueWeekCount, subjectAgg, upcomingAgg, retentionAgg, totalReviewsAgg] = await Promise.all([
+    col.aggregate([{ $match: { userId } }, { $group: { _id: '$status', count: { $sum: 1 } } }]).toArray(),
+    col.countDocuments({
+      userId,
+      status: { $in: ['learning', 'review'] },
+      nextReviewDate: { $lte: startOfTomorrow },
+    }),
+    col.countDocuments({
+      userId,
+      status: { $in: ['learning', 'review'] },
+      nextReviewDate: { $lte: inSevenDays },
+    }),
+    col
+      .aggregate([
+        { $match: { userId } },
+        {
+          $group: {
+            _id: '$subjectArea',
+            cards: { $sum: 1 },
+            mastered: {
+              $sum: { $cond: [{ $eq: ['$status', 'mastered'] }, 1, 0] },
+            },
+            correct: { $sum: '$correctCount' },
+            incorrect: { $sum: '$incorrectCount' },
+            dueToday: {
+              $sum: {
+                $cond: [
+                  {
+                    $and: [{ $in: ['$status', ['learning', 'review']] }, { $lte: ['$nextReviewDate', startOfTomorrow ] }]
+                  },
+                  1,
+                  0,
+                ],
+              },
             },
           },
         },
-      },
-      {
-        $sort: { cards: -1 } },
-    ])
-    .toArray(),
-  col
-    .aggregate([
-      {
-        $match: {
-          userId,
-          status: { $in: ['learning', 'review'] },
-          nextReviewDate: { $lte: inSevenDays },
-        },
-      },
-      {
-        $group: {
-          _id: {
-            $dateToString: { format: '%Y-%m-%d', date: '$nextReviewDate' },
-          },
-          count: { $sum: 1 },
-        },
-      },
-      {
-        $sort: { _id: 1 } },
-    ])
-    .toArray(),
-  col
-    .aggregate([
-      { $match: { userId, totalReviews: { $gt: 0 } } },
-      {
-        $group: {
-          _id: null,
-          correct: { $sum: '$correctCount' },
-          total: {
-            $sum: { $add: ['$correctCount', '$incorrectCount'] },
+        {
+          $sort: { cards: -1 } },
+      ])
+      .toArray(),
+    col
+      .aggregate([
+        {
+          $match: {
+            userId,
+            status: { $in: ['learning', 'review'] },
+            nextReviewDate: { $lte: inSevenDays },
           },
         },
-      },
-    ])
-    .toArray(),
-  sessions.aggregate([{ $match: { userId, status: 'completed' } }, { $group: { _id: null, total: { $sum: '$totalAnswered' } } }]).toArray(),
-]);
+        {
+          $group: {
+            _id: {
+              $dateToString: { format: '%Y-%m-%d', date: '$nextReviewDate' },
+            },
+            count: { $sum: 1 },
+          },
+        },
+        {
+          $sort: { _id: 1 } },
+      ])
+      .toArray(),
+    col
+      .aggregate([
+        { $match: { userId, totalReviews: { $gt: 0 } } },
+        {
+          $group: {
+            _id: null,
+            correct: { $sum: '$correctCount' },
+            total: {
+              $sum: { $add: ['$correctCount', '$incorrectCount'] },
+            },
+          },
+        },
+      ])
+      .toArray(),
+    sessions.aggregate([{ $match: { userId, status: 'completed' } }, { $group: { _id: null, total: { $sum: '$totalAnswered' } } }]).toArray(),
+  ]);
 
-const totals = { cards: 0, new: 0, learning: 0, review: 0, mastered: 0 };
-for (const row of statusAgg) {
-  const key = String(row._id) as PracticeCardStatus;
-  if (key in totals) {
-    totals[key] = Number(row.count);
-    totals.cards += Number(row.count);
+  const totals = { cards: 0, new: 0, learning: 0, review: 0, mastered: 0 };
+  for (const row of statusAgg) {
+    const key = String(row._id) as PracticeCardStatus;
+    if (key in totals) {
+      totals[key] = Number(row.count);
+      totals.cards += Number(row.count);
+    }
   }
-}
-const retention = retentionAgg.length > 0 && retentionAgg[0].total > 0 ? (retentionAgg[0].correct / retentionAgg[0].total) * 100 : 0;
-return {
-  totals,
-  dueToday: dueTodayCount,
-  dueThisWeek: dueWeekCount,
-  retentionPct: Number(retention.toFixed(1)),
-  totalReviews: Number(totalReviewsAgg[0]?.total ?? 0),
-  bySubject: subjectAgg.map((r) => {
-    const total = Number(r.correct) + Number(r.incorrect);
-    return {
-      subjectArea: String(r._id),
-      cards: Number(r.cards),
-      mastered: Number(r.mastered),
-      accuracyPct: total > 0 ? Number(((Number(r.correct) / total) * 100).toFixed(1)) : 0,
-      dueToday: Number(r.dueToday),
-    };
-  }),
-  upcoming: upcomingAgg.map((r) => ({
-    date: String(r._id),
-    count: Number(r.count),
-  })),
-};
+  const retention = retentionAgg.length > 0 && retentionAgg[0].total > 0 ? (retentionAgg[0].correct / retentionAgg[0].total) * 100 : 0;
+  return {
+    totals,
+    dueToday: dueTodayCount,
+    dueThisWeek: dueWeekCount,
+    retentionPct: Number(retention.toFixed(1)),
+    totalReviews: Number(totalReviewsAgg[0]?.total ?? 0),
+    bySubject: subjectAgg.map((r) => {
+      const total = Number(r.correct) + Number(r.incorrect);
+      return {
+        subjectArea: String(r._id),
+        cards: Number(r.cards),
+        mastered: Number(r.mastered),
+        accuracyPct: total > 0 ? Number(((Number(r.correct) / total) * 100).toFixed(1)) : 0,
+        dueToday: Number(r.dueToday),
+      };
+    }),
+    upcoming: upcomingAgg.map((r) => ({
+      date: String(r._id),
+      count: Number(r.count),
+    })),
+  };
 }
 export const PRACTICE_LIMITS = {
   MIN_QUESTIONS: 5,

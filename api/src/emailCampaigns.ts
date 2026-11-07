@@ -72,8 +72,8 @@ export function parseCampaignBody(body: Record<string, unknown>): { ok: true; va
   const filters: RecipientFilter = {
     onlyVerified: Boolean(rawFilters.onlyVerified),
     onlyActive: rawFilters.onlyActive === undefined ? true : Boolean(rawFilters.onlyActive),
-    role: ([['all', 'reviewee', 'admin'].includes(String(rawFilters.role)) ? String(rawFilters.role) : 'all') as RecipientFilter['role'],
-    subscriptionTier: ([['all', 'free', 'premium'].includes(String(rawFilters.subscriptionTier))
+    role: (['all', 'reviewee', 'admin'].includes(String(rawFilters.role)) ? String(rawFilters.role) : 'all') as RecipientFilter['role'],
+    subscriptionTier: (['all', 'free', 'premium'].includes(String(rawFilters.subscriptionTier))
       ? String(rawFilters.subscriptionTier)
       : 'all') as RecipientFilter['subscriptionTier'],
     examSlug: rawFilters.examSlug ? String(rawFilters.examSlug) : null,

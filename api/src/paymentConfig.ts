@@ -104,7 +104,7 @@ export function sanitizePublicConfig(config: PaymentConfig): {
     processingTimeMessage: string;
     instructionsHeader: string;
     instructionsBody: string;
-    channels: Array<Pick<ManualPaymentChannel, 'id' | 'name' | 'type' | 'icon' | 'accountName' | 'accountNumber' | 'bankName' | 'qrCodeImage' | 'qrCodeLabel' | 'additionalNotes'>>>;
+    channels: Array<Pick<ManualPaymentChannel, 'id' | 'name' | 'type' | 'icon' | 'accountName' | 'accountNumber' | 'bankName' | 'qrCodeImage' | 'qrCodeLabel' | 'additionalNotes'>>;
   } | null;
   pangmeryenda: { available: boolean } | null;
 } {
@@ -126,8 +126,7 @@ export function sanitizePublicConfig(config: PaymentConfig): {
           qrCodeImage: c.qrCodeImage,
           qrCodeLabel: c.qrCodeLabel,
           additionalNotes: c.additionalNotes,
-        }))
-      }
+        }))}
       : null;
 
   return {

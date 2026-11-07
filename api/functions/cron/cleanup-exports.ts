@@ -1,13 +1,14 @@
 /**
  * Cron: clean up expired data exports.
- * Schedule: 0 */6 * * * (every 6 hours)
+ * Schedule: 0 *\/6 * * * (every 6 hours)
  *
  * For each export whose `export.expiresAt` < now:
  *   - Delete the inline blob and/or GridFS payload.
  *   - Update status -> "completed" (download window expired).
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { GridFSBucket, ObjectId } from 'mongodb';
+import { GridFSBucket } from 'mongodb';
+import type { ObjectId } from 'mongodb';
 import { getDb } from '../../src/db.js';
 import { requireCronAuth } from '../../src/cronAuth.js';
 

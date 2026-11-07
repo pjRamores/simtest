@@ -1,3 +1,4 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ObjectId } from 'mongodb';
 import { requireSessionAccess } from '../../src/examHelpers.js';
 import { getExam, getExamSubjectKeys, resolveExamScoring, type SubjectArea, XP_REWARDS } from '@simtest/shared';
@@ -31,10 +32,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!session) {
     return res.status(404).json({ success: false, error: 'Session not found' });
   }
-  if (session.status === 'completed') {
+  if (session.status === 'completed' && session.score) {
     return res.status(200).json({
       success: true,
-      data: { sessionId: sessionOid.toString(), score: sessionScore, alreadyScored: true },
+      data: { sessionId: sessionOid.toString(), score: session.score, alreadyScored: true },
     });
   }
   if (session.status === 'abandoned') {
@@ -71,22 +72,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     })
     .toArray();
 
-  const byId = new Map({
-    questionDocs.map((q) => [
-      q._id.toString(),
-      {
-        subjectArea: q.subjectArea as SubjectArea,
-        type: q.type as string | undefined,
-        correctAnswer: q.correctAnswer as string | null | undefined,
-        correctAnswers: q.correctAnswers as string[] | undefined,
-        correctOrder: q.correctOrder as string[] | undefined,
-        correctMatches: q.correctMatches as Record<string, string> | undefined,
-      },
-    ]),
-  });
+  const byId = new Map(questionDocs.map((q) => [
+    q._id.toString(),
+    {
+      subjectArea: q.subjectArea as SubjectArea,
+      type: q.type as string | undefined,
+      correctAnswer: q.correctAnswer as string | null | undefined,
+      correctAnswers: q.correctAnswers as string[] | undefined,
+      correctOrder: q.correctOrder as string[] | undefined,
+      correctMatches: q.correctMatches as Record<string, string> | undefined,
+    },
+  ]));
 
   const normalizedEntries: SessionScoreEntry[] = entries.map((entry) => ({
-    questionId: entry.queryId.toString(),
+    questionId: entry.questionId.toString(),
     userAnswer: entry.userAnswer,
     timeSpent: entry.timeSpent,
     type: entry.type,
@@ -266,7 +265,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           appliedRewards: [],
           skippedRewards: [],
           unlocked: { achievements: [], badges: [] },
-        })),
+        }),
         streakUpdated: streakInfo,
         weeklyChallengeProgress,
       },
