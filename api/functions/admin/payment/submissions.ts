@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { logActivity } from '../../src/activityLog.js';
-import { getPaymentConfig, getPlanById, savePaymentConfig } from '../../src/paymentConfig.js';
-import { grantPremium } from '../../src/subscription.js';
-import { sendPaymentApprovedEmail, sendPaymentRejectedEmail } from '../../src/email.js';
-import { recordPromoUse, validatePromoCode } from '../../src/payments.js';
-import { signedScreenshotUrl } from '../../src/paymentStorage.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getDb } from '../../../src/db.js';
+import { logActivity } from '../../../src/activityLog.js';
+import { getPaymentConfig, getPlanById, savePaymentConfig } from '../../../src/paymentConfig.js';
+import { grantPremium } from '../../../src/subscription.js';
+import { sendPaymentApprovedEmail, sendPaymentRejectedEmail } from '../../../src/email.js';
+import { recordPromoUse, validatePromoCode } from '../../../src/payments.js';
+import { signedScreenshotUrl } from '../../../src/paymentStorage.js';
 
 function getSubmissionNumber(req: VercelRequest): string | null {
     const n = req.query.submissionNumber;
@@ -38,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ]);
 
         const mapped = await Promise.all([
-            items.map(async (row) => {
+            items.map(async (row: any) => {
                 const user = await db.collection('users').findOne({ _id: row.userId });
                 return {
                     submissionNumber: row.submissionNumber,
@@ -94,17 +94,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             db.collection('payment_submissions').find({ status: 'approved' }).toArray(),
         ]);
 
-        const totalRevenueAll = allApproved.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+        const totalRevenueAll = allApproved.reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
         const totalRevenueToday = allApproved
-            .filter((item) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startToday.getTime())
-            .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            .filter((item: any) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startToday.getTime())
+            .reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
         const totalRevenueWeek = allApproved
-            .filter((item) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startWeek.getTime())
-            .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            .filter((item: any) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startWeek.getTime())
+            .reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
         const startMonth = new Date(now.getFullYear(), now.getMonth(), 1);
         const totalRevenueMonth = allApproved
-            .filter((item) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startMonth.getTime())
-            .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            .filter((item: any) => item.review?.reviewedAt && new Date(item.review.reviewedAt).getTime() >= startMonth.getTime())
+            .reduce((sum: number, item: any) => sum + Number(item.amount || 0), 0);
 
         const byChannelMap = new Map<string, { channelId: string; name: string; count: number; totalAmount: number }>();
         for (const item of allApproved) {
@@ -121,14 +121,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         }
 
         const durations = allApproved
-            .filter((i) => i.review?.reviewedAt)
-            .map((i) => {
-                const created = new Date(i.createAt).getTime();
+            .filter((i: any) => i.review?.reviewedAt)
+            .map((i: any) => {
+                const created = new Date(i.createdAt).getTime();
                 const reviewed = new Date(i.review.reviewedAt).getTime();
                 return (reviewed - created) / 3_600_000;
             })
-            .filter((h) => Number.isFinite(h) && h >= 0);
-        const averageProcessingTime = durations.length ? durations.reduce((a, b) => a + b, 0) / durations.length : 0;
+            .filter((h: number) => Number.isFinite(h) && h >= 0);
+        const averageProcessingTime = durations.length ? durations.reduce((a: number, b: number) => a + b, 0) / durations.length : 0;
 
         return res.status(200).json({
             success: true,
@@ -176,7 +176,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                     ...(submission.screenshot || {}),
                     signedUrl,
                 },
-                previousSubmissions: previous.map((p) => ({
+                previousSubmissions: previous.map((p: any) => ({
                     submissionNumber: p.submissionNumber,
                     status: p.status,
                     amount: p.amount,
@@ -231,7 +231,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const user = await db.collection('users').findOne({ _id: submission.userId });
         if (user?.email) {
             await sendPaymentRejectedEmail(user.email, {
-                submissionNumber,
+                submissionNumber: submissionNumber ?? '',
                 reason: body.rejectionReason || 'Unable to verify payment',
             }).catch(() => undefined);
         }
@@ -260,17 +260,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const subscription = await grantPremium(db, {
         userId: submission.userId,
         plan,
-        source: 'manualpayment',
+        source: 'manual_payment',
         paymentId: submission._id,
         grantedBy: admin._id,
     });
-    const channel = config.manual.channels.find((c) => c.id === submission.channel);
+    const channel = config.manual.channels.find((c: any) => c.id === submission.channel);
     if (channel) {
         const date = now.toISOString().slice(0, 10);
         const month = now.toISOString().slice(0, 7);
         const amount = Number(submission.amount || 0);
 
-        const nextChannels = config.manual.channels.map((c) => {
+        const nextChannels = config.manual.channels.map((c: any) => {
             if (c.id !== channel.id) return c;
             const dailyCurrent = Number(c.limits.daily.current || 0) + amount;
             const monthlyCurrent = Number(c.limits.monthly.current || 0) + amount;
@@ -367,7 +367,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             },
         },
     });
-}
 
-res.setHeader('Allow', 'GET,POST,PUT');
-return res.status(405).json({ success: false, error: 'Method not allowed' });
+    res.setHeader('Allow', 'GET,POST,PUT');
+    return res.status(405).json({ success: false, error: 'Method not allowed' });
+}

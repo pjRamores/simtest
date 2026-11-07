@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { extractToken } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { createLogger } from '../../../src/monitoring/logger.js';
+import { extractToken } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { createLogger } from '../../src/monitoring/logger.js';
 
 const logger = createLogger('client');
 

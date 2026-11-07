@@ -1,15 +1,17 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getPaymentConfig, savePaymentConfig } from '../../../src/paymentConfig.js';
-import { computeFeatureAccess } from '../../../src/subscription.js';
+import { requireAdmin } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getPaymentConfig, savePaymentConfig } from '../../src/paymentConfig.js';
+import { computeFeatureAccess } from '../../src/subscription.js';
+import { ObjectId } from 'mongodb';
 
 function getFeatureId(req: VercelRequest): string | null {
   const id = req.query.featureId;
   if (!id) return null;
   return Array.isArray(id) ? (id[0] ?? null) : String(id);
 }
-export default async function handler(req, res) {
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   const admin = await requireAdmin(req, res);
   if (!admin) return;
 
@@ -38,7 +40,7 @@ export default async function handler(req, res) {
       }
     }
 
-    const data = config.featureGating.features.map((f) => {
+    const data = config.featureGating.features.map((f: { id: string }) => {
       const stat = usageStats.get(f.id)!;
       return {
         ...f,
@@ -73,7 +75,7 @@ export default async function handler(req, res) {
 
   if (url.includes('/preview') || body.userId || body.tier) {
     if (body.userId) {
-      const target = await db.collection('users').findOne({ _id: new (await import('mongodb')).ObjectId(body.userId) });
+      const target = await db.collection('users').findOne({ _id: new ObjectId(body.userId) });
       if (!target) return res.status(404).json({ success: false, error: 'User not found' });
       const preview = await computeFeatureAccess(db, target._id);
       return res.status(200).json({ success: true, data: preview });
@@ -141,6 +143,6 @@ export default async function handler(req, res) {
   );
 
   const saved = await savePaymentConfig(db, { featureGating: { features: nextFeatures } }, admin._id);
-  const updated = saved.featureGating.features.find((f) => f.id === featureId);
+  const updated = saved.featureGating.features.find((f: { id: string }) => f.id === featureId);
   return res.status(200).json({ success: true, data: updated });
 }

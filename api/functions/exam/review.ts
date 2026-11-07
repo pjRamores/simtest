@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireSessionAccess } from '../../../src/examHelpers.js';
-import { getExamSlug } from '../../../src/examRequest.js';
+import { requireSessionAccess } from '../../src/examHelpers.js';
+import { getExamSlug } from '../../src/examRequest.js';
 import { getExamSubjectKeys, type MatchPrompt, type QuestionChoice, type UserAnswer } from '@simtest/shared';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

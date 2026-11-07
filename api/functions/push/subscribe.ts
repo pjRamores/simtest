@@ -8,7 +8,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { DEFAULT_PUSH_PREFERENCES, type PushPreferences, type PushSubscribePayload, type PushSubscribeResponse } from '@simtest/shared';
+import { DEFAULT_PUSH_PREFERENCES, type PushPreferences, type PushSubscribePayload, type PushubscribeResponse } from '@simtest/shared';
 
 const REMINDER_TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -64,7 +64,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ success: false, error: 'Failed to persist subscription' });
   }
 
-  const data: PushSubscribeResponse = {
+  const data: PushubscribeResponse = {
     subscriptionId: doc._id.toString(),
     preferences: doc.preferences as PushPreferences,
   };

@@ -26,10 +26,10 @@ function loadKey(): Buffer {
     // Allow a 32+ char passphrase too — derived deterministically.
     return crypto.createHash('sha256').update(raw).digest();
   }
-  if (!warnedAboutFallback) {
+  if (!warningAboutFallback) {
     // eslint-disable-next-line no-console
     console.warn('[encryption] ENCRYPTION_KEY missing or malformed; using dev fallback. ' + 'Set ENCRYPTION_KEY to a 64-character hex string in production.');
-    warnedAboutFallback = true;
+    warningAboutFallback = true;
   }
   return crypto
     .createHash('sha256')

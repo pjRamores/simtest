@@ -4,10 +4,11 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { getExamDbForRequest } from '../../src/examRequest.js';
-import { logActivity } from '../../src/activityLog.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getDb } from '../../../src/db.js';
+import { getExamDbForRequest } from '../../../src/examRequest.js';
+import { logActivity } from '../../../src/activityLog.js';
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -60,7 +61,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .aggregate([{ $match: { userId: { $in: userIds }, status: 'completed' } }, { $group: { _id: '$userId', n: { $sum: 1 }, avg: { $avg: '$score.percentage' } } } ])
     .toArray()
     : [];
-  const statById = new Map(statRows.map((r) => [String(r._id), r]));
+  
+  const statById = new Map();
+  for (const r of statRows) {
+    statById.set(String(r._id), { n: r.n, avg: r.avg });
+  }
+  
+  // Add exam stats to user objects
   for (const u of users) {
     const s = statById.get(String(u._id));
     u.examCount = s?.n ?? 0;

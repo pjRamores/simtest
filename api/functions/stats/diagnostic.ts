@@ -2,8 +2,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import type { SubjectArea } from '@simtest/shared';
 import { SUBJECT_AREAS } from '@simtest/shared';
-import { requireUser } from '../../../src/auth.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
+import { requireUser } from '../../src/auth.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
 import {
   buildHistoricalDiagnostic,
   buildSelfAssessmentDiagnostic,
@@ -13,7 +13,7 @@ import {
   sanitizeQuestionForClient,
   startDiagnostic,
   toApiDiagnostic,
-} from '../../../src/studyPlan.js';
+} from '../../src/studyPlan.js';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
   if (!user) return;
@@ -29,7 +29,7 @@ if (req.method === 'POST' && action === 'start') {
     success: true,
     data: {
       diagnosticId: diagnostic._id.toString(),
-      sections: diagnostic.sections.map((s) => ({
+      sections: diagnostic.sections.map((s: any) => ({
         subjectArea: s.subjectArea,
         questionCount: s.questions.length,
       })),
@@ -51,26 +51,26 @@ if (req.method === 'GET' && id && action === 'questions') {
     return res.status(404).json({ success: false, error: 'Diagnostic not found' });
   }
 
-  const section = diagnostic.sections.find((s) => s.subjectArea === sectionParam);
+  const section = diagnostic.sections.find((s: any) => s.subjectArea === sectionParam);
   if (!section) {
     return res.status(404).json({ success: false, error: 'Section not found' });
   }
 
-  const questionIds = section.questions.map((q) => q.questionId);
+  const questionIds = section.questions.map((q: any) => q.questionId);
   const questions = await db
     .collection('questions')
     .find({ _id: { $in: questionIds } })
     .toArray();
-  const byId = new Map(questions.map((q) => [String(q._id), q]));
+  const byId = new Map(questions.map((q: any) => [String(q._id), q]));
 
   return res.status(200).json({
     success: true,
     data: {
       subjectArea: sectionParam,
       questions: section.questions
-        .map((row) => byId.get(row.questionId.toString()))
+        .map((row: any) => byId.get(row.questionId.toString()))
         .filter(Boolean)
-        .map((q) => sanitizeQuestionForClient(q!)),
+        .map((q: any) => sanitizeQuestionForClient(q!)),
     },
   });
 }
@@ -96,23 +96,23 @@ if (req.method === 'POST' && id && action === 'submit-section') {
     return res.status(400).json({ success: false, error: 'Diagnostic already completed' });
   }
 
-  const sectionIndex = diagnostic.sections.findIndex((s) => s.subjectArea === subjectArea);
+  const sectionIndex = diagnostic.sections.findIndex((s: any) => s.subjectArea === subjectArea);
   if (sectionIndex === -1) {
     return res.status(404).json({ success: false, error: 'Section not found' });
   }
 
   const answers = Array.isArray(body.answers) ? body.answers : [];
-  const answersMap = new Map(answers.map((a) => [String(a.questionId), a]));
+  const answersMap = new Map(answers.map((a: any) => [String(a.questionId), a]));
 
   const section = diagnostic.sections[sectionIndex];
   const questionDocs = await db
     .collection('questions')
-    .find({ _id: { $in: section.questions.map((q) => q.questionId) } })
+    .find({ _id: { $in: section.questions.map((q: any) => q.questionId) } })
     .project({ _id: 1, correctAnswer: 1 })
     .toArray();
-  const byQ = new Map(questionDocs.map((q) => [String(q._id), String(q.correctAnswer)]));
+  const byQ = new Map(questionDocs.map((q: any) => [String(q._id), String(q.correctAnswer)]));
 
-  section.questions = section.questions.map((q) => {
+  section.questions = section.questions.map((q: any) => {
     const answer = answersMap.get(q.questionId.toString());
     const userAnswer = answer?.answer ?? null;
     const isCorrect = userAnswer ? userAnswer === byQ.get(q.questionId.toString()) : null;
@@ -138,7 +138,7 @@ if (req.method === 'POST' && id && action === 'submit-section') {
     },
   );
 
-  const sectionsRemaining = diagnostic.sections.filter((s, idx) => idx !== sectionIndex && s.score === null).length;
+  const sectionsRemaining = diagnostic.sections.filter((s: any, idx: any) => idx !== sectionIndex && s.score === null).length;
   return res.status(200).json({
     success: true,
     data: {
@@ -159,7 +159,7 @@ if (req.method === 'POST' && id && action === 'complete') {
         return res.status(404).json({ success: false, error: 'Diagnostic not found' });
     }
 
-    const bySubject = diagnostic.sections.map((section) => {
+    const bySubject = diagnostic.sections.map((section: any) => {
         const insights = calculateSectionInsights(section.questions);
         return {
             subjectArea: section.subjectArea,
@@ -170,7 +170,7 @@ if (req.method === 'POST' && id && action === 'complete') {
         };
     });
 
-    const overall = Math.round(bySubject.reduce((acc, cur) => acc + cur.score, 0) / bySubject.length);
+    const overall = Math.round(bySubject.reduce((acc: any, cur: any) => acc + cur.score, 0) / bySubject.length);
     const result = {
         overall,
         bySubject,

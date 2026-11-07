@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getDb } from '../../src/db.js';
-import { buildMaintenanceStatus } from '../../../src/maintenance.js';
+import { buildMaintenanceStatus } from '../../src/maintenance.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

@@ -7,10 +7,10 @@
  * the auto-close.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from '../../../src/db.js';
-import { requireCronAuth } from '../../../src/cronAuth.js';
-import { systemMessage } from '../../../src/support.js';
-import { SUPPORT_AUTO_CLOSE_DAYS } from '../../shared/src/constants.js';
+import { getDb } from '../../src/db.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { systemMessage } from '../../src/support.js';
+import { SUPPORT_AUTO_CLOSE_DAYS } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!requireCronAuth(req, res)) return;

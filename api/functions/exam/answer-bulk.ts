@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireSessionAccess, sanitizeUserAnswer } from '../../../src/examHelpers.js';
+import { requireSessionAccess, sanitizeUserAnswer } from '../../src/examHelpers.js';
 import type { UserAnswer } from '@simtest/shared';
 
 interface BulkAnswer {
@@ -50,21 +50,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .filter((a) => a && ObjectId.isValid(a.questionId))
     .map((a) => ({ a, sanitized: sanitizeUserAnswer(a.answer) }))
     .filter((x): x is { a: BulkAnswer; sanitized: UserAnswer } => x.sanitized !== undefined)
-    .map(((a, sanitized) => ({
+    .map((x) => ({
       updateOne: {
         filter: {
           _id: sessionOid,
-          'questions.questionId': new ObjectId(a.questionId),
+          'questions.questionId': new ObjectId(x.a.questionId),
         },
         update: {
           $set: {
-            'questions.$.userAnswer': sanitized,
+            'questions.$.userAnswer': x.sanitized,
             'questions.$.answeredAt': now,
-            ...(typeof a.timeSpent === 'number' ? { 'questions.$.timeSpent': Math.max(0, Math.round(a.timeSpent)) } : {}),
+            ...(typeof x.a.timeSpent === 'number' ? { 'questions.$.timeSpent': Math.max(0, Math.round(x.a.timeSpent)) } : {}),
           },
         },
       },
-    })))
+    }))
 
   if (ops.length === 0) {
     return res.status(400).json({ success: false, error: 'No valid answers in payload' });

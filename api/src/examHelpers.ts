@@ -217,7 +217,11 @@ export function randomizeQuestionForSession(input: {
   const valid = (input.choices ?? []).filter((c): c is QuestionChoice => Boolean(c) && typeof c.label === 'string' && typeof c.text === 'string');
 
   if (valid.length === 0) {
-    return { choices: [], correctAnswer: input.correctAnswer ?? null };
+    return { 
+      choices: [], 
+      correctAnswer: input.correctAnswer ?? null,
+      correctOrder: []
+    };
   }
 
   const shuffled = shuffle(valid.map((c) => ({ oldLabel: c.label, text: c.text })));
@@ -229,7 +233,11 @@ export function randomizeQuestionForSession(input: {
   });
   const mapLabel = (label: string) => remap.get(label) ?? label;
 
-  const out: RandomizedSessionQuestion = { choices, correctAnswer: null };
+  const out: RandomizedSessionQuestion = { 
+    choices, 
+    correctAnswer: null,
+    correctOrder: []
+  };
 
   if (input.correctAnswer !== null && input.correctAnswer !== '') {
     out.correctAnswer = mapLabel(String(input.correctAnswer));

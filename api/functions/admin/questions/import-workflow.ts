@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
-import { logActivity } from '../../src/activityLog.js';
-import { NEAR_DUPLICATE_SIMILARITY_THRESHOLD, tokenSetDice, tokenizeForSimilarity } from '../../src/questionManagement.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
+import { logActivity } from '../../../src/activityLog.js';
+import { NEAR_DUPLICATE_SIMILARITY_THRESHOLD, tokenSetDice, tokenizeForSimilarity } from '../../../src/questionManagement.js';
 import { getExamSubjectKeys } from '@simtest/shared';
 import { normalizeQuestionSource, validateQuestionPayload } from './index.js';
 
@@ -99,7 +99,7 @@ const loadNearCandidates = async (subjectArea: string) => {
     .find({ subjectArea, isDeleted: { $ne: true } }, { projection: { _id: 1, questionText: 1 } })
     .limit(MAX_NEAR_CANDIDATES)
     .toArray();
-  const prepared = docs.map((d) => ({
+  const prepared = docs.map((d: any) => ({
     id: d._id,
     tokens: tokenizeForSimilarity(String(d.questionText ?? '')),
   }));

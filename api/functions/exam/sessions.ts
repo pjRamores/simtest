@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { extractToken } from '../../../src/auth.js';
-import { getDb } from '../src/db.js';
+import { extractToken } from '../../src/auth';
+import { getDb } from '../../src/db';
 import { getExamDbForRequest } from '../../src/examRequest.js';
 import { getPlatformSettings } from '../../src/platformSettings.js';
 

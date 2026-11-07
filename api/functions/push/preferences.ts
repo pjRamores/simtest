@@ -4,10 +4,15 @@
  *                      for one (by endpoint) or all of them.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireUser } from '../../../src/auth.js';
+import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { publicSubscription } from '../../../src/push.js';
-import { DEFAULT_PUSH_PREFERENCES, type PushPreferences, type PushPreferencesResponse } from '@simtest/shared';
+import { publicSubscription } from '../../src/push.js';
+import {
+  DEFAULT_PUSH_PREFERENCES,
+  type PushPreferences,
+  PushPreferencesPayload,
+  type PushPreferencesResponse
+} from '@simtest/shared';
 
 const REMINDER_TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
 

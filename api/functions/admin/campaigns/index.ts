@@ -24,7 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const id = req.query.id as string | undefined;
 
   if (req.method === 'GET' && !id) {
-    const items = await col.find({}, sort({ createdAt: -1 }).toArray());
+    const items = await col.find({}).sort({ createdAt: -1 }).toArray();
     return res.status(200).json({ success: true, data: items.map(campaignToDto) });
   }
 

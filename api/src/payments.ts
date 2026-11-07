@@ -94,7 +94,7 @@ export async function redeemPromoCode(
   codeRaw: string,
 ) : Promise<{
   redeemed: boolean;
-  result: { tier: 'free' | 'premission'; endDate: string | null } | null;
+  result: { tier: 'free' | 'premium'; endDate: string | null } | null;
   reason?: string;
 }> {
   const check = await validatePromoCode(db, userId, codeRaw);

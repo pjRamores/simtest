@@ -1,16 +1,16 @@
-import type { VervcelRequest, VervcelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { RATE_WINDOWS } from '@simtest/shared';
-import { requireUser } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getPaymentConfig, getPlanById } from '../../../src/paymentConfig.js';
-import { applyPromoDiscount, validatePromoCode } from '../../../src/payments.js';
-import { PangMeryendaService } from '../../../src/pangmeryenda.js';
-import { tryDecrypt } from '../../../src/encryption.js';
-import { grantPremium } from '../../../src/subscriptions.js';
-import { checkAndIncrement } from '../../../src/security/rateLimit.js';
-import { sendPangMeryendaPaymentConfirmedEmail } from '../../../src/email.js';
+import { requireUser } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getPaymentConfig, getPlanById } from '../../src/paymentConfig.js';
+import { applyPromoDiscount, validatePromoCode } from '../../src/payments.js';
+import { PangMeryendaService } from '../../src/pangmeryenda.js';
+import { tryDecrypt } from '../../src/encryption.js';
+import { grantPremium } from '../../src/subscription.js';
+import { checkAndIncrement } from '../../src/security/rateLimit.js';
+import { sendPangMeryendaPaymentConfirmedEmail } from '../../src/email.js';
 
-function redirect(res: VervcelResponse, location: string): void {
+function redirect(res: VercelResponse, location: string): void {
   res.status(302).setHeader('Location', location).end();
 }
 
@@ -24,7 +24,7 @@ function buildServiceFromConfig(config: Awaited<ReturnType<typeof getPaymentConf
     merchantId: config.pangmeryenda.merchantId ?? '',
   });
 }
-export default async function handler(req: VercelRequest, res: VervcelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   const db = await getDb();
   const config = await getPaymentConfig(db);
 

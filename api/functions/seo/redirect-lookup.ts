@@ -4,9 +4,9 @@
  * forwards the user automatically. Lightweight + cacheable.
  *   GET /api/seo/redirect?from=/legacy-path
  */
-import type { VercelRequest, VercelResponse } from '@versel/node';
-import { getDb } from '../../../src/db.js';
-import { findActiveRedirect, normalizeRedirectSource } from '../../../src/seo.js';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { getDb } from '../../src/db.js';
+import { findActiveRedirect, normalizeRedirectSource } from '../../src/seo.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

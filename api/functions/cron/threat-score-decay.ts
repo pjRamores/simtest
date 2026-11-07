@@ -10,8 +10,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { AnyBulkWriteOperation } from 'mongodb';
 import { classifyThreatScore, THREAT_SCORE_MIN } from '@simtest/shared';
-import { getDb } from '../../../src/db.js';
-import { requireCronAuth } from '../../../src/cronAuth.js';
+import { getDb } from '../../src/db.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
 
 const DECAY_PER_HOUR = 2;
 

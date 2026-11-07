@@ -45,7 +45,7 @@ export const PROVIDER_ENDPOINTS: Record<SocialProvider, ProviderEndpoints> = {
     authorizationEndpoint: 'https://www.linkedin.com/oauth/v2/authorization',
     tokenEndpoint: 'https://www.linkedin.com/oauth/v2/accessToken',
     userinfoEndpoint: 'https://api.linkedin.com/v2/userinfo',
-    jwksUi: 'https://www.linkedin.com/oauth/openid/jwks',
+    jwksUri: 'https://www.linkedin.com/oauth/openid/jwks',
     issuer: 'https://www.linkedin.com',
     defaultScopes: ['openid', 'profile', 'email'],
     pkce: true,

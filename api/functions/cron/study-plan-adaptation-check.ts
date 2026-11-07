@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireCronAuth } from '../../src/cronAuth.js';
-import { getAllExamDbs } from '../../../src/db.js';
-import { applyAdaptation, type DbStudyPlan, toApiStudyPlan } from '../../../src/studyPlan.js';
+import { getAllExamDbs } from '../../src/db.js';
+import { applyAdaptation, type DbStudyPlan, toApiStudyPlan } from '../../src/studyPlan.js';
 
 /**
  * Cron: study-plan-adaptation-check

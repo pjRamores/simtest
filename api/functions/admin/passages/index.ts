@@ -14,7 +14,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const col = db.collection('passages');
 if (req.method === 'GET') {
   const page = Math.max(1, Number(req.query.page) || 1);
-  const limit = Math.max(1, Math.min(100, Number(req.querylimit) || 20));
+  const limit = Math.max(1, Math.min(100, Number(req.query.limit) || 20));
   const search = (req.query.search as string | undefined)?.trim();
   const subjectArea = req.query.subjectArea as string | undefined;
   const setId = (req.query.setId as string | undefined)?.trim();

@@ -27,7 +27,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const block = ensureGamification(user, slug);
 
   // Recent XP feed (scoped to this exam)
-  const recent = (await db.collection('achievements_catalog').countDocuments({ isActive: true }));
+  const recentXp = (await db.collection('xp_transactions')
+    .find({ userId: user._id, examSlug: slug })
+    .sort({ createdAt: -1 })
+    .limit(10)
+    .toArray()) as unknown as XpTransaction[];
+
+  // Total achievements count
+  const totalAchievements = await db.collection('achievements_catalog').countDocuments({ isActive: true });
 
   // Active weekly challenge
   let weeklyChallenge: ActiveWeeklyChallenge | null = null;
@@ -67,7 +74,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       pendingNotification: block.achievements.pendingNotification,
     },
     weeklyChallenge,
-    recentXp: recent,
+    recentXp,
   };
 
   return res.status(200).json({ success: true, data: profile });

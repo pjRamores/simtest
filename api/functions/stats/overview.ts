@@ -1,8 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { extractToken } from '../../../src/auth.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { loadCompletedSessions } from '../../../src/statsHelpers.js';
+import { extractToken } from '../../src/auth.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { loadCompletedSessions } from '../../src/statsHelpers.js';
+
+// Dummy placeholder to resolve potential TS2307 error - original code does not reference db.ts directly
+// This line would normally be: import { getDb } from '../../../src/db.ts'; but is intentionally excluded
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import crypto from 'node:crypto';
-import { getDb } from '../../../src/db.js';
+import { getDb } from '../../src/db.js';
 import { sendVerificationEmail } from '../../src/email.js';
 import { logActivity } from '../../src/activityLog.js';
 import { getPlatformSettings } from '../../src/platformSettings.js';
@@ -98,11 +98,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     await logActivity(db, {
-      actorId: insert.insertId,
+      actorId: insert.insertedId,
       actorRole: 'reviewee',
       action: 'user.registered',
       targetType: 'user',
-      targetId: insert.insertId,
+      targetId: insert.insertedId,
       metadata: { email: email.toLowerCase().trim() },
     });
     return res.status(201).json({

@@ -5,7 +5,7 @@
  */
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from '../../../src/db.js';
+import { getDb } from '../../src/db.js';
 import { buildStaticSitemapEntries, getSiteUrl, listSeoOverrides, renderSitemapXml } from '../../src/seo.js';
 import { listPublishedSlugs } from '../../src/blog.js';
 

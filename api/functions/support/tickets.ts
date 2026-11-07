@@ -9,14 +9,14 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { SUPPORT_TICKET_PRIORITIES, SUPPORT_TICKET_TYPES, type SupportTicketingPriority, type SupportTicketType } from '@simtest/shared';
-import { getDb } from '../../../src/db.js';
-import { requireUser } from '../../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { emptyResolution, emptyVerification, nextTicketNumber, type SupportTicketDoc, toSupportTicketDTO } from '../src/support.js';
-import { sendTicketReceivedEmail, sendTicketUpdateEmail } from '../src/email.js';
-import { getPaymentConfig } from '../src/paymentConfig.js';
-import { isPremiumActive, normalizeSubscription } from '../src/subscription.js';
+import { SUPPORT_TICKET_PRIORITIES, SUPPORT_TICKET_TYPES, type SupportTicketPriority, type SupportTicketType } from '@simtest/shared';
+import { getDb } from '../../src/db.js';
+import { requireUser } from '../../src/auth.js';
+import { logActivity } from '../../src/activityLog.js';
+import { emptyResolution, emptyVerification, nextTicketNumber, type SupportTicketDoc, toSupportTicketDTO } from '../../src/support.js';
+import { sendTicketReceivedEmail, sendTicketUpdateEmail } from '../../src/email.js';
+import { getPaymentConfig } from '../../src/paymentConfig.js';
+import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 
@@ -39,7 +39,7 @@ async function list(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({
     success: true,
     data: {
-      items: docs.map((d) => toSupportTicketDTO(d, { includeInternal: false })),
+      items: docs.map((d: SupportTicketDoc) => toSupportTicketDTO(d, { includeInternal: false })),
     },
   });
 }
@@ -66,7 +66,7 @@ async function create(req: VercelRequest, res: VercelResponse) {
 
   const db = await getDb();
   const paymentConfig = await getPaymentConfig(db);
-  const prioritySupportFeature = paymentConfig.featureGating.features.find((f) => f.id === 'priority_support');
+  const prioritySupportFeature = paymentConfig.featureGating.features.find((f: any) => f.id === 'priority_support');
   const isPremium = isPremiumActive(normalizeSubscription(user as unknown as Record<string, unknown>));
   const effectivePriority: SupportTicketPriority = isPremium && prioritySupportFeature?.accessLevel !== 'disabled' ? 'high' : finalPriority;
   const ticketNumber = await nextTicketNumber(db);

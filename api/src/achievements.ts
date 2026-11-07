@@ -32,7 +32,8 @@ function evaluateCondition(
     block: UserGamificationBlock,
     perSubjectPerfect: Record<string, number>,
 ): { current: number; target: number; unlocked: boolean } {
-    switch (cond.kind) {
+    const kind = cond.kind; // Explicitly extract kind to avoid inference issues
+    switch (kind) {
         case 'examCount':
             return wrap(block.stats.examsCompleted, cond.gte);
         case 'perfectScores':
@@ -63,6 +64,8 @@ function evaluateCondition(
             return wrap(block.stats.totalStudyMinutes, cond.gte);
         case 'consecutiveDailyLogins':
             return wrap(block.streak.current, cond.gte);
+        default:
+            throw new Error(`Unknown achievement condition kind: ${cond.kind}`);
     }
 }
 

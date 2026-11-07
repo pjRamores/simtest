@@ -4,7 +4,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
-import { listUserAchievements } from '../../../src/achievements.js';
+import { listUserAchievements } from '../../src/achievements.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

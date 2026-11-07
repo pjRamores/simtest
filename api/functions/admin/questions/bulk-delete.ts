@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getExamDbForRequest } from '../../src/examRequest.js';
-import { logActivity } from '../../src/activityLog.js';
-import { syncQuestionSetPublishedCounts } from '../../src/questionSetSync.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getExamDbForRequest } from '../../../src/examRequest.js';
+import { logActivity } from '../../../src/activityLog.js';
+import { syncQuestionSetPublishedCounts } from '../../../src/questionSetSync.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
@@ -31,7 +31,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .find({ _id: { $in: oids }, isDeleted: { $ne: true } }, { projection: { setId: 1 } })
     .toArray();
   const affectedSetIds = new Set(affected
-    .map((q) => String(q.setId ?? ''))
+    .map((q: any) => String(q.setId ?? ''))
     .filter(Boolean));
 
   const result = await db

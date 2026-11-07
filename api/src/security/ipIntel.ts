@@ -83,10 +83,7 @@ export async function adjustThreatScore(
     await recordRequest({ ip });
 
     // Fetch then update - needed for min/max clamping + reputation derivation.
-    const doc = (await db.collection('ip_intelligence')).findOne({ _id: ip as never }, { projection: { threatScore: 1, riskFactors: 1 } }) as {
-      threatScore: number;
-      riskFactors: string[];
-    } | null;
+    const doc = await db.collection('ip_intelligence').findOne({ _id: ip as never }, { projection: { threatScore: 1, riskFactors: 1 } });
     const oldScore = doc?.threatScore ?? 0;
     const newScore = Math.min(THREAT_SCORE_MAX, Math.max(THREAT_SCORE_MIN, oldScore + delta));
     const reputation = classifyThreatScore(newScore);

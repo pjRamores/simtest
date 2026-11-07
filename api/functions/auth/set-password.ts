@@ -9,8 +9,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import { validatePassword } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
-import { requireUser } from '../../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
+import { requireUser } from '../../src/auth.js';
+import { logActivity } from '../../src/activityLog.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

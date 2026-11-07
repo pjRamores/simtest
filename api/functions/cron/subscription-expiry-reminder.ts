@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireCronAuth } from '../../../src/cronAuth.js';
-import { getDb } from '../../../src/db.js';
-import { sendSubscriptionExpiringSoonEmail } from '../../../src/email.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { getDb } from '../../src/db.js';
+import { sendSubscriptionExpiringSoonEmail } from '../../src/email.js';
 
 const REMINDER_DAYS = Number(process.env.SUBSCRIPTION_REMINDER_DAYS ?? 3);
 

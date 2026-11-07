@@ -139,14 +139,14 @@ app.get('/api/media/question-asset/:id', (req, res) => {
 const statsOverview = lazy(() => import('./functions/stats/overview.js'));
 const statsSummary = lazy(() => import('./functions/stats/summary.js'));
 const statsLeaderboard = lazy(() => import('./functions/stats/leaderboard.js'));
-const statsWeakAreas = lazy(() => import('./functions/ stats/weak-area.js'));
-const statsProgress = lazy(() => import('./functions/ stats/progress-over-time.js'));
-const statsSubject = lazy(() => import('./functions/ stats/subject-breakdown.js'));
-const statsDifficulty = lazy(() => import('./functions/ stats/difficulty-breakdown.js'));
+const statsWeakAreas = lazy(() => import('./functions/stats/weak-area.js'));
+const statsProgress = lazy(() => import('./functions/stats/progress-over-time.js'));
+const statsSubject = lazy(() => import('./functions/stats/subject-breakdown.js'));
+const statsDifficulty = lazy(() => import('./functions/stats/difficulty-breakdown.js'));
 app.get('/api/stats/overview', adapt(statsOverview));
 app.get('/api/stats/summary', adapt(statsSummary));
 app.get('/api/stats/leaderboard', adapt(statsLeaderboard));
-app.get('/api/stats/weak-area', adapt(statsWeakArea));
+app.get('/api/stats/weak-area', adapt(statsWeakAreas));
 app.get('/api/stats/progress-over-time', adapt(statsProgress));
 app.get('/api/stats/subject-breakdown', adapt(statsSubject));
 app.get('/api/stats/difficulty', adapt(statsDifficulty));
@@ -243,13 +243,12 @@ app.post('/api/study-plan/generate', (req, res) => {
 
 app.get('/api/study-plan/calendar', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'calendar' });
-  return adapt(studyPlans)(req as never, res as never);
+  return adapt(studyPlanPlans)(req as never, res as never);
 });
 
 app.get('/api/study-plan/:planId', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, {
     planId: req.params.planId,
-    sessionId: req.params.sessionId,
     action: 'session',
   });
   return adapt(studyPlanPlans)(req as never, res as never);
@@ -258,7 +257,7 @@ app.post('/api/study-plan/:planId/session/:sessionId/activity/:activityId/start'
     Object.assign(req.query as Record<string, unknown>, {
         planId: req.params.planId,
         sessionId: req.params.sessionId,
-        activityId: req.params.continuityId,
+        activityId: req.params.activityId,
         action: 'activity-start',
     });
     return adapt(studyPlanPlans)(req as never, res as never);
@@ -268,7 +267,7 @@ app.post('/api/study-plan/:planId/session/:sessionId/activity/:activityId/comple
     Object.assign(req.query as Record<string, unknown>, {
         planId: req.params.planId,
         sessionId: req.params.sessionId,
-        activityId: req.params.continuityId,
+        activityId: req.params.activityId,
         action: 'activity-complete',
     });
     return adapt(studyPlanPlans)(req as never, res as never);
@@ -278,7 +277,6 @@ app.post('/api/study-plan/:planId/session/:sessionId/skip', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, {
         planId: req.params.planId,
         sessionId: req.params.sessionId,
-        activityId: req.params.continuityId,
         action: 'session-skip',
     });
     return adapt(studyPlanPlans)(req as never, res as never);
@@ -365,7 +363,7 @@ app.get('/api/admin/study-plan/lessons', (req, res) => {
 });
 
 app.post('/api/admin/study-plan/lessons', (req, res) => {
-  Object.assign(req.query as Record<string, unknown>, { action: 'lessons', id: req.params.id });
+  Object.assign(req.query as Record<string, unknown>, { action: 'lessons' });
   return adapt(studyPlanAdmin)(req as never, res as never);
 });
 
@@ -450,16 +448,16 @@ app.post('/api/payment/promo-code/redeem', (req, res) => {
   return adapt(paymentPromo)(req as never, res as never);
 });
 
-app.get('/api/features/access', adapt(feedbacksIndex));
+app.get('/api/features/access', adapt(featuresIndex));
 
 app.post('/api/features/check', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'check' });
-  return adapt(feedbacksIndex)(req as never, res as never);
+  return adapt(featuresIndex)(req as never, res as never);
 });
 
 app.post('/api/features/track-usage', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'track' });
-  return adapt(feedbacksIndex)(req as never, res as never);
+  return adapt(featuresIndex)(req as never, res as never);
 });
 
 app.get('/api/subscription/status', adapt(subscriptionStatus));
@@ -789,7 +787,7 @@ const adminExamsAssignmentHistory = lazy(() => import('./functions/admin/examsAs
 const adminPracticeSessionsIndex = lazy(() => import('./functions/admin/practice-sessions/index.js'));
 const adminPracticeSessionsDetail = lazy(() => import('./functions/admin/practice-sessions/detail.js'));
 app.get('/api/admin/exams', adapt(adminExamsIndex));
-app.get('/api/admin/exams/users/:userId/assignment-history', adapt(-adminExamsAssignmentHistory));
+app.get('/api/admin/exams/users/:userId/assignment-history', adapt(adminExamsAssignmentHistory));
 app.get('/api/admin/exams/:id', adapt(adminExamsDetail));
 app.delete('/api/admin/exams/:id', adapt(adminExamsDetail));
 app.get('/api/admin/practice-sessions', adapt(adminPracticeSessionsIndex));

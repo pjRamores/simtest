@@ -2,16 +2,16 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import type { Db, ObjectId } from 'mongodb';
 import { LOGIN_LOCKOUT, XP_REWARDS } from '@simtest/shared';
-import { getDb } from '../../../src/db.js';
-import { getExamDbForRequest, getOptionalExamSlug } from '../../../src/examRequest.js';
-import { signTokenWithSession } from '../../../src/security/sessions.js';
-import { extractClientIp } from '../../../src/security/requestContext.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { sendAccountLockedEmail } from '../../../src/email.js';
-import { awardXp, updateDailyStreak } from '../../../src/gamification.js';
-import { evaluateAchievements } from '../../../src/achievements.js';
-import { isPremiumActive, normalizeSubscription } from '../../../src/subscription.js';
-import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../../src/help.js';
+import { getDb } from '../../src/db.js';
+import { getExamDbForRequest, getOptionalExamSlug } from '../../src/examRequest.js';
+import { signTokenWithSession } from '../../src/security/sessions.js';
+import { extractClientIp } from '../../src/security/requestContext.js';
+import { logActivity } from '../../src/activityLog.js';
+import { sendAccountLockedEmail } from '../../src/email.js';
+import { awardXp, updateDailyStreak } from '../../src/gamification.js';
+import { evaluateAchievements } from '../../src/achievements.js';
+import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
+import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../src/help.js';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 

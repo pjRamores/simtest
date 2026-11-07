@@ -149,7 +149,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       targetId: oid,
     });
 
-    await syncQuestionSetPublishedCounts(db, String(existing.setId ?? '')).trim();
+    const setId = String(existing.setId ?? '');
+    if (setId) {
+      await syncQuestionSetPublishedCounts(db, setId.trim());
+    }
 
     return res.status(200).json({ success: true, data: { deleted: true } });
   }

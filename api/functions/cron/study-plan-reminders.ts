@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireCronAuth } from '../../../src/cronAuth.js';
-import { getAllExamDbs, getDb } from '../../../src/db.js';
-import { sendPushTo } from '../../../src/push.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { getAllExamDbs, getDb } from '../../src/db.js';
+import { sendPushTo } from '../../src/push.js';
 
 /**
  * Cron: study-plan-reminders
@@ -31,18 +31,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       )
     ).flat();
 
-  const userIds = [...new Set(plans.map((p) => p.userId))];
+  const userIds = [...new Set(plans.map((p: any) => p.userId))];
   const subscriptions = await coreDb
     .collection('push_subscriptions')
     .find({
       userId: { $in: userIds },
-      'preferences.daily_ reminder': true,
+      'preferences.daily_reminder': true,
     })
     .toArray();
 
-  const planByUser = new Map(plans.map((plan) => [String(plan.userId), plan]));
+  const planByUser = new Map(plans.map((plan: any) => [String(plan.userId), plan]));
   const sent = await Promise.all(
-    subscriptions.map(async (sub) => {
+    subscriptions.map(async (sub: any) => {
       const plan = planByUser.get(String(sub.userId));
       if (!plan) return { ok: false, skipped: true };
 
@@ -55,7 +55,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return sendPushTo(coreDb, sub as any, {
         title: 'Time to study!',
         body: `Today's topic: ${next.title}`,
-        type: 'daily_ reminder',
+        type: 'daily_reminder',
         url: '/study-plan',
         data: { planId: String((plan as any)._id), sessionId: next.id },
       });

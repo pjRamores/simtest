@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { extractToken } from '../../../src/auth.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { extractToken } from '../../src/auth.js';
 
 /**
  * Lightweight summary used by the Dashboard quick-stats card.
@@ -26,8 +26,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .toArray();
 
   const totalExams = sessions.length;
-  const scores = sessions.map((s) => s.score?.percentage ?? 0);
-  const averageScore = totalExams > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / totalExams) : 0;
+  const scores = sessions.map((s: any) => s.score?.percentage ?? 0);
+  const averageScore = totalExams > 0 ? Math.round(scores.reduce((a: number, b: number) => a + b, 0) / totalExams) : 0;
   const bestScore = totalExams > 0 ? Math.max(...scores) : 0;
 
   return res.status(200).json({

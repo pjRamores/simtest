@@ -76,12 +76,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   for (const subject of Object.keys(stats)) {
     const points: { sessionId: string; date: string; accuracy: number }[] = [];
     for (const s of orderedSessions) {
-      const ps = sessionSubject.get(s._id.toString()?.[subject]);
-      if (!ps || ps.total === 0) continue;
+      const ps = sessionSubject.get(s._id.toString());
+      if (!ps || ps[subject].total === 0) continue;
       points.push({
         sessionId: s._id.toString(),
         date: (s.completedAt as Date).toISOString(),
-        accuracy: Math.round((ps.correct / ps.total) * 100),
+        accuracy: Math.round((ps[subject].correct / ps[subject].total) * 100),
       });
     }
     stats[subject].trend = points.slice(-5);

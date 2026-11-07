@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireUser } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getActivePlans, getPaymentConfig } from '../../../src/paymentConfig.js';
-import { currentSubscriptionSummary, ensureSubscriptionCurrent, isPremiumActive } from '../../../src/subscription.js';
-import { logActivity } from '../../../src/activityLog.js';
+import { requireUser } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getActivePlans, getPaymentConfig } from '../../src/paymentConfig.js';
+import { currentSubscriptionSummary, ensureSubscriptionCurrent, isPremiumActive } from '../../src/subscription.js';
+import { logActivity } from '../../src/activityLog.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);

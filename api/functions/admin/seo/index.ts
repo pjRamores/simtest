@@ -18,9 +18,9 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { logActivity } from '../../src/activityLog.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getDb } from '../../../src/db.js';
+import { logActivity } from '../../../src/activityLog.js';
 import {
   buildStaticSitemapEntries,
   deleteSeoOverride,
@@ -30,7 +30,7 @@ import {
   normalizeRedirectSource,
   upsertSeoOverride,
   URL_REDIRECTS_COLLECTION,
-} from '../../src/seo.js';
+} from '../../../src/seo.js';
 import { listIndexablePaths, PAGE_SEO, type UrlRedirect } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

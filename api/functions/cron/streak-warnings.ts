@@ -8,9 +8,9 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { ObjectId } from 'mongodb';
-import { requireCronAuth } from '../../../src/cronAuth.js';
-import { getDb } from '../../../src/db.js';
-import { sendPushTo } from '../../../src/push.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { getDb } from '../../src/db.js';
+import { sendPushTo } from '../../src/push.js';
 import type { UserGamificationBlock } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -81,8 +81,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     data: {
       candidates: atRiskUsers.length,
       attempted: results.length,
-      delivered: results.filter((r) => r.ok).length,
-      pruned: results.filter((r) => r.pruned).length,
+      delivered: results.filter((r: any) => r.ok).length,
+      pruned: results.filter((r: any) => r.pruned).length,
     },
   });
 }

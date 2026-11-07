@@ -7,11 +7,11 @@
  * AND this is their last linked identity, the request is rejected.
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from '../../../src/db.js';
-import { requireUser } from '../../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { isSupportedProvider } from '../../../src/oidc/providers.js';
-import { countUserIdentities, deleteIdentity } from '../../../src/oidc/identities.js';
+import { getDb } from '../../src/db.js';
+import { requireUser } from '../../src/auth.js';
+import { logActivity } from '../../src/activityLog.js';
+import { isSupportedProvider } from '../../src/oidc/providers.js';
+import { countUserIdentities, deleteIdentity } from '../../src/oidc/identities.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

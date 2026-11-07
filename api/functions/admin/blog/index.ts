@@ -73,7 +73,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         title: typeof body.title === 'string' ? body.title : undefined,
         summary: typeof body.summary === 'string' ? body.summary : undefined,
         body: typeof body.body === 'string' ? body.body : undefined,
-        heroImage: body.HeroImage === null ? null : typeof body.HeroImage === 'string' ? body.heroImage : undefined,
+        heroImage: body.HeroImage === null ? null : typeof body.HeroImage === 'string' ? body.HeroImage : undefined,
         authorName: typeof body.authorName === 'string' ? body.authorName : undefined,
         tags: Array.isArray(body.tags) ? (body.tags as string[]) : undefined,
         status: BLOG_STATUSES.includes(body.status as BlogStatus) ? (body.status as BlogStatus) : undefined,

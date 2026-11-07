@@ -10,7 +10,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../../src/auth.js';
-import { getExamDbForRequest, getExamsSlug } from '../../../src/examRequest.js';
+import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
 import { logActivity } from '../../../src/activityLog.js';
 import { getExamSubjectKeys } from '@simtest/shared';
 import { normalizeRichContentBlocks } from '../../../src/questionManagement.js';
@@ -58,7 +58,7 @@ if (req.method === 'PUT') {
     if (typeof body[k] === 'string') set[k] = String(body[k]).trim();
   }
   if (typeof body.subjectArea === 'string') {
-    if (!getExamSubjectKeys(getExamsSlug(req)).includes(body.subjectArea)) {
+    if (!getExamSubjectKeys(getExamSlug(req)).includes(body.subjectArea)) {
       return res.status(400).json({ success: false, error: 'Invalid subjectArea' });
     }
     set.subjectArea = body.subjectArea;

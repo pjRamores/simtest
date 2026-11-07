@@ -236,7 +236,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // 3. Else create a brand-new user.
   if (!user) {
     const email = profile.email?.toLowerCase() ?? `social-${provider}-${profile.providerUserId}@no-email.local`;
-    const { first, last } = deriveNames(profile.name, profile.email);
+    const { first, last } = deriveNames(profile.name ?? null, profile.email);
     const now = new Date();
     const insert = await users.insertOne({
       _id: new ObjectId(),
@@ -286,8 +286,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     email: user.email,
     role,
     ip: extractClientIp(req),
-    userAgent: (req.headers['user-agent']) as string | undefined,
-    fingerprint: (req.headers['x-device-fingerprint']) as string | undefined,
+    userAgent: (req.headers['user-agent']) as string | null,
+    fingerprint: (req.headers['x-device-fingerprint']) as string | null,
   });
   const hasPassword = !!(user.auth?.hasPassword || user.auth?.passwordHash || user.passwordHash);
 

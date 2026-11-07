@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getExam, resolveExamTokensDeep } from '@simtest/shared';
-import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

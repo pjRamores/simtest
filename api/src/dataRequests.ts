@@ -75,14 +75,14 @@ const user = options.includePersonalInfo
   : null;
 
 const examSessions = options.includeExamHistory
-  ? (await Promise.all(examDbs.map((examDb) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat()
+  ? (await Promise.all(examDbs.map((examDb) => examDb.db.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat()
   : null;
 
 let stats: Record<string, unknown> | null = null;
 if (options.includeStats) {
-  const completed = (await Promise.all(examDbs.map((examDb) => examDb.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat();
+  const completed = (await Promise.all(examDbs.map((examDb) => examDb.db.collection('exam_sessions').find({ userId, status: 'completed' }).toArray()))).flat();
   const total = completed.length;
-  const avg = total === 0 ? 0 : completed.reduce((sum, s) => sum + (((s.score ?? {}).percentage as number | undefined) ?? 0), 0) / total;
+  const avg = total === 0 ? 0 : completed.reduce((sum: number, s: any) => sum + (((s.score ?? {}).percentage as number | undefined) ?? 0), 0) / total;
   stats = { totalCompleted: total, averageScore: Math.round(avg * 10) / 10 };
 }
 

@@ -50,7 +50,7 @@ async function getDashboard(req: VercelRequest, res: VercelResponse) {
   const levelMap = (
     logsByLevel as Array<{
       _id: string;
-      Count: number;
+      count: number;
     }>
   ).reduce<Record<string, number>>((acc, row) => {
     acc[row._id || 'unknown'] = row.count;

@@ -40,5 +40,5 @@ export interface EmailSender {
 }
 
 export function formatFrom(from: SenderIdentity): string {
-    return `${from.fromName} <${from.address}>`;
+    return `${from.fromName} <${from.fromAddress}>`;
 }

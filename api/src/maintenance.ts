@@ -65,7 +65,7 @@ export function defaultMaintenanceConfig() {
     type: 'full' as const,
     affectedServices: ['all'],
     advanceNoticeMinutes: Number(process.env.MAINTENANCE_ADVANCE_NOTICE_DEFAULT || '60'),
-    showingCountdown: true,
+    showCountdown: true,
     sessionHandling: {
       allowActiveExamsToFinish: true,
       extendExamTimers: true,

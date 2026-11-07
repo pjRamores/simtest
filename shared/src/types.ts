@@ -1229,7 +1229,7 @@ export type AchievementCondition =
   | { kind: 'totalXp'; gte: number }
   | { kind: 'levelReached'; gte: number }
   | { kind: 'questionsAnswered'; gte: number }
-  | { kind: 'correct Answers'; gte: number }
+  | { kind: 'correctAnswers'; gte: number }
   | { kind: 'practiceSessions'; gte: number }
   | { kind: 'perfectSubject'; subject: string; gte: number }
   | { kind: 'studyMinutes'; gte: number }

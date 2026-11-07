@@ -2,8 +2,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { buildMaintenanceStatus } from '../../../src/maintenance.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { buildMaintenanceStatus } from '../../src/maintenance.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

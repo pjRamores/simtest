@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from '../src/db.js';
+import { getDb } from '../../src/db.js';
 import { requireCronAuth } from '../../src/cronAuth.js';
 import { evaluateAlertRules } from '../../src/monitoring/alerts.js';
 import { metricsCollector } from '../../src/monitoring/metrics.js';

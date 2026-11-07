@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireUser } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
+import { requireUser } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'PUT') {

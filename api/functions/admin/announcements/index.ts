@@ -7,9 +7,9 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { logActivity } from '../../src/activityLog.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getDb } from '../../../src/db.js';
+import { logActivity } from '../../../src/activityLog.js';
 import { ANNOUNCEMENT_TYPES } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

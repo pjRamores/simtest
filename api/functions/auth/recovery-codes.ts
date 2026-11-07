@@ -8,11 +8,11 @@
  */
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getDb } from '../../../src/db.js';
-import { requireUser } from '../../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { clientIp, rateLimit } from '../../../src/oidc/rateLimit.js';
-import { consumeRecoveryCode, countUnusedRecoveryCodes, generatePlainRecoveryCodes, hashRecoveryCodes, signRecoveryToken } from '../../../src/recovery.js';
+import { getDb } from '../../src/db.js';
+import { requireUser } from '../../src/auth.js';
+import { logActivity } from '../../src/activityLog.js';
+import { clientIp, rateLimit } from '../../src/oidc/rateLimit.js';
+import { consumeRecoveryCode, countUnusedRecoveryCodes, generatePlainRecoveryCodes, hashRecoveryCodes, signRecoveryToken } from '../../src/recovery.js';
 import { RECOVERY_TOKEN_TTL_SECONDS } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

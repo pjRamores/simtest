@@ -9,7 +9,7 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { type Db, ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
+import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
 import { getExamDbForRequest } from '../../../src/examRequest.js';
 import { logActivity } from '../../../src/activityLog.js';

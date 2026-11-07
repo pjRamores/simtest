@@ -25,7 +25,7 @@ export async function parseMultipart(req: VercelRequest): Promise<MultipartResul
 
     const bb = Busboy({ headers: req.headers as Record<string, string> });
     const fields: Record<string, string> = {};
-    const files: Record<string, MultipartFile> = [];
+    const files: Record<string, MultipartFile> = {};
 
     bb.on('field', (name, value) => {
       fields[name] = value;
@@ -41,9 +41,9 @@ export async function parseMultipart(req: VercelRequest): Promise<MultipartResul
       stream.on('end', () => {
         files[name] = {
           fieldName: name,
-          filename: info.filename,
-          mimeType: info.mimeType,
-          encoding: info.encoding,
+          filename: info.filename || '',
+          mimeType: info.mimeType || '',
+          encoding: info.encoding || '',
           size,
           buffer: Buffer.concat(chunks),
         };

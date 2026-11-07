@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireAdmin } from '../../src/auth.js';
-import { getAllExamDbs, getDb } from '../../src/db.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getAllExamDbs, getDb } from '../../../src/db.js';
 import {
   activateMaintenanceWindow,
   buildMaintenanceStatus,
@@ -9,7 +9,7 @@ import {
   defaultMaintenanceConfig,
   type MaintenanceStatus,
   type MaintenanceWindowDoc,
-} from '../../src/maintenance.js';
+} from '../../../src/maintenance.js';
 
 function getResource(req: VercelRequest): string {
   return typeof req.query.resource === 'string' ? req.query.resource : 'windows';
@@ -123,8 +123,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // In-progress attempts live in each exam's DB - fan out for the global view.
     const examDbs = await getAllExamDbs();
     const perDb = await Promise.all(
-      examDbs.map(({ db: examDb }) =>
-        examDb
+      examDbs.map((examDb: any) =>
+        examDb.db
           .collection('exam_sessions')
           .find({ status: 'in_progress' })
           .project({ userId: 1, startedAt: 1, updatedAt: 1, config: 1, offlineData: 1, devices: 1 })
@@ -135,7 +135,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     );
     const sessions = perDb
       .flat()
-      .sort((a, b) => {
+      .sort((a: any, b: any) => {
         const at = a.updatedAt instanceof Date ? a.updatedAt.getTime() : 0;
         const bt = b.updatedAt instanceof Date ? b.updatedAt.getTime() : 0;
         return bt - at;

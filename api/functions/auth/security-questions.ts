@@ -10,8 +10,8 @@ import { getDb } from '../../src/db.js';
 import { requireUser } from '../../src/auth.js';
 import { logActivity } from '../../src/activityLog.js';
 import { clientIp, rateLimit } from '../../src/oidc/rateLimit.js';
-import { hashSecurityAnswers, signRecoveryToken, type StoredSecurityQuestion, verifySecurityAnswers } from '../../../src/recovery.js';
-import { RECOVERY_TOKEN_TTL_SECONDS, SECURITY_QUESTION_BANK, SECURITY_REQUESTS_REQUIRED } from '@simtest/shared';
+import { hashSecurityAnswers, signRecoveryToken, type StoredSecurityQuestion, verifySecurityAnswers } from '../../src/recovery.js';
+import { RECOVERY_TOKEN_TTL_SECONDS, SECURITY_QUESTION_BANK, SECURITY_QUESTIONS_REQUIRED } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const action = (req.query.action ?? '')?.toString();
@@ -31,10 +31,10 @@ async function set(req: VercelRequest, res: VercelResponse) {
   const { questions } = (req.body ?? {}) as {
     questions?: { question: string; answer: string }[];
   };
-  if (!Array.isArray(questions) || questions.length !== SECURITY_REQUESTS_REQUIRED) {
+  if (!Array.isArray(questions) || questions.length !== SECURITY_QUESTIONS_REQUIRED) {
     return res.status(400).json({
       success: false,
-      error: `Exactly ${SECURITY_REQUESTS_REQUIRED} questions are required.`,
+      error: `Exactly ${SECURITY_QUESTIONS_REQUIRED} questions are required.`,
     });
   }
   for (const q of questions) {
@@ -110,7 +110,7 @@ async function verify(req: VercelRequest, res: VercelResponse) {
     email?: string;
     answers?: { questionIndex: number; answer: string }[];
   };
-  if (!email || !Array.isArray(answers) || answers.length !== SECURITY_REQUESTS_REQUIRED) {
+  if (!email || !Array.isArray(answers) || answers.length !== SECURITY_QUESTIONS_REQUIRED) {
     return res.status(400).json({ success: false, error: 'Email and all three answers are required.' });
   }
   const lookup = email.toLowerCase().trim();
@@ -130,7 +130,7 @@ async function verify(req: VercelRequest, res: VercelResponse) {
     return res.status(401).json({ success: false, error: 'Verification failed.' });
   }
   const stored = (user.security?.securityQuestions ?? []) as StoredSecurityQuestion[];
-  if (stored.length !== SECURITY_REQUESTS_REQUIRED) {
+  if (stored.length !== SECURITY_QUESTIONS_REQUIRED) {
     return res.status(400).json({ success: false, error: 'No security questions on file.' });
   }
   const ok = await verifySecurityAnswers(stored, answers);

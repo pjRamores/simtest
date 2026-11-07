@@ -216,7 +216,7 @@ async function evaluateThreshold(rule: AlertRuleDocument, db: Db): Promise<{ fir
     }
     const points = await db.collection('metrics').find(filters).project({ value: 1 }).toArray();
     if (!points.length) return { firing: false, value: null };
-    const avg = points.reduce((sum, item) => sum + Number(item as { value?: number }).value ?? 0, 0) / points.length;
+    const avg = points.reduce((sum, item) => sum + Number((item as { value?: number }).value ?? 0), 0) / points.length;
     return { firing: compare(avg, condition.operator, condition.value), value: avg };
 }
 
@@ -523,15 +523,15 @@ export function defaultAlertRulesSeed(createdBy: ObjectId): AlertRuleDocument[] 
       isActive: true,
       condition: {
         type: 'pattern',
-        metric: 'null',
+        metric: null,
         operator: 'gt',
         value: 0,
         duration: 0,
-        dimensions: 'null',
-        changePercent: 'null',
-        comparedTo: 'null',
-        expectedMetric: 'null',
-        maxAbsenceSeconds: 'null',
+        dimensions: null,
+        changePercent: null,
+        comparedTo: null,
+        expectedMetric: null,
+        maxAbsenceSeconds: null,
         logLevel: 'error',
         logPattern: 'subscription|expiry',
         countThreshold: 3,

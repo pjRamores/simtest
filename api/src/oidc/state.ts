@@ -27,7 +27,7 @@ export interface OAuthStateDoc {
 const TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 function b64url(buf: Buffer): string {
-    return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\\//g, '_');
+    return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 
 export function randomState(): string {

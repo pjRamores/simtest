@@ -93,15 +93,16 @@ async function dashboard(_req: VercelRequest, res: VercelResponse) {
   ]);
 
   const byType = Object.fromEntries(SUPPORT_TICKET_TYPES.map((t) => [t, 0])) as Record<SupportTicketType, number>;
-  for (const e of typeAgg) byType[e._id as SupportTicketType] = e.c as number;
+  for (const e of typeAgg as { _id: SupportTicketType; c: number }[]) byType[e._id] = e.c;
 
   const byPriority = Object.fromEntries(SUPPORT_TICKET_PRIORITIES.map((p) => [p, 0])) as Record<SupportTicketPriority, number>;
-  for (const e of priorityAgg) byPriority[e._id as SupportTicketPriority] = e.c as number;
+  for (const e of priorityAgg as { _id: SupportTicketPriority; c: number }[]) byPriority[e._id] = e.c;
 
   const avgResolutionHours =
-    resolvedSamples.length === 0
+    Array.isArray(resolvedSamples) && resolvedSamples.length === 0
       ? 0
-      : Math.round(
+      : Array.isArray(resolvedSamples)
+      ? Math.round(
           (resolvedSamples.reduce((sum, doc) => {
             const created = (doc as { createdAt: Date }).createdAt.getTime();
             const resolved = (doc as { resolution: { resolvedAt: Date } }).resolution.resolvedAt.getTime();
@@ -109,7 +110,8 @@ async function dashboard(_req: VercelRequest, res: VercelResponse) {
           }, 0) /
             resolvedSamples.length) *
             10,
-        ) / 10;
+        ) / 10
+      : 0;
 
   const oldestOpenTicket = oldest[0]
     ? {
@@ -299,14 +301,14 @@ async function updateStatus(req: VercelRequest, res: VercelResponse, ticketNumbe
   };
 
   const set: Record<string, unknown> = { updatedAt: new Date() };
-  const push: Record<string, unknown[]> = [];
+  const push: Record<string, unknown[]> = {};
 
   if (status) {
     if (!SUPPORT_TICKET_STATUSES.includes(status)) {
       return res.status(400).json({ success: false, error: 'Invalid status.' });
     }
     set.status = status;
-    push.push(systemMessage(`Status changed to "${status}" by ${admin.email}`));
+    push.messages = [systemMessage(`Status changed to "${status}" by ${admin.email}`)];
     if (status === 'resolved' || status === 'rejected') {
       set['resolution.resolvedAt'] = new Date();
       set['resolution.resolveBy'] = admin._id;
@@ -320,16 +322,16 @@ async function updateStatus(req: VercelRequest, res: VercelResponse, ticketNumbe
       return res.status(400).json({ success: false, error: 'Invalid priority.' });
     }
     set.priority = priority;
-    push.push(systemMessage(`Priority changed to "${priority}" by ${admin.email}`));
+    push.messages = [systemMessage(`Priority changed to "${priority}" by ${admin.email}`)];
   }
 
   if (assignedTo !== undefined) {
     if (assignedTo === null) {
       set.assignedTo = null;
-      push.push(systemMessage(`Unassigned by ${admin.email}`));
+      push.messages = [systemMessage(`Unassigned by ${admin.email}`)];
     } else if (ObjectId.isValid(assignedTo)) {
       set.assignedTo = new ObjectId(assignedTo);
-      push.push(systemMessage(`Assigned to ${assignedTo} by ${admin.email}`));
+      push.messages = [systemMessage(`Assigned to ${assignedTo} by ${admin.email}`)];
     } else {
       return res.status(400).json({ success: false, error: 'Invalid assignedTo.' });
     }
@@ -337,8 +339,8 @@ async function updateStatus(req: VercelRequest, res: VercelResponse, ticketNumbe
 
   const db = await getDb();
   const update: Record<string, unknown> = { $set: set };
-  if (push.length > 0) {
-    update.$push = { messages: { $each: push } };
+  if (push.messages && push.messages.length > 0) {
+    update.$push = { messages: { $each: push.messages } };
   }
   const r = await db.collection<SupportTicketDoc>('support_tickets').findOneAndUpdate({ ticketNumber }, update, { returnDocument: 'after' });
 

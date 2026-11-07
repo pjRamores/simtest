@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
-import { getDb } from '../src/db.js';
+import { getDb } from '../../src/db.ts';
 import { sendPasswordResetEmail } from '../../src/email.js';
 import { RESET_TOKEN_EXPIRY_HOURS } from '@simtest/shared';
 

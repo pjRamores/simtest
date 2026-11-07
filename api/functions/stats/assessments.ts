@@ -58,7 +58,7 @@ interface DbStudyPlanAssessment {
     createdAt: Date;
 }
 
-export default async function handler(req, res, use) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
   if (!user) return;
   const db = await getExamDbForRequest(req);

@@ -1,9 +1,9 @@
 import { lookup } from 'node:dns/promises';
 import type { Db } from 'mongodb';
-import { getDb } from '../../src/db.js';
-import { getMonitoringConfig } from '../../src/config.js';
-import { upsertHealthAlert } from '../../src/alerts.js';
-import { createLogger } from '../../src/logger.js';
+import { getDb } from '../db';
+import { getMonitoringConfig } from './config';
+import { upsertHealthAlert } from './alerts';
+import { createLogger } from './logger';
 import type { HealthCheckResult } from './types.js';
 
 const log = createLogger('scheduler');

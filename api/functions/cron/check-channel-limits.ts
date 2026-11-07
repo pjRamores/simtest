@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireCronAuth } from '../../../src/cronAuth.js';
-import { getDb } from '../../../src/db.js';
-import { getPaymentConfig, savePaymentConfig } from '../../../src/paymentConfig.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
+import { getDb } from '../../src/db.js';
+import { getPaymentConfig, savePaymentConfig } from '../../src/paymentConfig.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!requireCronAuth(req, res)) return;
@@ -13,7 +13,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const date = new Date().toISOString().slice(0, 10);
   const month = new Date().toISOString().slice(0, 7);
 
-  const channels = config.manual.channels.map((channel) => {
+  const channels = config.manual.channels.map((channel: any) => {
     const dailyMax = channel.limits.daily.max;
     const monthlyMax = channel.limits.monthly.max;
 
@@ -48,7 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     success: true,
     data: {
       checked: channels.length,
-      autoDisabled: channels.filter((c) => c.autoDisabled).length,
+      autoDisabled: channels.filter((c: any) => c.autoDisabled).length,
     },
   });
 }

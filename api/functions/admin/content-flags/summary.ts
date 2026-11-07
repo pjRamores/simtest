@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../../src/auth.js';
-import { getExamDbForRequest } from '../../src/examRequest.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getExamDbForRequest } from '../../../src/examRequest.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .aggregate([{ $group: { _id: '$reason', n: { $sum: 1 } } }])
       .toArray(),
   ]);
-  const toMap = (a: { _id: string; n: number }) => a.reduce<Record<string, number>>((acc, r) => ({ ...acc, [String(r._id ?? 'unknown')]: r.n }), {});
+  const toMap = (a: { _id: string; n: number }[]) => a.reduce<Record<string, number>>((acc, r) => ({ ...acc, [String(r._id ?? 'unknown')]: r.n }), {});
 
   return res.status(200).json({
     success: true,
