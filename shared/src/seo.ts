@@ -50,8 +50,7 @@ export const PAGE_SEO: Record<string, PageSeoConfig> = {
     title: 'SimTest - Free Practice Exams for Students & Professionals',
     bareTitle: true,
     description:
-      'Prepare with thousands of realistic practice questions across college admission, licensure, civil service, and certification exams. Track progress, spot weak areas, and
-      build confidence. Free to start.',
+      'Prepare with thousands of realistic practice questions across college admission, licensure, civil service, and certification exams. Track progress, spot weak areas, and build confidence. Free to start.',
     keywords: ['online reviewer', 'practice test', 'exam simulator', 'online review platform', 'free reviewer online', 'mock exam'],
     indexable: true,
     priority: 1.0,

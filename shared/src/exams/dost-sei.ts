@@ -118,6 +118,7 @@ export const DOST_SEI_EXAM: ExamDefinition = {
     timeLimit: 180,
     passingPercentage: 60,
   },
+  theme: { primary: GREEN, secondary: LIME, accent: ACCENT.amber },
   branding: {
     siteName: 'DOST-SEI Scholarship Simulator',
     siteUrl: 'https://www.simtest.uk',

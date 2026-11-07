@@ -114,6 +114,7 @@ export const CSC_EXAM: ExamDefinition = {
     timeLimit: 180,
     passingPercentage: 80,
   },
+  theme: { primary: INDIGO, secondary: BLUE, accent: ACCENT.amber },
   branding: {
     siteName: 'Civil Service Exam Simulator',
     siteUrl: 'https://www.simtest.uk',

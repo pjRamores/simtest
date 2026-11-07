@@ -12,7 +12,7 @@ export const PSHS_NCE_EXAM: ExamDefinition = {
   fullExamName: 'Philippine Science High School National Competitive Examination',
   tagline: 'Qualify for the Philippine Science High School System.',
   isFullyImplemented: false,
-  subtests: [
+  subjects: [
     {
       key: 'Scientific Ability',
       label: 'Scientific Ability',

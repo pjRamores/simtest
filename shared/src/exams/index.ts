@@ -4,7 +4,7 @@ import { PSHS_NCE_EXAM } from './pshs-nce.js';
 import { NMAT_EXAM } from './nmat.js';
 import { LET_EXAM } from './let.js';
 import { CSC_EXAM } from './csc.js';
-import { NAPOLCOM_EXAM } from './nabolcom.js';
+import { NAPOLCOM_EXAM } from './napolcom.js';
 import { AWS_CCP_EXAM } from './aws-ccp.js';
 import { TESDA_BOOKKEEPING_EXAM } from './tesda-bookkeeping.js';
 import { JLPT_EXAM } from './jlpt.js';

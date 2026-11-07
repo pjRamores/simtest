@@ -117,48 +117,48 @@ export const NMAT_EXAM: ExamDefinition = {
     theme: { primary: VIOLET, secondary: FUCHSIA, accent: ACCENT.cyan },
 
     branding:
-    {
-        siteName: 'NMAT Simulator',
-        siteUrl: 'https://www.simtest.uk',
-        emailFrom: 'NMAT Simulator <noreply@simtest.uk>',
-        home: {
-            badge: 'Coming soon',
-            heroHeadline: 'Practice for the National Medical Admission Test',
-            heroHighlight: 'NMAT',
-            heroSubheadline: 'Build speed and accuracy across verbal, inductive, quantitative, and perceptual reasoning subtests.',
-            heroStats: [
-                { label: 'Subtests', value: '4' },
-                { label: 'Questions', value: '100' },
-                { label: 'Time Limit', value: '3h' },
-            ],
-            features: [
-                { icon: '🤊', title: 'Realistic simulation', description: "Timed practice across NMAT's verbal, inductive, quantitative, and perceptual subtests." },
-                { icon: '🚬', title: 'Instant scoring', description: 'See your score and per-section breakdown the moment you submit.' },
-                { icon: '📞', title: 'Smart analytics', description: 'Track progress over time and surface your weak areas.' },
-                { icon: '🖤', title: 'Focused review', description: 'Read the correct answer and explanation for every item.' },
-            ],
-            faq: [
-                {
-                    question: 'What does the NMAT measure?',
-                    answer: 'Part I tests mental ability across verbal, inductive, quantitative, and perceptual reasoning; Part II covers science subjects.',
-                },
-                {
-                    question: 'How is the NMAT scored?', answer: 'Scores are reported as percentile ranks, and many medical schools set a minimum percentile for admission.' },
-                {
-                    question: 'Is this affiliated with the CEM?',
-                    answer: 'No. This is an independent study tool and is not affiliated with, endorsed by, or connected to the Center for Educational Measurement.',
-                },
-            ],
+        {
+            siteName: 'NMAT Simulator',
+            siteUrl: 'https://www.simtest.uk',
+            emailFrom: 'NMAT Simulator <noreply@simtest.uk>'
         },
-        seo: {
-            titleSuffix: ' | NMAT Simulator',
-            landingTitle: 'NMAT Simulator — Practice for the National Medical Admission Test',
-            defaultDescription: 'Prepare for the NMAT with realistic aptitude practice across all four reasoning subtests.',
-            keywords: ['NMAT reviewer', 'NMAT practice test', 'medical school entrance exam'],
-        },
-        chrome: {
-            brandGlyph: '%',
-            footerTagline: 'Timed NMAT practice for verbal, inductive, and quantitative reasoning plus perceptual acuity — sharpen the thinking medical school demands.',
-        },
+    home: {
+        badge: 'Coming soon',
+        heroHeadline: 'Practice for the National Medical Admission Test',
+        heroHighlight: 'NMAT',
+        heroSubheadline: 'Build speed and accuracy across verbal, inductive, quantitative, and perceptual reasoning subtests.',
+        heroStats: [
+            { label: 'Subtests', value: '4' },
+            { label: 'Questions', value: '100' },
+            { label: 'Time Limit', value: '3h' },
+        ],
+        features: [
+            { icon: '🤊', title: 'Realistic simulation', description: "Timed practice across NMAT's verbal, inductive, quantitative, and perceptual subtests." },
+            { icon: '🚬', title: 'Instant scoring', description: 'See your score and per-section breakdown the moment you submit.' },
+            { icon: '📞', title: 'Smart analytics', description: 'Track progress over time and surface your weak areas.' },
+            { icon: '🖤', title: 'Focused review', description: 'Read the correct answer and explanation for every item.' },
+        ],
+        faq: [
+            {
+                question: 'What does the NMAT measure?',
+                answer: 'Part I tests mental ability across verbal, inductive, quantitative, and perceptual reasoning; Part II covers science subjects.',
+            },
+            {
+                question: 'How is the NMAT scored?', answer: 'Scores are reported as percentile ranks, and many medical schools set a minimum percentile for admission.' },
+            {
+                question: 'Is this affiliated with the CEM?',
+                answer: 'No. This is an independent study tool and is not affiliated with, endorsed by, or connected to the Center for Educational Measurement.',
+            },
+        ],
+    },
+    seo: {
+        titleSuffix: ' | NMAT Simulator',
+        landingTitle: 'NMAT Simulator — Practice for the National Medical Admission Test',
+        defaultDescription: 'Prepare for the NMAT with realistic aptitude practice across all four reasoning subtests.',
+        keywords: ['NMAT reviewer', 'NMAT practice test', 'medical school entrance exam'],
+    },
+    chrome: {
+        brandGlyph: '%',
+        footerTagline: 'Timed NMAT practice for verbal, inductive, and quantitative reasoning plus perceptual acuity — sharpen the thinking medical school demands.',
     }
 };

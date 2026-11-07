@@ -269,7 +269,7 @@ export function allocateModuleDays(
   studyDays: Date[],
   subjectNeeds: SubjectNeed[],
   template: StudyPlanTemplate,
-): Array<StudyModule & { allocatedDays: Date[] }} {
+): Array<StudyModule & { allocatedDays: Date[] }> {
   if (!modules.length || !studyDays.length) return [];
   const needMap = new Map(subjectNeeds.map((n) => [n.subjectArea, n]));
 
@@ -325,8 +325,8 @@ export async function assignLessonsToActivities(db: Db, modules: Array<StudyModu
         (l) =>
           l.subjectArea === module.subjectArea &&
           (module.subtopic.toLowerCase().includes(String(l.subtopic).toLowerCase()) ||
-            String(l.subtopic).toLowerCase().includes(module.subtopic.toLowerCase())))
-      ) ? lessons.find((l) => l.subjectArea === module.subjectArea);
+            String(l.subtopic).toLowerCase().includes(module.subtopic.toLowerCase()))
+      ) ?? lessons.find((l) => l.subjectArea === module.subjectArea);
 
     const dayCount = Math.max(2, module.allocatedDays.length);
     const sessions = module.allocatedDays.map((date, idx) => buildSession(module, lesson?._id?.toString() ?? null, date, idx + 1, dayCount));
@@ -827,7 +827,7 @@ export function toApiDiagnostic(diagnostic: DbDiagnosticTest) {
         ...q,
         questionId: q.questionId.toString(),
       })),
-    }));
+    }))
   };
 }
 export function calculateSectionInsights(questions: DbDiagnosticTest['sections'][number]['questions']): {
@@ -877,7 +877,7 @@ export function summaryFromPlan(plan: StudyPlan) {
       startDay: phase.startDay,
       endDay: phase.endDay,
       modules: phase.modules.length,
-    }));
+    }))
   };
 }
 
@@ -1149,4 +1149,8 @@ function toIso(value: Date | string): string {
 function average(values: number[]): number {
   if (!values.length) return 0;
   return Math.round((values.reduce((acc, cur) => acc + cur, 0) / values.length) * 100) / 100;
+}
+
+function escapeRegex(value: string): string {
+    return value.replace(/[\.*+?^${}()|\\]/g, '\\$&');
 }

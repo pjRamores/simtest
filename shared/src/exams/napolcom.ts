@@ -6,7 +6,7 @@ export const NAPOLCOM_EXAM: ExamDefinition = {
   id: 'napolcom',
   slug: 'napolcom',
   dbName: 'simtest_napolcom',
-  category: 'government_entreprise',
+  category: 'government_entrance',
   name: 'NAPOLCOM Exam Simulator',
   shortName: 'NAPOLCOM',
   fullExamName: 'National Police Commission Entrance Examination',

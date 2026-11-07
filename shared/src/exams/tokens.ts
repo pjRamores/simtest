@@ -22,7 +22,7 @@ export function resolveExamTokens(text: string, exam: ExamDefinition): string {
   let out = text;
   for (const [token, get] of Object.entries(EXAM_TOKENS)) {
     if (out.includes(token)) {
-      out = out.split(token).join(get(exexam));
+      out = out.split(token).join(get(exam));
     }
   }
   return out;

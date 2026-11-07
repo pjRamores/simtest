@@ -233,7 +233,7 @@ export interface StudyLesson {
     format: 'markdown' | 'structured';
     body: string | null;
     sections:
-    | {
+     {
       type: 'text' | 'definition' | 'formula' | 'example' | 'tip' | 'warning' | 'summary' | 'diagram_placeholder';
       title: string | null;
       content: string;
@@ -243,8 +243,7 @@ export interface StudyLesson {
         solution: string;
         explanation: string;
       } | null;
-    }[];
-    | null;
+    } | null;
   };
   keyTakeaways: string[];
   quickReference: { label: string; value: string }[];
