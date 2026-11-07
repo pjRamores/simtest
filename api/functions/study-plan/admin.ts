@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import type { StudyPlanTemplate } from '@simtest/shared';
-import { requireAdmin } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { getExamDbForRequest } from '../../src/examRequest.js';
-import { normalizeLesson } from '../../src/studyPlan.js';
+import { requireAdmin } from '../../src/auth';
+import { getDb } from '../../src/db';
+import { getExamDbForRequest } from '../../src/examRequest';
+import { normalizeLesson } from '../../src/studyPlan';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const admin = await requireAdmin(req, res);
   if (!admin) return;

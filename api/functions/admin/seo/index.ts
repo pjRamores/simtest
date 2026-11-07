@@ -31,7 +31,7 @@ import {
   upsertSeoOverride,
   URL_REDIRECTS_COLLECTION,
 } from '../../../src/seo.js';
-import { listIndexablePaths, PAGE_SEO, type UrlRedirect } from '@simtest/shared';
+import { listIndexablePaths, PAGE_SEO } from '@simtest/shared';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const admin = await requireAdmin(req, res);
@@ -156,7 +156,17 @@ async function handleRedirects(req: VercelRequest, res: VercelResponse, db: Awai
       targetId: result.insertedId,
       metadata: { source: parsed.value.source, destination: parsed.value.destination },
     });
-    return res.status(201).json({ success: true, data: { ...doc, _id: result.insertedId.toString() } as UrlRedirect });
+    // Ensure property names match UrlRedirect interface
+    const redirectResponse = {
+      _id: result.insertedId.toString(),
+      createdAt: doc.createdAt,
+      updatedAt: doc.updatedAt,
+      source: doc.source,
+      destination: doc.destination,
+      type: doc.type,
+      isActive: doc.isActive
+    };
+    return res.status(201).json({ success: true, data: redirectResponse });
   }
 
   const id = typeof req.query.id === 'string' ? req.query.id : '';

@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireUser } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
-import { awardXp } from '../../src/gamification.js';
+import { requireUser } from '../../src/auth';
+import { getDb } from '../../src/db';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest';
+import { awardXp } from '../../src/gamification';
 import {
     computeSchedule,
     type DbStudyPlan,
@@ -12,7 +12,7 @@ import {
     sanitizeQuestionForClient,
     selectAssessmentQuestions,
     toApiStudyPlan,
-} from "../../src/studyPlan.js";
+} from "../../src/studyPlan";
 
 interface DbStudyPlanAssessment {
     _id: ObjectId;

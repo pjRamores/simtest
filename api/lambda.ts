@@ -139,7 +139,7 @@ app.get('/api/media/question-asset/:id', (req, res) => {
 const statsOverview = lazy(() => import('./functions/stats/overview.js'));
 const statsSummary = lazy(() => import('./functions/stats/summary.js'));
 const statsLeaderboard = lazy(() => import('./functions/stats/leaderboard.js'));
-const statsWeakAreas = lazy(() => import('./functions/stats/weak-area.js'));
+const statsWeakAreas = lazy(() => import('./functions/stats/weak-areas.js'));
 const statsProgress = lazy(() => import('./functions/stats/progress-over-time.js'));
 const statsSubject = lazy(() => import('./functions/stats/subject-breakdown.js'));
 const statsDifficulty = lazy(() => import('./functions/stats/difficulty-breakdown.js'));
@@ -604,7 +604,7 @@ app.post('/api/admin/auth/providers/:provider/test', adapt(adminAuthProviders));
 
 // — Admin - Settings
 
-const adminSettings = lazy(() => import('./functions/admin settings.js'));
+const adminSettings = lazy(() => import('./functions/admin/settings.js'));
 const adminAdsPublish = lazy(() => import('./functions/admin/ads/publish.js'));
 const adminExamCatalogPublish = lazy(() => import('./functions/admin/exam-catalog/publish.js'));
 app.get('/api/admin/settings', adapt(adminSettings));
@@ -647,7 +647,7 @@ app.post('/api/admin/help/publish', adapt(adminHelpPublish));
 
 const adminPaymentConfig = lazy(() => import('./functions/admin/payment/config.js'));
 const adminPaymentSubmissions = lazy(() => import('./functions/admin/payment/submissions.js'));
-const adminPaymentRevenueReport = lazy(() => import('./functions/admin/payment/revenue-report.js'));
+const adminPaymentRevenueReport = lazy(() => import('./functions/admin/payment/revenue-reports.js'));
 const adminFeatures = lazy(() => import('./functions/admin/features.js'));
 const adminPromoCodes = lazy(() => import('./functions/admin/promo-codes.js'));
 const adminUserSubscription = lazy(() => import('./functions/admin/users/subscription.js'));
@@ -783,7 +783,7 @@ app.get('/api/admin/content-flags/summary', adapt(adminContentFlagsSummary));
 // — Admin — Exams
 const adminExamsIndex = lazy(() => import('./functions/admin/exams/index.js'));
 const adminExamsDetail = lazy(() => import('./functions/admin/exams/detail.js'));
-const adminExamsAssignmentHistory = lazy(() => import('./functions/admin/examsAssignment-history.js'));
+const adminExamsAssignmentHistory = lazy(() => import('./functions/admin/exams/assignment-history.js'));
 const adminPracticeSessionsIndex = lazy(() => import('./functions/admin/practice-sessions/index.js'));
 const adminPracticeSessionsDetail = lazy(() => import('./functions/admin/practice-sessions/detail.js'));
 app.get('/api/admin/exams', adapt(adminExamsIndex));
@@ -982,7 +982,7 @@ const monitoringHealth = lazy(() => import('./functions/monitoring/health.js'));
 const monitoringClientErrors = lazy(() => import('./functions/monitoring/client-errors.js'));
 const maintenanceStatus = lazy(() => import('./functions/maintenance/status.js'));
 const maintenanceNotifyMe = lazy(() => import('./functions/maintenance/notify-me.js'));
-const syncAnswers = lazy(() => import('./functions/sync/answers.js'));
+const syncAnswers = lazy(() => import('./functions/sync/answer.js'));
 const syncSessionSnapshot = lazy(() => import('./functions/sync/session-snapshot.js'));
 const syncSessionStatus = lazy(() => import('./functions/sync/session-status.js'));
 const syncRecoverSession = lazy(() => import('./functions/sync/recover-session.js'));
@@ -1101,7 +1101,7 @@ app.post('/api/account/deletion-request/:id/cancel', (req, res) => {
 const seoSitemap = lazy(() => import('./functions/seo/sitemap.js'));
 const seoRobots = lazy(() => import('./functions/seo/robots.js'));
 const seoAdsTxt = lazy(() => import('./functions/seo/ads-txt.js'));
-const seoPageMeta = lazy(() => import('./functions/seo/pageMeta.js'));
+const seoPageMeta = lazy(() => import('./functions/seo/page-meta.js'));
 const seoRedirectLookup = lazy(() => import('./functions/seo/redirect-lookup.js'));
 app.get('/api/seo/sitemap', adapt(seoSitemap));
 app.get('/api/seo/robots', adapt(seoRobots));

@@ -2,8 +2,8 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import type { SubjectArea } from '@simtest/shared';
 import { SUBJECT_AREAS } from '@simtest/shared';
-import { requireUser } from '../../src/auth.js';
-import { getExamDbForRequest } from '../../src/examRequest.js';
+import { requireUser } from '../../src/auth';
+import { getExamDbForRequest } from '../../src/examRequest';
 import {
   buildHistoricalDiagnostic,
   buildSelfAssessmentDiagnostic,
@@ -13,7 +13,7 @@ import {
   sanitizeQuestionForClient,
   startDiagnostic,
   toApiDiagnostic,
-} from '../../src/studyPlan.js';
+} from '../../src/studyPlan';
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
   if (!user) return;

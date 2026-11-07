@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import type { StudyPlanTemplate } from '@simtest/shared';
-import { requireUser } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
-import { awardXp, updateDailyStreak } from '../../src/gamification.js';
-import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
+import { requireUser } from '../../src/auth';
+import { getDb } from '../../src/db';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest';
+import { awardXp, updateDailyStreak } from '../../src/gamification';
+import { isPremiumActive, normalizeSubscription } from '../../src/subscription';
 import {
   applyAdaptation,
   computeSchedule,
@@ -21,7 +21,7 @@ import {
   summaryFromPlan,
   toApiStudyPlan,
   validateStudyPlanParameters,
-} from '../../src/studyPlan.js';
+} from '../../src/studyPlan';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const user = await requireUser(req, res);
