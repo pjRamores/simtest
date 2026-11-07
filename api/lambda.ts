@@ -314,7 +314,7 @@ app.post('/api/study-plan/assessment/:assessmentSessionId/submit', (req, res) =>
         assessmentSessionId: req.params.assessmentSessionId,
         action: 'assessment-submit',
     });
-    return adapt(studyPlanAssessments)(req as never, res asNever);
+    return adapt(studyPlanAssessments)(req as never, res as never);
 });
 
 app.get('/api/study-plan/assessment/:assessmentSessionId/review', (req, res) => {
@@ -322,7 +322,7 @@ app.get('/api/study-plan/assessment/:assessmentSessionId/review', (req, res) => 
         assessmentSessionId: req.params.assessmentSessionId,
         action: 'assessment-review',
     });
-    return adapt(studyPlanAssessments)(req as Never, res as Never);
+    return adapt(studyPlanAssessments)(req as never, res as never);
 });
 
 app.post('/api/study-plan/:planId/adapt', (req, res) => {
@@ -337,22 +337,22 @@ app.put('/api/study-plan/:planId/reschedule', (req, res) => {
 
 app.post('/api/study-plan/:planId/pause', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { planId: req.params.planId, action: 'pause' });
-    return adapt(studyPlanPlans)(req asNever, res asNever);
+    return adapt(studyPlanPlans)(req as never, res as never);
 });
 
 app.post('/api/study-plan/:planId/resume', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { planId: req.params.planId, action: 'resume' });
-    return adapt(studyPlanPlans)(req asNever, res asNever);
+    return adapt(studyPlanPlans)(req as never, res as never);
 });
 
 app.post('/api/study-plan/:planId/abandon', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { planId: req.params.planId, action: 'abandon' });
-    return adapt(studyPlanPlans)(req asNever, res asNever);
+    return adapt(studyPlanPlans)(req as never, res as never);
 });
 
 app.get('/api/study-plan/:planId/analytics', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { planId: req.params.planId, action: 'analytics' });
-    return adapt(studyPlanPlans)(req asNever, res asNever);
+    return adapt(studyPlanPlans)(req as never, res as never);
 });
 app.put('/api/admin/study-plan/templates/:id', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'templates', id: req.params.id });
@@ -431,7 +431,7 @@ app.get('/api/payment/pangmeryenda/status/:transactionId', (req, res) => {
 app.post('/api/payment/pangmeryenda/webhook', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, {
     action: 'success',
-    transactionId: String(req.query.transactionId ?? '',
+    transactionId: String(req.query.transactionId ?? ''),
   });
   return adapt(paymentPangmeryenda)(req as never, res as never);
 });
@@ -702,7 +702,7 @@ app.put('/api/admin/payment/submissions/:submissionNumber/review', (req, res) =>
         submissionNumber: req.params.submissionNumber,
         action: 'review',
     });
-    return adapt(adminPaymentSubmissions)(req as never, res asNever);
+    return adapt(adminPaymentSubmissions)(req as never, res as never);
 });
 
 app.get('/api/admin/payment/revenue-report', adapt(adminPaymentRevenueReport));
@@ -710,35 +710,35 @@ app.get('/api/admin/payment/revenue-report', adapt(adminPaymentRevenueReport));
 app.get('/api/admin/features', adapt(adminFeatures));
 app.put('/api/admin/features/:featureId', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { featureId: req.params.featureId });
-    return adapt(adminFeatures)(req as never, res asNever);
+    return adapt(adminFeatures)(req as never, res as never);
 });
 app.put('/api/admin/features/bulk', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { action: 'bulk' });
-    return adapt(adminFeatures)(req as never, res asNever);
+    return adapt(adminFeatures)(req as never, res as never);
 });
 app.post('/api/admin/features/preview', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { action: 'preview' });
-    return adapt(adminFeatures)(req as never, res asNever);
+    return adapt(adminFeatures)(req as never, res as never);
 });
 
 app.get('/api/admin/promo-codes', adapt(adminPromoCodes));
 app.post('/api/admin/promo-codes', adapt(adminPromoCodes));
 app.put('/api/admin/promo-codes/:id', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { id: req.params.id });
-    return adapt(adminPromoCodes)(req as never, res asNever);
+    return adapt(adminPromoCodes)(req as never, res as never);
 });
 app.delete('/api/admin/promo-codes/:id', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { action: 'batch' });
-    return adapt(adminPromoCodes)(req as never, res asNever);
+    return adapt(adminPromoCodes)(req as never, res as never);
 });
 
 app.post('/api/admin/users/:userId/upgrade', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { userId: req.params.userId, action: 'upgrade' });
-    return adapt(adminUserSubscription)(req as never, res asNever);
+    return adapt(adminUserSubscription)(req as never, res as never);
 });
 app.post('/api/admin/users/:userId/downgrade', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { userId: req.params.userId, action: 'downgrade' });
-    return adapt(adminUserSubscription)(req as never, res asNever);
+    return adapt(adminUserSubscription)(req as never, res as never);
 });
 app.post('/api/d admin/users/:userId/extend', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { userId: req.params.userId, action: 'extend' });
@@ -1022,7 +1022,7 @@ app.post('/api/sync/complete-offline-session', adapt(syncCompleteOfflineSession)
 function adminMaintenanceWith(resource: string, extra: Record<string, string> = {}) {
   return (req: Request, res: Response) => {
     Object.assign(req.query as Record<string, unknown>, { resource, ...extra });
-    if (req.params?.id) (req.query as Record<string, unknown]).id = req.params.id;
+    if (req.params?.id) (req.query as Record<string, unknown>).id = req.params.id;
     return adapt(adminMaintenance)(req as never, res as never);
   };
 }
@@ -1036,7 +1036,7 @@ app.get('/api/admin/maintenance/status', adminMaintenanceWith('status'));
 app.post('/api/admin/maintenance/emergency', adminMaintenanceWith('emergency'));
 app.get('/api/admin/maintenance/active-sessions', adminMaintenanceWith('active-sessions'));
 
-function adminMonitoringWith(resource: string, extra: Record<string, string> = {}} {
+function adminMonitoringWith(resource: string, extra: Record<string, string> = {}) {
   return (req: Request, res: Response) => {
     Object.assign(req.query as Record<string, unknown>, { resource, ...extra });
     if (req.params?.id) (req.query as Record<string, unknown>).id = req.params.id;

@@ -46,7 +46,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .collection('users')
     .find({ _id: { $in: dueSubs.map((s) => s.userId) } })
     .project({ _id: 1, gamificationByExam: 1 })
-    .toArray()) as Array<{ _id: ObjectId; gamificationByExam?: Record<string, { streak?: { lastActiveDate?: string | null } }}>;
+    .toArray()) as Array<{ _id: ObjectId; gamificationByExam?: Record<string, { streak?: { lastActiveDate?: string | null } }>}>;
   const activeSet = new Set(activeUsers.filter((u) => Object.values(u.gamificationByExam ?? {}).some((b) => b?.streak?.lastActiveDate === todayUtc)).map((u) => u._id.toString()));
   const toSend = dueSubs.filter((s) => !activeSet.has(s.userId.toString()));
 
@@ -78,12 +78,14 @@ function withinWindow(reminderTime: string, timezone: string | null, now: Date):
     timeZone: timezone ?? 'UTC',
     hour12: false,
     hour: '2-digit',
-    minute: '2-digit',
+    minute: '2-digit'
   });
   const parts = fmt.formatToParts(now);
   const hh = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
   const mm = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
-  const [rhStr, rmStr] = reminderTime.split(':');
+  const timeParts = reminderTime.split(':');
+  const rhStr = timeParts[0];
+  const rmStr = timeParts[1];
   const rh = Number(rhStr);
   const rm = Number(rmStr);
   if (!Number.isFinite(rh) || !Number.isFinite(rm)) return false;
