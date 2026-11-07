@@ -3,7 +3,7 @@
  * Returns the most-recent log entries (default 100), enriched with the
  * actor's name where available.
  */
-import type { VercelRequest, VercelResponse } from '@versel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
@@ -38,7 +38,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  return res.status(200).json({
+  const result = {
     success: true,
     data: {
       items: entries.map((e) => ({
@@ -53,5 +53,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         createdAt: e.createdAt,
       })),
     },
-  }));
+  };
+  
+  return res.status(200).json(result);
 }

@@ -114,10 +114,10 @@ function makeMonitoredDb(db: Db): Db {
 function databaseNameFromUri(uri: string | undefined): string | undefined {
   if (!uri) return undefined;
   // Strip the scheme + credentials/host, then take the path segment before "?".
-  const afterScheme = uri.replace(/^mongodb(\+srv)?:\/\/i, '');
+  const afterScheme = uri.replace(/^mongodb(\+srv)?:\/\/.*/, '');
   const slash = afterScheme.indexOf('/');
   if (slash === -1) return undefined;
-  const name = afterScheme.slice(slash + 1).split(/[?]/)/[0];
+  const name = afterScheme.slice(slash + 1).split(/[?]/)[0];
   if (!name) return undefined;
   try {
     return decodeURIComponent(name);

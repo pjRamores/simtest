@@ -28,7 +28,7 @@ function detectUserId(req: Request): string | null {
   try {
     const parts = token.slice(7).split('.');
     if (parts.length < 2 || !parts[1]) return null;
-    const payload = JSON.parse(buffer.from(parts[1], 'base64url').toString('utf8')) as { userId?: string };
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { userId?: string };
     return payload.userId ?? null;
   } catch {
     return null;
@@ -122,18 +122,19 @@ export function requestMonitoringMiddleware(req: Request, res: Response, next: N
       }
       if (duration > Number(process.env.SLOW_REQUEST_THRESHOLD_MS || '3000')) {
         logger.warn('perf.request.slow', {
-          method: req.path,
+          path: req.path,
           method: req.method,
           duration,
           threshold: Number(process.env.SLOW_REQUEST_THRESHOLD_MS || '3000'),
         });
       }
-    }
+    });
 
     metricsCollector.gauge('api.request.active', 1, { service: 'api' });
     next();
   });
 }
+
 export function getMonitoringState(): RequestMonitoringState | null {
   return als.getStore() ?? null;
 }

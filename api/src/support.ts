@@ -67,7 +67,7 @@ export async function nextTicketNumber(db: Db): Promise<string> {
     _id: 'support_ticket' as unknown as ObjectId,
   });
   const value = doc?.value ?? 1;
-  return `SUP-${String(value).padStart(6, '0'))}`;
+  return `SUP-${String(value).padStart(6, '0')}`;
 }
 
 export function emptyVerification(method: SupportTicketVerificationDocMethod = 'email_otp'): SupportTicketDoc['verification'] {
@@ -140,8 +140,8 @@ export function toSupportTicketDTO(doc: WithId<SupportTicketDoc>, opts: { includ
     verification,
     resolution,
     messages,
-    assignedTo: doc.assignTo?.toString() ?? null,
-    assignedToName: opts.assignToName ?? null,
+    assignedTo: doc.assignedTo?.toString() ?? null,
+    assignedToName: opts.assignedToName ?? null,
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),
   };

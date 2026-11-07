@@ -70,13 +70,13 @@ export const HELP_CATEGORIES: HelpCategoryMeta[] = [
     category: 'payment',
     name: 'Premium & Payments',
     description: 'Learn premium benefits, billing flow, and subscription lifecycle.',
-   icon: 'credit-card',
+    icon: 'credit-card',
   },
   {
     category: 'troubleshooting',
     name: 'Troubleshooting',
     description: 'Fix common issues quickly and know when to contact support.',
-   icon: 'wrench',
+    icon: 'wrench',
   },
 ];
 
@@ -92,7 +92,7 @@ export function toInt(value: unknown, fallback: number): number {
 }
 export function normalizeUserHelp(raw: unknown): UserHelpState {
   const source = (raw ?? {}) as {
-    onboardingCompleted?: Record<string, { completedAt?: Date;skippedAt?: Date | null; stepsCompleted?: number }>;
+    onboardingCompleted?: Record<string, { completedAt?: Date; skippedAt?: Date | null; stepsCompleted?: number }>;
     dismissedHelp?: string[];
     helpPreferences?: { showTooltips?: boolean; showOnboarding?: boolean; reducedHelp?: boolean };
   };
@@ -148,7 +148,7 @@ export function highlightExcerpt(text: string, term: string, radius = 90): strin
   return chunk.replace(regex, (m) => `<mark>${m}</mark>`);
 }
 
-export async function resolveOptionalUser(db: Db, req: VercelRequest): Promise<{AuthedUser & { _id: ObjectId }} | null> {
+export async function resolveOptionalUser(db: Db, req: VercelRequest): Promise<(AuthedUser & { _id: ObjectId }) | null> {
   const payload = extractToken(req) as JwtPayload | null;
   if (!payload?.userId || !ObjectId.isValid(payload.userId)) return null;
   const user = (await db.collection('users').findOne({ _id: new ObjectId(payload.userId) })) as (AuthedUser & { _id: ObjectId }) | null;
@@ -171,10 +171,10 @@ export function checkOnboardingTriggers(
   if (!completed.new_user_tour?.completedAt && !completed.new_user_tour?.skippedAt) {
     return 'new_user_tour';
   }
-  if (currentPage === '/practice-test/configue' && !completed.first_practice_tour?.completedAt && !completed.first_practice_tour?.skippedAt) {
+  if (currentPage === '/practice-test/configure' && !completed.first_practice_tour?.completedAt && !completed.first_practice_tour?.skippedAt) {
     return 'first_practice_tour';
   }
-  if ((currentPage.startsWith('/mock-exam') || currentPage === '/dashboard')) && !completed.first_mock_tour?.completedAt && !completed.first_mock_tour?.skippedAt) {
+  if ((currentPage.startsWith('/mock-exam') || currentPage === '/dashboard') && !completed.first_mock_tour?.completedAt && !completed.first_mock_tour?.skippedAt) {
     return 'first_mock_tour';
   }
   // Gamification is per-exam; use the user's highest per-exam XP as the
@@ -187,7 +187,7 @@ export function checkOnboardingTriggers(
   return null;
 }
 export function normalizeContextualPage(pathname: string): string {
-    if (/^\/exam\///.test(pathname)) return '/exam/:id';
-    if (/^\/payment\///.test(pathname)) return '/payment';
+    if (/^\/exam\//.test(pathname)) return '/exam/:id';
+    if (/^\/payment\//.test(pathname)) return '/payment';
     return pathname;
 }

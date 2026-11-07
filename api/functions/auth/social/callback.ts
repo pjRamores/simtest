@@ -13,7 +13,7 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { getDb } from '../../src/db.js';
+import { getDb } from '../../../src/db.js';
 import { signTokenWithSession } from '../../../src/security/sessions.js';
 import { extractClientIp } from '../../../src/security/requestContext.js';
 import { logActivity } from '../../../src/activityLog.js';
@@ -286,8 +286,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     email: user.email,
     role,
     ip: extractClientIp(req),
-    userAgent: (req.headers['user-agent']) as string | undefined) ?? null,
-    fingerprint: (req.headers['x-device-fingerprint']) as string | undefined) ?? null,
+    userAgent: (req.headers['user-agent']) as string | undefined,
+    fingerprint: (req.headers['x-device-fingerprint']) as string | undefined,
   });
   const hasPassword = !!(user.auth?.hasPassword || user.auth?.passwordHash || user.passwordHash);
 

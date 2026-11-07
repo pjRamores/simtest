@@ -28,7 +28,7 @@ export default withSecurity({ endpoint: 'ADMIN /api/admin/security/config' })(as
     return;
   }
 
-  const body = (req.body ?? {}) as { config?: Record<string, unknown}; password?: string };
+  const body = (req.body ?? {}) as { config?: Record<string, unknown>; password?: string };
   if (!body.password || typeof body.password !== 'string') {
     res.status(400).json({ success: false, error: 'Password required for config change' });
     return;
@@ -46,14 +46,16 @@ export default withSecurity({ endpoint: 'ADMIN /api/admin/security/config' })(as
     return;
   }
 
+  const configUpdate = {
+    ...body.config,
+    updatedAt: new Date(),
+    updatedBy: admin._id,
+  };
+
   await db.collection('security_config').updateOne(
     { _id: 'global' as never },
     {
-      $set: {
-        ...body.config,
-        updatedAt: new Date(),
-        updatedBy: admin._id,
-      },
+      $set: configUpdate,
     },
     { upsert: true },
   );

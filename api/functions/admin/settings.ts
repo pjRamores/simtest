@@ -4,10 +4,10 @@
  *     PUT /api/admin/settings   → patch settings
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireAdmin } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getPlatformSettings, savePlatformSettings } from '../../../src/platformSettings.js';
-import { logActivity } from '../../../src/activityLog.js';
+import { requireAdmin } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getPlatformSettings, savePlatformSettings } from '../../src/platformSettings.js';
+import { logActivity } from '../../src/activityLog.js';
 import type { PlatformSettings, ExamTemplateMapping, ExamScoringConfig } from '@simtest/shared';
 import { SOCIAL_PROVIDERS, type SocialProvider, EXAMS, EXAM_CATEGORIES, EXAM_TEMPLATE_IDS, isValidExamTemplateId } from '@simtest/shared';
 import { getAuthProviderSettings } from '../../src/oidc/settings.js';
@@ -84,9 +84,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
 
       patch.exams = {
-        disabledSlugs: Array.from(new Set((patch.exams.disabledSlugs ?? [])).filter((slug) => slug in EXAMS)),
-        disabledCategories: Array.from(new Set((patch.exams.disabledCategories ?? [])).filter((cat) => validCategories.has(cat))),
-        comingSoonSlugs: Array.from(new Set((patch.exams.comingSoonSlugs ?? [])).filter((slug) => slug in EXAMS))),
+        disabledSlugs: Array.from(new Set((patch.exams.disabledSlugs ?? []))).filter((slug) => slug in EXAMS),
+        disabledCategories: Array.from(new Set((patch.exams.disabledCategories ?? []))).filter((cat) => validCategories.has(cat)),
+        comingSoonSlugs: Array.from(new Set((patch.exams.comingSoonSlugs ?? []))).filter((slug) => slug in EXAMS),
         ...(templates ? { templates } : { }),
       };
     }

@@ -24,7 +24,7 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/events' })(asyn
 
   if (reviewMatch && req.method === 'PUT') {
     const id = new ObjectId(reviewMatch[1]);
-    const body = (req.body ? {}) as {
+    const body = (req.body || {}) as {
       notes?: string;
       action?: 'dismiss' | 'block_ip' | 'block_user' | 'escalate';
     };
@@ -110,15 +110,15 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/events' })(asyn
   if (q.from) {
     const d = new Date(q.from);
     if (!Number.isNaN(d.getTime())) {
-      (filter as Record<string, Record<string, Date>>).timestamp ?= {};
-      (filter as Record<string, Record<string, Date>>).timestamp!.$gte = d;
+      (filter as Record<string, Record<string, Date>>).timestamp = {};
+      (filter as Record<string, Record<string, Date>>).timestamp.$gte = d;
     }
   }
   if (q.to) {
     const d = new Date(q.to);
     if (!Number.isNaN(d.getTime())) {
-      (filter as Record<string, Record<string, Date>>).timestamp ?= {};
-      (filter as Record<string, Record<string, Date>>).timestamp!.$lte = d;
+      (filter as Record<string, Record<string, Date>>).timestamp = {};
+      (filter as Record<string, Record<string, Date>>).timestamp.$lte = d;
     }
   }
 
@@ -135,4 +135,4 @@ export default withSecurity({ endpoint: 'GET /api/admin/security/events' })(asyn
     success: true,
     data: { items, total, page, limit, totalPages: Math.ceil(total / limit) },
   });
-}});
+});

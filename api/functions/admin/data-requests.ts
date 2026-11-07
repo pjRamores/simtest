@@ -7,8 +7,8 @@ import { ObjectId } from 'mongodb';
 import type { DataRequestStatus, DataRequestType } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
 import { requireAdmin } from '../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { executeDeletion } from '../../../src/dataRequests.js';
+import { logActivity } from '../../src/activityLog.js';
+import { executeDeletion } from '../../src/dataRequests.js';
 import { sendDeletionCancelledEmail, sendDeletionExecutedEmail } from '../../src/email.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -43,7 +43,7 @@ async function list(req: VercelRequest, res: VercelResponse) {
 
   // Lookup user emails for display.
   const ids = Array.from(new Set(items.map((d) => d.userId?.toString()).filter((s): s is string => !!s))).map((s) => new ObjectId(s));
-  const users = {
+  const users =
     ids.length === 0
       ? []
       : await db
@@ -51,7 +51,6 @@ async function list(req: VercelRequest, res: VercelResponse) {
         .find({ _id: { $in: ids } })
         .project({ email: 1, firstName: 1, lastName: 1 })
         .toArray();
-  };
   const userMap = new Map(users.map((u) => [u._id.toString(), u]));
 
   return res.status(200).json({
@@ -60,7 +59,7 @@ async function list(req: VercelRequest, res: VercelResponse) {
       items: items.map((d) => ({
         _id: d._id.toString(),
         userId: d.userId?.toString() ?? null,
-        userEmail: userMap.get(d.userId?.toString() ?? '').email ?? null,
+        userEmail: userMap.get(d.userId?.toString() ?? '')?.email ?? null,
         type: d.type,
         status: d.status,
         export: d.export

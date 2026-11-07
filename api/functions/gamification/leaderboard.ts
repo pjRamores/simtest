@@ -26,6 +26,7 @@ function displayName(first: string, last: string, showFullName: boolean): string
   if (showFullName) return `${first} ${last}`.trim() || 'Anonymous';
   return `${first} ${last.charAt(0) ? last.charAt(0) + '.' : ''}`.trim() || 'Anonymous';
 }
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -53,62 +54,62 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   let currentUserEntry: LeaderboardEntry | null = null;
   if (scope === 'all_time') {
     const cursor = db
-    .collection('users')
-    .find(
+      .collection('users')
+      .find(
         { isActive: true, [gp(slug, 'xp')]: { $gt: 0 } },
         {
-            projection: {
-                firstName: 1,
-                lastName: 1,
-                [`gamificationByExam.${slug}`]: 1,
-            },
+          projection: {
+            firstName: 1,
+            lastName: 1,
+            [`gamificationByExam.${slug}`]: 1,
+          },
         },
-    )
-    .sort({ [gp(slug, 'xp')]: -1, lastName: 1, firstName: 1 })
-    .limit(LEADERBOARD_PAGE_SIZE);
+      )
+      .sort({ [gp(slug, 'xp')]: -1, lastName: 1, firstName: 1 })
+      .limit(LEADERBOARD_PAGE_SIZE);
     const rows = await cursor.toArray();
     entries = rows.map((u, i) => {
-        const b = blockOf(u as never);
-        return {
-            rank: i + 1,
-            userId: u._id.toString(),
-            displayName: displayName(u.firstName ?? '', u.lastName ?? '', showFullName),
-            avatarInitials: initials(u.firstName ?? '', u.lastName ?? ''),
-            level: b?.level ?? 1,
-            title: b?.title ?? titleForLevel(1),
-            xp: b?.xp ?? 0,
-            streak: b?.streak?.current ?? 0,
-            achievements: b?.achievements?.unlocked?.length ?? 0,
-            isCurrentUser: u._id.toString() === user._id.toString(),
-        };
+      const b = blockOf(u as never);
+      return {
+        rank: i + 1,
+        userId: u._id.toString(),
+        displayName: displayName(u.firstName ?? '', u.lastName ?? '', showFullName),
+        avatarInitials: initials(u.firstName ?? '', u.lastName ?? ''),
+        level: b?.level ?? 1,
+        title: b?.title ?? titleForLevel(1),
+        xp: b?.xp ?? 0,
+        streak: b?.streak?.current ?? 0,
+        achievements: b?.achievements?.unlocked?.length ?? 0,
+        isCurrentUser: u._id.toString() === user._id.toString(),
+      };
     });
 
     // If current user isn't in the top page, fetch their rank.
     if (!entries.some((e) => e.isCurrentUser)) {
-        const myBlock = blockOf(user as never);
-        const myXp = myBlock?.xp ?? 0;
-        if (myXp > 0) {
-            const above = await db.collection('users').countDocuments({
-                isActive: true,
-                [gp(slug, 'xp')]: { $gt: myXp },
-            });
-            currentUserEntry = {
-                rank: above + 1,
-                userId: user._id.toString(),
-                displayName: displayName(user.firstName ?? '', user.lastName ?? '', true),
-                avatarInitials: initials(user.firstName ?? '', user.lastName ?? ''),
-                level: myBlock?.level ?? 1,
-                title: myBlock?.title ?? titleForLevel(1),
-                xp: myXp,
-                streak: myBlock?.streak?.current ?? 0,
-                achievements: myBlock?.achievements?.unlocked?.length ?? 0,
-                isCurrentUser: true,
-            };
-        }
+      const myBlock = blockOf(user as never);
+      const myXp = myBlock?.xp ?? 0;
+      if (myXp > 0) {
+        const above = await db.collection('users').countDocuments({
+          isActive: true,
+          [gp(slug, 'xp')]: { $gt: myXp },
+        });
+        currentUserEntry = {
+          rank: above + 1,
+          userId: user._id.toString(),
+          displayName: displayName(user.firstName ?? '', user.lastName ?? '', true),
+          avatarInitials: initials(user.firstName ?? '', user.lastName ?? ''),
+          level: myBlock?.level ?? 1,
+          title: myBlock?.title ?? titleForLevel(1),
+          xp: myXp,
+          streak: myBlock?.streak?.current ?? 0,
+          achievements: myBlock?.achievements?.unlocked?.length ?? 0,
+          isCurrentUser: true,
+        };
+      }
     } else {
-        currentUserEntry = entries.find((e) => e.isCurrentUser) ?? null;
+      currentUserEntry = entries.find((e) => e.isCurrentUser) ?? null;
     }
-} else {
+  } else {
     // Rolling window via xp_transactions aggregation.
     const cutoff = new Date();
     cutoff.setUTCDate(cutoff.getUTCDate() - (scope === 'weekly' ? 7 : 30));
@@ -192,13 +193,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       currentUserEntry = entries.find((e) => e.isCurrentUser) ?? null;
     }
   }
-}
-const payload: LeaderboardResponse = {
-  scope,
-  entries,
-  currentUser: currentUserEntry,
-  generatedAt: new Date().toISOString(),
-};
 
-return res.status(200).json({ success: true, data: payload });
+  const payload: LeaderboardResponse = {
+    scope,
+    entries,
+    currentUser: currentUserEntry,
+    generatedAt: new Date().toISOString(),
+  };
+
+  return res.status(200).json({ success: true, data: payload });
 }

@@ -7,9 +7,9 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireUser } from '../../../src/auth.js';
-import { getExamDbForRequest } from '../../../src/examRequest.js';
-import { addCardsForQuestions } from '../../../src/practice.js';
+import { requireUser } from '../../src/auth.js';
+import { getExamDbForRequest } from '../../src/examRequest.js';
+import { addCardsForQuestions } from '../../src/practice.js';
 
 const DEFAULT_COUNT = 5;
 const MAX_COUNT = 50;
@@ -87,7 +87,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     });
   } catch (err) {
-    console.error(['bootstrap] Error:', err);
+    console.error('[bootstrap] Error:', err);
     return res.status(500).json({
       success: false,
       error: err instanceof Error ? err.message : 'Failed to generate cards',

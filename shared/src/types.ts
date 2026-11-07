@@ -1723,6 +1723,13 @@ export interface PushBroadcastPayload {
   role?: 'admin' | 'reviewee';
 }
 
+export interface PushBroadcastResponse {
+    attempted: number;
+    delivered: number;
+    failed: number;
+    pruned: number;
+}
+
 // _
 
 // Phase 15 - Security Hardening

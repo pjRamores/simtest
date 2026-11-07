@@ -39,7 +39,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .collection('users')
       .find({ role: body.role, isActive: { $ne: false } })
       .project({ _id: 1 })
-      .toArray() as Array<{ _id: ObjectId }>;
+      .toArray() as Array<{ _id: ObjectId }>);
     userFilter = { userId: { $in: users.map((u) => u._id) } };
   }
 
@@ -51,7 +51,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       _id: ObjectId;
       endpoint: string;
       keys: { p256dh: string; auth: string };
-    }>;
+    }>) || [];
 
   const results = await Promise.all(
     subs.map((s) =>

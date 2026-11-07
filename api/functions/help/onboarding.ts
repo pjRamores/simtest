@@ -97,7 +97,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const completed = action !== 'skip';
-    const stepsCompleted = Number((req.body as { stepsCompleted?: number }) | undefined)?.stepsCompleted ?? 0);
+    const stepsCompleted = (req.body as { stepsCompleted?: number })?.stepsCompleted ?? 0;
 
     await db.collection('users').updateOne(
       { _id: user._id },
@@ -137,7 +137,7 @@ export async function checkOnboarding(req: VercelRequest, res: VercelResponse) {
 
   const activeFlows = await db.collection<OnboardingFlowDoc>('onboarding_flows').find({ isActive: true }).project({ _id: 1, triggerCondition: 1, canBeReplayed: 1 }).toArray();
 
-  const suggested: Array<{ flowId: string; triggerCondition: string; reason: string }} = [];
+  const suggested: Array<{ flowId: string; triggerCondition: string; reason: string }> = [];
 
   // First, use explicit trigger policy aligned with product behavior.
   const conventional = checkOnboardingTriggers(

@@ -267,98 +267,98 @@ export async function executeDeletion(args: {
 
   // 1. Tokens immediately invalidated.
   await db.collection('users').updateOne({ _id: userId }, { $set: { tokenInvalidatedAt: now } });
-}
-if (scope === 'full') {
-  await deleteAllIdentitiesForUser(db, userId);
-  destroyed.push('user_identities');
+  
+  if (scope === 'full') {
+    await deleteAllIdentitiesForUser(db, userId);
+    destroyed.push('user_identities');
 
-  if (retainAnonymizedStats) {
-    let anonymized = 0;
-    for (const { db: examDb } of examDbs) {
-      const r = await examDb.collection('exam_sessions').updateMany({ userId }, { $set: { userId: null, anonymizedAt: now } });
-      anonymized += r.modifiedCount;
+    if (retainAnonymizedStats) {
+      let anonymized = 0;
+      for (const { db: examDb } of examDbs) {
+        const r = await examDb.collection('exam_sessions').updateMany({ userId }, { $set: { userId: null, anonymizedAt: now } });
+        anonymized += r.modifiedCount;
+      }
+      retained.push(`exam_sessions(${anonymized} anonymized)`);
+    } else {
+      let deleted = 0;
+      for (const { db: examDb } of examDbs) {
+        const r = await examDb.collection('exam_sessions').deleteMany({ userId });
+        deleted += r.deletedCount;
+      }
+      destroyed.push(`exam_sessions(${deleted})`);
     }
-    retained.push(`exam_sessions(${anonymized} anonymized)`);
+
+    await db.collection('recovery_codes').deleteMany({ userId });
+    destroyed.push('recovery_codes');
+
+    await db.collection('contact_messages').deleteMany({ userId });
+    destroyed.push('contact_messages');
+
+    for (const { db: examDb } of examDbs) {
+      await examDb.collection('question_flags').updateMany({ userId }, { $set: { userId: null, anonymizedAt: now } });
+    }
+    retained.push('question_flags (anonymized)');
+
+    await db.collection('activity_log').updateMany({ actorId: userId }, { $set: { actorId: null, anonymizedAt: now } });
+    retained.push('activity_log (anonymized)');
+
+    const emailHash = crypto.createHash('sha256').update(String(user.email)).digest('hex');
+
+    await db.collection('deletion_log').insertOne({
+      originalUserId: userId,
+      emailHash,
+      deletionType,
+      dataRequestId: args.dataRequestId ?? null,
+      executedAt: now,
+      executedBy: args.executedBy ?? null,
+      dataDestroyed: destroyed,
+      dataRetained: retained,
+      ipAddress: args.ipAddress ?? null,
+    });
+
+    await db.collection('users').deleteOne({ _id: userId });
+    destroyed.push('user');
+
+    await logActivity(db, {
+      actorId: args.executedBy ?? null,
+      actorRole: args.executedBy ? 'admin' : 'system',
+      action: 'auth.account_deleted',
+      targetType: 'user',
+      targetId: userId,
+      metadata: { emailHash, scope, deletionType },
+    });
   } else {
-    let deleted = 0;
-    for (const { db: examDb } of examDbs) {
-      const r = await examDb.collection('exam_sessions').deleteMany({ userId });
-      deleted += r.deletedCount;
-    }
-    destroyed.push(`exam_sessions(${deleted})`);
+    // data_only
+    const r = await db.collection('exam_sessions').deleteMany({ userId });
+
+    await db.collection('recovery_codes').deleteMany({ userId });
+    destroyed.push('recovery_codes');
+
+    await db.collection('users').updateOne(
+      { _id: userId },
+      {
+        $set: {
+          loginCount: 0,
+          'security.securityQuestions': null,
+          updatedAt: now,
+        },
+        $unset: {
+          'security.recoveryCodesGeneratedAt': '',
+          'security.hasRecoveryCodes': '',
+        },
+      },
+    );
+    retained.push('user (kept active, data cleared)');
+
+    await logActivity(db, {
+      actorId: args.executedBy ?? userId,
+      actorRole: args.executedBy ? 'admin' : 'reviewee',
+      action: 'auth.data_only_deletion',
+      targetType: 'user',
+      targetId: userId,
+      metadata: { scope, deletionType },
+    });
   }
 
-  await db.collection('recovery_codes').deleteMany({ userId });
-  destroyed.push('recovery_codes');
-
-  await db.collection('contact_messages').deleteMany({ userId });
-  destroyed.push('contact_messages');
-
-  for (const { db: examDb } of examDbs) {
-    await examDb.collection('question_flags').updateMany({ userId }, { $set: { userId: null, anonymizedAt: now } });
-  }
-  retained.push('question_flags (anonymized)');
-
-  await db.collection('activity_log').updateMany({ actorId: userId }, { $set: { actorId: null, anonymizedAt: now } });
-  retained.push('activity_log (anonymized)');
-
-  const emailHash = crypto.createHash('sha256').update(String(user.email)).digest('hex');
-
-  await db.collection('deletion_log').insertOne({
-    originalUserId: userId,
-    emailHash,
-    deletionType,
-    dataRequestId: args.dataRequestId ?? null,
-    executedAt: now,
-    executedBy: args.executedBy ?? null,
-    dataDestroyed: destroyed,
-    dataRetained: retained,
-    ipAddress: args.ipAddress ?? null,
-  });
-
-  await db.collection('users').deleteOne({ _id: userId });
-  destroyed.push('user');
-
-  await logActivity(db, {
-    actorId: args.executedBy ?? null,
-    actorRole: args.executedBy ? 'admin' : 'system',
-    action: 'auth.account_deleted',
-    targetType: 'user',
-    targetId: userId,
-    metadata: { emailHash, scope, deletionType },
-  });
-} else {
-  // data_only
-  const r = await db.collection('exam_sessions').deleteMany({ userId });
-
-  await db.collection('recovery_codes').deleteMany({ userId });
-  destroyed.push('recovery_codes');
-
-  await db.collection('users').updateOne(
-    { _id: userId },
-    {
-      $set: {
-        loginCount: 0,
-        'security.securityQuestions': null,
-        updatedAt: now,
-      },
-      $unset: {
-        'security.recoveryCodesGeneratedAt': '',
-        'security.hasRecoveryCodes': '',
-      },
-    },
-  );
-  retained.push('user (kept active, data cleared)');
-
-  await logActivity(db, {
-    actorId: args.executedBy ?? userId,
-    actorRole: args.executedBy ? 'admin' : 'reviewee',
-    action: 'auth.data_only_deletion',
-    targetType: 'user',
-    targetId: userId,
-    metadata: { scope, deletionType },
-  });
-}
-
-return { destroyed, retained };
+  return { destroyed, retained };
 }

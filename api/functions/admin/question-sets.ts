@@ -353,8 +353,8 @@ async function updateSet(req: VercelRequest, res: VercelResponse, db: Awaited<Re
       }
       updates.isActive = isActive;
     }
-  }
-if (rawPriority !== undefined) {
+
+    if (rawPriority !== undefined) {
       const p = Math.floor(Number(rawPriority) || 1);
       if (!Number.isFinite(p) || p < 1 || p > 100) {
         return res.status(400).json({ success: false, error: 'priority must be a number between 1 and 100' });

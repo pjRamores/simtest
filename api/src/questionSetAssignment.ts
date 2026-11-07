@@ -55,7 +55,7 @@ async function countBySubjectDifficulty(db: Db, match: Record<string, unknown>):
 
   const map = new Map<string, Record<ExamDifficulty, number>>();
   for (const row of rows) {
-    const id = (row as { _id?: { subject?: unknown; difficulty?: unknown } })_.id ?? {};
+    const id = (row as { _id?: { subject?: unknown; difficulty?: unknown } })._id ?? {};
     const subject = String(id.subject ?? '');
     const key = String(id.difficulty ?? '') as ExamDifficulty;
     if (!EXAM_DIFFICULTY_KEYS.includes(key)) continue;
@@ -81,7 +81,7 @@ export async function getSetAvailability(db: Db, subjects: readonly string[], se
     ? await countBySubjectDifficulty(db, {
         isDeleted: { $ne: true },
         $and: [PUBLISHED_MATCH, setIdMatch(setId)],
-    })
+      })
     : new Map<string, Record<ExamDifficulty, number>>();
 
   const result: Record<string, SubjectAvailability> = {};

@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // IPs with >50 events in last 7 days.
   const noisyIps = await db
     .collection('security_events')
-    .aggregate([{ $match: { timestamp: { $gte: sevenDaysAgo } } }, { $group: { _id: '$source.ip' }, count: { $sum: 1 } } }, { $match: { count: { $gt: 50 } } } ])
+    .aggregate([{ $match: { timestamp: { $gte: sevenDaysAgo } } }, { $group: { _id: '$source.ip' }, count: { $sum: 1 } }, { $match: { count: { $gt: 50 } } } ])
     .toArray();
 
   let flagged = 0;

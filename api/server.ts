@@ -1,5 +1,5 @@
-import { closeDb } from './src/db.js`;
-import { app } from './lambda.js`;
+import { closeDb } from './src/db.js';
+import { app } from './lambda.js';
 import syncSessionStatus from './functions/sync/session-status.js';
 
 // Ensure the session-status sync route is available in local dev mode.
@@ -37,12 +37,10 @@ server.close(async () => {
     process.exit(0);
   }
 });
-}
 
 process.on('SIGINT', () => {
   void shutdown('SIGINT');
 });
-}
 
 process.on('SIGTERM', () => {
   void shutdown('SIGTERM');

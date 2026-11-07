@@ -14,9 +14,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { AdminAuthProviderConfig, AdminAuthProviders, SocialProvider } from '@simtest/shared';
 import { SOCIAL_PROVIDERS } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
-import { requireAdmin } from '../../../src/auth.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { isSupportedProvider } from '../../../src/oidc/providers.js';
+import { requireAdmin } from '../../src/auth.js';
+import { logActivity } from '../../src/activityLog.js';
+import { isSupportedProvider } from '../../src/oidc/providers.js';
 import { getAuthProviderSettings, updateProviderConfig, validateProviderConfig } from '../../src/oidc/settings.js';
 import { getPlatformSettings } from '../../src/platformSettings.js';
 
@@ -30,16 +30,16 @@ async function buildList(): Promise<AdminAuthProviders> {
   const settings = await getAuthProviderSettings(db);
 
   // Linked-user counts per provider.
-  const linkedAgg = (await db
+  const linkedAgg = await db
     .collection('user_identities')
-    .aggregate<IdentityCount>([{$group: { _id: '$provider', count: { $sum: 1 } }}])
-    .toArray() as IdentityCount[];
+    .aggregate<IdentityCount>([{ $group: { _id: '$provider', count: { $sum: 1 } } }])
+    .toArray();
   const linkedMap = new Map<SocialProvider, number>();
   for (const r of linkedAgg) linkedMap.set(r._id, r.count);
 
   // Recent (7d) social logins per provider -- counted from activity_log.
   const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const loginsAgg = (await db
+  const loginsAgg = await db
     .collection('activity_log')
     .aggregate<{ _id: SocialProvider; count: number }>([
       {
@@ -50,7 +50,7 @@ async function buildList(): Promise<AdminAuthProviders> {
       },
       { $group: { _id: '$metadata.provider', count: { $sum: 1 } } },
     ])
-    .toArray() as { _id: SocialProvider; count: number }[];
+    .toArray();
   const loginsMap = new Map<SocialProvider, number>();
   for (const r of loginsAgg) loginsMap.set(r._id, r.count);
 

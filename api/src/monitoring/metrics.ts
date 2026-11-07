@@ -69,116 +69,119 @@ function histogramSummary(values: number[]) {
   };
 }
 export class MetricsCollector {
-private buffer: MetricInput[] = [];
-private timer: NodeJS.Timeout | null = null;
-private flushInFlight = false;
+    private buffer: MetricInput[] = [];
+    private timer: NodeJS.Timeout | null = null;
+    private flushInFlight = false;
 
-constructor() {
-  this.start();
-}
-
-start() {
-  if (this.timer) return;
-  this.timer = setInterval(() => {
-    void this.flush();
-  }, 10_000);
-  this.timer.unref?.();
-}
-
-counter(name: string, value = 1, dimensions: MetricInput['dimensions'] = {}) {
-  this.buffer.push({ name, type: 'counter', value, dimensions, timestamp: new Date() });
-}
-
-gauge(name: string, value: number, dimensions: MetricInput['dimensions'] = {}) {
-  this.buffer.push({ name, type: 'gauge', value, dimensions, timestamp: new Date() });
-}
-
-histogram(name: string, value: number, dimensions: MetricInput['dimensions'] = {}) {
-  this.buffer.push({ name, type: 'histogram', value, dimensions, timestamp: new Date() });
-}
-
-timerMetric(name: string, dimensions: MetricInput['dimensions'] = {}) {
-  const started = process.hrtime.bigint();
-  return () => {
-    const duration = Number(process.hrtime.bigint() - started) / 1_000_000;
-    this.histogram(name, duration, dimensions);
-    return duration;
-  };
-}
-
-async flush(db?: Db): Promise<void> {
-  if (this.flushInFlight || this.buffer.length === 0) return;
-  this.flushInFlight = true;
-  const batch = this.buffer.splice(0, this.buffer.length);
-  try {
-    const cfg = await getMonitoringConfig(db);
-    if (!cfg.metrics.enabled) return;
-    const docs = this.aggregate(batch);
-    if (!docs.length) return;
-    const targetDb = db ?? (await getRawDb());
-    await targetDb.collection<MetricDocument>('metrics').insertMany(docs, { ordered: false });
-  } catch {
-    // Non-fatal by design.
-  } finally {
-    this.flushInFlight = false;
-  }
-}
-private aggregate(entries: MetricInput[]): MetricDocument[] {
-    const grouped = new Map<string, MetricInput[]>();
-    for (const entry of entries) {
-        const ts = entry.timestamp ?? new Date();
-        const key = [entry.name, entry.type, toBucket(ts), JSON.stringify(dims(entry.dimensions))].join('|');
-        const list = grouped.get(key) ?? [];
-        list.push({ ...entry, timestamp: ts });
-        grouped.set(key, list);
+    constructor() {
+        this.start();
     }
 
-    const docs: MetricDocument[] = [];
-    for (const [, list] of grouped) {
-        const first = list[0];
-        if (!first) continue;
-        const time = first.timestamp ?? new Date();
-        const values = list.map((item) => item.value);
-        const normalizedDims = dims(first.dimensions);
+    start() {
+        if (this.timer) return;
+        this.timer = setInterval(() => {
+            void this.flush();
+        }, 10_000);
+        this.timer.unref?.();
+    }
 
-        if (first.type === 'counter') {
+    counter(name: string, value = 1, dimensions: MetricInput['dimensions'] = {}) {
+        this.buffer.push({name, type: 'counter', value, dimensions, timestamp: new Date()});
+    }
+
+    gauge(name: string, value: number, dimensions: MetricInput['dimensions'] = {}) {
+        this.buffer.push({name, type: 'gauge', value, dimensions, timestamp: new Date()});
+    }
+
+    histogram(name: string, value: number, dimensions: MetricInput['dimensions'] = {}) {
+        this.buffer.push({name, type: 'histogram', value, dimensions, timestamp: new Date()});
+    }
+
+    timerMetric(name: string, dimensions: MetricInput['dimensions'] = {}) {
+        const started = process.hrtime.bigint();
+        return () => {
+            const duration = Number(process.hrtime.bigint() - started) / 1_000_000;
+            this.histogram(name, duration, dimensions);
+            return duration;
+        };
+    }
+
+    async flush(db?: Db): Promise<void> {
+        if (this.flushInFlight || this.buffer.length === 0) return;
+        this.flushInFlight = true;
+        const batch = this.buffer.splice(0, this.buffer.length);
+        try {
+            const cfg = await getMonitoringConfig(db);
+            if (!cfg.metrics.enabled) return;
+            const docs = this.aggregate(batch);
+            if (!docs.length) return;
+            const targetDb = db ?? (await getRawDb());
+            await targetDb.collection<MetricDocument>('metrics').insertMany(docs, {ordered: false});
+        } catch {
+            // Non-fatal by design.
+        } finally {
+            this.flushInFlight = false;
+        }
+    }
+
+    private aggregate(entries: MetricInput[]): MetricDocument[] {
+        const grouped = new Map<string, MetricInput[]>();
+        for (const entry of entries) {
+            const ts = entry.timestamp ?? new Date();
+            const key = [entry.name, entry.type, toBucket(ts), JSON.stringify(dims(entry.dimensions))].join('|');
+            const list = grouped.get(key) ?? [];
+            list.push({...entry, timestamp: ts});
+            grouped.set(key, list);
+        }
+
+        const docs: MetricDocument[] = [];
+        for (const [, list] of grouped) {
+            const first = list[0];
+            if (!first) continue;
+            const time = first.timestamp ?? new Date();
+            const values = list.map((item) => item.value);
+            const normalizedDims = dims(first.dimensions);
+
+            if (first.type === 'counter') {
+                docs.push({
+                    name: first.name,
+                    type: 'counter',
+                    value: values.reduce((a, b) => a + b, 0),
+                    dimensions: normalizedDims,
+                    timestamp: time,
+                    bucket: toBucket(time),
+                    histogram: null,
+                });
+                continue;
+            }
+
+            if (first.type === 'gauge') {
+                docs.push({
+                    name: first.name,
+                    type: 'gauge',
+                    value: values[values.length - 1] ?? 0,
+                    dimensions: normalizedDims,
+                    timestamp: time,
+                    bucket: toBucket(time),
+                    histogram: null,
+                });
+                continue;
+            }
+
+            const hist = histogramSummary(values);
             docs.push({
                 name: first.name,
-                type: 'counter',
-                value: values.reduce((a, b) => a + b, 0),
+                type: first.type,
+                value: hist.sum,
                 dimensions: normalizedDims,
                 timestamp: time,
                 bucket: toBucket(time),
-                histogram: null,
+                histogram: hist,
             });
-            continue;
         }
 
-        if (first.type === 'gauge') {
-            docs.push({
-                name: first.name,
-                type: 'gauge',
-                value: values[values.length - 1] ?? 0,
-                dimensions: normalizedDims,
-                timestamp: time,
-                bucket: toBucket(time),
-                histogram: null,
-            });
-            continue;
-        }
-
-        const hist = histogramSummary(values);
-        docs.push({
-            name: first.name,
-            type: first.type,
-            value: hist.sum,
-            dimensions: normalizedDims,
-            timestamp: time,
-            bucket: toBucket(time),
-            histogram: hist,
-        });
+        return docs;
     }
-
-    return docs;
 }
+
 export const metricsCollector = new MetricsCollector();

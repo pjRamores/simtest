@@ -7,14 +7,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const body = (req.body ? {}) as {
+  const body = req.body as {
     email?: string;
     channels?: string[];
     windowId?: string | null;
     locale?: string;
   };
 
-  if (!body.email || !/^\S+@\S+.\S+$/.test(body.email)) {
+  if (!body.email || !/^\S+@\S+\.\S+$/.test(body.email)) {
     return res.status(400).json({ success: false, error: 'Valid email is required' });
   }
 
@@ -25,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       $set: {
         email: body.email.toLowerCase(),
         channels: Array.isArray(body.channels) && body.channels.length > 0 ? body.channels : ['email'],
-        windowId: body.windowId ? null,
+        windowId: body.windowId ?? null,
         locale: body.locale || 'en',
         unsubscribed: false,
         updatedAt: new Date(),

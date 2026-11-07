@@ -35,120 +35,119 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 async function listUsers(req: VercelRequest, res: VercelResponse, db: Awaited<ReturnType<typeof getDb>>) {
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.max(1, Math.min(200, Number(req.query.limit) || 20));
-  const search = (req.query.search as string | undefined).trim();
+  const search = (req.query.search as string | undefined)?.trim();
   const role = req.query.role as string | undefined;
   const isActive = req.query.isActive;
   const isVerified = req.query.isVerified;
   const sortBy = SORT_FIELDS.has(String(req.query.sortBy)) ? String(req.query.sortBy) : 'createdAt';
   const sortOrder = req.query.sortOrder === 'asc' ? 1 : -1;
-const match: Record<string, unknown> = {};
-if (role && (role === 'admin' || role === 'reviewee')) match.role = role;
-if (isActive === 'true') match.isActive = true;
-if (isActive === 'false') match.isActive = false;
-if (isVerified === 'true') match.isVerified = true;
-if (isVerified === 'false') match.isVerified = false;
-if (search) {
-  const r = new RegExp(search.replace(/[.*+?^${()}|[\]\\]/g, '\\$&'), 'i');
-  match.$or = [{ email: r }, { firstName: r }, { lastName: r }];
-}
+  const match: Record<string, unknown> = {};
+  if (role && (role === 'admin' || role === 'reviewee')) match.role = role;
+  if (isActive === 'true') match.isActive = true;
+  if (isActive === 'false') match.isActive = false;
+  if (isVerified === 'true') match.isVerified = true;
+  if (isVerified === 'false') match.isVerified = false;
+  if (search) {
+    const r = new RegExp(search.replace(/[.*+?^${()}|[\]\\]/g, '\\$&'), 'i');
+    match.$or = [{ email: r }, { firstName: r }, { lastName: r }];
+  }
 
-const examDb = await getExamDbForRequest(req);
+  const examDb = await getExamDbForRequest(req);
 
-// Exam stats live in the per-exam DB and can't be $lookup-joined to core
-// users, so we hydrate them after pagination. Sorting by an exam stat is
-// applied to the current page after hydration.
-const statSort = sortBy === 'examCount' || sortBy === 'averageScore';
-const effectiveSortBy = statSort ? 'createdAt' : sortBy;
+  // Exam stats live in the per-exam DB and can't be $lookup-joined to core
+  // users, so we hydrate them after pagination. Sorting by an exam stat is
+  // applied to the current page after hydration.
+  const statSort = sortBy === 'examCount' || sortBy === 'averageScore';
+  const effectiveSortBy = statSort ? 'createdAt' : sortBy;
 
-const aggregateBase = [
-  { $match: match },
-  {
-    $project: {
-      firstName: 1,
-      lastName: 1,
-      email: 1,
-      role: 1,
-      isActive: 1,
-      isVerified: 1,
-      createdAt: 1,
-      lastLoginAt: 1,
-    },
-  },
-];
-
-const sortStage = { $sort: { [effectiveSortBy]: sortOrder } as Record<string, 1 | -1> };
-
-const [items, totalArr] = await Promise.all([
-  db
-    .collection('users')
-    .aggregate([...aggregateBase, sortStage, { $skip: (page - 1) * limit }, { $limit: limit }])
-    .toArray(),
-  db
-    .collection('users')
-    .aggregate([{ $match: match }, { $count: 'n' }])
-    .toArray(),
-]);
-
-const total = (totalArr[0] as { n?: number } | undefined)?.n ?? 0;
-
-// Hydrate per-user exam stats from the selected exam's DB.
-const pageUserIds = items.map((u) => u._id).filter((id): id is ObjectId => id instanceof ObjectId);
-const statRows = pageUserIds.length
-  ? await examDb
-    .collection('exam_sessions')
-    .aggregate([
-      { $match: { userId: { $in: pageUserIds }, status: 'completed' } },
-      {
-        $group: {
-          _id: '$userId',
-          examCount: { $sum: 1 },
-          averageScore: { $avg: '$score.percentage' },
-          lastExamDate: { $max: '$completedAt' },
-        },
+  const aggregateBase = [
+    { $match: match },
+    {
+      $project: {
+        firstName: 1,
+        lastName: 1,
+        email: 1,
+        role: 1,
+        isActive: 1,
+        isVerified: 1,
+        createdAt: 1,
+        lastLoginAt: 1,
       },
-    ])
-    .toArray()
-  : [];
-const statById = new Map(statRows.map((r) => [String(r._id), r]));
-for (const u of items) {
-  const s = statById.get(String(u._id));
-  u.examCount = s?.examCount ?? 0;
-  u.averageScore = s?.averageScore;
-  u.lastExamDate = s?.lastExamDate ?? null;
-}
-if (statSort) {
-  items.sort((a, b) => {
-    const av = Number(a[sortBy] ?? 0);
-    const bv = Number(b[sortBy] ?? 0);
-    return sortOrder === 1 ? av - bv : bv - av;
+    },
+  ];
+
+  const sortStage = { $sort: { [effectiveSortBy]: sortOrder } as Record<string, 1 | -1> };
+
+  const [items, totalArr] = await Promise.all([
+    db
+      .collection('users')
+      .aggregate([...aggregateBase, sortStage, { $skip: (page - 1) * limit }, { $limit: limit }])
+      .toArray(),
+    db
+      .collection('users')
+      .aggregate([{ $match: match }, { $count: 'n' }])
+      .toArray(),
+  ]);
+
+  const total = (totalArr[0] as { n?: number } | undefined)?.n ?? 0;
+
+  // Hydrate per-user exam stats from the selected exam's DB.
+  const pageUserIds = items.map((u) => u._id).filter((id): id is ObjectId => id instanceof ObjectId);
+  const statRows = pageUserIds.length
+    ? await examDb
+      .collection('exam_sessions')
+      .aggregate([
+        { $match: { userId: { $in: pageUserIds }, status: 'completed' } },
+        {
+          $group: {
+            _id: '$userId',
+            examCount: { $sum: 1 },
+            averageScore: { $avg: '$score.percentage' },
+            lastExamDate: { $max: '$completedAt' },
+          },
+        },
+      ])
+      .toArray()
+    : [];
+  const statById = new Map(statRows.map((r) => [String(r._id), r]));
+  for (const u of items) {
+    const s = statById.get(String(u._id));
+    u.examCount = s?.examCount ?? 0;
+    u.averageScore = s?.averageScore;
+    u.lastExamDate = s?.lastExamDate ?? null;
+  }
+  if (statSort) {
+    items.sort((a, b) => {
+      const av = Number(a[sortBy] ?? 0);
+      const bv = Number(b[sortBy] ?? 0);
+      return sortOrder === 1 ? av - bv : bv - av;
+    });
+  }
+  return res.status(200).json({
+    success: true,
+    data: {
+      items: items.map((u) => ({
+        _id: u._id.toString(),
+        firstName: u.firstName,
+        lastName: u.lastName,
+        email: u.email,
+        role: u.role ?? 'reviewee',
+        isActive: u.isActive ?? true,
+        isVerified: u.isVerified ?? false,
+        createdAt: u.createdAt,
+        lastLoginAt: u.lastLoginAt ?? null,
+        examCount: u.examCount ?? 0,
+        averageScore: typeof u.averageScore === 'number' ? Math.round(u.averageScore * 10) / 10 : null,
+        lastExamDate: u.lastExamDate ?? null,
+      })),
+      total,
+      page,
+      limit,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+    },
   });
 }
-return res.status(200).json({
-  success: true,
-  data: {
-    items: items.map((u) => ({
-      _id: u._id.toString(),
-      firstName: u.firstName,
-      lastName: u.lastName,
-      email: u.email,
-      role: u.role ?? 'reviewee',
-      isActive: u.isActive ?? true,
-      isVerified: u.isVerified ?? false,
-      createdAt: u.createdAt,
-      lastLoginAt: u.lastLoginAt ?? null,
-      examCount: u.examCount ?? 0,
-      averageScore: typeof u.averageScore === 'number' ? Math.round(u.averageScore * 10) / 10 : null,
-      lastExamDate: u.lastExamDate ?? null,
-    })),
-    total,
-    page,
-    limit,
-    totalPages: Math.max(1, Math.ceil(total / limit)),
-  },
-});
-{
-  "text": "Raw, literal pixel-for-pixel character copy. Do not refactor, fix, or format code."
-}
+
 async function createUser(req: VercelRequest, res: VercelResponse, adminId: ObjectId, db: Awaited<ReturnType<typeof getDb>>) {
   const body = req.body ?? {};
   const firstName = String(body.firstName ?? '').trim();

@@ -1,4 +1,5 @@
-* Admin support endpoints — multiplexed by query params.
+/**
+ * Admin support endpoints — multiplexed by query params.
  *
  * GET  /api/admin/support/tickets                   ?list
  * GET  /api/admin/support/dashboard                 ?dashboard
@@ -45,116 +46,115 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 async function dashboard(_req: VercelRequest, res: VercelResponse) {
   const db = await getDb();
   const col = db.collection<SupportTicketDoc>('support_tickets');
-const [open, inProgress, awaitingUser, unassigned, today, week, typeAgg, priorityAgg, oldest, resolvedSamples, trend, recentDocs] = await Promise.all([
-  col.countDocuments({ status: 'open' }),
-  col.countDocuments({ status: 'in_progress' }),
-  col.countDocuments({ status: 'awaiting_user' }),
-  col.countDocuments({ assignedTo: null, status: { $in: ['open', 'in_progress'] } }),
-  col.countDocuments({ createdAt: { $gte: startOfDay() } }),
-  col.countDocuments({ createdAt: { $gte: startOfWeek() } }),
-  col.aggregate([{ $group: { _id: '$type', c: { $sum: 1 } } }]).toArray(),
-  col.aggregate([{ $group: { _id: '$priority', c: { $sum: 1 } } }]).toArray(),
-  col
-    .find({ status: { $in: ['open', 'in_progress', 'awaiting_user'] } })
-    .sort({ createdAt: 1 })
-    .limit(1)
-    .toArray(),
-  col
-    .find({ 'resolution.resolvedAt': { $ne: null } })
-    .project({ createdAt: 1, 'resolution.resolvedAt': 1 })
-    .sort({ 'resolution.resolvedAt': -1 })
-    .limit(100)
-    .toArray(),
-  col
-    .aggregate([
-      {
-        $match: {
-          createdAt: { $gte: new Date(Date.now() - 30 * 24 * 60 * 60_000) },
-        },
+  const [open, inProgress, awaitingUser, unassigned, today, week, typeAgg, priorityAgg, oldest, resolvedSamples, trend, recentDocs] = await Promise.all([
+    col.countDocuments({ status: 'open' }),
+    col.countDocuments({ status: 'in_progress' }),
+    col.countDocuments({ status: 'awaiting_user' }),
+    col.countDocuments({ assignedTo: null, status: { $in: ['open', 'in_progress'] } }),
+    col.countDocuments({ createdAt: { $gte: startOfDay() } }),
+    col.countDocuments({ createdAt: { $gte: startOfWeek() } }),
+    col.aggregate([{ $group: { _id: '$type', c: { $sum: 1 } } }]).toArray(),
+    col.aggregate([{ $group: { _id: '$priority', c: { $sum: 1 } } }]).toArray(),
+    col
+      .find({ status: { $in: ['open', 'in_progress', 'awaiting_user'] } })
+      .sort({ createdAt: 1 })
+      .limit(1)
+      .toArray(),
+    col
+      .find({ 'resolution.resolvedAt': { $ne: null } })
+      .project({ createdAt: 1, 'resolution.resolvedAt': 1 })
+      .sort({ 'resolution.resolvedAt': -1 })
+      .limit(100)
+      .toArray(),
+    col
+      .aggregate([
+        {
+          $match: {
+            createdAt: { $gte: new Date(Date.now() - 30 * 24 * 60 * 60_000) },
+          },
         },
         {
           $project: {
             day: { $dateToString: { date: '$createdAt', format: '%Y-%m-%d' } },
             resolvedDay: {
-              $cond: ['$resolution.resolvedAt', { $dateToString: { date: '$resolution.resolvedAt', format: '%Y-%m-%d' } } }, null],
+              $cond: ['$resolution.resolvedAt', { $dateToString: { date: '$resolution.resolvedAt', format: '%Y-%m-%d' } }, null],
             },
           },
         },
         {
           $facet: {
-            opened: [{ $group: { _id: '$day', c: { $sum: 1 } } } ],
+            opened: [{ $group: { _id: '$day', c: { $sum: 1 } } }],
             resolved: [{ $match: { resolvedDay: { $ne: null } } }, { $group: { _id: '$resolvedDay', c: { $sum: 1 } } }],
           },
         },
-      }
-    ])
-    .toArray(),
-  col.find({}).sort({ updatedAt: -1 }).limit(10).toArray(),
-]);
+      ])
+      .toArray(),
+    col.find({}).sort({ updatedAt: -1 }).limit(10).toArray(),
+  ]);
 
-const byType = Object.fromEntries(SUPPORT_TICKET_TYPES.map((t) => [t, 0])) as Record<SupportTicketType, number>;
-for (const e of typeAgg) byType[e._id as SupportTicketType] = e.c as number;
+  const byType = Object.fromEntries(SUPPORT_TICKET_TYPES.map((t) => [t, 0])) as Record<SupportTicketType, number>;
+  for (const e of typeAgg) byType[e._id as SupportTicketType] = e.c as number;
 
-const byPriority = Object.fromEntries(SUPPORT_TICKET_PRIORITIES.map((p) => [p, 0])) as Record<SupportTicketPriority, number>;
-for (const e of priorityAgg) byPriority[e._id as SupportTicketPriority] = e.c as number;
+  const byPriority = Object.fromEntries(SUPPORT_TICKET_PRIORITIES.map((p) => [p, 0])) as Record<SupportTicketPriority, number>;
+  for (const e of priorityAgg) byPriority[e._id as SupportTicketPriority] = e.c as number;
 
-const avgResolutionHours =
-  resolvedSamples.length === 0
-    ? 0
-    : Math.round(
-      (resolvedSamples.reduce((sum, doc) => {
-        const created = (doc as { createdAt: Date }).createdAt.getTime();
-        const resolved = (doc as { resolution: { resolvedAt: Date } }).resolution.resolvedAt.getTime();
-        return sum + (resolved - created) / (60 * 60_000);
-      }, 0) /
-      resolvedSamples.length) *
-      10,
-    ) / 10;
+  const avgResolutionHours =
+    resolvedSamples.length === 0
+      ? 0
+      : Math.round(
+          (resolvedSamples.reduce((sum, doc) => {
+            const created = (doc as { createdAt: Date }).createdAt.getTime();
+            const resolved = (doc as { resolution: { resolvedAt: Date } }).resolution.resolvedAt.getTime();
+            return sum + (resolved - created) / (60 * 60_000);
+          }, 0) /
+            resolvedSamples.length) *
+            10,
+        ) / 10;
 
-const oldestOpenTicket = oldest[0]
-  ? {
-    ticketNumber: (oldest[0] as SupportTicketDoc).ticketNumber,
-    createdAt: (oldest[0] as SupportTicketDoc).createdAt.toISOString(),
-    subject: (oldest[0] as SupportTicketDoc).subject,
-  }
-  : null;
+  const oldestOpenTicket = oldest[0]
+    ? {
+      ticketNumber: (oldest[0] as SupportTicketDoc).ticketNumber,
+      createdAt: (oldest[0] as SupportTicketDoc).createdAt.toISOString(),
+      subject: (oldest[0] as SupportTicketDoc).subject,
+    }
+    : null;
 
-const days = Array.from({ length: 30 }, (_, i) => {
-  const d = new Date(Date.now() - (29 - i) * 24 * 60 * 60_000);
-  return d.toISOString().slice(0, 10);
-});
-const facet = trend[0] as { opened: { _id: string; c: number } }; resolved: { _id: string; c: number } [] | undefined;
-const openedMap = new Map((facet?.opened ?? []).map((e) => [e._id, e.c]));
-const resolvedMap = new Map((facet?.resolved ?? []).map((e) => [e._id, e.c]));
-const resolutionTrend = days.map((date) => ({
-  date,
-  opened: openedMap.get(date) ?? 0,
-  resolved: resolvedMap.get(date) ?? 0,
-}));
-const summary: SupportDashboardSummary = {
-  open,
-  inProgress,
-  awaitingUser,
-  avgResolutionHours,
-  ticketsToday: today,
-  ticketsThisWeek: week,
-  byType,
-  byPriority,
-  unassigned,
-  oldestOpenTicket,
-  resolutionTrend,
-  recent: recentDocs.map((d) => ({
-    _id: d._id.toString(),
-    ticketNumber: d.ticketNumber,
-    subject: d.subject,
-    type: d.type,
-    status: d.status,
-    priority: d.priority,
-    createdAt: d.createdAt.toISOString(),
-  })),
-};
+  const days = Array.from({ length: 30 }, (_, i) => {
+    const d = new Date(Date.now() - (29 - i) * 24 * 60 * 60_000);
+    return d.toISOString().slice(0, 10);
+  });
+  const facet = trend[0] as { opened: { _id: string; c: number }[]; resolved: { _id: string; c: number }[] | undefined };
+  const openedMap = new Map((facet?.opened ?? []).map((e) => [e._id, e.c]));
+  const resolvedMap = new Map((facet?.resolved ?? []).map((e) => [e._id, e.c]));
+  const resolutionTrend = days.map((date) => ({
+    date,
+    opened: openedMap.get(date) ?? 0,
+    resolved: resolvedMap.get(date) ?? 0,
+  }));
+  const summary: SupportDashboardSummary = {
+    open,
+    inProgress,
+    awaitingUser,
+    avgResolutionHours,
+    ticketsToday: today,
+    ticketsThisWeek: week,
+    byType,
+    byPriority,
+    unassigned,
+    oldestOpenTicket,
+    resolutionTrend,
+    recent: recentDocs.map((d) => ({
+      _id: d._id.toString(),
+      ticketNumber: d.ticketNumber,
+      subject: d.subject,
+      type: d.type,
+      status: d.status,
+      priority: d.priority,
+      createdAt: d.createdAt.toISOString(),
+    })),
+  };
 
-return res.status(200).json({ success: true, data: summary });
+  return res.status(200).json({ success: true, data: summary });
 }
 async function listTickets(req: VercelRequest, res: VercelResponse) {
   const db = await getDb();

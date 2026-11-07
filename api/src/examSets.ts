@@ -101,20 +101,20 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
     const canonical = group.find((assignment) => typeof assignment.setId === 'string' && assignment.setId.trim() === normalizedSetId) ?? group[0];
     if (!canonical) continue;
 
-    const mergedAssignedCount = group.reduce((total, assignment) => total + Math.max(0, Number(assignment.assignCount ?? 0)), 0);
+    const mergedAssignedCount = group.reduce((total, assignment) => total + Math.max(0, Number(assignment.assignedCount ?? 0)), 0);
     const mostRecentDoc = group.reduce((latest, assignment) => {
-      const latestTime = Math.max(toComparableTime(latest.lastAssignedAt), toComparableTime(latest.updatedAt), toComparableTime(latest.createAt));
-      const currentTime = Math.max(toComparableTime(assignment.lastAssignedAt), toComparableTime(assignment.updatedAt), toComparableTime(assignment.createAt));
+      const latestTime = Math.max(toComparableTime(latest.lastAssignedAt), toComparableTime(latest.updatedAt), toComparableTime(latest.createdAt));
+      const currentTime = Math.max(toComparableTime(assignment.lastAssignedAt), toComparableTime(assignment.updatedAt), toComparableTime(assignment.createdAt));
       return currentTime > latestTime ? assignment : latest;
     }, canonical);
     const mergedCreatedAt = group.reduce(
       (earlier, assignment) => {
         const assignmentTime = toComparableTime(assignment.createdAt);
-        if (assignmentTime === 0) return earliest;
-        if (!earlier || assignmentTime < earliest.getTime()) return new Date(assignmentTime);
-        return earliest;
+        if (assignmentTime === 0) return earlier;
+        if (!earlier || assignmentTime < earlier.getTime()) return new Date(assignmentTime);
+        return earlier;
       },
-      canonical.createAt ? new Date(canonical.createAt) : (null as Date | null),
+      canonical.createdAt ? new Date(canonical.createdAt) : (null as Date | null),
     );
 
     const normalizedAssignment: UserSetAssignmentDoc = {
@@ -122,7 +122,7 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
       setId: normalizedSetId,
       assignedCount: mergedAssignedCount,
       lastAssignedAt: mostRecentDoc.lastAssignedAt ?? canonical.lastAssignedAt,
-      updatedAt: mostRecentDoc.updateAt ?? now,
+      updatedAt: mostRecentDoc.updatedAt ?? now,
       createdAt: mergedCreatedAt ?? canonical.createdAt,
       ...(mostRecentDoc.lastSessionId ? { lastSessionId: mostRecentDoc.lastSessionId } : {}),
     };
@@ -164,12 +164,12 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
 
   if (bulkOps.length > 0) {
     const assignmentCollection = db.collection('exam_set_assignments') as unknown as {
-      bulkWrite?: {
+      bulkWrite?: (
         operations: Array<Record<string, unknown>>,
         options?: {
           ordered?: boolean;
         },
-      } => Promise<unknown>;
+      ) => Promise<unknown>;
     };
     if (typeof assignmentCollection.bulkWrite === 'function') {
       await assignmentCollection.bulkWrite(bulkOps, { ordered: true });
@@ -178,6 +178,7 @@ async function normalizeUserSetAssignments(db: Db, userId: ObjectId): Promise<Us
 
   return normalizedAssignments;
 }
+
 async function loadUserSessionSetCounts(
   db: Db,
   userId: ObjectId,
@@ -375,7 +376,7 @@ export async function pickQuestionSetForUser(db: Db, userId: ObjectId): Promise<
   const assignmentCountBySet = new Map<string, number>();
   for (const assignment of userAssignments) {
     const normalizedSetId = normalizeSetId(assignment.setId);
-    assignmentCountBySet.set(normalizedSetId, (assignmentCountBySet.get(normalizedSetId) ?? 0) + Math.max(0, Number(assignment.assignCount ?? 0)));
+    assignmentCountBySet.set(normalizedSetId, (assignmentCountBySet.get(normalizedSetId) ?? 0) + Math.max(0, Number(assignment.assignedCount ?? 0)));
   }
 
   const { countBySet: sessionCountBySet, mostRecentSetId } = await loadUserSessionSetCounts(db, userId);

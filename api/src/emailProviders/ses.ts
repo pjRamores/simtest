@@ -32,12 +32,12 @@ export const sesSender: EmailSender = {
               },
               ...(msg.headers
                 ? {
-                  Headers: Object.entries(msg.headers).map(([Name, Value]) => ({
-                    Name,
-                    Value,
-                }))),
-              }
-                : {},
+                    Headers: Object.entries(msg.headers).map(([Name, Value]) => ({
+                        Name,
+                        Value,
+                    })),
+                  }
+                : {}),
             },
           },
         }),

@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     keys: { p256dh: string; auth: string };
     reminderTime?: string;
     timezone?: string | null;
-  });
+  }>;
 
   // Filter by local-time window.
   const dueSubs = subs.filter((s) => withinWindow(s.reminderTime ?? '19:00', s.timezone ?? null, now));
@@ -67,7 +67,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       candidates: userIds.length,
       attempted: results.length,
       delivered: results.filter((r) => r.ok).length,
-      puned: results.filter((r) => r.pruned).length,
+      pruned: results.filter((r) => r.pruned).length,
     },
   });
 }

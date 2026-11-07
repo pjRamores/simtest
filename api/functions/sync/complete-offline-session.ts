@@ -59,13 +59,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 | undefined
               )?.totalOfflineMs || 0,
             ),
-            syncedAt: new Date(),
-            recoveredFrom: null,
-          },
+          syncedAt: new Date(),
+          recoveredFrom: null,
         },
       },
-    );
-  }
+    },
+  );
 
   return res.status(200).json({
     success: true,

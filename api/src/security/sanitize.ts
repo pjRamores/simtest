@@ -98,7 +98,7 @@ function cleaningString(s: string): string {
   let v = s.length > 10_000 ? s.slice(0, 10_000) : s;
   v = v.replace(/\u0000/g, '');
   v = v.replace(/<\s*script\b[^>]*>[\s\S]*?<\s*\/\s*script\s*>/gi, '');
-  v = v.replace(/</\s*script\b[^>]*>/gi, '');
+  v = v.replace(/<\s*script\b[^>]*>/gi, '');
   v = v.replace(/\bon[a-z]+\s*=\s*"[^"]*"/gi, '');
   v = v.replace(/\bon[a-z]+\s*=\s*"[^']*"/gi, '');
   v = v.replace(/\javascript\s*:/gi, '');

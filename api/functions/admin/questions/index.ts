@@ -61,9 +61,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 async function listQuestions(req: VercelRequest, res: VercelResponse, col: ReturnType<Awaited<ReturnType<typeof getDb>>['collection']>) {
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.max(1, Math.min(100, Number(req.query.limit) || 20));
-    const search = (req.query.search as string | undefined).trim();
+    const search = (req.query.search as string | undefined)?.trim();
     const subjectArea = req.query.subjectArea as string | undefined;
-    const setId = (req.query.setId as string | undefined).trim();
+    const setId = (req.query.setId as string | undefined)?.trim();
     const unassigned = req.query.unassigned === 'true';
     const subtopic = req.query.subtopic as string | undefined;
     const topic = req.query.topic as string | undefined;
@@ -198,25 +198,25 @@ async function createQuestion(req: VercelRequest, res: VercelResponse, db: Await
     actorRole: 'admin',
     action: 'question.created',
     targetType: 'question',
-    targetId: result.insertId,
+    targetId: result.insertedId,
     metadata: { subjectArea: validation.value.subjectArea, difficulty: validation.value.difficulty },
   });
 
   return res.status(201).json({
     success: true,
-    data: { _id: result.insertId.toString(), ...doc },
+    data: { _id: result.insertedId.toString(), ...doc },
   });
 }
 
 function aggToMap(arr: { _id: string; n: number }[]) : Record<string, number> {
   return arr.reduce<Record<string, number>>((acc, r) => {
-    acc[String(r._id ?? 'unknown']) = r.n;
+    acc[String(r._id ?? 'unknown')] = r.n;
     return acc;
   }, {});
 }
 
 function escapeRegex(s: string): string {
-  return s.replace(/[.*+?^${})|$$\/\\)/g, '\\$&');
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function buildPublicationStatusFilter(publicationStatus: string): Record<string, unknown> {

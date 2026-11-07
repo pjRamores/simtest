@@ -6,11 +6,11 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireUser } from '../../src/auth.js';
-import { getDb } from '../../src/db.js';
-import { withSecurity } from '../../src/security/middleware.js';
-import { extractJti, revokeAllSessions, revokeSession } from '../../src/security/sessions.js';
-import { logSecurityEvent } from '../../src/security/events.js';
+import { requireUser } from '../../../src/auth.js';
+import { getDb } from '../../../src/db.js';
+import { withSecurity } from '../../../src/security/middleware.js';
+import { extractJti, revokeAllSessions, revokeSession } from '../../../src/security/sessions.js';
+import { logSecurityEvent } from '../../../src/security/events.js';
 
 export default withSecurity({ endpoint: 'ACCOUNT /api/account/security/sessions' })(async (req: VercelRequest, res: VercelResponse, ctx) => {
   const user = await requireUser(req, res);
@@ -91,5 +91,5 @@ export default withSecurity({ endpoint: 'ACCOUNT /api/account/security/sessions'
         isCurrent: s.jti === currentJti,
       })),
     },
-  }));
+  });
 });

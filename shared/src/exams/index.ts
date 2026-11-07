@@ -82,6 +82,12 @@ export function listExams(): ExamDefinition[] {
   return EXAM_LIST.filter((exam) => exam.isFullyImplemented);
 }
 
+/**
+ * Only exams that have real seeded content (excludes "coming soon" stubs).
+ */
+export function listImplementedExams(): ExamDefinition[] {
+  return EXAM_LIST.filter((exam) => exam.isFullyImplemented);
+}
 
 /** Look up an exam by slug, or `undefined` if unknown. */
 export function getExam(slug: string | null | undefined): ExamDefinition | undefined {

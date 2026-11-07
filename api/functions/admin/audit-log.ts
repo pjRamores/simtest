@@ -26,7 +26,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const filter: Record<string, unknown> = {};
   if (actorId && ObjectId.isValid(actorId)) filter.actorId = new ObjectId(actorId);
   if (targetType) filter.targetType = targetType;
-  if (action) filter.action = { $regex: '^${action.replace(/[.*+?^${()}|[\]\\]/g, '\\$&')}' };
+  if (action) filter.action = { $regex: `^${action.replace(/[.*+?^${()}|[\]\\]/g, '\\$&')}` };
   const range: Record<string, Date> = {};
   if (from) {
     const d = new Date(from);
@@ -68,5 +68,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       limit,
       totalPages: Math.max(1, Math.ceil(total / limit)),
     },
-  }));
+  });
 }

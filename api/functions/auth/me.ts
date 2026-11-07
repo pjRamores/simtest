@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { requireUser } from '../src/auth.js';
-import { isPremiumActive, normalizeSubscription } from './src/subscription.js';
+import { requireUser } from '../../src/auth.js';
+import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
@@ -31,11 +31,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   void _rte;
   void _tia;
 
-  const hasPassword = !!(
-    (authBlock as { hasPassword?: boolean; passwordHash?: string | null }) | undefined)?.hasPassword ||
-    (authBlock as { passwordHash?: string | null }) | undefined)?.passwordHash ||
-    (user as { passwordHash?: string }).passwordHash
-  );
+  const hasPassword = !!(authBlock?.hasPassword || authBlock?.passwordHash || user.passwordHash);
 
   return res.status(200).json({
     success: true,

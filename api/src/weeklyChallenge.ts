@@ -48,7 +48,7 @@ function deltaFor(metric: WeeklyChallengeMetric, threshold: number | null | unde
 }
 
 export async function updateWeeklyChallengeProgress(db: Db, userId: ObjectId, slug: string, event: WeeklyEvent): Promise<WeeklyChallengeProgressResult | null> {
-  const user = await db.collection('users').findOne({ _id: userId }, { projection: { [`gamificationByExam.${slug}`: 1 } });
+  const user = await db.collection('users').findOne({ _id: userId }, { projection: { [`gamificationByExam.${slug}`]: 1 } });
   const wc = user?.gamificationByExam?.[slug]?.weeklyChallenge;
   if (!wc?.challengeId) return null;
   if (wc.completed) return { challengeId: wc.challengeId, progress: wc.progress, target: wc.target, completed: true };

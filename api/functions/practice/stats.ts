@@ -40,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       totalAnswered: Number(r.totalAnswered ?? 0),
       accuracyPct: Number(r.accuracyPct ?? 0),
       durationMs: Number(r.durationMs ?? 0),
-    }));
+    })),
   };
   return res.status(200).json({ success: true, data });
 }

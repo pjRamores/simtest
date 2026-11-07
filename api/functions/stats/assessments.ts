@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { requireUser } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
-import { awardXp } from '../../../src/gamification.js';
+import { requireUser } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
+import { awardXp } from '../../src/gamification.js';
 import {
     computeSchedule,
     type DbStudyPlan,
@@ -57,6 +57,7 @@ interface DbStudyPlanAssessment {
     status: 'in_progress' | 'completed' | 'abandoned';
     createdAt: Date;
 }
+
 export default async function handler(req, res, use) {
   const user = await requireUser(req, res);
   if (!user) return;
@@ -281,7 +282,7 @@ if (req.method === 'POST' && assessmentSessionId && action === 'assessment-submi
   assessment.feedback = {
     strengths,
     weaknesses,
-    recommendation: passed ? "Great job! You're ready to move on." : 'Review ${weaknesses.slice(0, 2).join(', ')} before retrying.',
+    recommendation: passed ? "Great job! You're ready to move on." : `Review ${weaknesses.slice(0, 2).join(', ')} before retrying.`,
     nextAction: passed ? 'proceed' : weaknesses.length ? 'review_and_retry' : 'retry',
   };
 

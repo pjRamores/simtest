@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { RATE_WINDOWS } from '@simtest/shared';
-import { requireUser } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { getChannelById, getPaymentConfig, getPlanById } from '../../../src/paymentConfig.js';
-import { parseMultipart } from '../../../src/multipart.js';
-import { assertPaymentImage, uploadPaymentScreenshot } from '../../../src/paymentStorage.js';
-import { nextPaymentSubmissionNumber, validatePromoCode } from '../../../src/payments.js';
-import { logActivity } from '../../../src/activityLog.js';
-import { sendPaymentSubmissionReceivedEmail } from '../../../src/email.js';
-import { checkAndIncrement } from '../../../src/security/rateLimit.js';
+import { requireUser } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { getChannelById, getPaymentConfig, getPlanById } from '../../src/paymentConfig.js';
+import { parseMultipart } from '../../src/multipart.js';
+import { assertPaymentImage, uploadPaymentScreenshot } from '../../src/paymentStorage.js';
+import { nextPaymentSubmissionNumber, validatePromoCode } from '../../src/payments.js';
+import { logActivity } from '../../src/activityLog.js';
+import { sendPaymentSubmissionReceivedEmail } from '../../src/email.js';
+import { checkAndIncrement } from '../../src/security/rateLimit.js';
 
 function getSubmissionNumber(req: VercelRequest): string | null {
   const n = req.query.submissionNumber;
@@ -158,7 +158,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } as never);
 
   await sendPaymentSubmissionReceivedEmail(user.email, {
-    subscriptionNumber: submissionNumberValue,
+    submissionNumber: submissionNumberValue,
     amount: plan.price,
     processingMessage: config.manual.processingTimeMessage,
   }).catch(() => undefined);
@@ -176,6 +176,105 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     },
   });
 
+  if (req.method === 'GET' && !submissionNumber) {
+    const page = Math.max(1, Number(req.query.page || 1));
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
+    const skip = (page - 1) * limit;
+
+    const [items, total] = await Promise.all([
+      db
+        .collection('payment_submissions')
+        .find({ userId: user._id })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .project({
+          _id: 0,
+          submissionNumber: 1,
+          planName: 1,
+          amount: 1,
+          channel: 1,
+          status: 1,
+          createdAt: 1,
+          'review.reviewedAt': 1,
+        })
+        .toArray(),
+      db.collection('payment_submissions').countDocuments({ userId: user._id }),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        items: items.map((i) => ({
+          submissionNumber: i.submissionNumber,
+          planName: i.planName,
+          amount: i.amount,
+          channel: i.channel,
+          status: i.status,
+          createdAt: i.createdAt,
+          reviewedAt: (i.review as { reviewedAt?: Date } | undefined)?.reviewedAt ?? null,
+        })),
+        total,
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
+    });
+  }
+  
+  if (req.method === 'GET' && submissionNumber) {
+   const submission = await db.collection('payment_submissions').findOne({
+    submissionNumber,
+    userId: user._id,
+   });
+   if (!submission) {
+    return res.status(404).json({ success: false, error: 'Submission not found' });
+   }
+
+   const sanitized = {
+    ...submission,
+    _id: String(submission._id),
+    userId: String(submission.userId),
+    review: {
+      ...(submission.review as Record<string, unknown>),
+      adminNotes: undefined,
+    },
+   };
+   return res.status(200).json({ success: true, data: sanitized });
+  }
+
+  if (req.method === 'POST' && submissionNumber) {
+   const action = String(req.query.action || '').toLowerCase();
+   const url = String(req.url || '');
+   const isCancel = action === 'cancel' || url.endsWith('/cancel');
+   if (!isCancel) {
+    return res.status(405).json({ success: false, error: 'Method not allowed' });
+   }
+
+   const submission = await db.collection('payment_submissions').findOne({
+    submissionNumber,
+    userId: user._id,
+   });
+   if (!submission) {
+    return res.status(404).json({ success: false, error: 'Submission not found' });
+   }
+   if (submission.status !== 'pending') {
+    return res.status(400).json({ success: false, error: 'Only pending submissions can be cancelled' });
+   }
+
+   await db.collection('payment_submissions').updateOne(
+    { _id: submission._id },
+    {
+      $set: {
+        status: 'expired',
+        updatedAt: new Date(),
+        'review.rejectionReason': 'Cancelled by user',
+      },
+    },
+   );
+   return res.status(200).json({ success: true, data: { cancelled: true } });
+  }
+
   return res.status(201).json({
     success: true,
     data: {
@@ -184,105 +283,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       message: config.manual.processingTimeMessage,
     },
   });
-}
-if (req.method === 'GET' && !submissionNumber) {
-  const page = Math.max(1, Number(req.query.page || 1));
-  const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
-  const skip = (page - 1) * limit;
-
-  const [items, total] = await Promise.all([
-    db
-      .collection('payment_submissions')
-      .find({ userId: user._id })
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit)
-      .project({
-        _id: 0,
-        submissionNumber: 1,
-        planName: 1,
-        amount: 1,
-        channel: 1,
-        status: 1,
-        createdAt: 1,
-        'review.reviewedAt': 1,
-      })
-      .toArray(),
-    db.collection('payment_submissions').countDocuments({ userId: user._id }),
-  ]);
-
-  return res.status(200).json({
-    success: true,
-    data: {
-      items: items.map((i) => ({
-        submissionNumber: i.submissionNumber,
-        planName: i.planName,
-        amount: i.amount,
-        channel: i.channel,
-        status: i.status,
-        createdAt: i.createdAt,
-        reviewedAt: (i.review as { reviewedAt?: Date } | undefined)?.reviewedAt ?? null,
-      })),
-      total,
-      page,
-      limit,
-      totalPages: Math.max(1, Math.ceil(total / limit)),
-    },
-  });
-}
-if (req.method === 'GET' && submissionNumber) {
- const submission = await db.collection('payment_submissions').findOne({
-  submissionNumber,
-  userId: user._id,
- });
- if (!submission) {
-  return res.status(404).json({ success: false, error: 'Submission not found' });
- }
-
- const sanitized = {
-  ...submission,
-  _id: String(submission._id),
-  userId: String(submission.userId),
-  review: {
-    ...(submission.review as Record<string, unknown>),
-    adminNotes: undefined,
-  },
- };
- return res.status(200).json({ success: true, data: sanitized });
-}
-
-if (req.method === 'POST' && submissionNumber) {
- const action = String(req.query.action || '').toLowerCase();
- const url = String(req.url || '');
- const isCancel = action === 'cancel' || url.endsWith('/cancel');
- if (!isCancel) {
-  return res.status(405).json({ success: false, error: 'Method not allowed' });
- }
-
- const submission = await db.collection('payment_submissions').findOne({
-  submissionNumber,
-  userId: user._id,
- });
- if (!submission) {
-  return res.status(404).json({ success: false, error: 'Submission not found' });
- }
- if (submission.status !== 'pending') {
-  return res.status(400).json({ success: false, error: 'Only pending submissions can be cancelled' });
- }
-
- await db.collection('payment_submissions').updateOne(
-  { _id: submission._id },
-  {
-    $set: {
-      status: 'expired',
-      updatedAt: new Date(),
-      'review.rejectionReason': 'Cancelled by user',
-    },
-  },
- );
- return res.status(200).json({ success: true, data: { cancelled: true } });
-}
-
-res.setHeader('Allow', 'GET,POST');
-return res.status(405).json({ success: false, error: 'Method not allowed' });
 }

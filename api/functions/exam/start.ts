@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { getDb } from '../src/db.js';
-import { extractToken } from '../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { extractToken } from '../../src/auth.js';
 import { randomizeQuestionForSession, shuffle } from '../../src/examHelpers.js';
 import {
   DIFFICULTIES,
@@ -234,7 +234,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (sampledMeta.length === 0) {
     return res.status(503).json({
       success: false,
-      error: 'No eligible questions found for set '${questionSet.setId}'. Assign questions to this set or activate a set with published questions.',
+      error: `No eligible questions found for set '${questionSet.setId}'. Assign questions to this set or activate a set with published questions.`,
     });
   }
 

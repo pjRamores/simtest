@@ -21,15 +21,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const [byType, bySeverity, topIps, newBlocks, totalEvents] = await Promise.all([
     db
       .collection('security_events')
-      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$type', count: { $sum: 1 } } }, { $sort: { count: -1 } } ]))
+      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$type', count: { $sum: 1 } } }, { $sort: { count: -1 } } ])
       .toArray(),
     db
       .collection('security_events')
-      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$severity', count: { $sum: 1 } } } ]))
+      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$severity', count: { $sum: 1 } } } ])
       .toArray(),
     db
       .collection('security_events')
-      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$source.ip', count: { $sum: 1 } } }, { $sort: { count: -1 } }, { $limit: 20 } ]))
+      .aggregate([{ $match: { timestamp: { $gte: since } } }, { $group: { _id: '$source.ip', count: { $sum: 1 } } }, { $sort: { count: -1 } }, { $limit: 20 } ])
       .toArray(),
     db.collection('blocked_entities').countDocuments({ blockedAt: { $gte: since } }),
     db.collection('security_events').countDocuments({ timestamp: { $gte: since } }),

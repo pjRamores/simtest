@@ -2,10 +2,10 @@ import type { Db, ObjectId } from 'mongodb';
 import { getRawDb } from '../db.js';
 
 export interface MonitoringConfig {
-  id: 'global';
+  _id: 'global';
   logging: {
     defaultLevel: 'debug' | 'info' | 'warn' | 'error' | 'fatal';
-    levelOverrides: Record<string, 'debug' | 'info' | 'warn' | 'error' | 'fatal'];
+    levelOverrides: Record<string, 'debug' | 'info' | 'warn' | 'error' | 'fatal'>;
     sampleRate: Record<'debug' | 'info' | 'warn' | 'error' | 'fatal', number>;
     sensitiveFields: string[];
     maxLogSize: number;
@@ -67,9 +67,9 @@ export interface MonitoringConfig {
   updatedBy: ObjectId | null;
 }
 export const DEFAULT_MONITORING_CONFIG: MonitoringConfig = {
-  id: 'global',
+  _id: 'global',
   logging: {
-    defaultLevel: (process.env.LOG_LEVEL as MonitoringConfig['logging']['defaultLevel'])) || 'info',
+    defaultLevel: (process.env.LOG_LEVEL as MonitoringConfig['logging']['defaultLevel']) || 'info',
     levelOverrides: {
       'api.auth': 'debug',
       scheduler: 'info',
@@ -127,7 +127,7 @@ export const DEFAULT_MONITORING_CONFIG: MonitoringConfig = {
     channels: {
       adminEmail: {
         enabled: true,
-        recipients: (process.env.ALERT_EMAIL_RECIPIENTS || ''))
+        recipients: (process.env.ALERT_EMAIL_RECIPIENTS || '')
           .split(',')
           .map((item) => item.trim())
           .filter(Boolean),

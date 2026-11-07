@@ -138,7 +138,7 @@ export function verifyRecoveryToken(token: string): RecoveryJwtPayload {
   return decoded;
 }
 
-export function tryGetUserSecurity(user: WithId<Record<string, unknown>>>): {
+export function tryGetUserSecurity(user: WithId<Record<string, unknown>>): {
   hasRecoveryCodes: boolean;
   recoveryCodesGeneratedAt: Date | null;
   hasSecurityQuestions: boolean;

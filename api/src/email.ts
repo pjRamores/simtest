@@ -88,8 +88,7 @@ export async function sendContactNotification(payload: { name: string; email: st
   if (!to || !process.env.RESEND_API_KEY) {
     return;
   }
-  const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  await resend.email.send({
+  await resend.emails.send({
     from: FROM,
     to,
     replyTo: payload.email,
@@ -118,7 +117,7 @@ export async function sendContactNotification(payload: { name: string; email: st
 export async function sendAccountStatusEmail(to: string, status: 'deactivated' | 'reactivated'): Promise<void> {
   if (!process.env.RESEND_API_KEY) return;
   const isDeact = status === 'deactivated';
-  await resend.email.send({
+  await resend.emails.send({
     from: FROM,
     to,
     subject: isDeact ? 'Your SimTest account has been deactivated' : 'Your SimTest account has been reactivated',
@@ -131,7 +130,7 @@ export async function sendAccountStatusEmail(to: string, status: 'deactivated' |
           ${
             isDeact
             ? 'Your account has been deactivated by an administrator. You will no longer be able to sign in. ' + 'If you believe this is in error, please contact support.'
-            : 'Your account has been reactivated. You can now sign in again at ' + `<a href="${APP_URL}/login">${APP_URL}/login</a>`.
+            : 'Your account has been reactivated. You can now sign in again at ' + `<a href="${APP_URL}/login">${APP_URL}/login</a>.`
           }
         </p>
       </div>
@@ -178,7 +177,7 @@ export async function sendDeletionConfirmedEmail(to: string, scheduledFor: Date)
     subject: 'Deletion confirmed — scheduled for execution',
     html: panel(
       `<h2 style="color:#0f172a;margin:0 0 12px">Deletion confirmed</h2>
-      <p style="color:#334155">Your account is scheduled for permanent deletion on <strong>${scheduledFor.toUTCString()}</strong>. You can cancel any time before that date by signing</p>`,
+      <p style="color:#334155">Your account is scheduled for permanent deletion on <strong>${scheduledFor.toUTCString()}</strong>. You can cancel any time before that date by signing in.</p>`,
     ),
   });
 }

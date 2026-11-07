@@ -222,7 +222,7 @@ function pickHeader(req: VercelRequest, name: string): string | null {
 }
 
 function isAdminBearer(req: VercelRequest): boolean {
-  return extractToken(req).?.role === 'admin';
+  return extractToken(req)?.role === 'admin';
 }
 
 function srcFromCtx(ctx: SecurityContext) {
@@ -250,14 +250,14 @@ async function runRateLimits(
     scope: 'global',
     identifier: 'global',
     endpoint: '*',
-    limit:cfg.rateLimits.global.requestsPerSecond,
+    limit: cfg.rateLimits.global.requestsPerSecond,
     windowMs: 1000,
   });
   if (g.limited) return { scope: 'global', result: g };
 
   // b) Per-IP general (per-minute/hour/day) — fail-fast on any.
   for (const win of ['perMinute', 'perHour', 'perDay'] as const) {
-    const limit = win === 'perMinute' ? cfg.rateLimits.perIp.requestsPerMinute : win === 'perHour' ? cfg.rateLimits.perIp.requestsPerDay;
+    const limit = win === 'perMinute' ? cfg.rateLimits.perIp.requestsPerMinute : win === 'perHour' ? cfg.rateLimits.perIp.requestsPerHour : cfg.rateLimits.perIp.requestsPerDay;
     const r = await checkAndIncrement({
       scope: 'ip',
       identifier: ctx.clientIp,
@@ -269,53 +269,50 @@ async function runRateLimits(
   }
 
   // c) Per-endpoint per-IP
-  const endpointCfg = {
-    override ?? {
-      () => {
-        const matched = matchEndpointKey(ctx.endpoint, cfg.rateLimits.endpoints as unknown as Record<string, unknown>);
-        return matched ? (cfg.rateLimits.endpoints as Record<string, EndpointLimitConfig>)[matched] : undefined;
-      })();
-
-      if (endpointCfg?.perIp) {
-        for (const win of ['perMinute', 'perHour', 'perDay'] as const) {
-          const limit = endpointCfg.perIp[win];
-          if (!limit) continue;
-          const r = await checkAndIncrement({
-            scope: 'ip',
-            identifier: ctx.clientIp,
-            endpoint: `${ctx.endpoint}#${win}`,
-            limit,
-            windowMs: RATE_WINDOWS[win],
-          });
-          if (r.limited) return { scope: 'ip_endpoint', result: r };
-        }
-      }
-
-      // d) Per-user general
-      if (userId) {
-        for (const win of ['perMinute', 'perHour', 'perDay'] as const) {
-          const limit = endpointCfg.perUser[win];
-          if (!limit) continue;
-          const r = await checkAndIncrement({
-            scope: 'user',
-            identifier: userId,
-            endpoint: `${ctx.endpoint}#${win}`,
-            limit,
-            windowMs: RATE_WINDOWS[win],
-          });
-          if (r.limited) return {scope: 'user_endpoint', result: r};
-        }
-      }
+  const matched = matchEndpointKey(ctx.endpoint, cfg.rateLimits.endpoints as unknown as Record<string, unknown>);
+  const endpointCfg = override ?? (matched ? (cfg.rateLimits.endpoints as Record<string, EndpointLimitConfig>)[matched] : undefined);
+  
+  if (endpointCfg?.perIp) {
+    for (const win of ['perMinute', 'perHour', 'perDay'] as const) {
+      const limit = endpointCfg.perIp[win];
+      if (!limit) continue;
+      const r = await checkAndIncrement({
+        scope: 'ip',
+        identifier: ctx.clientIp,
+        endpoint: `${ctx.endpoint}#${win}`,
+        limit,
+        windowMs: RATE_WINDOWS[win],
+      });
+      if (r.limited) return { scope: 'ip_endpoint', result: r };
     }
   }
 
-  function applyRateHeaders(res: VercelResponse, hit: RateLimitHit): void {
-    res.setHeader('X-RateLimit-Limit', String(hit.result.limit));
-    res.setHeader('X-RateLimit-Remaining', String(hit.result.remaining));
-    res.setHeader('X-RateLimit-Reset', String(Math.floor(hit.result.resetAt.getTime() / 1000)));
-    if (hit.result.retryAfter) res.setHeader('Retry-After', String(hit.result.retryAfter));
+  // d) Per-user general
+  if (userId && endpointCfg?.perUser) {
+    for (const win of ['perMinute', 'perHour', 'perDay'] as const) {
+      const limit = endpointCfg.perUser[win];
+      if (!limit) continue;
+      const r = await checkAndIncrement({
+        scope: 'user',
+        identifier: userId,
+        endpoint: `${ctx.endpoint}#${win}`,
+        limit,
+        windowMs: RATE_WINDOWS[win],
+      });
+      if (r.limited) return { scope: 'user_endpoint', result: r };
+    }
   }
 
-  // `THREAT_SCORE_ADJUSTMENTS` import is used implicitly by IP-intel; re-exporting
-  // it keeps tree-shaking honest and gives test files a single import surface.
-  export { THREAT_SCORE_ADJUSTMENTS };
+  return null;
+}
+
+function applyRateHeaders(res: VercelResponse, hit: RateLimitHit): void {
+  res.setHeader('X-RateLimit-Limit', String(hit.result.limit));
+  res.setHeader('X-RateLimit-Remaining', String(hit.result.remaining));
+  res.setHeader('X-RateLimit-Reset', String(Math.floor(hit.result.resetAt.getTime() / 1000)));
+  if (hit.result.retryAfter) res.setHeader('Retry-After', String(hit.result.retryAfter));
+}
+
+// `THREAT_SCORE_ADJUSTMENTS` import is used implicitly by IP-intel; re-exporting
+// it keeps tree-shaking honest and gives test files a single import surface.
+export { THREAT_SCORE_ADJUSTMENTS };

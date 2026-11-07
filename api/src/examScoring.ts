@@ -62,7 +62,7 @@ export function scoreSessionEntries(
   subjectKeys?: string[],
 ): SessionScoringResult {
   const scoring: ExamScoringConfig = { ...DEFAULT_EXAM_SCORING, ...scoringInput };
-  const bySubject: Record<SubjectArea, { correct: number; total: number; percentage: number }} = {};
+  const bySubject: Record<SubjectArea, { correct: number; total: number; percentage: number }> = {};
   const ensureSubject = (key: string) => (bySubject[key] ??= { correct: 0, total: 0, percentage: 0 });
 
   // Pre-seed the exam's declared subjects so zero-question subjects still appear.

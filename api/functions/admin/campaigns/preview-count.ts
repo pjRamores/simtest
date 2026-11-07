@@ -17,13 +17,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Reuse the campaign parser purely to normalise the filter block; supply
   // placeholder required fields so validation passes.
-  const parsed = parseCampaignBody([
+  const parsed = parseCampaignBody({
     name: 'preview',
     subject: 'preview',
     content: { format: 'markdown', body: 'preview' },
     provider: 'resend',
     filters: (req.body ?? {}).filters ?? {},
-  ]);
+  });
   if (!parsed.ok) return res.status(400).json({ success: false, error: parsed.error });
 
   const db = await getDb();

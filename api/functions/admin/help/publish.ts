@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getExam, resolveExamTokensDeep } from '@simtest/shared';
-import { requireAdmin } from '../../src/auth.js';
-import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
+import { requireAdmin } from '../../../src/auth.js';
+import { getExamDbForRequest, getExamSlug } from '../../../src/examRequest.js';
 import { HELP_CATEGORIES, stripMarkdown } from '../../../src/help.js';
 
 /**
@@ -109,7 +109,7 @@ const staticContent = {
   meta: {
     totalArticles: articles.length,
     totalCategories: enrichedCategories.length,
-    lastUpdatedAt: articles.length > 0 ? new Date(Math.max(...articles.map((a) => new Date((a as any).lastUpdatedAt ?? 0).getTime())))).toISOString() : new Date().toISOString(),
+    lastUpdatedAt: articles.length > 0 ? new Date(Math.max(...articles.map((a) => new Date((a as any).lastUpdatedAt ?? 0).getTime()))).toISOString() : new Date().toISOString(),
   },
   categories: enrichedCategories,
   articles: enrichedArticles,
@@ -131,4 +131,5 @@ return res.status(200).json({
     success: false,
     error: error instanceof Error ? error.message : 'Failed to publish help content',
   });
+}
 }

@@ -85,184 +85,188 @@ export interface LoggerWriteInput {
   performance?: Partial<LogPerformanceData> | null;
 }
 export class Logger {
-private readonly context: LoggerContext;
+  private readonly context: LoggerContext;
 
-constructor(context: LoggerContext) {
-  this.context = context;
-}
+  constructor(context: LoggerContext) {
+    this.context = context;
+  }
 
-child(additionalContext: Partial<LoggerContext>): Logger {
-  return new Logger({ ...this.context, ...additionalContext });
-}
+  child(additionalContext: Partial<LoggerContext>): Logger {
+    return new Logger({...this.context, ...additionalContext});
+  }
 
-debug(message: string, data?: Record<string, unknown>) {
-  this.write({ level: 'debug', message, data });
-}
+  debug(message: string, data?: Record<string, unknown>) {
+    this.write({level: 'debug', message, data});
+  }
 
-info(message: string, data?: Record<string, unknown>) {
-  this.write({ level: 'info', message, data });
-}
+  info(message: string, data?: Record<string, unknown>) {
+    this.write({level: 'info', message, data});
+  }
 
-warn(message: string, data?: Record<string, unknown>) {
-  this.write({ level: 'warn', message, data });
-}
+  warn(message: string, data?: Record<string, unknown>) {
+    this.write({level: 'warn', message, data});
+  }
 
-error(message: string, error?: Error | null, data?: Record<string, unknown>) {
-  this.write({ level: 'error', message, error: error ? null, data });
-}
+  error(message: string, error?: Error | null, data?: Record<string, unknown>) {
+    this.write({level: 'error', message, error: error ?? null, data});
+  }
 
-fatal(message: string, error?: Error | null, data?: Record<string, unknown>) {
-  this.write({ level: 'fatal', message, error: error ? null, data });
-}
+  fatal(message: string, error?: Error | null, data?: Record<string, unknown>) {
+    this.write({level: 'fatal', message, error: error ?? null, data});
+  }
 
-event(eventName: string, data: Record<string, unknown>) {
-  this.info(eventName, { eventName, ...data });
-}
+  event(eventName: string, data: Record<string, unknown>) {
+    this.info(eventName, {eventName, ...data});
+  }
 
-metric(name: string, value: number, dimensions: Record<string, string | number | boolean | null> = {}) {
-  metricsCollector.histogram(name, value, dimensions);
-}
+  metric(name: string, value: number, dimensions: Record<string, string | number | boolean | null> = {}) {
+    metricsCollector.histogram(name, value, dimensions);
+  }
 
-startTimer(label: string) {
-  const start = process.hrtime.bigint();
-  return () => {
-    const ms = Number(process.hrtime.bigint() - start) / 1_000_000;
-    this.metric('app.timer', ms, { label, service: this.context.service });
-    return ms;
-  };
-}
+  startTimer(label: string) {
+    const start = process.hrtime.bigint();
+    return () => {
+      const ms = Number(process.hrtime.bigint() - start) / 1_000_000;
+      this.metric('app.timer', ms, {label, service: this.context.service});
+      return ms;
+    };
+  }
 
-private async shouldLog(level: LogLevel, db?: Db): Promise<boolean> {
-  const cfg = await getMonitoringConfig(db);
-  const base = cfg.logging.defaultLevel;
-  const key = [this.context.service, requestFromContext(this.context)?.path].filter(Boolean).join('.').toLowerCase();
-  const override = cfg.logging.levelOverrides[key];
-  const required = LEVEL_PRIORITY[override ?? base];
-  if (LEVEL_PRIORITY[level] < required) return false;
-  const sample = cfg.logging.sampleRate[level] ?? 1;
-  return Math.random() <= sample;
-}
-private toLogDoc(input: LoggerWriteInput, cfg: Awaited<ReturnType<typeof getMonitoringConfig>>): ApplicationLogEntry {
-  const request = requestFromContext(this.context);
-  const sanitizedData = sanitizeValue(safeSerialize(input.data ?? null), cfg.logging.sensitiveFields, cfg.logging.maxLogSize) as Record<string, unknown> | null;
+  private async shouldLog(level: LogLevel, db?: Db): Promise<boolean> {
+    const cfg = await getMonitoringConfig(db);
+    const base = cfg.logging.defaultLevel;
+    const key = [this.context.service, requestFromContext(this.context)?.path].filter(Boolean).join('.').toLowerCase();
+    const override = cfg.logging.levelOverrides[key];
+    const required = LEVEL_PRIORITY[override ?? base];
+    if (LEVEL_PRIORITY[level] < required) return false;
+    const sample = cfg.logging.sampleRate[level] ?? 1;
+    return Math.random() <= sample;
+  }
 
-  const err = input.error
-    ? {
-        name: input.error.name,
-        message: truncateString(input.error.message || 'Unknown error', cfg.logging.maxLogSize),
-        stack: input.error.stack ? truncateString(input.error.stack, cfg.logging.maxLogSize) : null,
-        code: ((input.error as Error & { code?: string }).code ?? null) as string | null,
-        originalError: sanitizeValue(safeSerialize(input.error), cfg.logging.sensitiveFields, cfg.logging.maxLogSize) as Record<string, unknown> | null,
+  private toLogDoc(input: LoggerWriteInput, cfg: Awaited<ReturnType<typeof getMonitoringConfig>>): ApplicationLogEntry {
+    const request = requestFromContext(this.context);
+    const sanitizedData = sanitizeValue(safeSerialize(input.data ?? null), cfg.logging.sensitiveFields, cfg.logging.maxLogSize) as Record<string, unknown> | null;
+
+    const err = input.error
+        ? {
+          name: input.error.name,
+          message: truncateString(input.error.message || 'Unknown error', cfg.logging.maxLogSize),
+          stack: input.error.stack ? truncateString(input.error.stack, cfg.logging.maxLogSize) : null,
+          code: ((input.error as Error & { code?: string }).code ?? null) as string | null,
+          originalError: sanitizeValue(safeSerialize(input.error), cfg.logging.sensitiveFields, cfg.logging.maxLogSize) as Record<string, unknown> | null,
+        }
+        : null;
+
+    return {
+      timestamp: new Date(),
+      level: input.level,
+      message: truncateString(input.message, cfg.logging.maxLogSize),
+      context: {
+        service: this.context.service,
+        environment: this.context.environment,
+        version: this.context.version,
+        instance: this.context.instance,
+        region: this.context.region,
+      },
+      request,
+      error: err,
+      data: sanitizedData,
+      tags: Array.isArray(input.tags) ? input.tags.slice(0, 20) : [],
+      performance: input.performance
+          ? {
+            cpuTime: input.performance.cpuTime ?? null,
+            memoryUsed: input.performance.memoryUsed ?? null,
+            dbQueries: input.performance.dbQueries ?? null,
+            dbQueryTime: input.performance.dbQueryTime ?? null,
+            externalCalls: input.performance.externalCalls ?? null,
+            externalCallTime: input.performance.externalCallTime ?? null,
+          }
+          : null,
+      trace: this.context.trace ?? {
+        traceId: request?.traceId ?? null,
+        spanId: request?.spanId ?? null,
+        parentSpanId: request?.parentSpanId ?? null,
+      },
+    };
+  }
+
+  private write(input: LoggerWriteInput) {
+    // Surface warnings and errors to the console immediately – independent of
+    // the monitoring config, sampling, or DB availability – so operators
+    // always see them (e.g. failed logs, 4xx/5xx responses).
+    this.consoleEmit(input);
+    void this.persist(input);
+  }
+
+  /** Print warn/error/fatal to the console right away (console.warn / console.error). */
+  private consoleEmit(input: LoggerWriteInput) {
+    if (process.env.LOG_STDOUT === 'false') return;
+    if (input.level !== 'warn' && input.level !== 'error' && input.level !== 'fatal') {
+      return;
     }
-    : null;
-
-  return {
-    timestamp: new Date(),
-    level: input.level,
-    message: truncateString(input.message, cfg.logging.maxLogSize),
-    context: {
+    const request = requestFromContext(this.context);
+    const line: Record<string, unknown> = {
+      ts: new Date().toISOString(),
+      level: input.level,
       service: this.context.service,
-      environment: this.context.environment,
-      version: this.context.version,
-      instance: this.context.instance,
-      region: this.context.region,
-    },
-    request,
-    error: err,
-    data: sanitizedData,
-    tags: Array.isArray(input.tags) ? input.tags.slice(0, 20) : [],
-    performance: input.performance
-    ? {
-        cpuTime: input.performance.cpuTime ?? null,
-        memoryUsed: input.performance.memoryUsed ?? null,
-        dbQueries: input.performance.dbQueries ?? null,
-        dbQueryTime: input.performance.dbQueryTime ?? null,
-        externalCalls: input.performance.externalCalls ?? null,
-        externalCallTime: input.performance.externalCallTime ?? null,
+      message: input.message,
+      method: request?.method ?? null,
+      path: request?.path ?? null,
+      status: request?.statusCode ?? null,
+      requestId: request?.requestId ?? null,
+    };
+    if (input.data) line.data = input.data;
+    if (input.error) {
+      line.error = {
+        name: input.error.name,
+        message: input.error.message,
+        ...(input.error.stack ? {stack: input.error.stack} : {}),
+      };
     }
-    : null,
-    trace: this.context.trace ?? {
-      traceId: request?.traceId ?? null,
-      spanId: request?.spanId ?? null,
-      parentSpanId: request?.parentSpanId ?? null,
-    },
-  };
-}
-
-private write(input: LoggerWriteInput) {
-  // Surface warnings and errors to the console immediately – independent of
-  // the monitoring config, sampling, or DB availability – so operators
-  // always see them (e.g. failed logs, 4xx/5xx responses).
-  this.consoleEmit(input);
-  void this.persist(input);
-}
-
-/** Print warn/error/fatal to the console right away (console.warn / console.error). */
-private consoleEmit(input: LoggerWriteInput) {
-  if (process.env.LOG_STDOUT === 'false') return;
-  if (input.level !== 'warn' && input.level !== 'error' && input.level !== 'fatal') {
-    return;
-  }
-  const request = requestFromContext(this.context);
-  const line: Record<string, unknown> = {
-    ts: new Date().toISOString(),
-    level: input.level,
-    service: this.context.service,
-    message: input.message,
-    method: request?.method ?? null,
-    path: request?.path ?? null,
-    status: request?.statusCode ?? null,
-    requestId: request?.requestId ?? null,
-  };
-  if (input.data) line.data = input.data;
-  if (input.error) {
-    line.error = {
-      name: input.error.name,
-      message: input.error.message,
-      ...(input.error.stack ? { stack: input.error.stack } : {}),
-    };
-  }
-  const emit = input.level === 'warn' ? console.warn : console.error;
-  // eslint-disable-next-line no-console
-  emit(JSON.stringify(line));
-}
-private async persist(input: LoggerWriteInput) {
-  const db = await getRawDb();
-  const cfg = await getMonitoringConfig(db);
-  if (!(await this.shouldLog(input.level, db))) return;
-
-  const doc = this.toLogDoc(input, cfg);
-
-  // warn/error/fatal are already emitted synchronously via consoleEmit();
-  // here we only mirror info/debug to stdout (still gated by config).
-  if (process.env.LOG_STDOUT !== 'false' && input.level !== 'warn' && input.level !== 'error' && input.level !== 'fatal') {
-    const stdoutLine = {
-      ts: doc.timestamp.toISOString(),
-      level: doc.level,
-      message: doc.message,
-      service: doc.context.service,
-      requestId: doc.request?.requestId ?? null,
-      traceId: doc.trace?.traceId ?? null,
-    };
+    const emit = input.level === 'warn' ? console.warn : console.error;
     // eslint-disable-next-line no-console
-    console.log(JSON.stringify(stdoutLine));
+    emit(JSON.stringify(line));
   }
 
-  try {
-    await db.collection<ApplicationLogEntry>('application_logs').insertOne(doc);
-  } catch {
-    // eslint-disable-next-line no-console
-    console.error('[monitoring] failed to persist log entry');
-  }
+  private async persist(input: LoggerWriteInput) {
+    const db = await getRawDb();
+    const cfg = await getMonitoringConfig(db);
+    if (!(await this.shouldLog(input.level, db))) return;
 
-  if (doc.level === 'error' || doc.level === 'fatal') {
-    metricsCollector.counter('api.request.error', 1, {
-      service: doc.context.service,
-      endpoint: doc.request?.path ?? null,
-      errorCode: doc.error?.code ?? null,
-    });
+    const doc = this.toLogDoc(input, cfg);
+
+    // warn/error/fatal are already emitted synchronously via consoleEmit();
+    // here we only mirror info/debug to stdout (still gated by config).
+    if (process.env.LOG_STDOUT !== 'false' && input.level !== 'warn' && input.level !== 'error' && input.level !== 'fatal') {
+      const stdoutLine = {
+        ts: doc.timestamp.toISOString(),
+        level: doc.level,
+        message: doc.message,
+        service: doc.context.service,
+        requestId: doc.request?.requestId ?? null,
+        traceId: doc.trace?.traceId ?? null,
+      };
+      // eslint-disable-next-line no-console
+      console.log(JSON.stringify(stdoutLine));
+    }
+
+    try {
+      await db.collection<ApplicationLogEntry>('application_logs').insertOne(doc);
+    } catch {
+      // eslint-disable-next-line no-console
+      console.error('[monitoring] failed to persist log entry');
+    }
+
+    if (doc.level === 'error' || doc.level === 'fatal') {
+      metricsCollector.counter('api.request.error', 1, {
+        service: doc.context.service,
+        endpoint: doc.request?.path ?? null,
+        errorCode: doc.error?.code ?? null,
+      });
+    }
   }
 }
+
 export function createLogger(service: string, request?: Partial<MonitoringRequestContext>): Logger {
   const req: MonitoringRequestContext | null = request
     ? {
@@ -288,12 +292,10 @@ export function createLogger(service: string, request?: Partial<MonitoringReques
     instance: process.env.FUNCTION_NAME || 'local',
     region: process.env.VERCEL_REGION || process.env.AWS_REGION || null,
     request: req,
-    trace: req
-    ? {
+    trace: req ? {
       traceId: req.traceId,
       spanId: req.spanId,
       parentSpanId: req.parentSpanId,
-    }
-    : null,
+    } : null,
   });
 }
