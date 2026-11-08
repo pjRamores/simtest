@@ -44,7 +44,7 @@ const refresh = async () => {
       header: 'User',
       render: (r) => (
         <div className="min-w-0">
-          <Link to={`/admin/users/${r.id}`} className="font-medium text-slate-800 hover:text-primary-700">
+          <Link to={`/admin/users/${r._id}`} className="font-medium text-slate-800 hover:text-primary-700">
             {r.firstName} {r.lastName}
           </Link>
           <p className="truncate text-xs text-slate-500">{r.email}</p>

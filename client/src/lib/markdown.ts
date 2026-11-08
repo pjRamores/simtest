@@ -37,7 +37,7 @@ function renderInline(line: string): string {
   s = s.replace(/`([^`]+)`/g, (_m, code: string) => `<code>${code}</code>`);
   // Bold then italic (longest match first).
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/(^|[\s(())_])([^_]+)(?=[\s),,!?\'])/g, '$1<em>$2</em>');
+  s = s.replace(/(^|[\s(())_])([^_]+)(?=[\s),,!?\'])/g, (_match, p1: string, p2: string) => `${p1}<em>${p2 || ''}</em>`);
   s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   // Images ![alt](src) – http/HTTPS and absolute-root relative paths only.
   s = s.replace(/!\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, alt: string, src: string) => `<img src="${src}" alt="${alt}" loading="lazy" />`);
@@ -125,7 +125,7 @@ export function renderMarkdown(markdown: string): string {
       closeLists();
       closeBlockquote();
       const level = h[0].match(/^#{1,3}/)[0].length;
-      out.push(`<h${level}>${renderInline(h[1])}</h${level}>`);
+      out.push(`<h${level}>${renderInline(h[1] || '')}</h${level}>`);
       i++;
       continue;
     }
@@ -160,7 +160,7 @@ export function renderMarkdown(markdown: string): string {
         const row = splitTableRow(lines[i]);
         out.push('<tr>');
         for (let c = 0; c < header.length; c++) {
-          out.push(`<td>${renderInline(row[c] ?? '')}</td>`);
+          out.push(`<td>${renderInline(row[c] || '')}</td>`);
         }
         out.push('</tr>');
         i++;
@@ -183,7 +183,7 @@ export function renderMarkdown(markdown: string): string {
         out.push('<ul>');
         inUl = true;
       }
-      out.push(`<li>${renderInline(ul[1])}</li>`);
+      out.push(`<li>${renderInline(ul[1] || '')}</li>`);
       i++;
       continue;
     }
@@ -201,7 +201,7 @@ export function renderMarkdown(markdown: string): string {
         out.push('<ol>');
         inOl = true;
       }
-      out.push(`<li>${renderInline(ol[1])}</li>`);
+      out.push(`<li>${renderInline(ol[1] || '')}</li>`);
       i++;
       continue;
     }
@@ -215,7 +215,7 @@ export function renderMarkdown(markdown: string): string {
         out.push('<blockquote>');
         inBlockquote = true;
       }
-      out.push(`<p>${renderInline(bq[1])}</p>`);
+      out.push(`<p>${renderInline(bq[1] || '')}</p>`);
       i++;
       continue;
     }

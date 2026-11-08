@@ -106,7 +106,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
           {/* Column 4: support (or first extra column if provided) */}
           {primaryExtraColumn ? (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-200">{primaryExtraColumn.headering}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-200">{primaryExtraColumn.heading}</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {primaryExtraColumn.links.map((l) => (
                   <FooterLink key={`${l.label}-${l.to}`} to={resolveFooterTo(l.to, base)}>

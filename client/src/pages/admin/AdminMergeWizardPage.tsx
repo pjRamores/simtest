@@ -21,6 +21,30 @@ interface AdminUserLite extends Pick<User, '_id' | 'email' | 'firstName' | 'last
   createdAt?: string;
 }
 
+// Local Card component to replace missing import
+function Card({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+      <h2 className="mb-3 text-lg font-semibold text-gray-900">{title}</h2>
+      <div className="space-y-3">{children}</div>
+    </div>
+  );
+}
+
+// Local UserSummary component to replace missing import
+function UserSummary({ label, u, tone }: { label: string; u: AdminUserLite; tone?: string }) {
+  const borderClass = tone === 'danger' ? 'border-red-300 bg-red-50' : 'border-gray-200 bg-white';
+  return (
+    <div className={`rounded-lg border p-4 ${borderClass}`}>
+      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
+      <p className="mt-1 font-medium text-gray-900">
+        {u.firstName} {u.lastName} ({u.email})
+      </p>
+      <p className="text-xs text-gray-500">Role: {u.role}</p>
+    </div>
+  );
+}
+
 async function lookupUser(idOrEmail: string): Promise<AdminUserLite | null> {
   try {
     const trimmed = idOrEmail.trim();

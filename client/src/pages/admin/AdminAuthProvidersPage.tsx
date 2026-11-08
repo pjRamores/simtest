@@ -6,7 +6,7 @@
  * login count. Editing opens a side panel; secrets are write-only.
  */
 import { useEffect, useState } from 'react';
-import { isAxisError } from 'axios';
+import { isAxiosError } from 'axios';
 import apiClient from '@/lib/api';
 import { type AdminAuthProviderConfig, type AdminAuthProviders, API_ROUTES, SOCIAL_PROVIDER_META, SOCIAL_PROVIDERS, type SocialProvider } from '@simtest/shared';
 import Spinner from '@/components/Spinner';
@@ -103,7 +103,7 @@ const publishStaticProviders = async () => {
       addToast('success', `Auth providers published! ${data.contentSize} bytes. Save to client/public/data/auth-providers.json`);
     }
   } catch (error) {
-    if (isAxisError(error) && error.response?.status === 401) {
+    if (isAxiosError(error) && error.response?.status === 401) {
       addToast('error', 'Admin session expired. Please sign in again.');
       return;
     }

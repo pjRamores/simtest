@@ -436,7 +436,7 @@ function PassagePanel({ title, content, open, onToggle }: { title: string; conte
   return (
     <section className="mb-5 rounded-lg border border-amber-200 bg-amber-50/40">
       <button type="button" onClick={onToggle} className="flex w-full items-center justify-between px-4 py-2 text-left text-sm font-semibold text-amber-900" aria-expanded={open}>
-        <span>◡</span>
+        <span className="font-semibold text-amber-900">{title}</span>
         <span className={`transition-transform ${open ? 'rotate-180' : ''}`}>▻</span>
       </button>
       {open && (

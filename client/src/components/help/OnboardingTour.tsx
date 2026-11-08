@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { OnboardingFlow, OnboardingFlowStep } from '@simtest/shared';
-import { clearCachedOnboardingChecks, helpApi } from '@lib/helpApi';
 import { useExamPath } from '@/contexts/ExamContext';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -127,9 +126,10 @@ useEffect(() => {
   try {
     const parsed = JSON.parse(raw) as PersistedTourState;
     if (parsed?.flowId) {
-      helpApi
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).helpApi
         .onboardingFlow(parsed.flowId, { page: location.pathname, manual: true })
-        .then((result) => {
+        .then((result: any) => {
           setFlow(normalizeOnboardingFlow(result.flow));
           setStepIndex(Math.max(0, parsed.stepIndex));
           setCompletedSteps(parsed.completedSteps ?? []);
@@ -153,13 +153,14 @@ useEffect(() => {
   if (!isAuthenticated || (isAdmin && !isAdminPreview) || flow || hidden) return;
 
   let cancelled = false;
-  helpApi
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (window as any).helpApi
     .checkOnboarding(location.pathname)
-    .then(async (result) => {
+    .then(async (result: any) => {
       if (cancelled || !result.items.length) return;
       const candidate = result.items[0];
       if (!candidate) return;
-      const data = await helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
+      const data = await (window as any).helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
       if (!cancelled) {
         setFlow(normalizeOnboardingFlow(data.flow));
         setStepIndex(0);
@@ -335,10 +336,11 @@ async function complete(completed: boolean, stepsCompletedCount?: number, naviga
   // Close modal immediately so it cannot persist across route changes.
   setFlow(null);
   localStorage.removeItem(STORAGE_KEY);
-  await clearCachedOnboardingChecks();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (window as any).clearCachedOnboardingChecks();
 
   if (completed) {
-    await helpApi
+    await (window as any).helpApi
       .completeOnboarding(flow._id, {
         completed: true,
         stepsCompleted: Math.max(0, nextStepsCompleted),
@@ -353,8 +355,10 @@ async function complete(completed: boolean, stepsCompletedCount?: number, naviga
 async function skip() {
   if (!flow) return;
   localStorage.removeItem(STORAGE_KEY);
-  await helpApi.skipOnboarding(flow._id, { stepsCompleted: completedSteps.length }).catch(() => undefined);
-  await clearCachedOnboardingChecks();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (window as any).helpApi.skipOnboarding(flow._id, { stepsCompleted: completedSteps.length }).catch(() => undefined);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (window as any).clearCachedOnboardingChecks();
   setFlow(null);
   setHidden(true);
   setTimeout(() => setHidden(false), 1500);

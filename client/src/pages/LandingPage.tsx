@@ -66,7 +66,10 @@ export default function LandingPage() {
     if (location.hash) {
       const id = location.hash.replace('#', '');
       requestAnimationFrame(() => {
-        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
       });
     }
   }, [location.hash]);

@@ -165,7 +165,8 @@ return (
       startAfterAdRef.current = false;
       void startPracticeSession();
     }
-  }}>
+  }}
+/>
 {isNewUser && (
   <div className="mb-6 rounded-lg border border-primary-200 bg-gradient-to-r from-primary-50 to-primary-100 p-4 text-sm">
     <div className="flex gap-3">
@@ -379,11 +380,10 @@ return (
     </div>
   </section>
 )}
-</VideoAdModal>
 </div>
     );
 }
-function Tile({ label, value, accent }) {
+function Tile({ label, value, accent }: { label: string; value: number | string; accent: string }) {
   return (
     <div className={`rounded-xl border border-slate-200 bg-white p-4 shadow-sm`}>
       <div className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</div>

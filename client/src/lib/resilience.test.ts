@@ -80,7 +80,7 @@ it('updates subscribed state on offline and online events', async () => {
   vi.mocked(apiClient.post).mockResolvedValue({ data: { success: true } });
 
   const seen: boolean[] = [];
-  const unsubscribe = subscribeResilience((state) => {
+  const unsubscribe = subscribeResilience((state: { online: boolean }) => {
     seen.push(state.online);
   });
 

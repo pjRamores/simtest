@@ -4,7 +4,6 @@ import { adminApi, type AdminQuestionSet } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 import { useAdminExamSubjects } from '@/hooks/useAdminExamSubjects';
 import { DIFFICULTIES, DIFFICULTY_LABELS } from '@simtest/shared';
-import Spinner from '@/components/Spinner';
 
 interface QuestionRow {
   _id: string;

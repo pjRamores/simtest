@@ -12,7 +12,7 @@ import { Link } from 'react-router-dom';
 import { type CaptchaChallenge, SUPPORT_TICKET_TYPE_META, SUPPORT_TICKET_TYPES, type SupportTicketType } from '@simtest/shared';
 import { supportApi } from '@/lib/supportApi';
 import { useToastStore } from '@/stores/toastStore';
-import Sea from '@/components/Seo';
+import Seo from '@/components/Seo';
 export default function GuestSupportPage() {
     const addToast = useToastStore((s) => s.addToast);
     const [challenge, setChallenge] = useState<CaptchaChallenge | null>(null);

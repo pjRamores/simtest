@@ -5,7 +5,7 @@ import SEOHead from '@/components/Seo';
 import Spinner from '@/components/Spinner';
 import AdSlot from '@/components/AdSlot';
 import { renderMarkdown } from '@/lib/markdown';
-import { type BlogPost, blogPostingSchema, breadcrumbsSchema, canonicalUrl, DEFAULT_SITE_URL, estimateReadMinutes } from '@simtest/shared';
+import { type BlogPost, blogPostingSchema, breadcrumbSchema, canonicalUrl, DEFAULT_SITE_URL, estimateReadMinutes } from '@simtest/shared';
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? DEFAULT_SITE_URL;
 export default function BlogPostPage() {

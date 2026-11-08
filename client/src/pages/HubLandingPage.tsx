@@ -313,7 +313,7 @@ return (
 
 /* --- Count-up hero stat --------------------------------------------------- */
 function Stat({ value, label, suffix }: { value: number; label: string; suffix?: string }) {
-  const ref = useRef<HTMLEDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(false);
 
   useEffect(() => {

@@ -168,8 +168,8 @@ return (
         </Filter>
         <Filter label="Warning" value={warning} onChange={(value) => updateFilter(() => setWarning(value as ItemAnalysisWarningCode | ''))}>
           <option value="">All items</option>
-          {Object.entries(WARNING_LABELS).map(([value, label]) => (
-            <option key={value} value={value}>
+          {Object.entries(WARNING_LABELS).map(([code, label]) => (
+            <option key={code} value={code}>
               {label}
             </option>
           ))}
@@ -184,42 +184,47 @@ return (
         <Spinner />
       </div>
     ) : data ? (
-      <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="min-w-[1050px] w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
-              <tr>
-                <th className="px-4 py-3">Question</th>
-                <th className="px-3 py-3 text-right">N</th>
-                <th className="px-3 py-3 text-right">Facility</th>
-                <th className="px-3 py-3 text-right">Discrimination</th>
-                <th className="px-3 py-3 text-right">Omission</th>
-                <th className="px-3 py-3 text-right">Median time</th>
-                <th className="px-4 py-3">Warnings</th>
-                <th className="w-16 py-3 py-3">
-                  <span className="sr-only">Details</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.items.map((item) => {
-                  const rowKey = `${item.questionId}:${item.questionVersion}`;
-                  return <ItemRow key={rowKey} item={item} expanded={expanded === rowKey} onToggle={() => setExpanded(expanded === rowKey ? null : rowKey)} />;
-              })}
-              {!loading && data.items.length === 0 && (
-                <tr>
-                  <td colSpan={8} className="px-4 py-14 text-center text-slate-500">
-                    {data.summary.versionedResponses === 0
-                      ? 'No versioned responses yet. Metrics will appear after learners complete newly created exam sessions.'
-                      : 'No item versions match the selected filters.'}
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+      <>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Summary label="Versioned responses" value={data.summary.versionedResponses} hint="Total responses across all versions" />
         </div>
-        <Pagination page={data.page} totalPages={data.totalPages} total={data.total} onPageChange={setPage} />
-      </section>
+        <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto">
+            <table className="min-w-[1050px] w-full divide-y divide-slate-200 text-sm">
+              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th className="px-4 py-3">Question</th>
+                  <th className="px-3 py-3 text-right">N</th>
+                  <th className="px-3 py-3 text-right">Facility</th>
+                  <th className="px-3 py-3 text-right">Discrimination</th>
+                  <th className="px-3 py-3 text-right">Omission</th>
+                  <th className="px-3 py-3 text-right">Median time</th>
+                  <th className="px-4 py-3">Warnings</th>
+                  <th className="w-16 py-3 py-3">
+                    <span className="sr-only">Details</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.items.map((item) => {
+                    const rowKey = `${item.questionId}:${item.questionVersion}`;
+                    return <ItemRow key={rowKey} item={item} expanded={expanded === rowKey} onToggle={() => setExpanded(expanded === rowKey ? null : rowKey)} />;
+                })}
+                {!loading && data.items.length === 0 && (
+                  <tr>
+                    <td colSpan={8} className="px-4 py-14 text-center text-slate-500">
+                      {data.summary.versionedResponses === 0
+                        ? 'No versioned responses yet. Metrics will appear after learners complete newly created exam sessions.'
+                        : 'No item versions match the selected filters.'}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <Pagination page={data.page} totalPages={data.totalPages} total={data.total} onPageChange={setPage} />
+        </section>
+      </>
     ) : null}
   </div>
 );
@@ -326,4 +331,9 @@ function Summary({ label, value, hint }: { label: string; value: number; hint?: 
 
 function Metric({ value }: { value: string | number }) {
     return <td className="px-3 py-3 text-right font-medium tabular-nums text-slate-700">{value}</td>;
+}
+
+function formatPercent(value: number | null): string {
+    if (value === null) return '-';
+    return `${(value * 100).toFixed(1)}%`;
 }

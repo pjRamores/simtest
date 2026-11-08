@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { HUB_BRAND } from '@simtest/shared';
 import Seo from '@/components/Seo';
@@ -180,7 +179,6 @@ export default function DefaultPrivacy({ exam }: ExamPageContentProps) {
     <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="font-medium text-primary-600 underline-offset-2 hover:underline">
       Google Ads Settings
     </a>
-  .
   </p>
 </Section>
 
@@ -213,7 +211,7 @@ export default function DefaultPrivacy({ exam }: ExamPageContentProps) {
 );
 }
 
-function Section({ id, title, children }) {
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
       <h2 id={`${id}-h`} className="text-xl font-bold tracking-tight text-gray-900">

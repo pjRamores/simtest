@@ -8,7 +8,7 @@ import {
   SUPPORT_TICKET_PRIORITIES,
   SUPPORT_TICKET_PRIORITY_META,
   SUPPORT_TICKET_STATUS_META,
-  SUPPORT_TICKET_STATUSUSES,
+  SUPPORT_TICKET_STATUSES,
   SUPPORT_TICKET_TYPE_META,
   SUPPORT_TICKET_TYPES,
   type SupportTicket,
@@ -70,7 +70,7 @@ return (
     className="input-field text-sm"
   >
     <option value="">All statuses</option>
-    {SUPPORT_TICKET_STATUSUSES.map((s) => (
+    {SUPPORT_TICKET_STATUSES.map((s: SupportTicketStatus) => (
       <option key={s} value={s}>
         {SUPPORT_TICKET_STATUS_META[s].label}
       </option>

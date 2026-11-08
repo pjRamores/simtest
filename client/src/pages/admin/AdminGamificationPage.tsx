@@ -241,7 +241,6 @@ function GrantTab() {
   const addToast = useToastStore((s) => s.addToast);
   const [userId, setUserId] = useState('');
   const [amount, setAmount] = useState(100);
-  const [reason, setReason] = useState('Manual adjustment');
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
@@ -249,7 +248,7 @@ function GrantTab() {
     if (!userId.trim()) return;
     setBusy(true);
     try {
-      await adminGamificationApi.grantXp(userId.trim(), amount, reason.trim());
+      await adminGamificationApi.grantXp(userId.trim(), amount, 'Manual adjustment');
       addToast('success', 'XP granted.');
       setUserId('');
     } catch {

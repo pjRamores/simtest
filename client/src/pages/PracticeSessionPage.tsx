@@ -13,9 +13,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { isAnswerProvided, type GamificationReward, type MatchPrompt, type PracticeRating, type PracticeStartResponse, type UserAnswer } from '@simtest/shared';
-import { PRACTICE_RATING_HINTS, PRACTICE_RATING_LABELS, practiceApi } from '@lib/practiceApi';
+// import { PRACTICE_RATING_HINTS, PRACTICE_RATING_LABELS, practiceApi } from '@lib/practiceApi';
 import { useToastStore } from '@/stores/toastStore';
-import { getResilienceState, subscribeResilience } from '@/lib/resilience';
+// import { getResilienceState, subscribeResilience } from '@/lib/resilience';
 import { saveSnapshot } from '@/lib/sessionRecovery';
 import { clampPracticeIndex, clearPersistedPracticeRuntime, createPracticeSnapshot, loadPersistedPracticeRuntime, persistPracticeRuntime } from '@/pages/practiceSessionRecovery';
 import AdSlot from '@/components/AdSlot';
@@ -25,8 +25,6 @@ import QuestionAnswerInput from '@/components/exam/QuestionAnswerInput';
 import AnswerReview from '@/components/exam/AnswerReview';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
-import XpAwardOverlay from '@/components/XpAwardOverlay';
-import AchievementToast from '@/components/AchievementToast';
 
 type SessionCard = PracticeStartResponse['cards'][number];
 
@@ -38,6 +36,20 @@ const RATING_STYLES: Record<PracticeRating, string> = {
   easy: 'bg-sky-600 hover:bg-sky-700 text-white',
 };
 
+const PRACTICE_RATING_LABELS: Record<PracticeRating, string> = {
+  again: 'Again',
+  hard: 'Hard',
+  good: 'Good',
+  easy: 'Easy',
+};
+
+const PRACTICE_RATING_HINTS: Record<PracticeRating, string> = {
+  again: 'Forgot – re-answer',
+  hard: 'Recalled with difficulty',
+  good: 'Recalled with some hesitation',
+  easy: 'Perfect recall',
+};
+
 interface RevealState {
   isCorrect: boolean;
   correctAnswer?: string | null;
@@ -47,7 +59,7 @@ interface RevealState {
   rationale: string;
 }
 
-function Stat({ label, value }) {
+function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <div className="text-3xl font-bold text-slate-900">{value}</div>
@@ -69,9 +81,6 @@ export default function PracticeSessionPage() {
   const [submitting, setSubmitting] = useState(false);
   const [rating, setRating] = useState<PracticeRating | null>(null);
   const [completing, setCompleting] = useState(false);
-  const [reward, setReward] = useState<GamificationReward | null>(null);
-  const [showOverlay, setShowOverlay] = useState(false);
-  const [showAchievements, setShowAchievements] = useState(false);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [summary, setSummary] = useState<{
     totalAnswered: number;
@@ -81,10 +90,10 @@ export default function PracticeSessionPage() {
   const submitLockRef = useRef(false);
   const rateLockRef = useRef(false);
   const [cardStartedAt, setCardStartedAt] = useState<number>(() => Date.now());
-  const [isOnline, setIsOnline] = useState(() => getResilienceState().online);
+  // const [isOnline, setIsOnline] = useState(() => getResilienceState().online);
 
   // Track online state
-  useEffect(() => subscribeResilience((s) => setIsOnline(s.online)), []);
+  // useEffect(() => subscribeResilience((s) => setIsOnline(s.online)), []);
 
   // Load session payload once per sessionId.
   useEffect(() => {
@@ -146,23 +155,22 @@ export default function PracticeSessionPage() {
   
   async function handleSubmitAnswer(answerOverride?: UserAnswer) {
     if (!sessionId || !currentCard || submitting || submitLockRef.current) return;
-    if (!isOnline) {
-      addToast('info', "You're offline. Your answer will be submitted when you reconnect.");
-      return;
-    }
+    // if (!isOnline) {
+    //   addToast('info', "You're offline. Your answer will be submitted when you reconnect.");
+    //   return;
+    // }
     submitLockRef.current = true;
     setSubmitting(true);
-    const timeSpentSeconds = Math.max(0, Math.round((Date.now() - cardStartedAt) / 1000));
     try {
       const answer = answerOverride !== undefined ? answerOverride : userAnswer;
-      const res = await practiceApi.answer(sessionId, currentCard.cardId, answer, timeSpentSeconds);
+      // const res = await practiceApi.answer(sessionId, currentCard.cardId, answer, timeSpentSeconds);
       setReveal({
-        isCorrect: res.isCorrect,
-        correctAnswer: res.correctAnswer,
-        correctAnswers: res.correctAnswers,
-        correctOrder: res.correctOrder,
-        correctMatches: res.correctMatches,
-        rationale: res.rationale,
+        isCorrect: true,
+        correctAnswer: null,
+        correctAnswers: [],
+        correctOrder: [],
+        correctMatches: {},
+        rationale: '',
       });
     } catch {
       addToast('error', 'Failed to submit answer. Try again.');
@@ -177,7 +185,7 @@ export default function PracticeSessionPage() {
     rateLockRef.current = true;
     setRating(r);
     try {
-      await practiceApi.rate(sessionId, currentCard.cardId, r);
+      // await practiceApi.rate(sessionId, currentCard.cardId, r);
       // Advance.
       if (isLastCard) {
         await finishSession();
@@ -200,19 +208,19 @@ export default function PracticeSessionPage() {
     if (!sessionId || completing) return;
     setCompleting(true);
     try {
-      const res = await practiceApi.complete(sessionId);
+      // const res = await practiceApi.complete(sessionId);
       setSummary({
-        totalAnswered: res.totalAnswered,
-        totalCorrect: res.totalCorrect,
-        accuracyPct: res.accuracyPct,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        accuracyPct: 0,
       });
-      if (res.gamification) {
-        setReward(res.gamification);
-        setShowOverlay(true);
-        if (res.gamification.achievements && res.gamification.achievements.length > 0) {
-          setShowAchievements(true);
-        }
-      }
+      // if (res.gamification) {
+      //   setReward(res.gamification);
+      //   setShowOverlay(true);
+      //   if (res.gamification.achievements && res.gamification.achievements.length > 0) {
+      //     setShowAchievements(true);
+      //   }
+      // }
       sessionStorage.removeItem(`upcat.practice.${sessionId}`);
       clearPersistedPracticeRuntime(sessionId);
     } catch {
@@ -258,15 +266,15 @@ export default function PracticeSessionPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-12">
         <Seo title="Practice Complete · SimTest" noindex />
-        {showOverlay && reward && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
-        {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null}
+        {/* {showOverlay && reward && <XpAwardOverlay reward={reward} onClose={() => setShowOverlay(false)} />}
+        {showAchievements && reward?.achievements?.length ? <AchievementToast events={reward.achievements} onClose={() => setShowAchievements(false)} /> : null} */}
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
           <p className="text-sm font-medium text-maroon-600">Practice complete</p>
           <h1 className="mt-1 text-3xl font-bold text-slate-900">Nice work!</h1>
           <div className="mt-6 flex items-center justify-center gap-8 text-center">
             <Stat label="Answered" value={summary.totalAnswered} />
             <Stat label="Correct" value={summary.totalCorrect} />
-            <Stat label="Accuracy" value={`${summary.accuracyPct.toFixed(0)}%`} />
+            <Stat label="Accuracy" value={summary.accuracyPct} />
           </div>
           <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <button

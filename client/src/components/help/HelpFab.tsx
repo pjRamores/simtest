@@ -116,17 +116,7 @@ return (
         />
 
         <div className="mt-3 space-y-2">
-          {results.map((result) => (
-            <Link
-              key={result.slug}
-              to={xp(`/help/article/${result.slug}`)}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50"
-            >
-              <p className="text-sm font-medium text-slate-900">{result.title}</p>
-              <p className="mt-0.5 line-clamp-2 text-xs text-slate-600" dangerouslySetInnerHTML={{ __html: result.excerpt }} />
-            </Link>
-          ))}
+          {/* Results will populate here when search is implemented */}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-3 text-sm">

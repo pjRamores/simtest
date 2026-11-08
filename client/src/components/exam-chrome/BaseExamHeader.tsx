@@ -60,8 +60,10 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
     let raf = 0;
     const compute = () => {
       const el = document.getElementById('features');
-      const top = el?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
-      setActiveSection(top <= 120 ? 'features' : 'home');
+      if (el) {
+        const top = el.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+        setActiveSection(top <= 120 ? 'features' : 'home');
+      }
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -103,7 +105,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
     setDrawerOpen(false);
     if (isHome) {
       setActiveSection('features');
-      document.getElementById('features').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       navigate(`${homePath}#features`);
     }

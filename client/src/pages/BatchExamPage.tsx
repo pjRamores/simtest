@@ -156,7 +156,7 @@ const subjectBatches: SubjectBatch[] = useMemo(() => {
   const totalCount = Math.max(1, states.length);
   const totalSeconds = Math.max(0, Math.round(timeLimit * 60));
 
-  return Array.from(grouped.entries()).map((subject, indices) => {
+  return Array.from(grouped.entries()).map(([subject, indices]) => {
     // Prefer admin-configured per-subject time; fall back to proportional
     // allocation for legacy sessions without per-subject limits.
     const configuredMinutes = Number(subjectTimeLimits?.[subject] ?? 0);
@@ -230,25 +230,25 @@ useEffect(() => {
 
 useEffect(() => {
   if (!currentBatch) return;
-  const idxInside = currentBatch.indexes.indexOf(currentIndex);
+  const idxInside = currentBatch.indices.indexOf(currentIndex);
   if (idxInside >= 0) return;
   const batchFromCurrentIndex = subjectBatches.findIndex((b) => b.indices.includes(currentIndex));
   if (batchFromCurrentIndex >= 0 && batchFromCurrentIndex !== currentBatchIdx) {
     setCurrentBatchIdx(batchFromCurrentIndex);
     return;
   }
-  const first = currentBatch.indexes[0];
+  const first = currentBatch.indices[0];
   if (typeof first === 'number') setCurrent(first);
 }, [currentBatch, currentBatchIdx, currentIndex, setCurrent, subjectBatches]);
 
 useEffect(() => {
   if (!currentBatch) return;
 
-  const currentPos = currentBatch.indexes.indexOf(currentIndex);
+  const currentPos = currentBatch.indices.indexOf(currentIndex);
   if (currentPos < 0) return;
 
-  const prev = currentBatch.indexes[currentPos - 1];
-  const next = currentBatch.indexes[currentPos + 1];
+  const prev = currentBatch.indices[currentPos - 1];
+  const next = currentBatch.indices[currentPos + 1];
 
   if (typeof prev === 'number') {
     void ensureLoaded(prev);

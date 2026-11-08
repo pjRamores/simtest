@@ -79,7 +79,7 @@ const PALETTE: Record<ToastType, PaletteEntry> = {
 };
 
 export default function ToastContainer() {
-  const toasts = useToastStore((s) => s.toasts);
+  const toasts = useToastStore((s: { toasts: Toast[] }) => s.toasts);
 
   if (typeof document === 'undefined') return null;
 
@@ -91,7 +91,7 @@ export default function ToastContainer() {
       aria-label="Notifications"
       className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex flex-col items-end gap-3 p-4 sm:inset-x-auto sm:right-0"
     >
-      {toasts.map((t) => (
+      {toasts.map((t: Toast) => (
         <ToastItem key={t.id} toast={t} />
       ))}
     </div>,
@@ -99,9 +99,9 @@ export default function ToastContainer() {
   );
 }
 function ToastItem({ toast }: { toast: Toast }) {
-  const removeToast = useToastStore((s) => s.removeToast);
+  const removeToast = useToastStore((s: { removeToast: (id: string) => void }) => s.removeToast);
   const [leaving, setLeaving] = useState(false);
-  const palette = PALETTE[toast.type];
+  const palette = (PALETTE[toast.type] ?? PALETTE.success)!;
 
   const dismiss = () => {
     if (leaving) return;

@@ -76,7 +76,7 @@ export default function AdminIdentityDisputesPage() {
                   </td>
                   <td className="px-3 py-2 font-mono text-xs">{d.currentOwnerUserId}</td>
                   <td className="px-3 py-2 text-xs">{d.status}</td>
-                  <td className="px-3 py-2 text-xs text-gray-500">{new Date(d.createAt).toLocaleDateString()}</td>
+                  <td className="px-3 py-2 text-xs text-gray-500">{new Date(d.createdAt).toLocaleDateString()}</td>
                   <td className="px-3 py-2 text-right">
                     <button onClick={() => setSelected(d)} className="btn-secondary text-xs">
                       Review

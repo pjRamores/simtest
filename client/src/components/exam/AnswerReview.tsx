@@ -1,5 +1,5 @@
 import type { MatchPrompt, QuestionChoice, QuestionType, UserAnswer } from '@simtest/shared';
-import MathText from '@components/MathText';
+import MathText from '../../components/MathText';
 
 interface Props {
   type: QuestionType | string;

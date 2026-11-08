@@ -203,7 +203,7 @@ return (
               Template
               <TemplateSelect
                 value={templateByCategory[category] ?? ''}
-                onChange={(id) => setTemplateByCategory(category, id)}
+                onChange={(id) => setTemplateByCategory(prev => { const next = {...prev}; next[category] = id; return next; })}
                 inheritLabel={`Default (${templateLabel(templateDefault)})`}
               />
             </label>
@@ -263,7 +263,7 @@ return (
 }
 /** Human-readable name for a template id (falls back to the id). */
 function templateLabel(id: string): string {
-  return EXAM_TEMPLATE_METADATA.find((t) => t.id === id).name ?? id;
+  return EXAM_TEMPLATE_METADATA.find((t) => t.id === id)?.name ?? id;
 }
 
 /**

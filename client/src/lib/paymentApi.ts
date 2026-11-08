@@ -72,7 +72,7 @@ export const paymentApi = {
     const { data } = await apiClient.post<{ submissionNumber: string; status: string; message: string }>(API_ROUTES.PAYMENT.MANUAL_SUBMIT, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
-    return data.data;
+    return data;
   },
 
   mySubmissions: (page = 1, limit = 20) => {

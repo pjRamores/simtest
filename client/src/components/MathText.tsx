@@ -25,7 +25,7 @@ export default function MathText({ children, className, inline = false }: { chil
   const components = inline ? INLINE_COMPONENTS : BLOCK_COMPONENTS;
 
   const markdown = (
-    <ReactMarkdown remarkablePlugins={[remarkMath, remarkGfm, remarkBreaks]} rehypePlugins={[rehypeKatex]} components={components}>
+    <ReactMarkdown remarkPlugins={[remarkMath, remarkGfm, remarkBreaks]} rehypePlugins={[rehypeKatex]} components={components}>
       {source}
     </ReactMarkdown>
   );

@@ -1,6 +1,25 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
+import Badge from '@/components/admin/Badge';
+import { adminApi } from '@/lib/adminApi';
+import { useToastStore } from '@/stores/toastStore';
+import { usePersistedState } from '@/hooks/usePersistedState';
+
+interface ExamRow {
+  _id: string;
+  user?: { firstName?: string; lastName?: string; email?: string } | null;
+  setName?: string | null;
+  status: string;
+  startedAt: string;
+  completedAt?: string | null;
+  percentage?: number | null;
+  totalQuestions?: number | null;
+}
+
 export default function AdminExamsPage() {
   const navigate = useNavigate();
-  const addToast = useToastStore((s) => s.addToast);
+  const addToast = useToastStore((s: any) => s.addToast);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(15);
   const [status, setStatus] = usePersistedState('exams.status', 'in_progress');
@@ -25,7 +44,6 @@ export default function AdminExamsPage() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     refresh(); /* eslint-disable-line */
   }, [page, limit, status, user]);
@@ -34,123 +52,120 @@ export default function AdminExamsPage() {
     {
       key: 'user',
       header: 'User',
-      render: (r) =>
-        r.user ? (
+      render: (r: ExamRow) => r.user ? (
           <div>
             <p className="font-medium">
               {r.user.firstName} {r.user.lastName}
             </p>
             <p className="truncate text-xs text-slate-500">{r.user.email}</p>
           </div>
-        ) : (
+      ) : (
           <span className="text-xs text-slate-400">deleted</span>
-        ),
+      ),
     },
     {
       key: 'setName',
       header: 'Question Set',
-      render: (r) => <span className="text-xs">{r.setName?.trim() || '-'}</span>,
+      render: (r: ExamRow) => <span className="text-xs">{r.setName?.trim() || '-'}</span>,
     },
     {
       key: 'status',
       header: 'Status',
-      render: (r) => <Badge variant={r.status === 'completed' ? 'success' : r.status === 'in_progress' ? 'info' : 'warning'}>{r.status}</Badge>,
+      render: (r: ExamRow) => <Badge variant={r.status === 'completed' ? 'success' : r.status === 'in_progress' ? 'info' : 'warning'}>{r.status}</Badge>,
     },
     {
       key: 'startedAt',
       header: 'Started',
-      render: (r) => <span className="text-xs">{new Date(r.startedAt).toLocaleString()}</span>,
+      render: (r: ExamRow) => <span className="text-xs">{new Date(r.startedAt).toLocaleString()}</span>,
     },
     {
       key: 'completedAt',
       header: 'Completed',
-      render: (r) => <span className="text-xs">{r.completedAt ? new Date(r.completedAt).toLocaleString() : '-'}</span>,
+      render: (r: ExamRow) => <span className="text-xs">{r.completedAt ? new Date(r.completedAt).toLocaleString() : '-'}</span>,
     },
     {
       key: 'percentage',
       header: 'Score',
-      render: (r) => <span className="text-xs font-semibold">{r.percentage != null ? `${r.percentage.toFixed(1)}%` : '-'}</span>,
+      render: (r: ExamRow) => <span className="text-xs font-semibold">{r.percentage != null ? `${r.percentage.toFixed(1)}%` : '-'}</span>,
     },
     {
       key: 'totalQuestions',
       header: '#Q',
-      render: (r) => <span className="text-xs">{r.totalQuestions ?? '-'}</span>,
+      render: (r: ExamRow) => <span className="text-xs">{r.totalQuestions ?? '-'}</span>,
     },
   ];
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        {(['', 'in_progress', 'completed', 'abandoned'] as const).map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => {
-              setStatus(s);
-              setPage(1);
-            }}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
-              status === s ? 'border-primary-600 bg-primary-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            {s === '' ? 'All' : s.replace('_', ' ')}
-          </button>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <input
-          type="text"
-          value={userInput}
-          onChange={(e) => setUserInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              setUser(userInput.trim());
-              setPage(1);
-            }
-          }}
-          placeholder="Filter by user name, email, or id"
-          className="w-full max-w-md rounded-md border border-slate-300 px-3 py-2 text-sm"
-        />
-        <button
-          type="button"
-          onClick={() => {
-            setUser(userInput.trim());
-            setPage(1);
-          }}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          Apply
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setUser(userInput.trim());
-            setPage(1);
-          }}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-        >
-          Clear
-        </button>
-      </div>
-      <div className="flex items-center justify-end gap-2">
-        <span className="text-xs text-slate-500">Rows per page:</span>
-        <select
-          value={limit}
-          onChange={(e) => {
-            setLimit(Number(e.target.value));
-            setPage(1);
-          }}
-          className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs"
-        >
-          {[10, 15, 25, 50, 100].map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
+      <div className="space-y-4">
+        <div className="flex flex-wrap gap-2">
+          {(['', 'in_progress', 'completed', 'abandoned'] as const).map((s) => (
+              <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setStatus(s);
+                    setPage(1);
+                  }}
+              >
+                {s === '' ? 'All' : s.replace('_', ' ')}
+              </button>
           ))}
-        </select>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+              type="text"
+              value={userInput}
+              onChange={(e) => setUserInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  setUser(userInput.trim());
+                  setPage(1);
+                }
+              }}
+              placeholder="Filter by user name, email, or id"
+              className="w-full max-w-md rounded-md border-slate-300 px-3 py-2 text-sm"
+          />
+          <button
+              type="button"
+              onClick={() => {
+                setUser(userInput.trim());
+                setPage(1);
+              }}
+              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Apply
+          </button>
+          <button
+              type="button"
+              onClick={() => {
+                setUserInput('');
+                setUser('');
+                setPage(1);
+              }}
+              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Clear
+          </button>
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <span className="text-xs text-slate-500">Rows per page:</span>
+          <select
+              value={limit}
+              onChange={(e) => {
+                setLimit(Number(e.target.value));
+                setPage(1);
+              }}
+              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs"
+          >
+            {[10, 15, 25, 50, 100].map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+            ))}
+          </select>
+        </div>
+        <DataTable columns={columns} rows={data?.items ?? []} getRowId={(r: ExamRow) => r._id} isLoading={loading} onRowClick={(r: ExamRow) => navigate(`/admin/exams/${r._id}`)} />
+        <Pagination page={page} totalPages={data?.totalPages ?? 1} total={data?.total ?? 0} onPageChange={setPage} />
       </div>
-      <DataTable columns={columns} rows={data?.items ?? []} getRowId={(r) => r._id} isLoading={loading} onRowClick={(r) => navigate(`./admin/exams/${r._id}`)} />
-      <Pagination page={page} totalPages={data?.totalPages ?? 1} total={data?.total ?? 0} onPageChange={setPage} />
-    </div>
   );
 }

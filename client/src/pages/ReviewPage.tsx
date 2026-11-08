@@ -64,7 +64,7 @@ export default function ReviewPage() {
                 // Keep reportedQuestionIds as is (already set from localStorage)
             } catch (e) {
                 const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error || 'Could not load review';
-                setError(msg);
+                setErr(msg);
             } finally {
                 if (!cancelled) setLoading(false);
             }
@@ -80,33 +80,32 @@ export default function ReviewPage() {
     // Subjects available given the current status filter (for the subject selector).
     const availableSubjects = useMemo(() => {
         const subjectSet = new Set(
-            questions
-                .filter((q) => {
-                    if (statusFilter === 'correct' && !q.isCorrect) return false;
-                    if (statusFilter === 'incorrect' && (q.isCorrect || !isAnswerProvided(q.userAnswer))) return false;
-                    if (statusFilter === 'unanswered' && isAnswerProvided(q.userAnswer)) return false;
-                    return true;
-                })
-                .map((q) => q.subjectArea)
+            questions?.filter((q) => {
+                if (statusFilter === 'correct' && !q.isCorrect) return false;
+                if (statusFilter === 'incorrect' && (q.isCorrect || !isAnswerProvided(q.userAnswer))) return false;
+                if (statusFilter === 'unanswered' && isAnswerProvided(q.userAnswer)) return false;
+                return true;
+            })
+            .map((q) => q.subjectArea) ?? []
         );
         return exam.subjects.map((s) => s.key).filter((s) => subjectSet.has(s));
     }, [questions, statusFilter, exam]);
 
     const filtered = useMemo(() => {
-        return questions.filter((q) => {
+        return questions?.filter((q) => {
             if (jumpSubject && q.subjectArea !== jumpSubject) return false;
             if (statusFilter === 'correct' && !q.isCorrect) return false;
             if (statusFilter === 'incorrect' && (q.isCorrect || !isAnswerProvided(q.userAnswer))) return false;
             if (statusFilter === 'unanswered' && isAnswerProvided(q.userAnswer)) return false;
             return true;
-        });
+        }) ?? [];
     }, [questions, jumpSubject, statusFilter]);
 
     // Per-subject 1-based numbering: each subject restarts at 1 (ordered by orderIndex).
     const subjectNumberById = useMemo(() => {
         const counters = new Map<SubjectArea, number>();
         const map = new Map<string, number>();
-        for (const q of [...questions].sort((a, b) => a.orderIndex - b.orderIndex)) {
+        for (const q of [...(questions ?? [])].sort((a, b) => a.orderIndex - b.orderIndex)) {
             const next = (counters.get(q.subjectArea) ?? 0) + 1;
             counters.set(q.subjectArea, next);
             map.set(q._id, next);
@@ -152,9 +151,9 @@ export default function ReviewPage() {
     }
 
     const summary = {
-      correct: questions.filter((q) => q.isCorrect).length,
-      incorrect: questions.filter((q) => !q.isCorrect && isAnswerProvided(q.userAnswer)).length,
-      unanswered: questions.filter((q) => !isAnswerProvided(q.userAnswer)).length,
+      correct: questions?.filter((q) => q.isCorrect).length ?? 0,
+      incorrect: questions?.filter((q) => !q.isCorrect && isAnswerProvided(q.userAnswer)).length ?? 0,
+      unanswered: questions?.filter((q) => !isAnswerProvided(q.userAnswer)).length ?? 0,
     };
 
     const Layout = getReviewLayout(templateId);
@@ -193,7 +192,7 @@ export default function ReviewPage() {
               return next;
             });
             // Update the questions array to persist the reported status
-            setQuestions((prev) => prev.map((q) => (q._id === questionId ? { ...q, isReported: true } : q)));
+            setQuestions((prev) => prev?.map((q) => (q._id === questionId ? { ...q, isReported: true } : q)) ?? []);
           }}
           onClose={() => setReportingId(null)}
         />

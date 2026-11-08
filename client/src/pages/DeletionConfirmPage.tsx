@@ -28,7 +28,7 @@ export default function DeletionConfirmPage() {
     deletionApi
       .confirm(id, token)
       .then(() => setState('ok'))
-      .catch((err) => {
+      .catch((err: unknown) => {
         const msg = (err as { response?: { data?: { error?: string } } }).response?.data?.error || 'This link is invalid or has expired.';
         setErrorMsg(msg);
         setState('error');
@@ -41,7 +41,7 @@ export default function DeletionConfirmPage() {
       {state === 'loading' && <Spinner />}
       {state === 'ok' && (
         <>
-          <h1 className="text-2x1 font-bold text-gray-900">Deletion confirmed</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Deletion confirmed</h1>
           <p className="mt-2 text-sm text-gray-600">Your account is scheduled for deletion. You'll still receive a final email once the deletion has been executed.</p>
           <Link to="/" className="btn-primary mt-4 inline-block">
             Back to home
@@ -50,7 +50,7 @@ export default function DeletionConfirmPage() {
       )}
       {state === 'error' && (
         <>
-          <h1 className="text-2x1 font-bold text-red-700">Could not confirm</h1>
+          <h1 className="text-2xl font-bold text-red-700">Could not confirm</h1>
           <p className="mt-2 text-sm text-gray-600">{errorMsg}</p>
           <Link to="/settings" className="btn-primary mt-4 inline-block">
             Back to settings

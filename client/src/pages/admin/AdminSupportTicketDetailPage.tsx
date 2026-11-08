@@ -11,7 +11,7 @@ import {
   SUPPORT_TICKET_PRIORITIES,
   SUPPORT_TICKET_PRIORITY_META,
   SUPPORT_TICKET_STATUS_META,
-  SUPPORT_TICKET_STATUSSES,
+  SUPPORT_TICKET_STATUSES,
   SUPPORT_TICKET_TYPE_META,
   type SupportTicket,
   type SupportTicketMessage,
@@ -136,7 +136,7 @@ return (
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type?.icon} {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createAt).toLocaleString()}
+        {type?.icon} {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </div>
 
@@ -172,7 +172,7 @@ return (
   <aside className="space-y-4">
     <SidePanel title="Status">
       <select value={ticket.status} onChange={(e) => updateStatus(e.target.value as SupportTicketStatus)} className="input-field w-full text-sm">
-        {SUPPORT_TICKET_STATUSES.map((s) => (
+        {SUPPORT_TICKET_STATUSES.map((s: SupportTicketStatus) => (
           <option key={s} value={s}>
             {SUPPORT_TICKET_STATUS_META[s].label}
           </option>

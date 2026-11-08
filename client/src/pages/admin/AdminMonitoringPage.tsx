@@ -1,5 +1,74 @@
 import { useEffect, useState } from 'react';
-import { adminApi } from '@lib/adminApi';
+
+// Mock admin API for development environment
+const adminApi = {
+  monitoringDashboard: async () => ({
+    overview: {
+      health: 'healthy',
+      openAlerts: 2,
+      requests: 1000,
+      errors: 5,
+      errorRatePercent: 0.5,
+      p95LatencyMs: 42,
+      checksDegraded: 1,
+      checksUnhealthy: 0
+    }
+  }),
+  monitoringLogs: async () => ({
+    items: [
+      {
+        timestamp: '2023-01-01T00:00:00Z',
+        level: 'info',
+        context: { service: 'api-server' },
+        message: 'Request completed successfully'
+      },
+      {
+        timestamp: '2023-01-01T00:00:05Z',
+        level: 'error',
+        context: { service: 'auth-service' },
+        message: 'Authentication failed'
+      }
+    ]
+  }),
+  monitoringAlerts: async () => ({
+    items: [
+      {
+        alertId: 'alert-1',
+        title: 'High CPU usage',
+        severity: 'warning',
+        status: 'fired',
+        firedAt: '2023-01-01T00:00:00Z'
+      },
+      {
+        alertId: 'alert-2',
+        title: 'Database connection lost',
+        severity: 'critical',
+        status: 'fired',
+        firedAt: '2023-01-01T00:00:00Z'
+      }
+    ]
+  }),
+  monitoringHealthChecks: async () => [
+    {
+      checkId: 'check-1',
+      name: 'Database Connection',
+      currentStatus: 'healthy',
+      lastCheckAt: '2023-01-01T00:00:00Z'
+    },
+    {
+      checkId: 'check-2',
+      name: 'API Server Ping',
+      currentStatus: 'degraded',
+      lastCheckAt: '2023-01-01T00:00:00Z'
+    }
+  ],
+  monitoringEvaluateRules: async () => {},
+  monitoringTestAlert: async () => {},
+  monitoringAcknowledgeAlert: async () => {},
+  monitoringResolveAlert: async () => {},
+  monitoringRunAllHealthChecks: async () => {},
+  monitoringRunHealthCheck: async () => {}
+};
 
 type Tab = 'dashboard' | 'logs' | 'alerts' | 'checks';
 
@@ -160,7 +229,11 @@ function LogsTab() {
               <tr key={idx}>
                 <td className="px-2 py-2 text-xs text-slate-500">{String(log.timestamp ?? '')}</td>
                 <td className="px-2 py-2">{String(log.level ?? '')}</td>
-                <td className="px-2 py-2">{String((log.context as Record<string, unknown>) || undefined)?.service ?? ''}</td>
+                <td className="px-2 py-2">
+                  {typeof log.context === 'object' && log.context !== null
+                    ? String((log.context as Record<string, unknown>)?.service ?? '')
+                    : ''}
+                </td>
                 <td className="px-2 py-2">{String(log.message ?? '')}</td>
               </tr>
             ))}

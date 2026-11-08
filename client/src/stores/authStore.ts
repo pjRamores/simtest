@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import type { AuthResponse, LoginPayload, RegisterPayload, User, UserRole } from '@simtest/shared';
 import { API_ROUTES } from '@simtest/shared';
-import apiClient from '@lib/api';
-import { clearPersistedAuth, persistAuthSession, persistUserForCurrentSession, readPersistedToken, readPersistedUser } from '@lib/authPersistence';
+import apiClient from '../lib/api';
+import { clearPersistedAuth, persistAuthSession, persistUserForCurrentSession, readPersistedToken, readPersistedUser } from '../lib/authPersistence';
 
 function readToken(): string | null {
   return readPersistedToken();

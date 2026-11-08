@@ -17,7 +17,7 @@ export default function AdminSeoPage() {
   return (
     <div className="space-y-5">
       <nav className="flex gap-2 border-b border-slate-200">
-        {[['overrides', 'redirects', 'sitemap'] as const].map((t) => (
+        {(['overrides', 'redirects', 'sitemap'] as Tab[]).map((t) => (
           <button
             key={t}
             type="button"

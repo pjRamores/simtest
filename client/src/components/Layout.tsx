@@ -7,7 +7,7 @@ import ConsentBanner from '@/components/ConsentBanner';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import PageHelp from '@/components/help/PageHelp';
 import HelpFab from '@/components/help/HelpFab';
-import OnboardingTour from '@/components/help/onboardingTour';
+import OnboardingTour from '@/components/help/OnboardingTour';
 import SystemStatusBanner from '@/components/SystemStatusBanner';
 
 export default function Layout() {

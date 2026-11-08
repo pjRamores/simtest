@@ -194,7 +194,7 @@ function useSeoOverride(pathname: string): SeoOverride | null {
         // Try static snapshot first
         const snapshot = await loadStaticSeoOverrides();
         if (hasUsableStaticSeoOverrides(snapshot)) {
-          return getStaticSeoOverrides(snapshot, pathname);
+          return getStaticSeoOverride(snapshot, pathname);
         }
         return null;
       });

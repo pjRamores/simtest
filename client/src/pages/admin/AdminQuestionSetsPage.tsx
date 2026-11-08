@@ -135,7 +135,6 @@ const loadAvailability = async (setId?: string) => {
 const openCreate = () => {
   setMode('create');
   setForm(emptyForm(subjectKeys));
-  setErrors({});
   setEditTarget(null);
   setShowModal(true);
   void loadAvailability(undefined);
@@ -152,7 +151,6 @@ const openEdit = async (set: AdminQuestionSet) => {
     }
   }
   setForm(formFromSet(source, subjectKeys));
-  setErrors({});
   setEditTarget(source);
   setShowModal(true);
   void loadAvailability(source._id);
@@ -170,7 +168,6 @@ const openClone = async (set: AdminQuestionSet) => {
   }
   // Copy config (targets/time/priority) only; questions belong to one set.
   setForm({ ...formFromSet(source, subjectKeys), name: `Copy of ${source.name}` });
-  setErrors({});
   setEditTarget(null);
   setShowModal(true);
   void loadAvailability(undefined);
@@ -410,6 +407,7 @@ return (
 <Pagination page={page} totalPages={data?.totalPages ?? 1} total={data?.total ?? 0} onPageChange={setPage} />
 {/* Create / Edit Modal */}
 <Modal isOpen={showModal} onClose={() => setShowModal(false)} title={mode === 'create' ? 'New Question Set' : 'Edit Question Set'}>
+  <div></div>
 </Modal>
 <ConfirmDialog
   isOpen={Boolean(confirmDeleteId)}

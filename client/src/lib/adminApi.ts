@@ -198,7 +198,7 @@ exportQuestions: async (
   };
 },
 exportQuestionsUrl: (
-  params = {}
+  params: Record<string, string | boolean | undefined> = {}
 ) => {
   const base = `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.QUESTIONS_EXPORT}`;
   const query = new URLSearchParams();
@@ -228,6 +228,18 @@ getQuestionVersions: (id: string) =>
       note: string;
     }>;
   }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_VERSIONS(id), { params: { kind: 'transitions' } })),
+getQuestionWorkflowHistory: (id: string) =>
+    unwrap<{
+        items: Array<{
+            _id: string;
+            actorId: string | null;
+            actorName: string | null;
+            from: QuestionPublicationStatus | null;
+            to: QuestionPublicationStatus | null;
+            note: string;
+            createdAt: string;
+        }>;
+    }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_VERSIONS(id), {params: {kind: 'transitions'}})),
 listQuestionMediaAssets: (params: Record<string, string | number | boolean | undefined> = {}) =>
   unwrap<PaginatedResult<QuestionMediaAsset>>(apiClient.get(API_ROUTES.ADMIN.QUESTION_MEDIA_ASSETS, { params })),
 getMediaAssetContent: (id: string) => unwrap<{ _id: string; mimeType: string; kind: string; dataUrl: string }>(apiClient.get(API_ROUTES.ADMIN.QUESTION_MEDIA_ASSET(id))),
@@ -245,7 +257,7 @@ deletePassage: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API
 
 // — Users —
 listUsers: (params: Record<string, string | number | boolean | undefined> = {}) => unwrap<PaginatedResult<AdminUserListEntry>>(apiClient.get(API_ROUTES.ADMIN.USERS, { params })),
-getUser: (id: string) => unwrap<Record<string, unknown>>(apiClient.get(API_ROUTES.ADMIN_USER(id))),
+getUser: (id: string) => unwrap<Record<string, unknown>>(apiClient.get(API_ROUTES.ADMIN.USER(id))),
 updateUser: (id: string, body: Record<string, unknown>) => unwrap<{ updated: boolean }>(apiClient.put(API_ROUTES.ADMIN.USER(id), body)),
 createUser: (body: Record<string, unknown>) => unwrap<Record<string, unknown>>(apiClient.post(API_ROUTES.ADMIN.USER_CREATE, body)),
 deactivateUser: (id: string, reason?: string) => unwrap<{ ok: boolean }>(apiClient.post(API_ROUTES.ADMIN.USER_REACTIVATE(id), { reason })),
@@ -294,7 +306,7 @@ getCampaign: (id: string) => unwrap<EmailCampaign>(apiClient.get(`${API_ROUTES.A
 createCampaign: (body: Partial<EmailCampaign>) => unwrap<EmailCampaign>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGNS, body)),
 updateCampaign: (id: string, body: Partial<EmailCampaign>) => unwrap<EmailCampaign>(apiClient.put(API_ROUTES.ADMIN.EMAIL_CAMPAIGN(id), body)),
 deleteCampaign: (id: string) => unwrap<{ deleted: boolean }>(apiClient.delete(API_ROUTES.ADMIN.EMAIL_CAMPAIGN(id))),
-previewRecipiens: (filters: RecipientFilter) => unwrap<RecipientPreview>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGN_PREVIEW, { filters })),
+previewRecipients: (filters: RecipientFilter) => unwrap<RecipientPreview>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGN_PREVIEW, { filters })),
 testSendCampaign: (id: string, email: string) => unwrap<{ sent: boolean }>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGN_TEST(id), { email })),
 sendCampaign: (id: string) => unwrap<{ queued: boolean; recipients: number }>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGN_SEND(id))),
 cancelCampaign: (id: string) => unwrap<{ cancelled: boolean }>(apiClient.post(API_ROUTES.ADMIN.EMAIL_CAMPAIGN_CANCEL(id))),

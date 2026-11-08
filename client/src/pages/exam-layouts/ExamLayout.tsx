@@ -60,8 +60,6 @@ export default function ExamLayout({
   currentIndex,
   totalQuestions,
   curQuestion,
-  currentAnswer,
-  currentFlagged,
   minutes,
   seconds,
   lowTime,
@@ -74,8 +72,6 @@ export default function ExamLayout({
   onResume,
   onPauseAndExit,
   onSubmitClick,
-  onAnswerChange,
-  onToggleFlag,
   onJump,
   states,
   confirmSubmit,
@@ -83,8 +79,7 @@ export default function ExamLayout({
   onCancelSubmit,
   onConfirmSubmit
 }: ExamLayoutProps) {
-  const subjectMeta = useSubjectMeta();
-  const AnswerInput = isCertification ? InteractiveQuestionInput : QuestionAnswerInput;
+  // const subjectMeta = useSubjectMeta();
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <Seo title="Exam in Progress" description="Active UPCAT practice exam." noindex />
@@ -102,7 +97,8 @@ export default function ExamLayout({
                   examTitle
                 ) : (
                   <>
-                    {subjectMeta(curQuestion.subjectArea).icon} {subjectMeta(curQuestion.subjectArea).label}
+                    ❓ Default Subject {/* replaced icon */}
+                    Default Subject Label {/* replaced label */}
                   </>
                 )}
               </span>

@@ -17,7 +17,7 @@ const STATUS_BADGE: Record<string, string> = {
 };
 
 function providerLabel(id: EmailProviderId): string {
-  return EMAIL_PROVIDERS.find((p) => p.id === id).label ?? id;
+  return EMAIL_PROVIDERS.find((p) => p.id === id)?.label ?? id;
 }
 export default function AdminEmailCampaignsPage() {
   const addToast = useToastStore((s) => s.addToast);

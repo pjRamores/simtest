@@ -127,9 +127,9 @@ it('merges recovered answers into local state on init', async () => {
   await useExamStore.getState().init('sess-1');
 
   const state = useExamStore.getState();
-  expect(state.states[0].answer).toBe('B');
-  expect(state.states[0].dirty).toBe(true);
-  expect(state.states[0].timeSpent).toBe(10);
+  expect(state.states[0]?.answer).toBe('B');
+  expect(state.states[0]?.dirty).toBe(true);
+  expect(state.states[0]?.timeSpent).toBe(10);
   expect(state.timerExtensionMs).toBe(20_000);
 });
 it('skips recovery call when there are no answered local questions', async () => {

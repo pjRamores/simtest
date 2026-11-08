@@ -53,7 +53,7 @@ const submit = async () => {
       diagnosticMethod !== 'none'
         ? await studyPlanApi.skipDiagnostic({
           method: diagnosticMethod,
-          selfAssessment: diagnosticMethod === 'self_assessment' ? exam.subjects.map((s) => ({ subjectArea: s.key, level: selfAssessment[s.key] ?? 'beginner' })) : undefined,
+          selfAssessment: diagnosticMethod === 'self_assessment' ? exam.subjects?.map((s) => ({ subjectArea: s.key, level: selfAssessment[s.key] ?? 'beginner' })) : undefined,
         })
         : null;
 
@@ -84,21 +84,21 @@ return (
     {[
       { value: 'none', label: 'Skip - Start Fresh' },
       { value: 'historical', label: 'Use Practice History' },
-      { value: 'self-assessment', label: "I'll Self-Assess" },
+      { value: 'self_assessment', label: "I'll Self-Assess" },
     ].map((opt) => (
       <button
         key={opt.value}
         type="button"
-        onClick={() => setDiagnosticMethod(opt.value as any)}
+        onClick={() => setDiagnosticMethod(opt.value as 'none' | 'historical' | 'self_assessment')}
         className={`rounded-lg border px-3 py-2 text-sm ${diagnosticMethod === opt.value ? 'border-sky-500 bg-sky-50' : 'border-slate-300 hover:bg-slate-50'}`}
       >
         {opt.label}
       </button>
     ))}
   </div>
-  {diagnosticMethod === 'self-assessment' && (
+  {diagnosticMethod === 'self_assessment' && (
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      {exam.subjects.map((subject) => (
+      {exam.subjects?.map((subject) => (
         <label key={subject.key} className="text-sm">
           <div className="font-medium">{subject.label}</div>
           <select
@@ -107,7 +107,7 @@ return (
             onChange={(e) =>
               setSelfAssessment((prev) => ({
                 ...prev,
-                [subject.key]: e.target.value as any,
+                [subject.key]: e.target.value as 'beginner' | 'intermediate' | 'advanced',
               }))
             }
           >

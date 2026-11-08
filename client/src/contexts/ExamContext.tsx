@@ -35,8 +35,8 @@ export function getActiveExamSlug(): string {
   const vars: Record<string, string> = {};
 
   for (const stop of SCALE_STOPS) {
-    vars['--color-primary-${stop}'] = theme.primary[stop];
-    vars['--color-secondary-${stop}'] = theme.secondary[stop];
+    vars[`--color-primary-${stop}`] = theme.primary[stop];
+    vars[`--color-secondary-${stop}`] = theme.secondary[stop];
   }
 
   // Legacy single-value tokens used by `.btn-*` and focus styles.
@@ -125,7 +125,7 @@ export interface ExamProviderProps {
   children: ReactNode;
 }
 
-export function ExamProvider({ exam, children }): ExamProviderProps {
+export function ExamProvider({ exam, children }: ExamProviderProps): JSX.Element {
   useEffect(() => {
     const restoreTheme = applyExamTheme(exam.theme);
     const restoreFavicon = applyExamFavicon(exam);

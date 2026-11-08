@@ -16,7 +16,7 @@ const SCOPE_LABEL: Record<LeaderboardScope, string> = {
 };
 export default function LeaderboardPage() {
   const exam = useExam();
-  const addToast = useToastStore((s) => s.addToast);
+  const addToast = useToastStore((s: { addToast: (type: string, message: string) => void }) => s.addToast);
   const [scope, setScope] = useState<LeaderboardScope>('weekly');
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<LeaderboardResponse | null>(null);
@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
       ) : (
         <>
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            {data.entry.length === 0 ? (
+            {data.entries.length === 0 ? (
               <div className="p-8 text-center text-sm text-slate-500">No entries yet – be the first to earn XP this period!</div>
             ) : (
               <table className="min-w-full">
@@ -86,7 +86,7 @@ export default function LeaderboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm">
-                  {data.entry.map((e) => (
+                  {data.entries.map((e: LeaderboardEntry) => (
                     <LeaderboardRow key={e.userId} entry={e} />
                   ))}
                 </tbody>
@@ -94,7 +94,7 @@ export default function LeaderboardPage() {
             )}
           </div>
 
-          {data.currentUser && !data.entry.some((e) => e.isCurrentUser) && (
+          {data.currentUser && !data.entries.some((e: LeaderboardEntry) => e.isCurrentUser) && (
             <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
               <div className="text-xs font-sembold uppercase tracking-wide text-sky-700">Your position</div>
               <div className="mt-2 grid grid-cols-5 items-center text-sm">

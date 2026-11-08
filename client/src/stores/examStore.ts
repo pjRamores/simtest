@@ -448,9 +448,9 @@ export const useExamStore = create<ExamState>((set, get) => ({
   },
   async flushDirty() {
     const { sessionId, states } = get();
-    if (!sessionId) return 0;
+    if (!sessionId) return;
     const dirty = states.filter((s) => s.dirty && s.questionId);
-    if (dirty.length === 0) return 0;
+    if (dirty.length === 0) return;
     try {
       const { data } = await apiClient.post(
         API_ROUTES.EXAM.ANSWER_BULK(sessionId),
@@ -570,7 +570,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       ];
 
       await get().flushDirty();
-      const { data } = await apiClient.post(
+      const response = await apiClient.post(
         API_ROUTES.EXAM.SUBMIT(sessionId),
         {
           flaggedQuestionIds,
@@ -581,7 +581,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       );
 
       // Phase 12: stash the gamification reward so ResultsPage can replay it.
-      const gamification = data?.data?.gamification;
+      const gamification = response?.data?.data?.gamification;
       if (gamification && sessionId) {
         try {
           sessionStorage.setItem(`upcat.gamification.{sessionId}`, JSON.stringify(gamification));

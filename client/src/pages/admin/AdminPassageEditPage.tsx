@@ -21,7 +21,7 @@ export default function AdminPassageEditPage() {
   const navigate = useNavigate();
   const addToast = useToastStore((s) => s.addToast);
   const [form, setForm] = useState<FormState>(EMPTY);
-  const [linked, setLinked] = useState<Question[]>()([]);
+  const [linked, setLinked] = useState<Question[] | undefined>(undefined);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const examSubjects = useAdminExamSubjects();
@@ -139,13 +139,13 @@ return (
     </form>
     <aside className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <h3 className="text-sm font-bold text-slate-700">Linked questions</h3>
-      {linked.length === 0 ? (
+      {linked?.length === 0 ? (
         <p className="text-sm text-slate-400">No questions linked.</p>
       ) : (
         <ul className="space-y-2 text-sm">
-          {linked.map((q) => (
-            <li key={q.id} className="rounded-md border border-slate-200 p-2">
-              <Link to={`/admin/questions/${q.id}`} className="line-clamp-2 hover:text-primary-700">
+          {linked?.map((q: Question) => (
+            <li key={q._id} className="rounded-md border border-slate-200 p-2">
+              <Link to={`/admin/questions/${q._id}`} className="line-clamp-2 hover:text-primary-700">
                 {q.questionText.slice(0, 120)}
               </Link>
               <p className="mt-1 text-xs text-slate-500">

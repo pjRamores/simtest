@@ -90,7 +90,7 @@ function toPayload(f: FormState): Partial<EmailCampaign> {
   };
 }
 
-function Field({ label, children }): { label: string; children: React.ReactNode } {
+function Field({ label, children }: { label: string; children: React.ReactNode }): JSX.Element {
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-medium text-slate-600">{label}</span>
@@ -204,7 +204,7 @@ export default function AdminEmailCampaignEditPage() {
     }
   };
 
-  const providerConfigured = providers.find((p) => p.id === form.provider).configured ?? false;
+  const providerConfigured = providers.find((p) => p.id === form.provider)?.configured ?? false;
 
   const previewHtml = useMemo(() => (form.format === 'markdown' ? renderMarkdown(form.body) : form.body), [form.format, form.body]);
 

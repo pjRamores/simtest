@@ -726,12 +726,12 @@ return (
     <p className="text-gray-600">Download a copy of your account data. Exports are limited to 1 per 24 hours.</p>
     <fieldset className="space-y-2">
       <legend className="font-semibold text-gray-700">Include</legend>
-      {[
+      {([
         ['includePersonalInfo', 'Profile & personal info'],
         ['includeExamHistory', 'Exam sessions & answers'],
         ['includeStats', 'Stats & progress'],
         ['includeActivityLog', 'Activity / audit log'],
-      ].map(([k, l]) => (
+      ] as const).map(([k, l]) => (
         <label key={k} className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={opts[k]} onChange={(e) => setOpts((o) => ({ ...o, [k]: e.target.checked }))} />
           {l}

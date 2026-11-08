@@ -9,7 +9,7 @@ import {
   type PushPreferencesPayload,
   type PushPreferencesResponse,
   type PushSubscribePayload,
-  type PushSubscribeResponse,
+  type PushubscribeResponse,
 } from '@simtest/shared';
 
 async function unwrap<T>(p: Promise<{ data: { data: T } }>): Promise<T> {
@@ -20,7 +20,7 @@ async function unwrap<T>(p: Promise<{ data: { data: T } }>): Promise<T> {
 export const pushApi = {
   publicKey: () => unwrap<{ publicKey: string }>(apiClient.get(API_ROUTES_V12.PUSH.PUBLIC_KEY)),
 
-  subscribe: (payload: PushSubscribePayload) => unwrap<PushSubscribeResponse>(apiClient.post(API_ROUTES_V12.PUSH.SUBSCRIBE, payload)),
+  subscribe: (payload: PushSubscribePayload) => unwrap<PushubscribeResponse>(apiClient.post(API_ROUTES_V12.PUSH.SUBSCRIBE, payload)),
 
   unsubscribe: (endpoint: string) => unwrap<{ removed: number }>(apiClient.post(API_ROUTES_V12.PUSH.UNSUBSCRIBE, { endpoint })),
 

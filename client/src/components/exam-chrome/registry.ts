@@ -7,7 +7,7 @@ import { NmatHeader, NmatFooter } from './exams/nmat';
 import { LetHeader, LetFooter } from './exams/let';
 import { CscHeader, CscFooter } from './exams/csc';
 import { NapolcomHeader, NapolcomFooter } from './exams/napolcom';
-import { AwsCcpHeader, AwsCcpFooter } from './exams/aws-ccp';
+import { AwsCcpHeader, AwsCcpFooter } from './exams/aws-cpp';
 import { TesdaBookkeepingHeader, TesdaBookkeepingFooter } from './exams/tesda-bookkeeping';
 import { JlptHeader, JlptFooter } from './exams/jlpt';
 

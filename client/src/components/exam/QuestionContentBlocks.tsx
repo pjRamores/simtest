@@ -50,7 +50,7 @@ function ContentBlock({ block, examSlug }: { block: RichContentBlock; examSlug?:
       return null;
   }
 }
-function MediaBlock({ block, examSlug }) {
+function MediaBlock({ block, examSlug }: { block: RichContentBlock; examSlug?: string }) {
   const inlineUrl = typeof block.dataUrl === 'string' && block.dataUrl.startsWith('data:') ? block.dataUrl : null;
   const [fetchedUrl, setFetchedUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -110,7 +110,7 @@ function MediaBlock({ block, examSlug }) {
   return <MediaPlaceholder block={block} failed={failed} />;
 }
 
-function MediaPlaceholder({ block, failed }) {
+function MediaPlaceholder({ block, failed }: { block: RichContentBlock; failed: boolean }) {
   const label = block.type.charAt(0).toUpperCase() + block.type.slice(1);
   return (
     <div className="rounded-md border border-dashed border-slate-300 bg-slate-50 p-3 text-sm text-slate-600">

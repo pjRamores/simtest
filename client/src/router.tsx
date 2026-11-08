@@ -3,7 +3,7 @@ import { createBrowserRouter, isRouteErrorResponse, Navigate, useLocation, useRo
 import Layout from '@/components/Layout';
 import ExamLayout, { ExamComingSoonGuard } from '@/components/ExamLayout';
 import LandingLayout from '@/components/LandingLayout';
-import AuthLayout from '@/components/authLayout';
+import AuthLayout from '@/components/AuthLayout';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Spinner from '@/components/Spinner';
 import ExamTemplateRoute from '@/components/ExamTemplateRoute';

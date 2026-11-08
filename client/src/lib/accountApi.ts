@@ -42,13 +42,13 @@ export const recoveryApi = {
 };
 
 export const dataExportApi = {
-  create: (options: DataExportOptions) => unwrap<DataRequest>(apiClient.post(API_ROUTES.ACOUNT_DATA_EXPORT, options)),
+  create: (options: DataExportOptions) => unwrap<DataRequest>(apiClient.post(API_ROUTES.ACCOUNT_DATA_EXPORT, options)),
   /** Returns recent export requests for the current user. */
-  list: () => unwrap<{ requests: DataRequest[] }>(apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT)),
-  get: (id: string) => unwrap<DataRequest>(apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT_ID(id))),
+  list: () => unwrap<{ requests: DataRequest[] }>(apiClient.get(API_ROUTES.ACCOUNT_DATA_EXPORT)),
+  get: (id: string) => unwrap<DataRequest>(apiClient.get(API_ROUTES.ACCOUNT_DATA_EXPORT_ID(id))),
   /** Streams the export blob; returns a Blob the caller can save. */
   download: async (id: string): Promise<Blob> => {
-    const res = await apiClient.get(API_ROUTES.ACOUNT_DATA_EXPORT_DOWNLOAD(id), {
+    const res = await apiClient.get(API_ROUTES.ACCOUNT_DATA_EXPORT_DOWNLOAD(id), {
       responseType: 'blob',
     });
     return res.data as Blob;
@@ -56,9 +56,9 @@ export const dataExportApi = {
 };
 
 export const deletionApi = {
-  create: (body: CreateDeletionRequestPayload) => unwrap<DataRequest>(apiClient.post(API_ROUTES.ACOUNT_DELETION_REQUEST, body)),
-  current: () => unwrap<{ request: DataRequest | null }>(apiClient.get(API_ROUTES.ACOUNT_DELETION_REQUEST)),
+  create: (body: CreateDeletionRequestPayload) => unwrap<DataRequest>(apiClient.post(API_ROUTES.ACCOUNT_DELETION_REQUEST, body)),
+  current: () => unwrap<{ request: DataRequest | null }>(apiClient.get(API_ROUTES.ACCOUNT_DELETION_REQUEST)),
   /** Public – confirms a deletion via emailed token. */
-  confirm: (id: string, token: string) => unwrap<{ confirmed: true }>(apiClient.post(API_ROUTES.ACOUNT_DELETION_REQUEST_CONFIRM(id), { token })),
-  cancel: (id: string) => unwrap<{ cancelled: true }>(apiClient.post(API_ROUTES.ACOUNT_DELETION_REQUEST_CANCEL(id))),
+  confirm: (id: string, token: string) => unwrap<{ confirmed: true }>(apiClient.post(API_ROUTES.ACCOUNT_DELETION_REQUEST_CONFIRM(id), { token })),
+  cancel: (id: string) => unwrap<{ cancelled: true }>(apiClient.post(API_ROUTES.ACCOUNT_DELETION_REQUEST_CANCEL(id))),
 };

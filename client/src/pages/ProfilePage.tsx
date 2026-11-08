@@ -19,7 +19,6 @@ import { gamificationApi } from '@/lib/gamificationApi';
 import { useExam } from '@/contexts/ExamContext';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
-import Seo from '@/components/Seo';
 export default function ProfilePage() {
   const exam = useExam();
   const addToast = useToastStore((s) => s.addToast);
@@ -31,7 +30,7 @@ export default function ProfilePage() {
 const load = useCallback(async () => {
   setLoading(true);
   try {
-    const [p, a, w] = await Promise.all([gamificationApi.profile(), gamificationApi.achievements(), gamificationApi.weeklyChallenge()]);
+    const [p, a, w] = await Promise.all([gamificationApi.profile(exam.id), gamificationApi.achievements(), gamificationApi.weeklyChallenge()]);
     setProfile(p);
     setAchievements(a);
     setWeekly(w);

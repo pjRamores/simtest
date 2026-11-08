@@ -241,7 +241,7 @@ return (
 {/* Performance over time */}
 <Panel title="Performance Over Time">
   <div className="mb-3 flex flex-wrap gap-1">
-    {['week', 'month', 'all'].map((p) => (
+    {(['week', 'month', 'all'] as Period[]).map((p: Period) => (
       <PeriodPill key={p} active={progressPeriod === p} onClick={() => setProgressPeriod(p)}>
         {p === 'week' ? 'Last 7 days' : p === 'month' ? 'Last 30 days' : 'All time'}
       </PeriodPill>
@@ -388,7 +388,7 @@ return (
   <Panel title="Leaderboard">
     <div data-help="st_predicted_score" />
     <div className="mb-3 flex flex-wrap gap-1">
-      {['week', 'month', 'all'].map((p) => (
+      {(['week', 'month', 'all'] as Period[]).map((p: Period) => (
         <PeriodPill key={p} active={leaderboardPeriod === p} onClick={() => setLeaderboardPeriod(p)}>
           {p === 'week' ? 'This Week' : p === 'month' ? 'This Month' : 'All Time'}
         </PeriodPill>
@@ -399,7 +399,7 @@ return (
     ) : leaderboard.length === 0 ? (
       <EmptyState compact message="No rankings for this period yet." />
     ) : (
-      <LeaderboardTable rows={leaderboard} me={myRank} myEmail={me?.email} />
+      <LeaderboardTable rows={leaderboard} me={myRank} />
     )}
   </Panel>
 </div>
@@ -412,7 +412,7 @@ return (
     </div>
 );
 }
-function Panel({ title, children }) {
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-x1 border border-gray-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
       <h2 className="mb-4 text-base font-semibold text-gray-900">{title}</h2>
@@ -421,7 +421,7 @@ function Panel({ title, children }) {
   );
 }
 
-function PeriodPill({ active, onClick, children }) {
+function PeriodPill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
@@ -433,7 +433,7 @@ function PeriodPill({ active, onClick, children }) {
   );
 }
 
-function OverviewCard({ icon, label, value, sub, accent }) {
+function OverviewCard({ icon, label, value, sub, accent }: { icon: string; label: string; value: string | number; sub?: string; accent?: string }) {
   const accentClass = accent === 'amber' ? 'text-amber-600' : accent === 'orange' ? 'text-orange-600' : 'text-gray-900';
   return (
     <div className="rounded-x1 border border-gray-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
@@ -447,7 +447,7 @@ function OverviewCard({ icon, label, value, sub, accent }) {
   );
 }
 
-function OverviewCardCircle({ label, percentage }) {
+function OverviewCardCircle({ label, percentage }: { label: string; percentage: number }) {
   const size = 56;
   const stroke = 6;
   const r = (size - stroke) / 2;
@@ -480,7 +480,7 @@ function OverviewCardCircle({ label, percentage }) {
   );
 }
 
-function SubjectBar({ stat }) {
+function SubjectBar({ stat }: { stat: SubjectStat }) {
   const subjectMeta = useSubjectMeta();
   const meta = subjectMeta(stat.subjectArea);
   const color = colorForAccuracy(stat.accuracy);
@@ -530,7 +530,7 @@ function WeakAreaItem({ weak }: { weak: WeakArea }) {
   );
 }
 
-function LeaderboardTable({ rows, me, myEmail }) {
+function LeaderboardTable({ rows, me }: { rows: LeaderboardRow[]; me: LeaderboardRow | null }) {
   return (
     <div className="overflow-hidden rounded-lg border border-gray-100">
       <table className="w-full text-sm">
@@ -562,7 +562,7 @@ function LeaderboardTable({ rows, me, myEmail }) {
   );
 }
 
-function LeaderboardRowItem({ row }) {
+function LeaderboardRowItem({ row }: { row: LeaderboardRow }) {
   const medal = row.rank === 1 ? ' ' : row.rank === 2 ? ' ' : row.rank === 3 ? ' ' : '';
   return (
     <tr className={row.isMe ? 'bg-primary-50 font-semibold' : ''}>

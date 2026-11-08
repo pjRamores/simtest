@@ -23,7 +23,7 @@ type FlagRow = {
 const REASON_LABEL: Record<string, string> = Object.fromEntries(FLAG_REASONS.map((r) => [r.value, r.label]));
 export default function AdminContentFlagsPage() {
   const addToast = useToastStore((s) => s.addToast);
-  const [status, setStatus] = usePersistedState('<open' | 'resolved' | 'dismissed' | ''>('contentFlags.status', 'open'));
+  const [status, setStatus] = usePersistedState('contentFlags.status', 'open');
   const [page, setPage] = useState(1);
   const [data, setData] = useState<{ items: FlagRow[]; total: number; totalPages: number } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -155,7 +155,7 @@ export default function AdminContentFlagsPage() {
         footer={
           active && active.status === 'open' ? (
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => updateFlag(active._id, 'dismiss')} className="rounded-md border border-slate-200 py-3 py-1.5 text-sm">
+              <button type="button" onClick={() => updateFlag(active._id, 'dismissed')} className="rounded-md border border-slate-200 py-3 py-1.5 text-sm">
                 Dismiss
               </button>
               <button

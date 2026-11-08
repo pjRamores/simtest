@@ -15,7 +15,7 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 
 const TYPE_LABELS: Record<keyof PushPreferences, { label: string; help: string }> = {
-  daily_reminded: {
+  daily_reminder: {
     label: 'Daily reminder',
     help: 'A nudge each day at your chosen time to keep your streak alive.'
   },

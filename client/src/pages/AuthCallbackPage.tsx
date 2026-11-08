@@ -22,7 +22,7 @@ function isLoginResp(v: unknown): v is AuthResponse & { linkedProvider: SocialPr
   return !!(v && typeof v === 'object' && 'token' in v);
 }
 
-const PROVIDERS = new Set<SocialProvider>([['google', 'linkedin', 'facebook']]);
+const PROVIDERS = new Set<SocialProvider>(['google', 'linkedin', 'facebook']);
 export default function AuthCallbackPage() {
   const { provider } = useParams<{ provider: string }>();
   const [search] = useSearchParams();

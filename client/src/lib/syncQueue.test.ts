@@ -118,7 +118,7 @@ it('tracks pending sessions and supports session clear', () => {
 });
 
 it('auto-flushes when online event fires', async () => {
-  const listeners = new Map<string, () => void[]>();
+  const listeners: Map<string, (() => void)[]> = new Map();
   vi.stubGlobal('window', {
     addEventListener: (name: string, fn: () => void) => {
       const arr = listeners.get(name) ?? [];

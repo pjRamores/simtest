@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
-import type { UserRole } from '@/simtest/shared';
 
 export default function AdminUserNewPage() {
   const navigate = useNavigate();
@@ -21,7 +20,7 @@ export default function AdminUserNewPage() {
             firstName: String(fd.get('firstName')),
             lastName: String(fd.get('lastName')),
             email: String(fd.get('email')),
-            role: fd.get('role') as UserRole,
+            role: fd.get('role') as any,
             sendInvite: !!fd.get('sendInvite'),
           });
           addToast('success', 'User created.');

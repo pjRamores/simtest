@@ -3,7 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SUPPORT_TICKET_PRIORITY_META, SUPPORT_TICKET_STATUS_META, SUPPORT_TICKET_TYPE_META, type SupportDashboardSummary } from '@simtest/shared';
+import { SUPPORT_TICKET_STATUS_META, SUPPORT_TICKET_TYPE_META, type SupportDashboardSummary } from '@simtest/shared';
 import { adminSupportApi } from '@/lib/supportApi';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
@@ -120,7 +120,7 @@ export default function AdminSupportDashboardPage() {
   );
 }
 
-function Kpi({ label, value, accent }) {
+function Kpi({ label, value, accent }: { label: string; value: number | string; accent: string }) {
   return (
     <div className={`rounded-xl border border-${accent}-200 bg-${accent}-50 p-4 shadow-sm`}>
       <p className={`text-xs font-semibold uppercase tracking-wide text-${accent}-700`}>{label}</p>
@@ -129,7 +129,7 @@ function Kpi({ label, value, accent }) {
   );
 }
 
-function Panel({ title, children }) {
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <h2 className="mb-2 text-sm font-semibold text-gray-700">{title}</h2>

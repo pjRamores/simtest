@@ -35,10 +35,10 @@ export interface UserSecurityEvent {
 }
 
 export const userSecurityApi = {
-  listSessions: () => unwrap<{ sessions: UserSessionRow[] }>(apiClient.get(API_ROUTES_V15.ACOUNT.SESSIONS)),
-  revokeSession: (id: string) => apiClient.post(API_ROUTES_V15.ACOUNT.SESSION_REVOKE(id)),
-  revokeAll: () => apiClient.post(API_ROUTES_V15.ACOUNT.SESSIONS_REVOKE_ALL),
-  activity: (limit = 20) => unwrap<{ items: UserSecurityEvent[] }>(apiClient.get(`${API_ROUTES_V15.ACOUNT.ACTIVITY}?limit=${limit}`)),
+  listSessions: () => unwrap<{ sessions: UserSessionRow[] }>(apiClient.get(API_ROUTES_V15.ACCOUNT.SESSIONS)),
+  revokeSession: (id: string) => apiClient.post(API_ROUTES_V15.ACCOUNT.SESSION_REVOKE(id)),
+  revokeAll: () => apiClient.post(API_ROUTES_V15.ACCOUNT.SESSIONS_REVOKE_ALL),
+  activity: (limit = 20) => unwrap<{ items: UserSecurityEvent[] }>(apiClient.get(`${API_ROUTES_V15.ACCOUNT.ACTIVITY}?limit=${limit}`)),
 };
 
 // — Admin-facing _____________________________

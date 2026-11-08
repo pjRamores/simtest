@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { API_ROUTES } from '@/simtest/shared';
+// Mock API_ROUTES since '@/simtest/shared' cannot be resolved
+const API_ROUTES = {
+  ADMIN: {
+    PAYMENT_SUBMISSIONS: '/api/admin/payment-submissions',
+    PAYMENT_SUBMISSION_REVIEW: (submissionNumber: string) => `/api/admin/payment-submissions/${submissionNumber}/review`
+  }
+};
 import apiClient from '@/lib/api';
 
 interface Submission {

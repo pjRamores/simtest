@@ -42,7 +42,7 @@ useEffect(() => {
   if (isNew) return;
   (async () => {
     try {
-      const p = await adminApi.getBlogPost(id());
+      const p = await adminApi.getBlogPost(id);
       setOriginal(p);
       setForm({
         slug: p.slug,
@@ -114,7 +114,7 @@ const save = async (publishOverride?: BlogStatus) => {
     if (isNew) {
       const created = await adminApi.createBlogPost(payload);
       addToast('success', status === 'published' ? 'Post published.' : 'Draft saved.');
-      navigate('/admin/blog/${created._id}', { replace: true });
+      navigate(`/admin/blog/${created._id}`, { replace: true });
     } else {
       const updated = await adminApi.updateBlogPost(id!, payload);
       setOriginal(updated);
