@@ -433,7 +433,7 @@ function MobileDrawer({
   const initials = ((userName?.[0] ?? '') + (userLast?.[0] ?? '')).toUpperCase() || '?';
   return createPortal(
     <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" className="fixed inset-0 z-[80] md:hidden">
-      <div onClick={(e) => onClose()} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
+      <div onClick={onClose} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
       <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2x1">
         <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
           <span className="flex items-center gap-2 font-bold text-primary-600">

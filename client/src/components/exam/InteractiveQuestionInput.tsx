@@ -13,6 +13,13 @@ interface Props {
   disabled?: boolean;
 }
 
+type ChoiceInputProps = {
+  choices: QuestionChoice[];
+  value: UserAnswer;
+  onChange: (answer: UserAnswer) => void;
+  disabled: boolean;
+};
+
 /**
  * Certification-template answer input. Same {@link UserAnswer} contract as
  * `QuestionAnswerInput`, but ordering and matching use drag-and-drop

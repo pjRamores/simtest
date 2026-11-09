@@ -36,6 +36,15 @@ const ICONS: Record<SocialProvider, React.ReactNode> = {
     </svg>
   ),
 };
+
+interface Props {
+  purpose: 'login' | 'link';
+  redirectPath?: string;
+  /** Heading/divider text (e.g. "or continue with"). Hidden when null. */
+  divider?: string | null;
+  className?: string;
+}
+
 export default function SocialLoginButtons({ purpose, redirectPath, divider = 'or continue with', className }: Props) {
   const [providers, setProviders] = useState<PublicAuthProviders | null>(null);
   const [loadingProvider, setLoadingProvider] = useState<SocialProvider | null>(null);
