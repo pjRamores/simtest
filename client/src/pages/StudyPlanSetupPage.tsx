@@ -12,7 +12,7 @@ export default function StudyPlanSetupPage() {
     const [templateId, setTemplateId] = useState<string | null>(null);
     const [diagnosticMethod, setDiagnosticMethod] = useState<'none' | 'historical' | 'self_assessment'>('none');
     const [selfAssessment, setSelfAssessment] = useState<Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>>(
-        () => Object.fromEntries(exam.subjects.map((s) => [s.key, 'beginner'])) as Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>,
+        () => Object.fromEntries(exam?.subjects.map((s) => [s.key, 'beginner'])) as Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>,
     );
 const [parameters, setParameters] = useState<StudyPlanParameters>({
   targetExamDate: null,
@@ -53,7 +53,7 @@ const submit = async () => {
       diagnosticMethod !== 'none'
         ? await studyPlanApi.skipDiagnostic({
           method: diagnosticMethod,
-          selfAssessment: diagnosticMethod === 'self_assessment' ? exam.subjects?.map((s) => ({ subjectArea: s.key, level: selfAssessment[s.key] ?? 'beginner' })) : undefined,
+          selfAssessment: diagnosticMethod === 'self_assessment' && exam?.subjects ? exam.subjects.map((s) => ({ subjectArea: s.key, level: selfAssessment[s.key] ?? 'beginner' })) : undefined,
         })
         : null;
 
@@ -98,7 +98,7 @@ return (
   </div>
   {diagnosticMethod === 'self_assessment' && (
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      {exam.subjects?.map((subject) => (
+      {exam?.subjects?.map((subject) => (
         <label key={subject.key} className="text-sm">
           <div className="font-medium">{subject.label}</div>
           <select

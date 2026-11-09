@@ -150,7 +150,7 @@ export function renderMarkdown(markdown: string): string {
       out.push('<table>');
       out.push('<thead><tr>');
       for (const cell of header) {
-        out.push(`<th>${renderInline(cell)}</th>`);
+        out.push(`<th>${renderInline(cell || '')}</th>`);
       }
       out.push('</tr></thead>');
 

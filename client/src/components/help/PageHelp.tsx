@@ -43,10 +43,10 @@ useEffect(() => {
   let cancelled = false;
   helpApi
     .contextual(page)
-    .then((result) => {
+    .then((result: { items: ContextualHelpPoint[], isNewUser: boolean }) => {
       if (!cancelled) {
         // Filter to single item if previewing specific help ID
-        const filtered = previewHelpId ? result.items.filter((item) => item.id === previewHelpId) : result.items;
+        const filtered = previewHelpId ? result.items.filter((item: ContextualHelpPoint) => item.id === previewHelpId) : result.items;
         setItems(filtered);
         setNewUser(result.isNewUser);
       }
@@ -111,8 +111,8 @@ if (!items.length) return null;
 return createPortal(
   <>
     {items
-      .filter((item) => positions[item.id])
-      .map((item) => {
+      .filter((item: ContextualHelpPoint) => positions[item.id])
+      .map((item: ContextualHelpPoint) => {
         const pos = positions[item.id]!
         const pulse = newUser && item.showForNewUsers;
         return (
@@ -145,7 +145,7 @@ return createPortal(
 );
 }
 
-function HelpOverlay({ item, onClose, onDismiss }) {
+function HelpOverlay({ item, onClose, onDismiss }: { item: ContextualHelpPoint; onClose: () => void; onDismiss: () => Promise<void> }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();

@@ -85,7 +85,7 @@ useEffect(() => {
 
 // — Offline/online lifecycle ----------------------------------
 useEffect(() => {
-  return subscribeResilience((state) => {
+  return subscribeResilience((state: { online: boolean }) => {
     setIsOnline(state.online);
   });
 }, []);

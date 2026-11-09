@@ -293,7 +293,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-slate-300 px-2 py-1 text-xs"
                       onClick={() => {
-                        void adminApi.monitoringAcknowledgeAlert(String(alert.alertId ?? ''), 'Acknowledged from UI').then(load);
+                        void adminApi.monitoringAcknowledgeAlert().then(load);
                       }}
                     >
                       Ack
@@ -302,7 +302,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700"
                       onClick={() => {
-                        void adminApi.monitoringResolveAlert(String(alert.alertId ?? ''), 'Resolved from UI').then(load);
+                        void adminApi.monitoringResolveAlert().then(load);
                       }}
                     >
                       Resolve
@@ -357,7 +357,7 @@ function HealthChecksTab() {
             <p className="text-xs text-slate-500">Last check: { String(check.lastCheckAt ?? 'never')}</p>
             <button
               type="button"
-              onClick={() => void adminApi.monitoringRunHealthCheck(String(check.checkId)).then(load)}
+              onClick={() => void adminApi.monitoringRunHealthCheck().then(load)}
               className="mt-2 rounded border border-slate-300 px-2 py-1 text-xs"
             >
               Run

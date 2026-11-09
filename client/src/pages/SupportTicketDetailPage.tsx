@@ -10,7 +10,7 @@ import Seo from '@/components/Seo';
 import Spinner from '@components/Spinner';
 export default function SupportTicketDetailPage() {
   const { ticketNumber = '' } = useParams<{ ticketNumber: string }>();
-  const addToast = useToastStore((s) => s.addToast);
+  const addToast = useToastStore((s: any) => s.addToast);
   const [ticket, setTicket] = useState<SupportTicket | null>(null);
   const [reply, setReply] = useState('');
   const [busy, setBusy] = useState(false);

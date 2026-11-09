@@ -162,7 +162,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
                     </span>
                   </a>
                 )}
-                {isAuthenticated && !isAdmin && !comingSoon && <NavItem to={xp('/stats')} />} 
+                {isAuthenticated && !isAdmin && !comingSoon && <NavItem to={xp('/stats')}>Stats</NavItem>} 
                 <NavItem to={`${base}/terms`}>Terms</NavItem>
                 <NavItem to={`${base}/privacy`}>Privacy</NavItem>
                 <NavItem to={`${base}/contact`}>Contact</NavItem>

@@ -30,14 +30,14 @@ export default function ProfilePage() {
 const load = useCallback(async () => {
   setLoading(true);
   try {
-    const [p, a, w] = await Promise.all([gamificationApi.profile(exam.id), gamificationApi.achievements(), gamificationApi.weeklyChallenge()]);
+    const [p, a, w] = await Promise.all([gamificationApi.profile(), gamificationApi.achievements(), gamificationApi.weeklyChallenge()]);
     setProfile(p);
     setAchievements(a);
     setWeekly(w);
     if (p.achievementsSummary.pendingNotification.length > 0) {
       // Auto-acknowledge once the user lands on the profile page.
       try {
-        await gamificationApi.dismissNotifications();
+        await gamificationApi.dismissNotifications(exam.id);
       } catch {
         /* ignore */
       }

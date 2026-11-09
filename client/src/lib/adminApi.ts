@@ -202,15 +202,15 @@ exportQuestionsUrl: (
 ) => {
   const base = `${import.meta.env.VITE_API_URL || '/api'}${API_ROUTES.ADMIN.QUESTIONS_EXPORT}`;
   const query = new URLSearchParams();
-  if (params.format) query.set('format', params.format);
-  if (params.status) query.set('status', params.status);
+  if (params.format) query.set('format', String(params.format));
+  if (params.status) query.set('status', String(params.status));
   if (params.includeDeleted !== undefined) query.set('includeDeleted', String(params.includeDeleted));
-  if (params.search) query.set('search', params.search);
-  if (params.subjectArea) query.set('subjectArea', params.subjectArea);
-  if (params.subtopic) query.set('subtopic', params.subtopic);
-  if (params.topic) query.set('topic', params.topic);
-  if (params.difficulty) query.set('difficulty', params.difficulty);
-  if (params.type) query.set('type', params.type);
+  if (params.search) query.set('search', String(params.search));
+  if (params.subjectArea) query.set('subjectArea', String(params.subjectArea));
+  if (params.subtopic) query.set('subtopic', String(params.subtopic));
+  if (params.topic) query.set('topic', String(params.topic));
+  if (params.difficulty) query.set('difficulty', String(params.difficulty));
+  if (params.type) query.set('type', String(params.type));
   return query.toString() ? `${base}?${query.toString()}` : base;
 },
 transitionQuestionWorkflow: (id: string, status: QuestionPublicationStatus, note?: string) =>

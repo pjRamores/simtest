@@ -22,7 +22,7 @@ export default function VideoAdGate({ trigger, children }: Props) {
   const location = useLocation();
   const { config, loaded } = useAdsConfig();
   const interstitial = useVideoInterstitial();
-  const adCleared = Boolean((location.state as { adCleared?: boolean }) | null)?.adCleared;
+  const adCleared = (location.state as { adCleared?: boolean } ?? {}).adCleared ?? false;
 
   const [resolved, setResolved] = useState(adCleared);
   const [videoOpen, setVideoOpen] = useState(false);

@@ -67,7 +67,7 @@ interface ExamState {
 
   tick(seconds: number): void;
 
-  flushDirty(): Promise<void>;
+  flushDirty(): Promise<number | undefined>;
 
   pauseSession(): Promise<void>;
 

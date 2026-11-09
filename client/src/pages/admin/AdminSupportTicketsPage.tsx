@@ -131,7 +131,7 @@ return (
               <td className="px-3 py-2">{SUPPORT_TICKET_TYPE_META[t.type].label}</td>
               <td className="px-3 py-2">{s.label}</td>
               <td className="px-3 py-2">{p.label}</td>
-              <td className="px-3 py-2">{t.requester?.email || 'N/A'}</td>
+              <td className="px-3 py-2">{(t as any).requester?.email || 'N/A'}</td>
               <td className="px-3 py-2">{new Date(t.updatedAt).toLocaleDateString()}</td>
             </tr>
           );
