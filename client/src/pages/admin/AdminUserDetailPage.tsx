@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Spinner from '@/components/Spinner';
-// import Badge from '@/components/badge';
-// import ConfirmDialog from '@/components/badmin/ConfirmDialog';
+import Badge from '@/components/admin/Badge';
+import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import { adminApi } from '@/lib/adminApi';
 import { useAuthStore } from '@/stores/authStore';
 import { useToastStore } from '@/stores/toastStore';
@@ -101,6 +101,23 @@ const save = async (patch: Partial<UserDetail>) => {
   }
 };
 
+const runAction = async () => {
+  if (!confirm) return;
+  try {
+    if (confirm === 'deactivate') await adminApi.deactivateUser(user._id);
+    if (confirm === 'reactivate') await adminApi.reactivateUser(user._id);
+    if (confirm === 'reset') await adminApi.resetUserPassword(user._id);
+    if (confirm === 'verify') await adminApi.verifyUserEmail(user._id);
+    addToast('success', 'Done.');
+    setConfirm(null);
+    refresh();
+  } catch (e) {
+    const msg = (e as { response?: { data?: { error?: string } } }).response?.data?.error;
+    addToast('error', msg ?? 'Action failed.');
+    setConfirm(null);
+  }
+};
+
 const saveSubscription = async () => {
   if (!canEditSubscription) {
     addToast('error', 'Subscription controls are only available for non-admin accounts.');
@@ -144,9 +161,9 @@ return (
             </h2>
             <p className="text-sm text-slate-500">{user.email}</p>
             <div className="mt-2 flex flex-wrap gap-2">
-                {/* <Badge variant={user.role === 'admin' ? 'violet' : 'neutral'}></Badge> */}
-                {/* <Badge variant={user.isActive ? 'success' : 'danger'}>{user.isActive ? 'Active' : 'Deactivated'}</Badge> */}
-                {/* <Badge variant={user.isVerified ? 'success' : 'warning'}>{user.isVerified ? 'Verified' : 'Unverified'}</Badge> */}
+                <Badge variant={user.role === 'admin' ? 'violet' : 'neutral'}>{user.role}</Badge>
+                <Badge variant={user.isActive ? 'success' : 'danger'}>{user.isActive ? 'Active' : 'Deactivated'}</Badge>
+                <Badge variant={user.isVerified ? 'success' : 'warning'}>{user.isVerified ? 'Verified' : 'Unverified'}</Badge>
             </div>
             <div className="flex flex-wrap gap-2">
                 {user.isActive ? (
@@ -299,6 +316,26 @@ return (
   )}
 </section>
 
+<ConfirmDialog
+  isOpen={confirm !== null}
+  title={
+    confirm === 'deactivate' ? 'Deactivate user?' : confirm === 'reactivate' ? 'Reactivate user?' : confirm === 'reset' ? 'Send password reset?' : 'Manually verify email?'
+  }
+  message={
+    confirm === 'deactivate'
+      ? 'All active sessions will be invalidated and the user will be unable to log in.'
+      : confirm === 'reactivate'
+        ? 'The user will regain access immediately.'
+        : confirm === 'reset'
+          ? 'A reset link will be emailed to the user.'
+          : 'This bypasses the email confirmation step.'
+  }
+  confirmText={confirm === 'deactivate' ? 'DEACTIVATE' : undefined}
+  confirmLabel={confirm === 'deactivate' ? 'Deactivate' : 'Confirm'}
+  variant={confirm === 'deactivate' ? 'danger' : 'primary'}
+  onClose={() => setConfirm(null)}
+  onConfirm={runAction}
+/>
 </div>
 );
 }

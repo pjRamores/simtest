@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import type { ContextualHelpPoint } from '@simtest/shared';
-import { helpApi } from '@lib/helpApi';
+import { helpApi } from '@/lib/helpApi';
 import { useAuthStore } from '@/stores/authStore';
 
 interface AnchorPosition {

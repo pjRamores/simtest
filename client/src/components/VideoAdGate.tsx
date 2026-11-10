@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { VideoAdTrigger } from '@simtest/shared';
-import VideoAdModal from '@components/VideoAdModal';
-import Spinner from '@components/Spinner';
-import { useAdsConfig } from '@hooks/useAdsConfig';
-import { useVideoInterstitial } from '@hooks/useVideoInterstitial';
+import VideoAdModal from '@/components/VideoAdModal';
+import Spinner from '@/components/Spinner';
+import { useAdsConfig } from '@/hooks/useAdsConfig';
+import { useVideoInterstitial } from '@/hooks/useVideoInterstitial';
 
 interface Props {
   trigger: VideoAdTrigger;

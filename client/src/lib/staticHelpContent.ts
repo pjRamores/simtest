@@ -16,7 +16,7 @@
  */
 
 import type { HelpArticle, HelpCategoryInfo } from '@simtest/shared';
-import { getActiveExamSlug } from '@contexts/ExamContext';
+import { getActiveExamSlug } from '@/contexts/ExamContext';
 
 export interface StaticHelpContent {
   version: number;

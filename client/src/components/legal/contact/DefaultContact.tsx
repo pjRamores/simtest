@@ -5,7 +5,7 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
 import { API_ROUTES, CONTACT_LIMITS, CONTACT_SUBJECTS, type ContactSubject, HUB_BRAND, validateEmail } from '@simtest/shared';
-import { useOptionalExam } from '@contexts/ExamContext';
+import { useOptionalExam } from '@/contexts/ExamContext';
 import type { ExamPageContentProps } from '../types';
 
 /* ------------------------------------------------------------------------

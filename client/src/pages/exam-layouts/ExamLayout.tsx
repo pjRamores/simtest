@@ -3,7 +3,7 @@ import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
 import { isAnswerProvided, QUESTION_TYPE_LABELS, type UserAnswer } from '@simtest/shared';
-import type { LoadedQuestion, QuestionState } from '@stores/examStore';
+import type { LoadedQuestion, QuestionState } from '@/stores/examStore';
 
 export interface ExamLayoutProps {
   /** Certification variant hides the subject (it hints the answer) and uses a review-summary submit step. */

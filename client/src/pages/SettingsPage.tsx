@@ -35,10 +35,10 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
 import Modal from '@/components/Modal';
-import SocialLoginButtons from '@components/SocialLoginButtons';
-import PasswordStrengthBar from '@components/PasswordStrengthBar';
-import NotificationsSection from '@components/NotificationsSection';
-import SessionsSection from '@components/SessionsSection';
+import SocialLoginButtons from '@/components/SocialLoginButtons';
+import PasswordStrengthBar from '@/components/PasswordStrengthBar';
+import NotificationsSection from '@/components/NotificationsSection';
+import SessionsSection from '@/components/SessionsSection';
 export default function SettingsPage() {
   const user = useAuthStore((s) => s.user);
   const fetchMe = useAuthStore((s) => s.fetchMe);

@@ -78,13 +78,15 @@ const BASE_COMPONENTS: Components = {
   td: ({ node, ...props }) => <td className="border border-gray-300 px-3 py-1.5" {...props} />
 };
 
-const INLINE_COMPONENTS: Components = {
-  ...BASE_COMPONENTS
-};
-
 const BLOCK_COMPONENTS: Components = {
   ...BASE_COMPONENTS,
-  p: ({ node, ...props }) => <p className="mb-3 leading-relaxed last:mb-0" {...props} />,
+  p: ({ node: _node, ...props }) => <p className="mb-3 leading-relaxed last:mb-0" {...props} />,
+};
+
+const INLINE_COMPONENTS: Components = {
+  ...BASE_COMPONENTS,
+  // In inline contexts (answer choices) paragraphs must not add block margins.
+  p: ({ node: _node, children }) => <Fragment>{children as ReactNode}</Fragment>,
 };
 // — Source normalization (repairs imported fixture payloads) ————
 

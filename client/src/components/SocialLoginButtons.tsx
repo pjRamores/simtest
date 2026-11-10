@@ -5,8 +5,8 @@
 
 import { useEffect, useState } from 'react';
 import { type PublicAuthProviders, SOCIAL_PROVIDER_META, SOCIAL_PROVIDERS, type SocialProvider } from '@simtest/shared';
-import { oidcApi } from '@lib/oidcApi';
-import { useToastStore } from '@stores/toastStore';
+import { oidcApi } from '@/lib/oidcApi';
+import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 
 const ICONS: Record<SocialProvider, React.ReactNode> = {

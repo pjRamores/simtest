@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import type { VideoAdSettings, VideoAdTrigger } from '@simtest/shared';
-import { useAdsConfig } from '@hooks/useAdsConfig';
-import { useShouldShowAds } from '@hooks/useShouldShowAds';
-import { isOutsideMinInterval, readVideoAdState, writeVideoAdState } from '@lib/videoAdState';
+import { useAdsConfig } from '@/hooks/useAdsConfig';
+import { useShouldShowAds } from '@/hooks/useShouldShowAds';
+import { isOutsideMinInterval, readVideoAdState, writeVideoAdState } from '@/lib/videoAdState';
 
 interface VideoAdDecision {
   /**

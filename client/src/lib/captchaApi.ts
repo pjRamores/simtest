@@ -1,7 +1,7 @@
 /**
  * Phase 15b — CAPTCHA API wrappers.
  */
-import apiClient from '@lib/api';
+import apiClient from '@/lib/api';
 import { API_ROUTES_V15, type CaptchaChallengePayload, type CaptchaType, type CaptchaVerifyResponse } from '@simtest/shared';
 
 async function unwrap<T>(p: Promise<{ data: { data: T } }>): Promise<T> {

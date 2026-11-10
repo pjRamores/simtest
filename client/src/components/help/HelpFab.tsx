@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useState} from 'react';
 import {Link, useLocation} from 'react-router-dom';
 import {isExamComingSoon} from '@simtest/shared';
-import {helpApi} from '@lib/helpApi';
+import {helpApi} from '@/lib/helpApi';
 import {useExamPath, useOptionalExam} from '@/contexts/ExamContext';
 import {useAuthStore} from '@/stores/authStore';
 import {useToastStore} from '@/stores/toastStore';

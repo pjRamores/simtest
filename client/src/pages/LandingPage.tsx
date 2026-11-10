@@ -130,7 +130,7 @@ function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   const scrollToFeatures = () => {
-    document.getElementById('features').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('features')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (

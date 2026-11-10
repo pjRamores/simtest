@@ -3,11 +3,11 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { LEADERBOARD_SCOPES, type LeaderboardEntry, type LeaderboardResponse, type LeaderboardScope } from '@simtest/shared';
-import { gamificationApi } from '@lib/gamificationApi';
-import { useExam } from '@contexts/ExamContext';
-import { useToastStore } from '@stores/toastStore';
-import Spinner from '@components/Spinner';
-import Seo from '@components/Seo';
+import { gamificationApi } from '@/lib/gamificationApi';
+import { useExam } from '@/contexts/ExamContext';
+import { useToastStore } from '@/stores/toastStore';
+import Spinner from '@/components/Spinner';
+import Seo from '@/components/Seo';
 
 const SCOPE_LABEL: Record<LeaderboardScope, string> = {
   weekly: 'This Week',

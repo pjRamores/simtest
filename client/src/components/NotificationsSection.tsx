@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_PUSH_PREFERENCES, PUSH_NOTIFICATION_TYPES, type PushPreferences, type PushPreferencesResponse } from '@simtest/shared';
 import { pushApi } from '@/lib/pushApi';
-import { disablePushOnThisDevice, ensurePushSubscription, isPushCapable } from '@lib/pwa';
+import { disablePushOnThisDevice, ensurePushSubscription, isPushCapable } from '@/lib/pwa';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 

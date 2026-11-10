@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { type Toast, type ToastType, useToastStore } from '@stores/toastStore';
+import { type Toast, type ToastType, useToastStore } from '@/stores/toastStore';
 
 /* ----------------------------------------------------
 

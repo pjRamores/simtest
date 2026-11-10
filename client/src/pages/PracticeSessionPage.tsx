@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { isAnswerProvided, type MatchPrompt, type PracticeRating, type PracticeStartResponse, type UserAnswer } from '@simtest/shared';
-// import { PRACTICE_RATING_HINTS, PRACTICE_RATING_LABELS, practiceApi } from '@lib/practiceApi';
+// import { PRACTICE_RATING_HINTS, PRACTICE_RATING_LABELS, practiceApi } from '@/lib/practiceApi';
 import { useToastStore } from '@/stores/toastStore';
 // import { getResilienceState, subscribeResilience } from '@/lib/resilience';
 import { saveSnapshot } from '@/lib/sessionRecovery';

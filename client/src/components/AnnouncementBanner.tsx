@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Announcement } from '@simtest/shared';
-import { getActiveStaticAnnouncements, hasUsableStaticAnnouncements, loadStaticAnnouncements } from '@lib/staticAnnouncements';
+import { getActiveStaticAnnouncements, hasUsableStaticAnnouncements, loadStaticAnnouncements } from '@/lib/staticAnnouncements';
 
 const STYLES: Record<string, { bg: string; border: string; text: string; icon: string }> = {
   info: { bg: 'bg-primary-50', border: 'border-primary-200', text: 'text-primary-800', icon: ' ☾' },

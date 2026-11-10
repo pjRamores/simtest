@@ -4,10 +4,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { SUPPORT_TICKET_STATUS_META, SUPPORT_TICKET_TYPE_META, type SupportTicket, type SupportTicketMessage } from '@simtest/shared';
-import { supportApi } from '@lib/supportApi';
-import { useToastStore } from '@stores/toastStore';
+import { supportApi } from '@/lib/supportApi';
+import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
-import Spinner from '@components/Spinner';
+import Spinner from '@/components/Spinner';
 export default function SupportTicketDetailPage() {
   const { ticketNumber = '' } = useParams<{ ticketNumber: string }>();
   const addToast = useToastStore((s: any) => s.addToast);

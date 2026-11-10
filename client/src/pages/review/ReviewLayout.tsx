@@ -6,7 +6,7 @@ import AnswerReview from '@/components/exam/AnswerReview';
 import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import Seo from '@/components/Seo';
 import { DIFFICULTY_LABELS, type Difficulty, isAnswerProvided, type MatchPrompt, type RichContentBlock, type SubjectArea, type UserAnswer } from '@simtest/shared';
-import { useSubjectMeta } from '@hooks/useSubjectMeta';
+import { useSubjectMeta } from '@/hooks/useSubjectMeta';
 
 export interface ReviewQ {
     _id: string;

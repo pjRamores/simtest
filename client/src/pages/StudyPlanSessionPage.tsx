@@ -27,7 +27,7 @@ export default function StudyPlanSessionPage() {
       .catch(() => setSession(null));
   }, [planId, sessionId]);
 
-  const activities = useMemo(() => session?.activities ?? [], [session]);
+  const activities = useMemo(() => (session?.activities ?? []) as Activity[], [session]);
 
   const complete = async (activity: Activity) => {
     setBusyId(activity.id);

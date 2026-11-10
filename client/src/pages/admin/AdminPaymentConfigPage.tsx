@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_ROUTES } from '@/simtest/shared';
+import { API_ROUTES } from '@simtest/shared';
 import apiClient from '@/lib/api';
 import Modal from '@/components/Modal';
 import { useToastStore } from '@/stores/toastStore';

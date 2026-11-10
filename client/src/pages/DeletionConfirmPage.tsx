@@ -6,7 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { deletionApi } from '@lib/accountApi';
+import { deletionApi } from '@/lib/accountApi';
 import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
 
