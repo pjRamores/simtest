@@ -28,15 +28,15 @@ server.on('error', (err: NodeJS.ErrnoException) => {
 
 async function shutdown(signal: string) {
   console.log(`${signal} received, shutting down API server...`);
-}
 
-server.close(async () => {
-  try {
-    await closeDb();
-  } finally {
-    process.exit(0);
-  }
-});
+  server.close(async () => {
+    try {
+      await closeDb();
+    } finally {
+      process.exit(0);
+    }
+  });
+}
 
 process.on('SIGINT', () => {
   void shutdown('SIGINT');

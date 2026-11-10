@@ -16,7 +16,15 @@ async function getCachedStatus() {
 }
 
 export async function maintenanceMiddleware(req: Request, res: Response, next: NextFunction) {
-    const status = await getCachedStatus();
+    let status: Awaited<ReturnType<typeof buildMaintenanceStatus>>;
+    try {
+        status = await getCachedStatus();
+    } catch (err) {
+        // Fail open: a failed maintenance lookup (e.g. DB unavailable or
+        // misconfigured auth) must not reject and crash the process.
+        console.error('[maintenance] Failed to load maintenance status, continuing without it:', err);
+        return next();
+    }
     res.setHeader('X-Maintenance-Mode', status.isActive ? 'true' : 'false');
 
     if (!status.isActive) {
