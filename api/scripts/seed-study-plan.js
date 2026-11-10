@@ -47,7 +47,7 @@ lessonBase({
       title: 'What is a Linear Equation?',
       content:
         'A linear equation is an equation where the highest exponent of the variable is 1. In one variable, it has the form ax + b = c. In two variables, it can be written as y = m' +
-      'formula: 'ax + b = c',
+      'formula: "ax + b = c"',
       example: null,
     },
     {
