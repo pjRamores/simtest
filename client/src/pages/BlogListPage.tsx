@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import apiClient from '@/lib/api';
 import SEOHead from '@/components/Seo';
-import Spinner from '@/components/Spinner';
 import { type BlogPostSummary, breadcrumbSchema } from '@simtest/shared';
 
 interface ListResponse {
@@ -123,7 +122,7 @@ export default function BlogListPage() {
                     {post.publishedAt && (
                       <>
                         {' .'}
-                        <time dateTime={post.publishedAt.toLocaleDateString()}></time>
+                        <time dateTime={new Date(post.publishedAt).toLocaleDateString()}></time>
                       </>
                     )}
                   </p>

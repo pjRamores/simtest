@@ -16,7 +16,7 @@ const SCOPE_LABEL: Record<LeaderboardScope, string> = {
 };
 export default function LeaderboardPage() {
   const exam = useExam();
-  const addToast = useToastStore((s: { addToast: (type: string, message: string) => void }) => s.addToast);
+  const addToast = useToastStore(s => s.addToast);
   const [scope, setScope] = useState<LeaderboardScope>('weekly');
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<LeaderboardResponse | null>(null);

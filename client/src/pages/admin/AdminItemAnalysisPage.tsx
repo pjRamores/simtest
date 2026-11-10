@@ -62,8 +62,8 @@ export default function AdminItemAnalysisPage() {
     const [period, setPeriod] = usePersistedState<ItemAnalysisPeriod>('itemAnalysis.period', 'month');
     const [setId, setSetId] = usePersistedState('itemAnalysis.setId', '');
     const [subjectArea, setSubjectArea] = usePersistedState('itemAnalysis.subject', '');
-    const [difficulty, setDifficulty] = usePersistedState<string>('itemAnalysis.difficulty', '');
-    const [warning, setWarning] = usePersistedState<string>('itemAnalysis.warning', '');
+    const [difficulty, setDifficulty] = usePersistedState<Difficulty | ''>('itemAnalysis.difficulty', '');
+    const [warning, setWarning] = usePersistedState<ItemAnalysisWarningCode | ''>('itemAnalysis.warning', '');
     const [page, setPage] = usePersistedState('itemAnalysis.page', 1);
     const [data, setData] = useState<ItemAnalysisResponse | null>(null);
     const [sets, setSets] = useState<AdminQuestionSet[]>([]);
@@ -158,7 +158,7 @@ return (
             </option>
           ))}
         </Filter>
-        <Filter label="Difficulty" value={difficulty} onChange={(value) => updateFilter(() => setDifficulty(value))}>
+        <Filter label="Difficulty" value={difficulty} onChange={(value) => updateFilter(() => setDifficulty(value as Difficulty))}>
           <option value="">All difficulties</option>
           {DIFFICULTIES.map((value) => (
             <option key={value} value={value}>
@@ -166,7 +166,7 @@ return (
             </option>
           ))}
         </Filter>
-        <Filter label="Warning" value={warning} onChange={(value) => updateFilter(() => setWarning(value))}>
+        <Filter label="Warning" value={warning} onChange={(value) => updateFilter(() => setWarning(value as ItemAnalysisWarningCode))}>
           <option value="">All items</option>
           {Object.entries(WARNING_LABELS).map(([code, label]) => (
             <option key={code} value={code}>
@@ -215,7 +215,7 @@ return (
                     <td colSpan={8} className="px-4 py-14 text-center text-slate-500">
                       {data.summary.versionedResponses === 0
                         ? 'No versioned responses yet. Metrics will appear after learners complete newly created exam sessions.'
-                        : 'No item versions match the selected filters.'}
+                                               : 'No item versions match the selected filters.'}
                     </td>
                   </tr>
                 )}

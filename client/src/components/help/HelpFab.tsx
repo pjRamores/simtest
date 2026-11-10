@@ -38,7 +38,6 @@ export default function HelpFab() {
     const cookieBannerOpen = useUiChromeStore((s) => s.cookieBannerOpen);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
-    const [results, setResults] = useState<Array<{ slug: string; title: string; excerpt: string }>>([]);
 
 // Match tour/keyword rules against the exam-relative path (strip the
 // `//`:examSlug` prefix) so per-page detection works on exam-scoped routes.
@@ -81,8 +80,7 @@ export default function HelpFab() {
         const q = query.trim() || defaultKeywords[0] || 'help';
         helpApi
             .search(q)
-            .then((data) => setResults(data.items.slice(0, 5)))
-            .catch(() => setResults([]));
+            .catch(() => {});
     }, [open, query, defaultKeywords, isAdmin]);
 
     if (isAdmin) return null;

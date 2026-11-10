@@ -2,10 +2,7 @@ import MathText from '@/components/MathText';
 import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
-import QuestionAnswerInput from '@/components/exam/QuestionAnswerInput';
-import InteractiveQuestionInput from '@/components/exam/InteractiveQuestionInput';
-import { isAnswerProvided, type MatchPrompt, QUESTION_TYPE_LABELS, type UserAnswer } from '@simtest/shared';
-import { useSubjectMeta } from '@hooks/useSubjectMeta';
+import { isAnswerProvided, QUESTION_TYPE_LABELS, type UserAnswer } from '@simtest/shared';
 import type { LoadedQuestion, QuestionState } from '@stores/examStore';
 
 export interface ExamLayoutProps {

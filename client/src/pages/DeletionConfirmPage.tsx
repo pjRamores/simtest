@@ -25,7 +25,7 @@ export default function DeletionConfirmPage() {
       setErrorMsg('Invalid confirmation link.');
       return;
     }
-    accountApi.deletionApi
+    deletionApi
       .confirm(id, token)
       .then(() => setState('ok'))
       .catch((err: unknown) => {

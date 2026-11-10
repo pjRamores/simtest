@@ -62,12 +62,10 @@ function SEOHeadImpl({
   ogDescription,
   twitterCard = 'summary_large_image',
   noIndex,
-  noindex,
   structuredData = null,
   alternateLanguages = null,
   bareTitle,
   bare,
-  image,
 }: SEOHeadProps) {
   const location = useLocation();
   const override = useSeoOverride(location.pathname);

@@ -181,6 +181,7 @@ const validate = (): boolean => {
   setErrors(next);
   return Object.keys(next).length === 0;
 };
+
 const handleSave = async () => {
   if (!validate()) return;
   setSaving(true);
@@ -228,7 +229,7 @@ const handleAutoFill = async () => {
   try {
     const result = await adminApi.autoFillSet(editTarget._id);
     const shortfall = Object.values(result.bySubject).some((s) => Object.values(s.shortfall).some((n) => n > 0));
-    addToast(shortfall ? 'info' : 'success', `Assigned ${result.assign} question(s)${shortfall ? ' — some targets could not be fully met (not enough questions).' : '.'}`);
+    addToast(shortfall ? 'info' : 'success', `Assigned ${result.assigned} question(s)${shortfall ? ' — some targets could not be fully met (not enough questions).' : '.'}`);
     const fresh = await adminApi.getQuestionSet(editTarget._id);
     setEditTarget(fresh);
     setForm(formFromSet(fresh, subjectKeys));
@@ -269,46 +270,6 @@ const handleDelete = async () => {
     setDeleting(false);
   }
 };
-
-const setTimeLimit = (subject: string, value: number) => {
-  setForm((prev) => ({
-    ...prev,
-    distribution: {
-      ...prev.distribution,
-      [subject]: {
-        ...(prev.distribution[subject] ?? { timeLimit: 0, targets: zeroTargets() }),
-        timeLimit: Math.max(0, value),
-      },
-    },
-  }));
-};
-const setTarget = (subject: string, difficulty: DifficultyKey, value: number) => {
-  setForm((prev) => {
-    const entry = prev.distribution[subject] ?? { timeLimit: 0, targets: zeroTargets() };
-    return {
-      ...prev,
-      distribution: {
-        ...prev.distribution,
-        [subject]: {
-          ...entry,
-          targets: { ...entry.targets, [difficulty]: Math.max(0, value) },
-        },
-      },
-    };
-  });
-};
-
-const availableFor = (subject: string, difficulty: DifficultyKey): number => Number(availability[subject]?.unassigned[difficulty] ?? 0);
-
-const assignedFor = (subject: string, difficulty: DifficultyKey): number => Number(editTarget?.distribution?.[subject]?.assigned?.[difficulty] ?? 0);
-
-const totalTargets = subjectKeys.reduce((sum, subject) => sum + DIFFICULTY_KEYS.reduce((s, d) => s + (form.distribution[subject]?.targets[d] ?? 0), 0), 0);
-const totalAssigned = subjectKeys.reduce((sum, subject) => sum + Number(editTarget?.distribution?.[subject]?.questions ?? 0), 0);
-const totalTimeLimit = subjectKeys.reduce((sum, subject) => sum + (form.distribution[subject]?.timeLimit ?? 0), 0);
-
-const subjectTargetTotal = (subject: string): number => DIFFICULTY_KEYS.reduce((sum, d) => sum + (form.distribution[subject]?.targets[d] ?? 0), 0);
-
-const subjectPercent = (subject: string): number => (totalTargets > 0 ? Math.round((subjectTargetTotal(subject) / totalTargets) * 100) : 0);
 
 const columns: DataTableColumn<AdminQuestionSet>[] = [
   {

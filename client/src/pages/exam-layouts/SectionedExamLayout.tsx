@@ -1,9 +1,8 @@
-import { isAnswerProvided, type MatchPrompt, type UserAnswer } from '@simtest/shared';
+import { isAnswerProvided, type UserAnswer } from '@simtest/shared';
 import MathText from '@/components/MathText';
 import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import QuestionAnswerInput from '@/components/exam/QuestionAnswerInput';
 import Seo from '@/components/Seo';
-import AdSlot from '@components/AdSlot';
 import Spinner from '@components/Spinner';
 import type { LoadedQuestion, QuestionState } from '@stores/examStore';
 

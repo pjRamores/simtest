@@ -220,7 +220,6 @@ return (
             {(() => {
               const currentStatus = normalizePublicationStatus(row.publicationStatus);
               const isBusy = transitioningId === row._id;
-              const canMoveToPublished = canTransition(currentStatus, 'published');
               const canMoveToArchived = canTransition(currentStatus, 'archived');
               const canMoveToDraft = canTransition(currentStatus, 'draft');
               return (

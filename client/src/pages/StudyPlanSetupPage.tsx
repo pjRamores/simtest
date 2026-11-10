@@ -12,7 +12,12 @@ export default function StudyPlanSetupPage() {
     const [templateId, setTemplateId] = useState<string | null>(null);
     const [diagnosticMethod, setDiagnosticMethod] = useState<'none' | 'historical' | 'self_assessment'>('none');
     const [selfAssessment, setSelfAssessment] = useState<Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>>(
-        () => Object.fromEntries(exam?.subjects.map((s) => [s.key, 'beginner'])) as Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>,
+        () => {
+            if (!exam?.subjects) {
+                return {};
+            }
+            return Object.fromEntries(exam.subjects.map((s) => [s.key, 'beginner'])) as Record<SubjectArea, 'beginner' | 'intermediate' | 'advanced'>;
+        },
     );
 const [parameters, setParameters] = useState<StudyPlanParameters>({
   targetExamDate: null,
@@ -33,7 +38,7 @@ useEffect(() => {
     .getTemplates()
     .then((rows) => {
       setTemplates(rows.map((r) => ({ id: r.id, name: r.name, targetDuration: r.targetDuration })));
-      setTemplateId(rows[0].id ?? null);
+      setTemplateId(rows[0]?.id ?? null);
     })
     .catch(() => setTemplates([]));
 }, []);

@@ -37,7 +37,7 @@ const load = useCallback(async () => {
     if (p.achievementsSummary.pendingNotification.length > 0) {
       // Auto-acknowledge once the user lands on the profile page.
       try {
-        await gamificationApi.dismissNotifications(exam.id);
+        await gamificationApi.dismissNotifications([exam.id]);
       } catch {
         /* ignore */
       }

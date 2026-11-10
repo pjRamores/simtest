@@ -3,7 +3,6 @@
  */
 import { useEffect, useState } from 'react';
 import { usePersistedState } from '@/hooks/usePersistedState';
-import { Link } from 'react-router-dom';
 import {
   SUPPORT_TICKET_PRIORITIES,
   SUPPORT_TICKET_PRIORITY_META,
@@ -88,6 +87,21 @@ return (
     {SUPPORT_TICKET_TYPES.map((t) => (
       <option key={t} value={t}>
         {SUPPORT_TICKET_TYPE_META[t].label}
+      </option>
+    ))}
+  </select>
+  <select
+    value={priority}
+    onChange={(e) => {
+      setPage(1);
+      setPriority(e.target.value as typeof priority);
+    }}
+    className="input-field text-sm"
+  >
+    <option value="">All priorities</option>
+    {SUPPORT_TICKET_PRIORITIES.map((p) => (
+      <option key={p} value={p}>
+        {SUPPORT_TICKET_PRIORITY_META[p].label}
       </option>
     ))}
   </select>

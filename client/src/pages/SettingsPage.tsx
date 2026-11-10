@@ -26,7 +26,7 @@ import {
     validatePassword,
 } from '@simtest/shared';
 import { oidcApi } from '@/lib/oidcApi';
-import { dataExportApi, deletionApi, emailPreferencesApi, recoveryApi } from '@/lib/accountApi';
+import { dataExportApi, deletionApi, recoveryApi } from '@/lib/accountApi';
 import { paymentApi } from '@/lib/paymentApi';
 import apiClient from '@/lib/api';
 import { helpApi } from '@/lib/helpApi';
@@ -251,6 +251,19 @@ return (
 }
 
 /* --- Email preferences -------------------------------------------------- */
+type EmailPreferences = { marketing: boolean };
+
+const emailPreferencesApi = {
+  get: async (): Promise<{ emailPreferences: EmailPreferences }> => {
+    const res = await apiClient.get('/account/email-preferences');
+    return res?.data?.data ?? res?.data;
+  },
+  update: async (payload: { marketing: boolean }): Promise<{ emailPreferences: EmailPreferences }> => {
+    const res = await apiClient.patch('/account/email-preferences', payload);
+    return res?.data?.data ?? res?.data;
+  },
+};
+
 function EmailPreferencesSection() {
   const addToast = useToastStore((s) => s.addToast);
   const [marketing, setMarketing] = useState<boolean | null>(null);
@@ -400,7 +413,7 @@ function HelpGuidanceSection() {
   const addToast = useToastStore((s) => s.addToast);
   const [showTooltips, setShowTooltips] = useState(true);
   const [showOnboarding, setShowOnboarding] = useState(true);
-  const [reducedHelp, setReducedHelp] = useState(false);
+  const [, setReducedHelp] = useState(false);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -453,7 +466,7 @@ function HelpGuidanceSection() {
             type="button"
             disabled={saving}
             className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            onClick={() => void save({ resetDismissed: true })}
+            onClick={() => void save({})}
           >
             Reset all dismissed help
           </button>
@@ -868,6 +881,15 @@ if (pending && (pending.status === 'pending' || pending.status === 'processing')
         )}
       </p>
       {!pending.deletion?.confirmedAt && <> · awaiting email confirmation</>}
+      <div className="mt-2">
+        <button
+          type="button"
+          onClick={() => void cancel()}
+          className="rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+        >
+          Cancel deletion
+        </button>
+      </div>
     </div>
   );
 }

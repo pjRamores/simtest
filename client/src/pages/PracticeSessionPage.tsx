@@ -12,7 +12,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { isAnswerProvided, type GamificationReward, type MatchPrompt, type PracticeRating, type PracticeStartResponse, type UserAnswer } from '@simtest/shared';
+import { isAnswerProvided, type MatchPrompt, type PracticeRating, type PracticeStartResponse, type UserAnswer } from '@simtest/shared';
 // import { PRACTICE_RATING_HINTS, PRACTICE_RATING_LABELS, practiceApi } from '@lib/practiceApi';
 import { useToastStore } from '@/stores/toastStore';
 // import { getResilienceState, subscribeResilience } from '@/lib/resilience';
@@ -89,7 +89,6 @@ export default function PracticeSessionPage() {
   } | null>(null);
   const submitLockRef = useRef(false);
   const rateLockRef = useRef(false);
-  const [cardStartedAt, setCardStartedAt] = useState<number>(() => Date.now());
   // const [isOnline, setIsOnline] = useState(() => getResilienceState().online);
 
   // Track online state
@@ -114,7 +113,6 @@ export default function PracticeSessionPage() {
             setCards(parsed.cards);
             setIdx(clampPracticeIndex(runtime?.idx ?? 0, parsed.cards.length));
             setLoading(false);
-            setCardStartedAt(Date.now());
           }
           return;
         }
@@ -153,7 +151,7 @@ export default function PracticeSessionPage() {
   const isLastCard = idx >= cards.length - 1;
   const progressPct = useMemo(() => (cards.length ? Math.round(((idx + (reveal ? 1 : 0)) / cards.length) * 100) : 0), [idx, reveal, cards.length]);
   
-  async function handleSubmitAnswer(answerOverride?: UserAnswer) {
+  async function handleSubmitAnswer() {
     if (!sessionId || !currentCard || submitting || submitLockRef.current) return;
     // if (!isOnline) {
     //   addToast('info', "You're offline. Your answer will be submitted when you reconnect.");
@@ -162,8 +160,7 @@ export default function PracticeSessionPage() {
     submitLockRef.current = true;
     setSubmitting(true);
     try {
-      const answer = answerOverride !== undefined ? answerOverride : userAnswer;
-      // const res = await practiceApi.answer(sessionId, currentCard.cardId, answer, timeSpentSeconds);
+      // const res = await practiceApi.answer(sessionId, currentCard.cardId, userAnswer, timeSpentSeconds);
       setReveal({
         isCorrect: true,
         correctAnswer: null,
@@ -194,7 +191,6 @@ export default function PracticeSessionPage() {
         setUserAnswer(null);
         setReveal(null);
         setRating(null);
-        setCardStartedAt(Date.now());
       }
     } catch {
       addToast('error', 'Failed to record rating.');
@@ -403,7 +399,7 @@ export default function PracticeSessionPage() {
                   type="button"
                   onClick={() => {
                     setUserAnswer(null);
-                    void handleSubmitAnswer(null);
+                    void handleSubmitAnswer();
                   }}
                   disabled={submitting}
                   className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"

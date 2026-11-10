@@ -64,10 +64,10 @@ const adminApi = {
   ],
   monitoringEvaluateRules: async () => {},
   monitoringTestAlert: async () => {},
-  monitoringAcknowledgeAlert: async () => {},
-  monitoringResolveAlert: async () => {},
+  monitoringAcknowledgeAlert: async (alertId?: string) => {},
+  monitoringResolveAlert: async (alertId?: string) => {},
   monitoringRunAllHealthChecks: async () => {},
-  monitoringRunHealthCheck: async () => {}
+  monitoringRunHealthCheck: async (checkId?: string) => {}
 };
 
 type Tab = 'dashboard' | 'logs' | 'alerts' | 'checks';
@@ -293,7 +293,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-slate-300 px-2 py-1 text-xs"
                       onClick={() => {
-                        void adminApi.monitoringAcknowledgeAlert().then(load);
+                        void adminApi.monitoringAcknowledgeAlert(alert.alertId as string).then(load);
                       }}
                     >
                       Ack
@@ -302,7 +302,7 @@ function AlertsTab() {
                       type="button"
                       className="rounded border border-emerald-300 px-2 py-1 text-xs text-emerald-700"
                       onClick={() => {
-                        void adminApi.monitoringResolveAlert().then(load);
+                        void adminApi.monitoringResolveAlert(alert.alertId as string).then(load);
                       }}
                     >
                       Resolve
@@ -357,7 +357,7 @@ function HealthChecksTab() {
             <p className="text-xs text-slate-500">Last check: { String(check.lastCheckAt ?? 'never')}</p>
             <button
               type="button"
-              onClick={() => void adminApi.monitoringRunHealthCheck().then(load)}
+              onClick={() => void adminApi.monitoringRunHealthCheck(check.checkId as string).then(load)}
               className="mt-2 rounded border border-slate-300 px-2 py-1 text-xs"
             >
               Run

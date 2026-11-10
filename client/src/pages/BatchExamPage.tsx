@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { type SubjectArea } from '@simtest/shared';
-import { useExam } from '@/components/Spinner';
 import Spinner from '@/components/Spinner';
 import { useExamStore } from '@/stores/examStore';
 import { useToastStore } from '@/stores/toastStore';
@@ -119,8 +118,7 @@ const {
   ensureLoaded,
 } = useExamStore();
 
-const exam = useExam();
-const subjectLabel = useCallback((key: string) => exam.subjects.find((s) => s.key === key)?.label ?? key, [exam]);
+const subjectLabel = useCallback((key: string) => key, [states]);
 
 const [confirmSubmit, setConfirmSubmit] = useState(false);
 const [confirmProceed, setConfirmProceed] = useState(false);

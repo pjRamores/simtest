@@ -65,7 +65,6 @@ export default function ExamSubjectPage() {
   const sampleQuestions = resolveSampleQuestions(exam.slug, subject);
   const examLevel = content.level === 'exam';
   const objectivesHeading = examLevel ? `${exam.shortName} exam objectives` : `${subject.label} objectives`;
-  const scopeHeading = examLevel ? `${exam.shortName} exam scope` : `${subject.label} scope & coverage`;
   return (
     <>
       <SEOHead
