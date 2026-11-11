@@ -16,7 +16,6 @@
  *
  * Required env: MONGODB_URI (read from api/.env when run from the api folder).
  */
-
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { MongoClient } from 'mongodb';
@@ -63,7 +62,7 @@ async function main() {
   }
 
   const client = new MongoClient(uri);
-  console.log('	Connecting to MongoDB...');
+  console.log('→ Connecting to MongoDB...');
   await client.connect();
 
   const filter = { setId: 'set-default' };
@@ -71,7 +70,7 @@ async function main() {
   let totalUpdated = 0;
 
   try {
-    console.log(`	${apply ? 'Unassigning' : 'Scanning (dry run)'} \"set-default\" questions across ${exams.length} exam database(s)...\n`);
+    console.log(`${apply ? 'Unassigning' : 'Scanning (dry run)'} "set-default" questions across ${exams.length} exam database(s)...\n`);
     for (const exam of exams) {
       const dbName = getExamDbName(exam.slug);
       const questions = client.db(dbName).collection('questions');
@@ -88,7 +87,7 @@ async function main() {
       }
 
       if (matched > 0) {
-        console.log(`  ${apply ? '✓' : '•'} ${exam.slug.padEnd(22)} ${dbName.padEnd(24)}  ` + `matched=${matched}${apply ? `  updated=${updated}` : ''}`);
+        console.log(`${apply ? '✓' : '.'}${exam.slug.padEnd(22)}${dbName.padEnd(24)} + matched=${matched}${apply ? ` updated=${updated}` : ''}`);
       }
     }
 
@@ -96,13 +95,13 @@ async function main() {
       console.log('  (no questions tagged "set-default" found)');
     }
 
-    console.log(`\n${apply ? '☑ Done.' : 'ⓘ  Dry run.'} matched=${totalMatched}` + `${apply ? ` updated=${totalUpdated}` : ' - re-run with --apply to perform the update.'}`);
+    console.log(`\n${apply ? '☑ Done.' : 'Dry run.'} matched=${totalMatched} + ${apply ? ` updated=${totalUpdated}` : ' - re-run with --apply to perform the update.'}`);
   } finally {
     await client.close();
   }
 }
 
 main().catch((err) => {
-  console.error('✗ Migration failed:', err instanceof Error ? err.message : err);
+  console.error('❌ Migration failed:', err instanceof Error ? err.message : err);
   process.exit(1);
 });

@@ -189,13 +189,13 @@ function AppRouteError(): React.ReactElement {
  * not-yet-migrated navigation working during the slug-prefix migration.
  */
 const LEGACY_EXAM_PATHS = [
-  './dashboard',
-  './mock-exam',
-  './exam/:sessionId',
+  '/dashboard',
+  '/mock-exam',
+  '/exam/:sessionId',
   '/results/:sessionId',
   '/review/:sessionId',
   '/stats',
-  './leaderboard',
+  '/leaderboard',
   '/practice',
   '/practice-test/configure',
   '/practice/stats',
@@ -208,6 +208,7 @@ const LEGACY_EXAM_PATHS = [
   '/study-plan/calendar',
   '/study-plan/analytics',
   '/study-plan/settings',
+  '/subjects/:subjectSlug',
 ];
 
 function LegacyExamRedirect() {
@@ -493,7 +494,7 @@ export const router = createBrowserRouter(
         // — Public路由 —
         { path: '/verify-email', element: lazyRoute(VerifyEmailPage) },
         { path: '/unsubscribe', element: lazyRoute(UnsubscribePage) },
-        { path: '/maintence', element: lazyRoute(lazy(() => import('@/pages/MaintenancePage'))) },
+        { path: '/maintenance', element: lazyRoute(lazy(() => import('@/pages/MaintenancePage'))) },
         { path: '/reset-password', element: lazyRoute(ResetPasswordPage) },
         { path: '/terms', element: lazyRoute(TermsPage) },
         { path: '/privacy', element: lazyRoute(PrivacyPage) },

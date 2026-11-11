@@ -21,12 +21,12 @@ export interface ResolvedVideoTriggerSettings {
   frequencyCap: number;
 }
 
-export function resolveVideoTriggerSettings(video: VideoAdSettings, trigger: VideoAdTrigger): ResolvedVideoTriggerSettings {
-  const override = video.triggerSettings?.[trigger];
+export function resolveVideoTriggerSettings(video: VideoAdSettings | undefined, trigger: VideoAdTrigger): ResolvedVideoTriggerSettings {
+  const override = video?.triggerSettings?.[trigger];
   return {
-    skipAfterSeconds: Math.max(0, Math.floor(override?.skipAfterSeconds ?? video.skipAfterSeconds)),
-    minIntervalSeconds: Math.max(0, Math.floor(override?.minIntervalSeconds ?? video.minIntervalSeconds)),
-    frequencyCap: Math.max(1, Math.floor(override?.frequencyCap ?? video.frequencyCap)),
+    skipAfterSeconds: Math.max(0, Math.floor(override?.skipAfterSeconds ?? video?.skipAfterSeconds ?? 5)),
+    minIntervalSeconds: Math.max(0, Math.floor(override?.minIntervalSeconds ?? video?.minIntervalSeconds ?? 30 * 60)),
+    frequencyCap: Math.max(1, Math.floor(override?.frequencyCap ?? video?.frequencyCap ?? 3)),
   };
 }
 

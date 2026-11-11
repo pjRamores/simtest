@@ -9,7 +9,7 @@ test.describe('blog public surface', () => {
     await page.goto('/blog');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/blog/i);
     await expect(page.getByRole('searchbox', { name: /search/i })).toBeVisible();
-    await expect(page).toHaveTitle(/UPCAT Reviewer Blog/i);
+    await expect(page).toHaveTitle(/Reviewer Blog/i);
   });
 
   test("/blog/unknown-slug shows a 'not found' fallback", async ({ page }) => {

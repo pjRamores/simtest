@@ -1,5 +1,5 @@
 import { MongoClient, ObjectId } from 'mongodb';
-import bcrypt from 'bcryptjs';
+import * as bcrypt from '@node-rs/bcrypt';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -28,7 +28,23 @@ const apiEnv = {
   ...parseDotEnvFile(join(ROOT, '..', 'api', '.env')),
 };
 const MONGODB_URI = process.env.MONGODB_URI ?? apiEnv.MONGODB_URI;
-const MONGODB_DB = process.env.MONGODB_DB_NAME ?? process.env.MONGODB_DB ?? apiEnv.MONGODB_DB_NAME ?? apiEnv.MONGODB_DB ?? 'upcat';
+function databaseNameFromUri(uri: string | undefined): string | undefined {
+  if (!uri) return undefined;
+  const afterScheme = uri.replace(/^mongodb(\+srv)?:\/\//, '');
+  const slash = afterScheme.indexOf('/');
+  if (slash === -1) return undefined;
+  const name = afterScheme.slice(slash + 1).split(/[?]/)[0];
+  return name || undefined;
+}
+const MONGODB_DB =
+  process.env.MONGODB_CORE_DB ??
+  process.env.MONGODB_DB_NAME ??
+  process.env.MONGODB_DB ??
+  apiEnv.MONGODB_CORE_DB ??
+  apiEnv.MONGODB_DB_NAME ??
+  apiEnv.MONGODB_DB ??
+  databaseNameFromUri(MONGODB_URI) ??
+  'simtest_core';
 
 let _client: MongoClient | null = null;
 

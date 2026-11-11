@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import type { OnboardingFlow, OnboardingFlowStep } from '@simtest/shared';
 import { useExamPath } from '@/contexts/ExamContext';
 import { useAuthStore } from '@/stores/authStore';
+import { clearCachedOnboardingChecks, helpApi } from '@/lib/helpApi';
 
 interface PersistedTourState {
   flowId: string;
@@ -127,7 +128,7 @@ useEffect(() => {
     const parsed = JSON.parse(raw) as PersistedTourState;
     if (parsed?.flowId) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).helpApi
+      helpApi
         .onboardingFlow(parsed.flowId, { page: location.pathname, manual: true })
         .then((result: any) => {
           setFlow(normalizeOnboardingFlow(result.flow));
@@ -154,13 +155,13 @@ useEffect(() => {
 
   let cancelled = false;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).helpApi
+  helpApi
     .checkOnboarding(location.pathname)
     .then(async (result: any) => {
       if (cancelled || !result.items.length) return;
       const candidate = result.items[0];
       if (!candidate) return;
-      const data = await (window as any).helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
+      const data = await helpApi.onboardingFlow(candidate.flowId, { page: location.pathname });
       if (!cancelled) {
         setFlow(normalizeOnboardingFlow(data.flow));
         setStepIndex(0);
@@ -337,10 +338,10 @@ async function complete(completed: boolean, stepsCompletedCount?: number, naviga
   setFlow(null);
   localStorage.removeItem(STORAGE_KEY);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).clearCachedOnboardingChecks();
+  clearCachedOnboardingChecks();
 
   if (completed) {
-    await (window as any).helpApi
+    await helpApi
       .completeOnboarding(flow._id, {
         completed: true,
         stepsCompleted: Math.max(0, nextStepsCompleted),
@@ -356,9 +357,9 @@ async function skip() {
   if (!flow) return;
   localStorage.removeItem(STORAGE_KEY);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).helpApi.skipOnboarding(flow._id, { stepsCompleted: completedSteps.length }).catch(() => undefined);
+  helpApi.skipOnboarding(flow._id, { stepsCompleted: completedSteps.length }).catch(() => undefined);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (window as any).clearCachedOnboardingChecks();
+  clearCachedOnboardingChecks();
   setFlow(null);
   setHidden(true);
   setTimeout(() => setHidden(false), 1500);
@@ -387,12 +388,15 @@ return createPortal(
       />
     )}
     <div className="absolute inset-0 flex items-center justify-center">
-      <div className="relative max-w-lg rounded-xl bg-white p-6 shadow-lg">
+      <div className="pointer-events-auto relative max-w-lg rounded-xl bg-white p-6 shadow-lg">
         <div className="absolute right-2 top-2">
           <button type="button" onClick={() => void skip()} className="text-xs text-slate-500 hover:underline">
             Skip Tour
           </button>
         </div>
+        <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+          Step {stepIndex + 1} of {flow.steps.length}
+        </p>
         <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
         <p className="mt-2 whitespace-pre-line text-sm text-slate-700">{step.content}</p>
 

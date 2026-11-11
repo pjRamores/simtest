@@ -4,24 +4,15 @@ export async function seedQuestionRichSamples(db, options = {}) {
     const setId = String(options.setId || 'set-default').trim() || 'set-default';
     const questions = db.collection('questions');
     const passages = db.collection('passages');
-    
-    const existing = await questions.countDocuments({ tags: 'rich-media-sample' });
-    if (existing > 0) {
-        console.log(`-> Rich media samples already exist ${existing}, skipping.`);
-        return;
-    }
-
     const now = new Date();
     const samplePassageId = new ObjectId();
 
     await passages.insertOne({
-        id: samplePassageId,
+        _id: samplePassageId,
         title: 'Climate Adaptation in Coastal Communities',
         subjectArea: 'Reading Comprehension',
         source: 'UPCAT sample editorial',
-        content:
-            'Coastal communities adapt to rising sea levels through a combination of mangrove restoration, ' +
-            'elevated housing, and relocation planning. Each option has social and economic trade-offs.',
+        content: 'Coastal communities adapt to rising sea levels through a combination of mangrove restoration, elevated housing, and relocation planning. Each option has social and economic trade-offs.',
         contentBlocks: [
             { id: 'p1', type: 'paragraph', text: 'Coastal communities adapt to rising sea levels...' },
             { id: 'p2', type: 'paragraph', text: 'Each option has social and economic trade-offs.' },
@@ -100,5 +91,6 @@ export async function seedQuestionRichSamples(db, options = {}) {
             updatedAt: now,
         },
     ]);
-    console.log(`\nSeeded rich media question samples (2 questions, 1 passage)`);
+
+    console.log('✓ Seeded rich media question samples (2 questions, 1 passage)');
 }

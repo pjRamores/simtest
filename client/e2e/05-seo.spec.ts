@@ -155,7 +155,7 @@ test('seo: landing page emits Organization, WebApplication, and FAQ JSON-LD', as
   expect(types).toEqual(expect.arrayContaining(['EducationalOrganization', 'WebApplication', 'FAQPage']));
 });
 test('seo: subject page emits Breadcrumb and Course JSON-LD', async ({ page }) => {
-  await page.goto('/subjects/mathematics');
+  await page.goto('/upcat/subjects/mathematics');
   await page.waitForLoadState('domcontentloaded');
   await expect.poll(async () => await page.locator('script[type="application/ld+json"]').count(), { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -185,7 +185,7 @@ test('seo: /sitemap.xml is reachable and lists the landing page', async ({ page 
   expect(res.ok()).toBeTruthy();
   const body = await res.text();
   expect(body).toContain('<urlset');
-  expect(body).toMatch(/<loc>https?:\/\/\[^<]+\/<\/loc>/);
+  expect(body).toMatch(/<loc>https?:\/\/[^<]+\/<\/loc>/);
 });
 
 test('seo: /robots.txt blocks private routes and links the sitemap', async ({ page }) => {
@@ -195,7 +195,7 @@ test('seo: /robots.txt blocks private routes and links the sitemap', async ({ pa
   expect(body).toContain('User-agent: *');
   expect(body).toContain('Disallow: /admin/');
   expect(body).toContain('Disallow: /api/');
-  expect(body).toMatch(/Sitemap: https?:\/\/.\+\/sitemap\.xml/);
+  expect(body).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
 });
 
 test('seo: /ads.txt is reachable (placeholder or IAB line)', async ({ page }) => {
@@ -207,8 +207,8 @@ test('seo: /ads.txt is reachable (placeholder or IAB line)', async ({ page }) =>
 });
 
 test('seo: footer exposes subject area links for crawlers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/upcat');
   await page.waitForLoadState('domcontentloaded');
-  await expect(page.locator('footer a[href="/subjects/mathematics"]')).toHaveCount(1);
-  await expect(page.locator('footer a[href="/subjects/science"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/upcat/subjects/mathematics"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/upcat/subjects/science"]')).toHaveCount(1);
 });

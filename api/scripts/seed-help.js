@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 function article({ slug, category, order, title, subtitle, body, quickFacts = null, relatedArticles = [], relatedFeaturePages = [], contextualHelpIds = [], faqs = null }) {
   return {
     slug,
@@ -28,69 +29,68 @@ export const HELP_CATEGORIES = [
     category: 'getting-started',
     name: 'Getting Started',
     description: 'Start here if you are new to the platform.',
-    icon: '📧',
+    icon: '🔗',
   },
   {
     _id: 'practice-test',
     category: 'practice-test',
     name: 'Practice Tests',
     description: 'Configure and review personalized practice sessions.',
-    icon: '🤣',
+    icon: '📝',
   },
   {
     _id: 'mock-exam',
     category: 'mock-exam',
     name: 'Mock Exams',
     description: 'Realistic exam simulation under stricter rules.',
-    icon: '🤍',
+    icon: '🎯',
   },
   {
     _id: 'gamification',
     category: 'gamification',
     name: 'Gamification & Progress',
     description: 'XP, levels, streaks, achievements, and rankings.',
-   icon: '🤍',
+    icon: '🏆',
   },
   {
     _id: 'study-plan',
     category: 'study-plan',
     name: 'Study Plan',
     description: 'Your adaptive daily curriculum.',
-   icon: '🤍',
+    icon: '📅',
   },
   {
     _id: 'account',
     category: 'account',
     name: 'Account & Settings',
     description: 'Profile, security, and help preferences.',
-   icon: '🤍',
+    icon: '⚙️',
   },
   {
     _id: 'payment',
     category: 'payment',
     name: 'Premium & Payments',
     description: 'Plans, billing, and subscription lifecycle.',
-   icon: '🤍',
+    icon: '💳',
   },
   {
     _id: 'troubleshooting',
     category: 'troubleshooting',
     name: 'Troubleshooting',
     description: 'Common issues and quick solutions.',
-   icon: '🤍'
-  }
+    icon: '🔧',
+  },
 ];
 export const HELP_ARTICLES = [
-  {
-    article({
-      slug: 'welcome',
-      category: 'getting-started',
-      order: 1,
-      title: 'Welcome to {{examName}}',
-      subtitle: 'A beginner-friendly overview of the platform and how to get started.',
-      relatedArticles: ['creating-account', 'navigating-dashboard', 'how-practice-test-works'],
-      relatedFeaturePages: ['/dashboard', '/practice', '/study-plan'],
-      body: `## What is {{examName}}?
+  article({
+    slug: 'welcome',
+    category: 'getting-started',
+    order: 1,
+    title: 'Welcome to {{examName}}',
+    subtitle: 'A beginner-friendly overview of the platform and how to get started.',
+    relatedArticles: ['creating-account', 'navigating-dashboard', 'how-practice-test-works'],
+    relatedFeaturePages: ['/dashboard', '/practice', '/study-plan'],
+    body: `## What is {{examName}}?
 {{examName}} is an online review platform designed to help you prepare for the {{examShort}} through guided study, targeted practice, and realistic exam simulation.
 
 You get three study experiences:
@@ -99,7 +99,7 @@ You get three study experiences:
 3. **Study Plan** for daily, personalized progress.
 
 ## What is the {{examShort}}?
-The **{{examFullName}}** ({{{examShort}}})** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.
+The **{{examFullName}} ({{examShort}})** is a high-stakes examination. Prepare with realistic, timed practice across every subject area it covers.
 
 > [!info]
 > The platform focuses on skill-building and exam readiness. It is not a replacement for school learning, but a structured companion.
@@ -119,7 +119,7 @@ Your dashboards and statistics pages show trends, weak areas, and improvements.
 
 ## Feature Overview
 | Feature | Best For | Pressure Level | Feedback Timing |
-| -----|-------|------|------------|
+|---|---|---|---|
 | Practice Test | Learning and skill-building | Low to medium | Immediate or end-of-session |
 | Mock Exam | Readiness checks | High | End-of-exam only |
 | Study Plan | Daily guided progress | Medium | Session and module-based |
@@ -136,15 +136,12 @@ Your dashboards and statistics pages show trends, weak areas, and improvements.
 {{examName}} is an independent educational platform and is not affiliated with, endorsed by, or connected to any official examination body.
 
 ## Next Steps
-- Read [How Practice Tests Work](/help/article/how-practice-test-works)
-- Read [Navigating the Dashboard](/help/article/navigating-dashboard)
-- Start your first practice session on [/practice](#)
-
-```json
-}
-```
-
-article({
+- Read [How Practice Tests Work] (/help/article/how-practice-test-works)
+- Read [Navigating the Dashboard] (/help/article/navigating-dashboard)
+- Start your first practice session on [/practice] (/practice)
+`,
+  }),
+  article({
     slug: 'creating-account',
     category: 'getting-started',
     order: 2,
@@ -158,7 +155,7 @@ article({
 3. Confirm your password and submit.
 4. Check your email for the verification link.
 
-![Registration Form Placeholder](/help-assets/screenshots/register-form.png)
+![Registration Form Placeholder] (/help-assets/screenshots/register-form.png)
 
 ## Email Verification
 After registration:
@@ -169,7 +166,7 @@ After registration:
 
 > [!warning]
 > If you do not verify your email, some account recovery and security actions may be limited.
-```json
+
 ## Social Login Options
 You can link or sign in with:
 - Google
@@ -201,7 +198,7 @@ Set three security questions that you can remember but others cannot guess.
 
 ## Quick Checklist
 | Task | Recommended | Where |
-|---|-------|----|
+|---|---|---|
 | Verify email | Yes | Inbox link |
 | Link social account | Optional | Settings |
 | Set local password | Yes | Settings |
@@ -214,55 +211,54 @@ If the verification email does not arrive:
 2. Wait 2-5 minutes and request a new link.
 3. Verify that your email address is spelled correctly.
 4. Contact support if the issue persists.
-
-```
-article({
-  slug: 'navigating-dashboard',
-  category: 'getting-started',
-  order: 3,
-  title: 'Navigating the Dashboard',
-  subtitle: 'Understand every dashboard section and how to navigate efficiently.',
-  relatedArticles: ['how-practice-test-works', 'how-mock-exam-works', 'personalized-study-plan'],
-  relatedFeaturePages: ['/dashboard', '/stats', '/profile'],
-  body: `## Dashboard Layout at a Glance
+`,
+  }),
+  article({
+    slug: 'navigating-dashboard',
+    category: 'getting-started',
+    order: 3,
+    title: 'Navigating the Dashboard',
+    subtitle: 'Understand every dashboard section and how to navigate efficiently.',
+    relatedArticles: ['how-practice-test-works', 'how-mock-exam-works', 'personalized-study-plan'],
+    relatedFeaturePages: ['/dashboard', '/stats', '/profile'],
+    body: `## Dashboard Layout at a Glance
 The dashboard is your command center. Start study sessions, view summaries, and navigate quickly to deeper statistics and insights.
 
 ![Dashboard Annotated Placeholder](/help-assets/screenshots/dashboard-annotated.png)
 
-## Main Sections
-### Practice Test
+### Main Sections
+#### Practice Test
 Use this for flexible practice sessions with configurable scope and pacing.
 
-### Mock Exam
+#### Mock Exam
 Use this when you want stricter simulation and readiness measurement.
 
-### Study Plan
+#### Study Plan
 Shows your current personalized plan and today's recommended session.
 
-### Statistics Preview
+#### Statistics Preview
 Displays trends and key metrics to help you decide what to focus on next.
 
-### Gamification Summary
+#### Gamification Summary
 Shows your XP, level, streak, and challenge progress at a glance.
 
-## Quick Actions and Shortcuts
+### Quick Actions and Shortcuts
 - **Start Practice**: Begin a learning-focused session.
 - **Resume Session**: Continue unfinished work.
 - **View Statistics**: Inspect weak areas and trends.
 - **Open Profile**: Check achievements and streak status.
 
-## Recommended Dashboard Routine
+### Recommended Dashboard Routine
 1. Check your weak areas.
 2. Run a targeted practice session.
 3. Review your mistakes.
 4. Complete one study plan activity.
 5. Reflect briefly on your session.
 
-## Beginner Tip
+### Beginner Tip
 Start small and stay consistent. Daily 30-minute focused sessions usually outperform occasional marathon study sessions.
-
-```json
-{
+`,
+  }),
   article({
     slug: 'how-practice-test-works',
     category: 'practice-test',
@@ -282,42 +278,38 @@ Start small and stay consistent. Daily 30-minute focused sessions usually outper
     body: `## What Is a Practice Test?
 A Practice Test is a configurable learning session designed for **understanding and improvement**, not pressure-based assessment.
 
-## Practice Test vs. Mock Exam
+### Practice Test vs. Mock Exam
 | Aspect | Practice Test | Mock Exam |
-| :--- | :--- | :--- |
+|---|---|---|
 | Configuration | You choose all settings | Admin-defined structure |
 | Answer Flow | Card-by-card with rationale | Full exam sections |
 | Scoring | Deck progress and retention | Readiness assessment score |
 | Purpose | Learning and skill-building | Readiness assessment |
 | Stress level | Low to medium | High |
-```
 
-## Key Characteristics
+### Key Characteristics
 - You choose mode, subject scope, and card limits.
 - Each card is answered, revealed, then rated using Again/Hard/Good/Easy.
 - Ratings update the spaced-repetition schedule so weak cards return sooner.
 - Results are tracked in deck health, retention, and upcoming due load.
 - The session design encourages consistent practice over irregular cramming.
 
-## When To Use Practice Tests
-- Daily review sessions.
-- Weak-topic drilling.
-- Learning new material.
+### When To Use Practice Tests
+- Daily review sessions
+- Weak-topic drilling
+- Learning new material
 - Confidence building before mock exams
 
-```json
 > [!tip]
 > Use practice tests to examine your thinking process. The goal is clarity, not just a high score.
-```
 
-## Suggested Frequency
+### Suggested Frequency
 - **Beginners**: 4-5 short sessions per week
 - **Intermediate**: 5-6 mixed sessions per week
 - **Advanced**: 3-4 targeted sessions plus 1 mock exam per week
-```json
-},
-```
-article({
+`,
+  }),
+  article({
     slug: 'configuring-practice-test',
     category: 'practice-test',
     order: 2,
@@ -325,8 +317,8 @@ article({
     subtitle: 'Configure your session with practical setup recommendations.',
     relatedArticles: ['taking-practice-test', 'practice-test-results'],
     relatedFeaturePages: ['/practice-test/configure', '/practice'],
-    contextualHelpIds: ['pt_subtopic_select', 'pt_question_count', 'pt_random_cards', 'pt_presetts'],
-    body: """Step 1: Choose Subjects and Topics
+    contextualHelpIds: ['pt_subject_select', 'pt_subtopic_select', 'pt_question_count', 'pt_random_cards', 'pt_presets'],
+    body: `## Step 1: Choose Subjects and Topics
 - Select one or more subjects.
 - Optionally choose specific subtopics for focused drilling.
 - Use a broad selection for variety or a targeted selection to address weak areas.
@@ -372,10 +364,9 @@ After each card is revealed, rate its difficulty honestly:
 ## Step 6: Iterate Using Deck Statistics
 After your session, check deck status and due load in Practice Deck Statistics.
 Adjust your next session by subject focus, card volume, or mode.
-
-```json
-{
-  article([
+`,
+  }),
+  article({
     slug: 'taking-practice-test',
     category: 'practice-test',
     order: 3,
@@ -383,7 +374,7 @@ Adjust your next session by subject focus, card volume, or mode.
     subtitle: 'Understand the interface, controls, and navigation during a session.',
     relatedArticles: ['practice-test-results', 'reviewing-practice-answers'],
     relatedFeaturePages: ['/practice', '/practice/:sessionId'],
-    body: """Interface overview
+    body: `## Interface overview
 - Progress indicator
 - Card question and answer choices
 - Rationale panel after submission
@@ -412,22 +403,22 @@ At the end of a session, you get a summary and your deck stats update automatica
 
 > [!tip]
 > Accuracy and honest ratings together are more valuable than speed alone.
-},
-article({
-  slug: 'practice-test-results',
-  category: 'practice-test',
-  order: 4,
-  title: 'Understanding Practice Test Results',
-  subtitle: 'Interpret deck metrics and retention trends to guide your next session.',
-  relatedArticles: ['reviewing-practice-answers', 'configuring-practice-test'],
-  relatedFeaturePages: ['/practice/stats', '/practice'],
-  body: `## Practice results breakdown
- - Session accuracy and total answered
- - Deck status totals (new/learning/review/mastered)
- - Due today / due this week
- - Subject-level accuracy and card counts
- - Retention trend
-
+`,
+  }),
+  article({
+    slug: 'practice-test-results',
+    category: 'practice-test',
+    order: 4,
+    title: 'Understanding Practice Test Results',
+    subtitle: 'Interpret deck metrics and retention trends to guide your next session.',
+    relatedArticles: ['reviewing-practice-answers', 'configuring-practice-test'],
+    relatedFeaturePages: ['/practice/stats', '/practice'],
+    body: `## Practice results breakdown
+- Session accuracy and total answered
+- Deck status totals (new/learning/review/mastered)
+- Due today / due this week
+- Subject-level accuracy and card counts
+- Retention trend
 
 ## Score interpretation
 - 90-100%: Excellent
@@ -435,47 +426,40 @@ article({
 - 60-74%: Fair
 - Below 60%: Needs work
 
-
 ## What to do after seeing results
 1. Pick your lowest 1-2 subtopics.
 2. Run a focused practice set on those topics.
 3. Compare retention and due load on your next run.
-
 
 ## Next-session options
 - **Review-heavy run**: ideal when due queue is growing.
 - **Subject-focus run**: ideal when one area lags.
 - **Mixed run**: ideal for balance once weak spots stabilize.
 
-
 ## How to read retention signals
 - High accuracy + low retention growth: ratings may be too optimistic.
 - Low accuracy + high due backlog: reduce new cards temporarily.
 - Stable retention + shrinking weak areas: continue current cadence.
-
-
-```text
-},
-article({
-  slug: 'reviewing-practice-answers',
-  category: 'practice-test',
-  order: 5,
-  title: 'Reviewing Practice Test Answers',
-  subtitle: 'Turn review sessions into long-term retention and mastery.',
-  relatedArticles: ['practice-test-results', 'how-practice-test-works'],
-  relatedFeaturePages: ['/practice/stats', '/practice'],
-  body: `## Where to review in the current flow
- Practice review is distributed across:
- - per-card rationale during sessions
- - deck browser and subject metrics in Practice Deck Stats
-
+`,
+  }),
+  article({
+    slug: 'reviewing-practice-answers',
+    category: 'practice-test',
+    order: 5,
+    title: 'Reviewing Practice Test Answers',
+    subtitle: 'Turn review sessions into long-term retention and mastery.',
+    relatedArticles: ['practice-test-results', 'how-practice-test-works'],
+    relatedFeaturePages: ['/practice/stats', '/practice'],
+    body: `## Where to review in the current flow
+Practice review is distributed across:
+- per-card rationale during sessions
+- deck browser and subject metrics in Practice Deck Stats
 
 ## Useful filters
 - Subject
 - Subtopic
 - Card status
 - Correct/incorrect
-
 
 ## Per-question details
 Each item usually includes:
@@ -484,28 +468,28 @@ Each item usually includes:
 - Card status and interval
 - Next scheduled review
 
-
 ## How to read rationales effectively
 1. Restate the question in your own words.
 2. Explain why the correct option is right.
 3. Explain why each distractor is wrong.
 4. Note recurring error patterns.
 
-
 ## Add to spaced repetition
 Cards you miss repeatedly should be rated lower so they return sooner.
 
-
 ## Practice similar questions
 Use subject-focus mode to reinforce the same concept with varied prompts.
-```
-{
+
+> [!tip]
+> Strong review means understanding the decision path, not memorizing letter keys.
+`,
+  }),
   article({
     slug: 'how-mock-exam-works',
     category: 'mock-exam',
     order: 1,
     title: 'How Mock Exams Work',
-    subtitle: 'Understand the strict simulation rules and readiness assessment.',
+    subtitle: 'Understand the strict simulation rules and readiness assessment',
     relatedArticles: ['taking-mock-exam', 'mock-exam-results', 'mock-exam-strategies'],
     relatedFeaturePages: ['/mock-exam', '/dashboard'],
     quickFacts: [
@@ -520,7 +504,7 @@ A Mock Exam is a realistic simulation that replicates actual exam pressure and p
 
 ## Practice Test vs. Mock Exam Comparison
 | Feature | Practice Test | Mock Exam |
-| :--- | :--- | :--- |
+|---|---|---|
 | Configuration | User-defined | Admin-defined |
 | Timer | Optional and pausable | Strict and cannot be paused |
 | Subjects | Flexible selection | Full exam structure |
@@ -539,9 +523,8 @@ A Mock Exam is a realistic simulation that replicates actual exam pressure and p
 - 1-2 weeks before your target exam date
 
 ## Availability Notes
-Mock exam availability may be limited based on your subscription plan, cooldown periods, and scheduling windows.
-
-},
+Mock exam availability may be limited based on your subscription plan, cooldown periods, and scheduling windows.`,
+  }),
   article({
     slug: 'taking-mock-exam',
     category: 'mock-exam',
@@ -572,7 +555,7 @@ Mock exams typically consist of multiple subtests, each with its own time limit.
 - **Red**: Less than 5 minutes remaining
 - **Flashing**: Less than 1 minute remaining
 
-### Navigation Rules
+## Navigation Rules
 - You can usually navigate within the current subtest.
 - Returning to previous subtests is typically not allowed.
 
@@ -585,10 +568,9 @@ When you finish a subtest, review any unanswered and flagged items first, becaus
 - **Power interruption**: The timer usually continues server-side
 
 > [!warning]
-> Treat mock exams like real exam events. Avoid interruptions and multitasking.
-`,
-})`,
-article({
+> Treat mock exams like real exam events. Avoid interruptions and multitasking.`,
+  }),
+  article({
     slug: 'mock-exam-results',
     category: 'mock-exam',
     order: 3,
@@ -630,18 +612,17 @@ Predicted score is an estimate based on your performance, not an official result
 1. Identify your weakest subtest.
 2. Run targeted practice on those weak areas.
 3. Retake the mock exam after focused review.
-
-```json
-{
-    article({
-        slug: 'mock-exam-strategies',
-        category: 'mock-exam',
-        order: 4,
-        title: 'Mock Exam Strategies & Tips',
-        subtitle: 'Practical tactics for pacing, answering strategies, and test discipline.',
-        relatedArticles: ['taking-mock-exam', 'mock-exam-results'],
-        relatedFeaturePages: ['/mock-exam', '/exam/:id'],
-        body: `## Time Management Rules
+`,
+  }),
+  article({
+    slug: 'mock-exam-strategies',
+    category: 'mock-exam',
+    order: 4,
+    title: 'Mock Exam Strategies & Tips',
+    subtitle: 'Practical tactics for pacing, answering strategies, and test discipline.',
+    relatedArticles: ['taking-mock-exam', 'mock-exam-results'],
+    relatedFeaturePages: ['/mock-exam', '/exam/:id'],
+    body: `## Time Management Rules
 - Calculate an average time budget per question.
 - Avoid spending more than 2 minutes on any single question.
 - Flag uncertain questions and return to them if time permits.
@@ -662,16 +643,18 @@ Predicted score is an estimate based on your performance, not an official result
 - Simulate real testing conditions as closely as possible.
 - Review error patterns, not just final scores.
 - Rest adequately before high-stakes exam attempts.
-},
-article({
-  slug: 'xp-levels-progress',
-  category: 'gamification',
-  order: 1,
-  title: 'XP, Levels & Your Progress',
-  subtitle: 'Understand XP earning, level progression, and streak multiplier mechanics.',
-  relatedArticles: ['achievements-badges', 'weekly-challenges', 'leaderboard-rankings'],
-  relatedFeaturePages: ['/profile', '/leaderboard'],
-  body: '## What Is XP?\nXP (Experience Points) reflects consistent study effort and progress.
+`,
+  }),
+  article({
+    slug: 'xp-levels-progress',
+    category: 'gamification',
+    order: 1,
+    title: 'XP, Levels & Your Progress',
+    subtitle: 'Understand XP earning, level progression, and streak multiplier mechanics.',
+    relatedArticles: ['achievements-badges', 'weekly-challenges', 'leaderboard-rankings'],
+    relatedFeaturePages: ['/profile', '/leaderboard'],
+    body: `## What Is XP?
+XP (Experience Points) reflects consistent study effort and progress.
 
 ## How To Earn XP
 | Activity | XP |
@@ -698,17 +681,18 @@ Each level requires more XP than the previous level. Level tiers provide milesto
 - Your profile page
 - Post-session reward breakdown
 - Leaderboard comparisons
-
-- },
-article({
-  slug: 'achievements-badges',
-  category: 'gamification',
-  order: 2,
-  title: 'Achievements & Badges',
-  subtitle: 'Understand badge categories, rarity tiers, and unlock notifications.',
-  relatedArticles: ['xp-levels-progress', 'weekly-challenges'],
-  relatedFeaturePages: ['/profile'],
-  body: '## What Are Achievements?\nAchievements are milestone badges that recognize consistency, performance, and mastery.
+`,
+  }),
+  article({
+    slug: 'achievements-badges',
+    category: 'gamification',
+    order: 2,
+    title: 'Achievements & Badges',
+    subtitle: 'Understand badge categories, rarity tiers, and unlock notifications.',
+    relatedArticles: ['xp-levels-progress', 'weekly-challenges'],
+    relatedFeaturePages: ['/profile'],
+    body: `## What Are Achievements?
+Achievements are milestone badges that recognize consistency, performance, and mastery.
 
 ## Badge Categories
 - **Milestones**: Activity count-based badges
@@ -729,17 +713,18 @@ article({
 1. Prioritize consistency above all else.
 2. Balance easy wins with long-term goals.
 3. Review your progress weekly and adjust your focus.
-
-- },
-article({
-  slug: 'weekly-challenges',
-  category: 'gamification',
-  order: 3,
-  title: 'Weekly Challenges',
-  subtitle: 'Understand weekly objectives and plan your study time effectively.",
-  relatedArticles: ['xp-levels-progress', 'leaderboard-rankings'],
-  relatedFeaturePages: ['/profile', '/dashboard'],
-  body: '## Weekly Challenge Basics\nA new challenge is assigned every Monday.
+`,
+  }),
+  article({
+    slug: 'weekly-challenges',
+    category: 'gamification',
+    order: 3,
+    title: 'Weekly Challenges',
+    subtitle: 'Understand weekly objectives and plan your study time effectively.',
+    relatedArticles: ['xp-levels-progress', 'leaderboard-rankings'],
+    relatedFeaturePages: ['/profile', '/dashboard'],
+    body: `## Weekly Challenge Basics
+A new challenge is assigned every Monday.
 
 Complete it before the Sunday cutoff to earn bonus rewards.
 
@@ -752,16 +737,17 @@ Complete it before the Sunday cutoff to earn bonus rewards.
 - Check your challenge early Monday morning.
 - Spread your effort across the entire week.
 - Pair challenge tasks with your existing study plan activities.
-- },
-article({
-slug: 'leaderboard-rankings',
-category: 'gamification',
-order: 4,
-title: 'Leaderboard & Rankings',
-subtitle: 'Understand how rankings are calculated and how they relate to your performance.',
-relatedArticles: ['mock-exam-results', 'xp-levels-progress'],
-relatedFeaturePages: ['/leaderboard'],
-body: `## What Leaderboard Shows
+`,
+  }),
+  article({
+    slug: 'leaderboard-rankings',
+    category: 'gamification',
+    order: 4,
+    title: 'Leaderboard & Rankings',
+    subtitle: 'Understand how rankings are calculated and how they relate to your performance.',
+    relatedArticles: ['mock-exam-results', 'xp-levels-progress'],
+    relatedFeaturePages: ['/leaderboard'],
+    body: `## What Leaderboard Shows
 The leaderboard highlights relative performance within selected comparison scopes.
 
 ## Ranking Dimensions
@@ -779,18 +765,17 @@ Display names are partially masked for safety and fairness.
 
 ## Important Distinction
 **Mock percentile** and **leaderboard rank** are different metrics and should not be confused or used interchangeably.
-
-```json
-{
-article({
-slug: 'personalized-study-plan',
-category: 'study-plan',
-order: 1,
-title: 'Your Personalized Study Plan',
-subtitle: 'Understand how diagnosis and adaptation create your learning path.',
-relatedArticles: ['taking-practice-test', 'mock-exam-strategies'],
-relatedFeaturePages: ['/study-plan', '/study-plan/setup'],
-body: `## What the Study Plan Does
+`,
+  }),
+  article({
+    slug: 'personalized-study-plan',
+    category: 'study-plan',
+    order: 1,
+    title: 'Your Personalized Study Plan',
+    subtitle: 'Understand how diagnosis and adaptation create your learning path.',
+    relatedArticles: ['taking-practice-test', 'mock-exam-strategies'],
+    relatedFeaturePages: ['/study-plan', '/study-plan/setup'],
+    body: `## What the Study Plan Does
 It provides a structured daily curriculum that adapts based on your performance.
 
 ## Personalization Inputs
@@ -814,8 +799,11 @@ You typically receive review reinforcement before you can retry the progression 
 
 ## Pause, Resume, or Reschedule
 You can adjust your study timeline without losing any progress history.
-```
-{
+
+> [!tip]
+> Treat missed days as schedule adjustments, not failures. Resume quickly when you are ready.
+`,
+  }),
   article({
     slug: 'account-settings',
     category: 'account',
@@ -824,7 +812,7 @@ You can adjust your study timeline without losing any progress history.
     subtitle: 'Manage your profile, security options, and help preferences.',
     relatedArticles: ['creating-account', 'common-issues'],
     relatedFeaturePages: ['/settings'],
-    body: '## Profile Management
+    body: `## Profile Management
 In Settings, review and update your account identity fields and linked login providers.
 
 ## Password and Security
@@ -849,7 +837,7 @@ Control your help experience:
 - Contextual help tooltips
 - Onboarding guides
 - Reduced help mode
-
+`,
   }),
   article({
     slug: 'premium-features',
@@ -859,7 +847,7 @@ Control your help experience:
     subtitle: 'Explore premium benefits and manage your subscription.',
     relatedArticles: ['account-settings', 'common-issues'],
     relatedFeaturePages: ['/pricing', '/settings/payments', '/payment'],
-    body: '## Premium Overview
+    body: `## Premium Overview
 Premium membership provides expanded access and convenience features designed for high-frequency learners.
 
 ## Free vs. Premium Comparison
@@ -881,7 +869,8 @@ In Settings, you can view your plan status, expiration date, and recent payment 
 
 ## When Premium Expires
 Your account remains active, but premium-only features may return to free-tier limits.
-{
+`,
+  }),
   article({
     slug: 'common-issues',
     category: 'troubleshooting',
@@ -902,26 +891,23 @@ Your account remains active, but premium-only features may return to free-tier l
       {
         question: 'I forgot my password and do not have recovery codes.',
         answer: 'Use the account recovery flow. If needed, contact support with verification details.',
-      }
+      },
     ],
-    body: `### Timer Ended Before Completion
+    body: `## Timer Ended Before Completion
 ### Why This Happens
 - Spending too much time on a few difficult questions
 - Slow reading pace across the exam
 - Re-checking answers too frequently
-
 
 ### Fix Plan
 1. Practice with strict time targets per question.
 2. Use the flag-and-return strategy for difficult items.
 3. Review and drill your slowest-performing subtopics.
 
-
 ## Lost Internet During Exam
 - Reconnect to the internet immediately.
 - Reopen your exam session page.
 - Continue answering if time remains on the timer.
-
 
 ## Score Seems Wrong
 Double-check:
@@ -929,9 +915,7 @@ Double-check:
 - Count of unanswered questions
 - Subtest-specific scoring formulas
 
-
 If the discrepancy persists, submit a support ticket with your session ID.
-
 
 ## Cannot Start Mock Exam
 Possible causes:
@@ -939,1118 +923,8 @@ Possible causes:
 - Attempt limit has been reached
 - Scheduling window has closed
 
-
 ## Payment Submitted But Not Yet Approved
-Manual review can take time depending on the review queue and payment submission clarity.
-
-
-## Forgot Password and No Recovery Codes
-Use the account recovery flow first. If needed, contact support for manual verification.
-
-
-## Blank Page or App Not Loading
-1. Perform a hard refresh (Ctrl+Shift+R or Cmd+Shift+R).
-2. Clear your browser's cached files.
-3. Try a different browser or network connection.
-4. Check our platform status page.
-
-
-## Question Typo or Content Error
-Use the in-app question flagging feature to report content inaccuracies.
-
-
-## Contact Support
-Open a support ticket through the support page and include:
-- Your account email address
-- A brief summary of the issue
-- Steps to reproduce the problem
-- A screenshot if possible
-  ,
-})",
--1] ;
-// Ensure all 20 required slugs exist with full content.
-const REQUIRED_SLUGS = [
-  'welcome',
-  'creating-account',
-  'navigating-dashboard',
-  'how-practice-test-works',
-  'configuring-practice-test',
-  'taking-practice-test',
-  'practice-test-results',
-  'reviewing-practice-answers',
-  'how-mock-exam-works',
-  'taking-mock-exam',
-  'mock-exam-results',
-  'mock-exam-strategies',
-  'xp-levels-progress',
-  'achievements-badges',
-  'weekly-challenges',
-  'leaderboard-rankings',
-  'personalized-study-plan',
-  'account-settings',
-  'premium-features',
-  'common-issues',
+Manual review can take time depending on the payment channel. If it exceeds 24 hours, contact support with your reference number.
+`,
+  }),
 ];
-const CONTEXTUAL_HELP = [
-  {
-    _id: 'pt_subject_select',
-    page: '/practice-test/configure',
-    elementRef: "[data-help='pt_subject_select']",
-    type: 'tooltip',
-    title: 'Choosing Subjects',
-    shortDescription: 'Select one or more subjects. More subjects means more variety.',
-    detailedContent: null,
-    helpArticleSlug: 'configuring-practice-test',
-    helpArticleSection: '#step-1-choose-subjects-and-topics',
-    showForNewUsers: true,
-    showIcon: true,
-    triggerOnHover: true,
-    dismissable: true,
-    isActive: true,
-    order: 1,
-  },
-]
-{
-  _id: 'pt_subtopic_select',
-  page: '/practice-test/configure',
-  elementRef: '[data-help='pt_subtopic_select']',
-  type: 'tooltip',
-  title: 'Subject Focus',
-  shortDescription: 'Pick one subject when Subject Focus mode is active; other modes keep this selector disabled.',
-  detailedContent:
-    'Use Subject Focus when you want every due card and any new introductions to stay inside one subject. In other modes, the selector stays visible but disabled so you know it does.'
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: '#step-1-choose-subjects-and-topics',
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-{
-  _id: 'pt_question_count',
-  page: '/practice-test/configure',
-  elementRef: '[data-help='pt_question_count']',
-  type: 'popover',
-  title: 'Question and New-Card Limits',
-  shortDescription: 'Max Questions caps the full session; New Cards only fills leftover space when the mode supports introductions.',
-  detailedContent:
-    'Use 15-30 questions for focused daily practice and increase gradually as your stamina improves. Max Questions is the hard ceiling for the whole session. New Cards Limit is no longer set. Note that your deck must be completely configured.'
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: '#step-2-set-question-count',
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-},
-{
-  _id: 'pt_random_cards',
-  page: '/practice-test/configure',
-  elementRef: '[data-help='pt_random_cards']',
-  type: 'tooltip',
-  title: 'Generate Random Cards',
-  shortDescription: 'Always available deck booster with customizable count.',
-  detailedContent:
-    'Use this control anytime to grow your deck without leaving the page. Enter how many cards to add, then click Add random cards. This is useful when your deck is small, empty, or in a hard-to-reach area.'
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: '#step-3-grow-your-deck-with-random-cards',
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 4,
-},
-{
-  _id: 'pt_difficulty_dist',
-  page: '/practice-test/configure',
-  elementRef: '[data-help='pt_difficulty_dist']',
-  type: 'slide_panel',
-  title: 'Difficulty Distribution',
-  shortDescription: 'Deprecated setting from older practice flow.',
-  detailedContent: 'This help point remains for backward compatibility and is hidden in current UI.',
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 4,
-},
-{
-  _id: 'pt_timer_toogle',
-  page: '/practice-test/configure',
-  elementRef: '[data-help='pt_timer_toogle']',
-  type: 'tooltip',
-  title: 'Timer Setting',
-  shortDescription: 'Deprecated setting from older practice flow.',
-  detailedContent: 'This help point remains for backward compatibility and is hidden in current UI.',
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 5,
-},
-{
-  _id: 'pt_immediate_feedback',
-  page: '/practice-test/configure',
-  elementRef: "[data-help='pt_immediate_feedback']",
-  type: 'popover',
-  title: 'Immediate Feedback',
-  shortDescription: 'Deprecated setting from older practice flow.',
-  detailedContent: 'This help point remains for backward compatibility and is hidden in current UI.',
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 6,
-},
-{
-  _id: 'pt_shuffle',
-  page: '/practice-test/configure',
-  elementRef: "[data-help='pt_shuffle']",
-  type: 'tooltip',
-  title: 'Randomization',
-  shortDescription: 'Deprecated setting from older practice flow.',
-  detailedContent: 'This help point remains for backward compatibility and is hidden in current UI.',
-  helpArticleSlug: 'configuring-practice-test',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 7,
-},
-{
-  _id: 'pt_presets',
-  page: '/practice-test/configure',
-  elementRef: "[data-help='pt_presets']",
-  type: 'tooltip',
-  title: 'Saved Presets',
-  shortDescription: 'Reuse effective setups with one click.',
-  detailedContent: null,
-  help ArticleSlug: 'configuring-practice-test',
-  help ArticleSection: null,
-  showForNewUsers: false,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 8,
-},
-{
-  _id: 'simtest_availability',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_availability']",
-  type: 'tooltip',
-  title: 'Exam Availability',
-  shortDescription: 'Legacy entry for older mock-exam hub UI.',
-  detailedContent: 'This help point is currently hidden because the selector is no longer present.',
-  helpArticleSlug: 'how-mock-exam-works',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 1,
-},
-{
-  _id: 'simtest_attempts',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_attempts']",
-  type: 'tooltip',
-  title: 'Your Attempts',
-  shortDescription: 'Tracks attempts and best score for this exam.',
-  detailedContent: null,
-  help ArticleSlug: 'how-mock-exam-works',
-  help ArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-{
-  _id: 'simtest_cooldown',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_cooldown']",
-  type: 'popover',
-  title: 'Cooldown Period',
-  shortDescription: 'Legacy entry for older mock-exam hub UI.',
-  detailedContent: 'This help point is currently hidden because the selector is no longer present.',
-  helpArticleSlug: 'how-mock-exam-works',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 3,
-},
-{
-  _id: 'simtest_readiness',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_readiness']",
-  type: 'popover',
-  title: 'Readiness Score',
-  shortDescription: 'Legacy entry for older mock-exam hub UI.',
-  detailedContent: 'This help point is currently hidden because theselector is no longer present.',
-  helpArticleSlug: 'mock-exam-results',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 4,
-},
-{
-  _id: 'simtest_percentile',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_percentile']",
-  type: 'tooltip',
-  title: 'Percentile Ranking',
-  shortDescription: 'Compares your result against all takers.',
-  detailedContent: null,
-  helpArticleSlug: 'mock-exam-results',
-  helpArticleSection: '#percentile-explained',
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 5,
-},
-{
-  _id: 'simtest_negative_marking',
-  page: '/mock-exam',
-  elementRef: "[data-help='simtest_negative_marking']",
-  type: 'popover',
-  title: 'Negative Marking',
-  shortDescription: 'Legacy entry for older mock-exam hub UI.',
-  detailedContent: 'This help point is currently hidden because the selector is no longer present.',
-  helpArticleSlug: 'mock-exam-strategies',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: false,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: false,
-  order: 6,
-},
-{
-  _id: 'ex_timer',
-  page: '/exam/:id',
-  elementRef: "[data-help='ex_timer']",
-  type: 'tooltip',
-  title: 'Time Remaining',
-  shortDescription: 'Auto-submits at zero.',
-  detailedContent: null,
-  helpArticleSlug: 'taking-mock-exam',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-{
-  _id: 'exquestion_grid',
-  page: '/exam/:id',
-  elementRef: "[data-help='exquestion_grid']",
-  type: 'popover',
-  title: 'Question Navigator',
-  shortDescription: 'Color states show answered and flagged questions.',
-  detailedContent: 'Use this grid to jump quickly and close unanswered gaps before submission.',
-  helpArticleSlug: 'taking-mock-exam',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-{
-  _id: 'ex_flag',
-  page: '/exam/:id',
-  elementRef: "[data-help='ex_flag']",
-  type: 'tooltip',
-  title: 'Flag for Review',
-  shortDescription: 'Mark uncertain items to revisit.',
-  detailedContent: null,
-  helpArticleSlug: 'taking-mock-exam',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-},
-{
-  _id: 'ex_finish_subtest',
-  page: '/exam/:id',
-  elementRef: "[data-help='ex_finish_subtest']",
-  type: 'popover',
-  title: 'Finish Subtest',
-  shortDescription: 'You may not be able to go back.',
-  detailedContent: 'Review unanswered and flagged items before finishing current section.',
-  helpArticleSlug: 'taking-mock-exam',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 4,
-},
-{
-  _id: 'st_practice_vs_mock',
-  page: '/stats',
-  elementRef: "[data-help='st_practice_vs_mock']",
-  type: 'tooltip',
-  title: 'Practice vs Mock Stats',
-  shortDescription: 'Tracked separately for learning and readiness.',
-  detailedContent: null,
-  helpArticleSlug: 'how-practice-test-works',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-{
-  _id: 'st_weak_areas',
-  page: '/stats',
-  elementRef: "[data-help='st_weak_areas']",
-  type: 'popover',
-  title: 'Weak Areas',
-  shortDescription: 'Topics with low accuracy deserve focus.',
-  detailedContent: 'Move weak topics into your next 3-5 short practice sessions.',
-  helpArticleSlug: 'practice-test-results',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-}
-{
-  _id: 'st_predicted_score',
-  page: '/stats',
-  elementRef: "[data-help='st_predicted_score']",
-  type: 'tooltip',
-  title: 'Predicted Score',
-  shortDescription: 'Estimate only, not official {{examShort}} scoring.',
-  detailedContent: null,
-  helpArticleSlug: 'mock-exam-results',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-},
-{
-  _id: 'gm_xp_bar',
-  page: '/profile',
-  elementRef: "[data-help='gm_xp_bar']",
-  type: 'tooltip',
-  title: 'XP to Next Level',
-  shortDescription: 'Track remaining XP to level up.',
-  detailedContent: null,
-  helpArticleSlug: 'xp-levels-progress',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-{
-  _id: 'gm_streak_mult',
-  page: '/profile',
-  elementRef: "[data-help='gm_streak_mult']",
-  type: 'popover',
-  title: 'Streak Bonus',
-  shortDescription: 'Consecutive days multiply XP rewards.',
-  detailedContent: 'Even a quick daily review keeps streak multipliers alive.',
-  helpArticleSlug: 'xp-levels-progress',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-{
-  _id: 'gm_hidden_badge',
-  page: '/profile',
-  elementRef: "[data-help='gm_hidden_badge']",
-  type: 'tooltip',
-  title: 'Hidden Achievement',
-  shortDescription: 'Unlock by exploring and staying consistent.',
-  detailedContent: null,
-  helpArticleSlug: 'achievements-badges',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-},
-{
-  _id: 'gm_weekly_challenge',
-  page: '/profile',
-  elementRef: "[data-help='gm_weekly_challenge']",
-  type: 'tooltip',
-  title: 'Weekly Challenge',
-  shortDescription: 'New goal each week for bonus XP.',
-  detailedContent: null,
-  helpArticleSlug: 'weekly-challenges',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 4,
-},
-{
-  _id: 'sp_diagnostic',
-  page: '/study-plan',
-  elementRef: "[data-help='sp_diagnostic']",
-  type: 'tooltip',
-  title: 'Diagnostic Test',
-  shortDescription: 'Baseline test improves plan quality.',
-  detailedContent: null,
-  helpArticleSlug: 'personalized-study-plan',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-{
-  _id: 'sp_assessment',
-  page: '/study-plan',
-  elementRef: "[data-help='sp_assessment']",
-  type: 'popover',
-  title: 'Module Assessment',
-  shortDescription: 'Check mastery before unlocking next module.',
-  detailedContent: 'Failing an assessment usually triggers review reinforcement and retry opportunities.',
-  helpArticleSlug: 'personalized-study-plan',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-{
-  _id: 'sp_adaptation',
-  page: '/study-plan',
-  elementRef: "[data-help='sp_adaptation']",
-  type: 'tooltip',
-  title: 'Plan Adaptation',
-  shortDescription: 'Plan updates based on your current performance.',
-  detailedContent: null,
-  helpArticleSlug: 'personalized-study-plan',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-},
-{
-  _id: 'sp_on_track',
-  page: '/study-plan',
-  elementRef: "[data-help='sp_on_track']",
-  type: 'tooltip',
-  title: 'Schedule Status',
-  shortDescription: 'Shows ahead/on-track/behind pacing.',
-  detailedContent: null,
-  helpArticleSlug: 'personalized-study-plan',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 4,
-},
-{
-  _id: 'set_help_prefs',
-  page: '/settings',
-  elementRef: "[data-help='set_help_prefs']",
-  type: 'tooltip',
-  title: 'Help Preferences',
-  shortDescription: 'Control tooltip and onboarding behavior globally.',
-  detailedContent: null,
-  helpArticleSlug: 'account-settings',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-{
-  _id: 'set_replay_tour',
-  page: '/settings',
-  elementRef: "[data-help='set_replay_tour']",
-  type: 'tooltip',
-  title: 'Replay Tours',
-  shortDescription: 'Re-run onboarding tours anytime.',
-  detailedContent: null,
-  helpArticleSlug: 'welcome',
-  helpArticleSection: null,
-  showForNewUsers: false,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-
-{
-  _id: 'pay_methods',
-  page: '/payment',
-  elementRef: "[data-help='pay_methods']",
-  type: 'tooltip',
-  title: 'Payment Methods',
-  shortDescription: 'Choose the most convenient approved channel.',
-  detailedContent: null,
-  helpArticleSlug: 'premium-features',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 1,
-},
-
-{
-  _id: 'pay_reference',
-  page: '/payment',
-  elementRef: "[data-help='pay_reference']",
-  type: 'tooltip',
-  title: 'Reference Number',
-  shortDescription: 'Use exact transaction reference for faster validation.',
-  detailedContent: null,
-  helpArticleSlug: 'premium-features',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: true,
-  dismissable: true,
-  isActive: true,
-  order: 2,
-},
-
-{
-  _id: 'pay_processing',
-  page: '/payment',
-  elementRef: "[data-help='pay_processing']",
-  type: 'popover',
-  title: 'Processing Time',
-  shortDescription: 'Manual verification may take several hours.',
-  detailedContent: 'You can monitor status in account payment history after submission.',
-  helpArticleSlug: 'premium-features',
-  helpArticleSection: null,
-  showForNewUsers: true,
-  showIcon: true,
-  triggerOnHover: false,
-  dismissable: true,
-  isActive: true,
-  order: 3,
-}
--1;
-const ONBOARDING_FLOWS = [
-  {
-    _id: 'new_user_tour',
-    name: 'Welcome Tour',
-    description: 'Two-minute product orientation for first-time users.',
-    triggerCondition: 'first_login',
-    steps: [
-      {
-        id: 'step_1_welcome',
-        order: 1,
-        target: { type: 'full_screen', selector: null, page: null },
-        title: 'Welcome to {{examName}}!',
-        content: 'We are here to help you prepare with clarity and confidence. This quick tour takes about two minutes.',
-        image: null,
-        position: 'center',
-        primaryAction: { label: 'Show Me Around', action: 'next', navigateTo: null },
-        secondaryAction: { label: "I'll explore on my own", action: 'skip' },
-        waitForInteraction: false,
-        highlightTarget: false,
-        allowBackdropClick: false,
-      }
-    ]
-  }
-]
-{
-  id: 'step_2_dashboard',
-  order: 2,
-  target: { type: 'element', selector: "[data-tour='dashboard-main']]", page: '/dashboard' },
-  title: 'This is your dashboard',
-  content: 'Your main shortcuts, progress cards, and next recommended action live here.',
-  image: null,
-  position: 'bottom',
-  primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-  secondaryAction: { label: 'Skip Tour', action: 'skip' },
-  waitForInteraction: false,
-  highlightTarget: true,
-  allowBackdropClick: false,
-},
-{
-  id: 'step_3_practice',
-  order: 3,
-  target: { type: 'element', selector: "[data-tour='review-card']]", page: '/dashboard' },
-  title: 'Review sessions for daily learning',
-  content: 'Use the Review card for flexible drills focused on weak areas and retention.',
-  image: null,
-  position: 'right',
-  primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-  secondaryAction: { label: 'Skip', action: 'skip' },
-  waitForInteraction: false,
-  highlightTarget: true,
-  allowBackdropClick: false,
-},
-{
-  id: 'step_4_mock',
-  order: 4,
-    target: { type: 'element', selector: "[data-tour='mock-card']]", page: '/dashboard' },
-    title: 'Mock exams simulate the real pressure',
-    content: 'Use them as readiness checks after focused preparation.',
-    image: null,
-    position: 'right',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-},
-{
-  id: 'step_5_gamification',
-    order: 5,
-    target: { type: 'element', selector: "[data-tour='xp-summary']]", page: '/dashboard' },
-    title: 'Earn XP as you study',
-    content: 'Consistency builds streaks and multipliers that reward good habits.',
-    image: null,
-    position: 'left',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-},
-{
-  id: 'step_6_study_plan',
-    order: 6,
-    target: { type: 'element', selector: "[data-tour='study-plan-card']]", page: '/dashboard' },
-    title: 'Personalized study plan',
-    content: 'Get a day-by-day path tuned to your strengths and weaknesses.',
-    image: null,
-    position: 'left',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-},
-{
-  id: 'step_7_stats',
-    order: 7,
-    target: { type: 'element', selector: "[data-tour='stats-link']]", page: '/dashboard' },
-    title: 'Track progress clearly',
-    content: 'Use stats to decide what to focus on next, not just to admire scores.',
-    image: null,
-    position: 'bottom',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-},
-{
-  id: 'step_8_help',
-    order: 8,
-    target: { type: 'element', selector: "[data-tour='help-link']]", page: '/dashboard' },
-    title: 'Need help?',
-    content: 'Use the help button and contextual question-mark icons anytime.',
-    image: null,
-    position: 'bottom',
-    primaryAction: { label: 'Got It', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-},
-{
-  id: 'step_9_done',
-  order: 9,
-  target: { type: 'full_screen', selector: 'null', page: 'null' },
-  title: "You're all set",
-  content: 'Start with a short practice test or begin your diagnostic study-plan flow.',
-  image: null,
-  position: 'center',
-  primaryAction: {
-    label: 'Start a Practice Test',
-    action: 'navigate',
-    navigateTo: '/practice-test/configure',
-  },
-  secondaryAction: { label: 'Go to Dashboard', action: 'skip' },
-  waitForInteraction: false,
-  highlightTarget: false,
-  allowBackdropClick: true,
-},
-],
-completionMessage: "You're all set! Happy studying!",
-completionAction: { label: 'Start Practice', navigateTo: '/practice-test/configue' },
-isActive: true,
-canBeReplayed: true,
-maxDisplayCount: 1,
-},
-[
-  {
-    id: 'fp_1',
-    order: 1,
-    target: { type: 'full_screen', selector: "null", page: '/practice-test/configure' },
-    title: "Let's configure your first practice test",
-    content: 'We will guide each option and explain what to pick first.',
-    image: "null",
-    position: 'center',
-    primaryAction: { label: "Let's Go", action: 'next', navigateTo: "null" },
-    secondaryAction: { label: "I've got this", action: 'skip' },
-    waitForInteraction: false,
-    highlightTarget: false,
-    allowBackdropClick: false,
-  }
-]
-{
-    id: 'fp_2',
-    order: 2,
-    target: {
-        type: 'element',
-        selector: "[data-help='pt_subject_select']",
-        page: '/practice-test/configure',
-    },
-    title: 'Choose a mode first',
-    content:
-        'Your mode decides whether the subject selector and new-card pacing controls are active. Subject Focus unlocks the subject picker; Review and Random leave some options discarded.'
-    image: 'null',
-    position: 'bottom',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: true,
-    highlightTarget: true,
-    allowBackdropClick: false,
-}
-{
-    id: 'fp_3',
-    order: 3,
-    target:
-        type: 'element',
-        selector: "[data-help='pt_question_count']",
-        page: '/practice-test/configure',
-    },
-    title: 'Size the session',
-    content:
-        'Max Questions is the total cap for the whole session. New Cards Limit only fills any leftover space after due cards are chosen, and some modes disable it because they do not'
-    image: 'null',
-    position: 'bottom',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-}
-{
-    id: 'fp_4',
-    order: 4,
-    target:
-        type: 'element', selector: "[data-help='pt_random_cards']", page: '/practice-test/configure' },
-    title: 'Grow your deck anytime',
-    content: 'Use Generate random cards to add more cards directly from this screen. Set the count first, then add only what you can realistically review today.',
-    image: 'null',
-    position: 'right',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-}
-{
-    id: 'fp_5',
-    order: 5,
-    target:
-        type: 'element', selector: "[data-help='pt_presets']", page: '/practice-test/configure' },
-    title: 'Start when ready',
-    content: 'After sizing and deck prep, start practice with a manageable volume and build consistency first.',
-    image: 'null',
-    position: 'left',
-    primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: true,
-    allowBackdropClick: false,
-}
-{
-    id: 'fp_6',
-    order: 6,
-    target:
-        type: 'full_screen', selector: null, page: '/practice-test/configure' },
-    title: "You're ready",
-    content: 'Click start when ready. Focus on learning, not perfection.',
-    image: 'null',
-    position: 'center',
-    primaryAction: { label: 'Got It', action: 'dismiss', navigateTo: null },
-    secondaryAction: null,
-    waitForInteraction: false,
-    highlightTarget: false,
-    allowBackdropClick: true,
-}
-[],
-completionMessage: 'Great start. You can replay this anytime from Settings.',
-completionAction: { label: 'Start Practice', navigateTo: '/practice-test/configure' },
-isActive: true,
-canBeReplayed: true,
-maxDisplayCount: 1,
-},
-{
-    _id: 'first_mock_tour',
-    name: 'First Mock Tour',
-    description: 'Introduces strict mock exam expectations.',
-    triggerCondition: 'first_mock',
-    steps: [
-        {
-            id: 'fm_1',
-            order: 1,
-            target: { type: 'full_screen', selector: null, page: '/dashboard' },
-            title: 'Mock exams are real simulation',
-            content: 'These are stricter than practice mode and best for readiness checks.',
-            image: null,
-            position: 'center',
-            primaryAction: { label: 'Tell Me More', action: 'next', navigateTo: null },
-            secondaryAction: { label: 'I already know', action: 'skip' },
-            waitForInteraction: false,
-            highlightTarget: false,
-            allowBackdropClick: false,
-        },
-        {
-            id: 'fm_2',
-            order: 2,
-            target: { type: 'element', selector: "[data-tour='mock-card']", page: '/dashboard' },
-            title: 'Start from your dashboard',
-            content: 'Use the Mock Exam card to run full timed simulations when you are warmed up.',
-            image: null,
-            position: 'center',
-            primaryAction: { label: 'Understood', action: 'next', navigateTo: null },
-            secondaryAction: null,
-            waitForInteraction: false,
-            highlightTarget: true,
-            allowBackdropClick: false,
-        },
-        {
-            id: 'fm_3',
-            order: 3,
-            target: { type: 'element', selector: "[data-tour='mock-card']", page: '/dashboard' },
-            title: 'Before you start',
-            content: 'Prepare stable connection, full time block, and quiet environment.',
-            image: null,
-            position: 'center',
-            primaryAction: { label: 'Got It', action: 'next', navigateTo: null },
-            secondaryAction: null,
-            waitForInteraction: false,
-            highlightTarget: true,
-            allowBackdropClick: false,
-        },
-        {
-            id: 'fm_4',
-            order: 4,
-            target: { type: 'full_screen', selector: null, page: '/dashboard' },
-            title: 'Take mocks at the right time',
-            content: 'Best after regular practice and study-plan progress.',
-            image: null,
-            position: 'center',
-            primaryAction: { label: 'Makes Sense', action: 'dismiss', navigateTo: null },
-            secondaryAction: null,
-            waitForInteraction: false,
-            highlightTarget: false,
-            allowBackdropClick: true,
-        },
-    ],
-    completionMessage: 'Good luck on your first simulation!',
-    completionAction: { label: 'Back to Dashboard', navigateTo: '/dashboard' },
-    isActive: true,
-    canBeReplayed: true,
-    maxDisplayCount: 1,
-},
-{
-  _id: 'gamification_intro',
-  name: 'Gamification Intro',
-  description: 'Appears when user first earns XP.',
-  triggerCondition: 'first_xp_earned',
-  steps: [
-    {
-      id: 'gx_1',
-      order: 1,
-      target: { type: 'element', selector: "[data-tour='xp-earned']", page: '/results' },
-      title: 'You earned XP',
-      content: 'XP rewards your consistency and effort.',
-      image: null,
-      position: 'top',
-      primaryAction: { label: 'Tell Me More', action: 'next', navigateTo: null },
-      secondaryAction: { label: 'Nice', action: 'skip' },
-      waitForInteraction: false,
-      highlightTarget: true,
-      allowBackdropClick: false,
-    },
-    {
-      id: 'gx_2',
-      order: 2,
-      target: { type: 'element', selector: "[data-help='gm_streak_mult']", page: '/profile' },
-      title: 'Streak multiplier',
-      content: 'Daily study increases XP multiplier over time.',
-      image: null,
-      position: 'right',
-      primaryAction: { label: 'Next', action: 'next', navigateTo: null },
-      secondaryAction: null,
-      waitForInteraction: false,
-      highlightTarget: true,
-      allowBackdropClick: false,
-    },
-    {
-      id: 'gx_3',
-      order: 3,
-      target: { type: 'element', selector: "[data-help='gm_xp_bar']", page: '/profile' },
-      title: 'Level up',
-      content: 'As XP accumulates, you unlock higher titles and milestones.',
-      image: null,
-      position: 'right',
-      primaryAction: { label: 'Challenge Accepted', action: 'dismiss', navigateTo: null },
-      secondaryAction: null,
-      waitForInteraction: false,
-      highlightTarget: true,
-      allowBackdropClick: true,
-    },
-  ],
-  completionMessage: 'Keep going. Small daily wins compound quickly.',
-  completionAction: { label: 'View Profile', navigateTo: '/profile' },
-  isActive: true,
-  canBeReplayed: true,
-  maxDisplayCount: 2,
-}
--1;
-function normalizeArticle(articleInput, now, adminId) {
-  return {
-    ...articleInput,
-    lastUpdatedAt: now,
-    updatedBy: adminId ?? null,
-    viewCount: 0,
-    helpfulCount: 0,
-    notHelpfulCount: 0,
-  };
-}
-
-export async function seedHelpSystem(db, options = {}) {
-  const now = options.now ?? new Date();
-  const adminId = options.adminId ?? null;
-
-  const missing = REQUIRED_SLUGS.filter((slug) => !HELP_ARTICLES.some((articleRow) => articleRow.slug === slug));
-  if (missing.length > 0) {
-    throw new Error(`seed-help.js is missing required articles: ${missing.join(', ')}`);
-  }
-
-  for (const category of HELP_CATEGORIES) {
-    await db.collection('help_categories').updateOne({ _id: category._id }, { $set: { ...category, updatedAt: now }, $setOnInsert: { createdAt: now } }, { upsert: true });
-  }
-
-  for (const row of HELP_ARTICLES) {
-    await db.collection('help_articles').updateOne(
-      { slug: row.slug },
-      {
-        $set: {
-          ...normalizeArticle(row, now, adminId),
-          updatedAt: now,
-        },
-        $setOnInsert: {
-          createdAt: now,
-        },
-      },
-      { upsert: true },
-    );
-  }
-
-  for (const row of CONTEXTUAL_HELP) {
-    await db.collection('contextual_help').updateOne(
-      { _id: row._id },
-      {
-        $set: {
-          ...row,
-          updatedAt: now,
-          updatedBy: adminId,
-        },
-        $setOnInsert: {
-          createdAt: now,
-        },
-      },
-      { upsert: true },
-    );
-  }
-
-  for (const flow of ONBOARDING_FLOWS) {
-    await db.collection('onboarding flows').updateOne(
-      { _id: flow._id },
-      {
-        $set: {
-          ...flow,
-          updatedAt: now,
-          updatedBy: adminId,
-        },
-        $setOnInsert: {
-          createdAt: now,
-        },
-      },
-      { upsert: true },
-    );
-  }
-
-  return {
-    categories: HELP_CATEGORIES.length,
-    articles: HELP_ARTICLES.length,
-    contextualHelp: CONTEXTUAL_HELP.length,
-    onboardingFlows: ONBOARDING_FLOWS.length,
-  };
-}

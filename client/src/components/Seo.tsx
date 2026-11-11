@@ -62,6 +62,8 @@ function SEOHeadImpl({
   ogDescription,
   twitterCard = 'summary_large_image',
   noIndex,
+  noindex,
+  image,
   structuredData = null,
   alternateLanguages = null,
   bareTitle,
@@ -72,9 +74,9 @@ function SEOHeadImpl({
 
   const effectiveTitle = override?.title ?? title;
   const effectiveDescription = override?.description ?? description ?? DEFAULT_DESCRIPTION;
-  const effectiveNoIndex = override?.noIndex ?? noIndex ?? false;
+  const effectiveNoIndex = override?.noIndex ?? noIndex ?? noindex ?? false;
   const effectiveKeywords = override?.keywords && override.keywords.length > 0 ? override.keywords : keywords;
-  const effectiveOgImage = absoluteUrl(override?.ogImage ?? ogImage ?? DEFAULT_OG_IMAGE);
+  const effectiveOgImage = absoluteUrl(override?.ogImage ?? ogImage ?? image ?? DEFAULT_OG_IMAGE);
   const isBare = bareTitle ?? bare ?? false;
   const finalTitle = isBare ? effectiveTitle : `${effectiveTitle} | ${SITE_NAME}`;
 

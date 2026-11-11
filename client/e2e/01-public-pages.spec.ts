@@ -30,12 +30,13 @@ for (const { path, contains } of publicPages) {
     await page.goto(path);
     await page.waitForLoadState('domcontentloaded');
 
-    // Page must have rendered meaningful content (not blank)
-    const body = await page.textContent('body');
-    expect(body?.length ?? 0).toBeGreaterThan(50);
+    // Must contain expected keyword (auto-waits for the SPA to render)
+    await expect(page.locator('body')).toContainText(contains, { timeout: 15_000 });
 
-    // Must contain expected keyword
-    await expect(page.locator('body')).toContainText(contains);
+    // Page must have rendered meaningful content (not blank)
+    await expect
+      .poll(async () => (await page.textContent('body'))?.length ?? 0, { timeout: 15_000 })
+      .toBeGreaterThan(50);
 
     // No unhandled React / JS errors
     const critical = errors.filter((e) => !e.includes('favicon') && !e.includes('ERR_ABORTED') && !e.includes('net::') && !e.includes('Failed to load resource'));

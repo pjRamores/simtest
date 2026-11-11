@@ -153,16 +153,14 @@ test('exam: submit exam and see results', async ({ page }) => {
       await page.goto(`/review/${sessionId}`);
       await waitForPageReady(page);
     }
-    const body = await page.textContent('body');
-    expect(body).toMatch(/score|result|correct|percent|finish|review|dashboard/i);
+    await expect(page.locator('body')).toContainText(/score|result|correct|percent|finish|review|dashboard/i, { timeout: 15_000 });
   } else {
     // Auto-submit via API then check results page
     const submitRes = await apiPost(`/exam/${sessionId}/submit`, {}, user.token);
     expect([200, 201, 409]).toContain(submitRes.status);
     await page.goto(`/review/${sessionId}`);
     await waitForPageReady(page);
-    const body = await page.textContent('body');
-    expect(body).toMatch(/review|score|correct|dashboard|simtest/i);
+    await expect(page.locator('body')).toContainText(/review|score|correct|dashboard|simtest/i, { timeout: 15_000 });
   }
 });
 
@@ -178,6 +176,5 @@ test('exam: review page shows answered questions', async ({ page }) => {
   await waitForPageReady(page);
 
   await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
-  const body = await page.textContent('body');
-  expect(body).toMatch(/review|correct|answer/i);
+  await expect(page.locator('body')).toContainText(/review|correct|answer/i, { timeout: 15_000 });
 });

@@ -44,9 +44,8 @@ test('dashboard: shows recent sessions section', async ({ page }) => {
   await injectAuthToken(page, user.token);
   await page.goto('/dashboard');
   await waitForPageReady(page);
-  const body = await page.textContent('body');
-  // "Recent" or "Previous" or "History" section
-  expect(body).toMatch(/recent|previous|history|session/i);
+  // "Recent" or "Previous" or "History" section (auto-waits through redirects)
+  await expect(page.locator('body')).toContainText(/recent|previous|history|session/i, { timeout: 15_000 });
 });
 
 test('dashboard: start exam button is clickable and navigates', async ({ page }) => {

@@ -37,14 +37,13 @@ export async function createTestUser(): Promise<TestUser> {
     return { email, password, firstName, lastName, token };
   }
 
-  // If registration is disabled, create a verified reviewee directly in DB.
-  if (register.body?.error === 'New registrations are temporarily disabled.') {
-    await createVerifiedReviewee({ email, password, firstName, lastName });
-    login = await apiPost('/auth/login', { email, password });
-    token = login.body?.data?.token ?? '';
-    if (token) {
-      return { email, password, firstName, lastName, token };
-    }
+  // If registration did not produce a login-able account (e.g. email
+  // sign-up is disabled), create a verified reviewee directly in DB.
+  await createVerifiedReviewee({ email, password, firstName, lastName });
+  login = await apiPost('/auth/login', { email, password });
+  token = login.body?.data?.token ?? '';
+  if (token) {
+    return { email, password, firstName, lastName, token };
   }
 
   // If login failed due verification, fall back to DB verification helper.

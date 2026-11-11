@@ -45,9 +45,9 @@ test('leaderboard: displays scope filter buttons', async ({ page }) => {
   const monthlyBtn = page.getByRole('button', { name: /month/i });
   const allTimeBtn = page.getByRole('button', { name: /all.time|all-time/i });
 
-  expect(await weeklyBtn.count()).toBeGreaterThan(0);
-  expect(await monthlyBtn.count()).toBeGreaterThan(0);
-  expect(await allTimeBtn.count()).toBeGreaterThan(0);
+  await expect(weeklyBtn.first()).toBeVisible({ timeout: 10_000 });
+  await expect(monthlyBtn.first()).toBeVisible({ timeout: 10_000 });
+  await expect(allTimeBtn.first()).toBeVisible({ timeout: 10_000 });
 });
 
 test('leaderboard: can filter by weekly scope', async ({ page }) => {

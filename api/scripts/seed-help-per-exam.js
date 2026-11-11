@@ -14,7 +14,7 @@
  *
  * Usage:
  *   node scripts/seed-help-per-exam.js
- *   node scripts/seed-help-per-exam.js --exam masci    # a single exam only
+ *   node scripts/seed-help-per-exam.js --exam masci  # a single exam only
  *
  * Required env: MONGODB_URI (read from api/.env when run from the api folder).
  */
@@ -25,8 +25,7 @@ import { MongoClient } from 'mongodb';
 import { getExamDbName, listExams } from '@simtest/shared';
 import { seedHelpSystem } from './seed-help.js';
 
-// — env loader (no dotenv dep) —————————————————————
-
+// --- env loader (no dotenv dep)
 function loadEnvFile() {
   const envPath = resolve(process.cwd(), '.env');
   if (!existsSync(envPath)) return;
@@ -38,7 +37,7 @@ function loadEnvFile() {
     if (sep <= 0) continue;
     const key = line.slice(0, sep).trim();
     let value = line.slice(sep + 1).trim();
-    if ((value.startsWith('"'') && value.endsWith('"')) || (value.startsWith('"'') && value.endsWith('"'))) {
+    if ((value.startsWith('\"') && value.endsWith('\"')) || (value.startsWith('\'') && value.endsWith('\''))) {
       value = value.slice(1, -1);
     }
     if (process.env[key] === undefined) process.env[key] = value;
@@ -71,21 +70,21 @@ async function main() {
 
   try {
     const now = new Date();
-    console.log(`→ Seeding help content into ${exams.length} exam database(s)...\n`);
+    console.log(`→ Seeding help content into ${exams.length} exam database(s)...`);
     let total = 0;
     for (const exam of exams) {
       const dbName = getExamDbName(exam.slug);
       const result = await seedHelpSystem(client.db(dbName), { now });
       total += result.articles;
-      console.log(`√ ${exam.slug.padEnd(22)} ${dbName.padEnd(24)} ` + `articles=${result.articles} flows=${result.onboardingFlows} contextual=${result.contextualHelp}`);
+      console.log(`✓ ${exam.slug.padEnd(22)} ${dbName.padEnd(24)} ` + `articles=${result.articles} flows=${result.onboardingFlows} contextual=${result.contextualHelp}`);
     }
-    console.log(`\n✔ Help content seeded across ${exams.length} exam(s) ({total} article upserts each run).`);
+    console.log(`\n✅ Help content seeded across ${exams.length} exam(s) (${total} article upserts each run).`);
   } finally {
     await client.close();
   }
 }
 
 main().catch((err) => {
-  console.error('✔ Help seed failed:', err instanceof Error ? err.message : err);
+  console.error('❌ Help seed failed:', err instanceof Error ? err.message : err);
   process.exit(1);
 });

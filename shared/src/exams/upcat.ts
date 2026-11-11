@@ -103,6 +103,38 @@ export const UPCAT_EXAM: ExamDefinition = {
       ],
     },
     {
+      key: 'Science',
+      label: 'Science',
+      slug: 'science',
+      icon: '🔬',
+      color: 'teal',
+      questions: 25,
+      timeLimit: 45,
+      description: 'Biology, chemistry, physics, and earth science concepts and problem-solving.',
+      objectives: [
+        'Apply scientific concepts and principles to novel situations',
+        'Analyze and interpret data, graphs, tables, and experimental setups',
+        'Solve quantitative problems in physics and chemistry',
+        'Demonstrate understanding of biological systems and processes',
+        'Demonstrate understanding of earth and environmental science concepts',
+      ],
+      scope: [
+        'Biology (cell biology, genetics, ecology, human body systems)',
+        'Chemistry (matter, atomic structure, chemical reactions, solutions)',
+        'Physics (mechanics, energy, electricity, waves and optics)',
+        'Earth science (geology, weather, astronomy, environmental systems)',
+        'Scientific method, data analysis, and experimentation',
+      ],
+      sampleQuestions: [
+        {
+          question: 'Which organelle is primarily responsible for producing most of a cell\u2019s ATP?',
+          options: ['Ribosome', 'Golgi apparatus', 'Mitochondrion', 'Lysosome'],
+          correctIndex: 2,
+          explanation: 'Mitochondria generate most of the cell\u2019s ATP through cellular respiration.',
+        },
+      ],
+    },
+    {
       key: 'Reading Comprehension',
       label: 'Reading Comprehension',
       slug: 'reading-comprehension',

@@ -7,8 +7,7 @@ type LocalVideoMode = 'off' | 'on' | 'retain-on-failure' | 'on-first-retry';
 // directly at it and omit any channel so Playwright never probes a different
 // registry-based path.
 
-const APPV_CHROME =
-  'C:\ProgramData\Microsoft\AppV\Client\Integration\081C567C-CE6B-4C98-B3AB-DAAF133F6153\Root\VFS\ProgramFilesX64\Google\Chrome\Application\chrome.exe';
+const APPV_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const executablePath = process.env.PLAYWRIGHT_Browser_PATH ?? APPV_CHROME;
 const headless = process.env.PLAYWRIGHT_HEADLESS ? process.env.PLAYWRIGHT_HEADLESS !== '0' : true;
@@ -29,7 +28,7 @@ export default defineConfig({
   workers: 1,
   timeout: 60_000,
 
-  reporter:[[['list'], ['html'], { outputFolder: 'playwright-report', open: 'never' }]],
+  reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
 
   use: {
     baseURL: process.env.BASE_URL ?? 'http://localhost:5173',

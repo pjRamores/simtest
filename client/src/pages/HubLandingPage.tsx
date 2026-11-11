@@ -1,9 +1,28 @@
 import { Link } from 'react-router-dom';
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
-import { type ExamDefinition, EXAM_CATEGORY_DESCRIPTIONS, EXAM_CATEGORY_LABELS, isExamComingSoon, listExamsByCategory } from '@simtest/shared';
+import { type ExamDefinition, EXAM_CATEGORY_DESCRIPTIONS, EXAM_CATEGORY_LABELS, type FaqItem, faqSchema, isExamComingSoon, listExamsByCategory, organizationSchema, webApplicationSchema } from '@simtest/shared';
 import SEOHead from '@/components/Seo';
+import AdSlot from '@/components/AdSlot';
 import { usePublicSettingsStore, useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import { useAuthStore } from '@/stores/authStore';
+
+const HUB_FAQ: FaqItem[] = [
+  {
+    question: 'What is SimTest?',
+    answer:
+      'SimTest is an online practice-exam platform for students and professionals. It offers realistic, timed mock exams across college admission, licensure, civil service, and certification tests, with instant scoring and analytics.',
+  },
+  {
+    question: 'How do I get started with SimTest?',
+    answer:
+      'Create a free account, choose your exam, and start a timed practice test. Your dashboard tracks scores, weak areas, and progress over time so you can focus your review.',
+  },
+  {
+    question: 'Which exams does SimTest cover?',
+    answer:
+      'SimTest covers college and secondary admission tests, graduate admission, licensure and board exams, civil service and government entrance exams, and professional certifications.',
+  },
+];
 
 /** Short chip labels for the sticky category selector so they fit without scrolling. */
 const CATEGORY_SHORT_LABELS: Record<string, string> = {
@@ -128,6 +147,7 @@ return (
   description="Realistic, timed mock exams for college admission tests, licensure and board exams, civil service, professional certifications, and more."
   keywords={['mock exam', 'reviewer online', 'online practice test', 'board exam reviewer', 'civil service exam reviewer']}
   bareTitle
+  structuredData={[organizationSchema(), webApplicationSchema(), faqSchema(HUB_FAQ)]}
 />
 
 {/* Hero */}
@@ -237,6 +257,10 @@ return (
     </div>
   </div>
 </section>
+
+<div className="mx-auto w-full max-w-5xl px-4 py-6">
+  <AdSlot slotId="landing_in_content" />
+</div>
 
 {/* Sticky category selector (below "One platform") */}
 {sectionIds.length > 1 && (

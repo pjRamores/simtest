@@ -69,7 +69,7 @@ export default function Footer() {
       <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-200">{exam.shortName} Subjects</h3>
       <ul className="mt-4 space-y-2 text-sm">
         {exam.subjects.map((s) => (
-          <FooterLink key={s.key} to={`${homePath}#subjects`}>
+          <FooterLink key={s.key} to={`/${exam.slug}/subjects/${s.slug}`}>
             {s.label}
           </FooterLink>
         ))}

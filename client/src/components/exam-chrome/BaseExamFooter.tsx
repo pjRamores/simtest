@@ -96,7 +96,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
             </h3>
             <ul className="mt-4 space-y-2 text-sm">
               {exam.subjects.map((s) => (
-                <FooterLink key={s.key} to={`${homePath}/subjects/${s.slug}`}>
+                <FooterLink key={s.key} to={`/${exam.slug}/subjects/${s.slug}`}>
                   {s.label}
                 </FooterLink>
               ))}

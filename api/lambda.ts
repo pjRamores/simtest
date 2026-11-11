@@ -1070,6 +1070,7 @@ const account = lazy(() => import('./functions/account.js'));
 const accountExport = lazy(() => import('./functions/account/data-export.js'));
 const accountDeletion = lazy(() => import('./functions/account/deletion-request.js'));
 const status = lazy(() => import('./functions/status.js'));
+app.get('/api/status', adapt(status));
 app.delete('/api/account', adapt(account));
 app.post('/api/account', adapt(account));
 app.get('/api/account/data-export/:requestId', (req, res) => {

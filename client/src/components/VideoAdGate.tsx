@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
-import type { VideoAdTrigger } from '@simtest/shared';
+import { DEFAULT_VIDEO_AD_SETTINGS, type VideoAdTrigger } from '@simtest/shared';
 import VideoAdModal from '@/components/VideoAdModal';
 import Spinner from '@/components/Spinner';
 import { useAdsConfig } from '@/hooks/useAdsConfig';
@@ -53,7 +53,7 @@ export default function VideoAdGate({ trigger, children }: Props) {
       <VideoAdModal
         open={videoOpen}
         trigger={trigger}
-        config={config.video}
+        config={config.video ?? DEFAULT_VIDEO_AD_SETTINGS}
         testMode={config.testMode}
         onClose={() => {
           setVideoOpen(false);

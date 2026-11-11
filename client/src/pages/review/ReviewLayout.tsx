@@ -109,7 +109,7 @@ return (
     ← Back to Results
   </Link>
 </div>
-/* * -- Two-column layout: question card + right nav panel ---- */
+{/* -- Two-column layout: question card + right nav panel ---- */}
 <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start">
 {/* ─ Focused question card ─────────── */}
 <div className="min-w-0 flex-1">

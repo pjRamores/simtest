@@ -1,11 +1,11 @@
-/* eslint-disable no-console */
+/*eslint-disable no-console*/
 /**
  * Per-exam default question-set seeder.
  *
- * Every exam in the registry lives in its own database ({@link simtest_<slug>}).
- * This module seeds a canonical "default" question set – plus published,
- * realistic questions drawn from a curated {@link BANK} and matched to each
- * exam's own subjects – into that exam's database, so each exam type ships
+ * Every exam in the registry lives in its own database {{@link simtest_<slug>}}.
+ * This module seeds a canonical "default" question set -- plus published,
+ * realistic questions drawn from a curated {{@link BANK}} and matched to each
+ * exam's own subjects -- into that exam's database, so each exam type ships
  * with a ready-to-use set. Subjects with no matching family fall back to a
  * clearly-labelled placeholder item.
  *
@@ -19,9 +19,11 @@ import { BANK, resolveFamily } from './seed-question-bank.js';
 const DIFFICULTIES = ['easy', 'medium', 'hard', 'very_hard'];
 const LABELS = ['A', 'B', 'C', 'D'];
 
-/** Deterministic 24-hex ObjectId derived from a string (stable across runs). */
+/**
+ * Deterministic 24-hex ObjectId derived from a string (stable across runs).
+ */
 function stableObjectId(seed) {
-  return new ObjectId(createHash('md5').update(seed).digest('hex').slice(0, 24));
+    return new ObjectId(createHash('md5').update(seed).digest('hex').slice(0, 24));
 }
 
 /**
@@ -29,31 +31,33 @@ function stableObjectId(seed) {
  * slots with the distractors in order, so answer keys spread across A-D.
  */
 function rotateChoices(correct, distractors, pos) {
-  const texts = [];
-  let d = 0;
-  for (let i = 0; i < LABELS.length; i++) {
-    texts.push(i === pos ? correct : distractors[d++]);
-  }
-  return {
-    choices: texts.map((text, i) => ({ label: LABELS[i], text: String(text) })),
-    correctAnswer: LABELS[pos],
-  };
+    const texts = [];
+    let d = 0;
+    for (let i = 0; i < LABELS.length; i++) {
+        texts.push(i === pos ? correct : distractors[d++]);
+    }
+    return {
+        choices: texts.map((text, i) => ({ label: LABELS[i], text: String(text) })),
+        correctAnswer: LABELS[pos],
+    };
 }
 
-/** A cleaner-than-placeholder fallback item for subjects with no curated family. */
+/**
+ * A cleaner-than-placeholder fallback item for subjects with no curated family.
+ */
 function fallbackEntry(exam, subject, i) {
-  return {
-    stem: `${subject.label} ($${exam.shortName}) – item ${i}: Which of the following best reflects a core concept assessed in the ${subject.label} section?`,
-    correct: `A solid grasp of fundamental ${subject.label} principles.",
-    distractors: [
-      `${subject.label} is not covered by the ${exam.shortName}.`,
-      `Memorizing answers without understanding ${subject.label}.`,
-      `Skipping ${subject.label} preparation entirely.`,
-    ],
-    subtopic: subject.label,
-    difficulty: DIFFICULTIES[(i - 1) % DIFFICULTIES.length],
-    rationale: `Seeded placeholder for ${subject.label}. Replace with real content via the admin question workflow.`,
-  };
+    return {
+        stem: `${subject.label} (${exam.shortName}) - item ${i}: Which of the following best reflects a core concept assessed in the ${subject.label} section?`,
+        correct: 'A solid grasp of fundamental ${subject.label} principles.',
+        distractors: [
+            `${subject.label} is not covered by the ${exam.shortName}.`,
+            'Memorizing answers without understanding ${subject.label}.',
+            'Skipping ${subject.label} preparation entirely.',
+        ],
+        subtopic: subject.label,
+        difficulty: DIFFICULTIES[(i - 1) % DIFFICULTIES.length],
+        rationale: 'Seeded placeholder for ${subject.label}. Replace with real content via the admin question workflow.',
+    };
 }
 
 /**
@@ -61,39 +65,39 @@ function fallbackEntry(exam, subject, i) {
  * curated bank per subject and rotating the answer key across A-D.
  */
 function buildQuestionsForExam(exam, setId, samplesPerSubject, now) {
-  const docs = [];
-  let rotation = 0;
-  for (const subject of exam.subjects) {
-    const family = resolveFamily(subject.key);
-    const bank = family ? BANK[family] : null;
-    // Use up to `samplesPerSubject` distinct items; never repeat a stem.
-    const count = bank ? Math.min(bank.length, samplesPerSubject) : samplesPerSubject;
-    for (let i = 0; i < count; i++) {
-      const entry = bank ? bank[i] : fallbackEntry(exam, subject, i + 1);
-      const { choices, correctAnswer } = rotateChoices(entry.correct, entry.distractors, rotation % LABELS.length);
-      rotation += 1;
-      docs.push({
-        setId,
-        type: 'multiple_choice',
-        passageId: null,
-        subjectArea: subject.key,
-        subtopic: entry.subtopic || subject.label,
-        difficulty: entry.difficulty || DIFFICULTIES[i % DIFFICULTIES.length],
-        questionText: entry.stem,
-        choices,
-        correctAnswer,
-        rationale: entry.rationale || `Reference answer for ${subject.label}.`,
-        tags: family ? ['sample', exam.slug, family] : ['sample', exam.slug],
-        mediaAssetIds: [],
-        flagCount: 0,
-        publicationStatus: 'published',
-        isDeleted: false,
-        createdAt: now,
-        updatedAt: now,
-      });
+    const docs = [];
+    let rotation = 0;
+    for (const subject of exam.subjects) {
+        const family = resolveFamily(subject.key);
+        const bank = family ? BANK[family] : null;
+        // Use up to `samplesPerSubject` distinct items; never repeat a stem.
+        const count = bank ? Math.min(bank.length, samplesPerSubject) : samplesPerSubject;
+        for (let i = 0; i < count; i++) {
+            const entry = bank ? bank[i] : fallbackEntry(exam, subject, i + 1);
+            const { choices, correctAnswer } = rotateChoices(entry.correct, entry.distractors, rotation % LABELS.length);
+            rotation += 1;
+            docs.push({
+                setId,
+                type: 'multiple_choice',
+                passageId: null,
+                subjectArea: subject.key,
+                subtopic: entry.subtopic || subject.label,
+                difficulty: entry.difficulty || DIFFICULTIES[i % DIFFICULTIES.length],
+                questionText: entry.stem,
+                choices,
+                correctAnswer,
+                rationale: entry.rationale || `Reference answer for ${subject.label}`,
+                tags: family ? ['sample', exam.slug, family] : ['sample', exam.slug],
+                mediaAssetIds: [],
+                flagCount: 0,
+                publicationStatus: 'published',
+                isDeleted: false,
+                createdAt: now,
+                updatedAt: now,
+            });
+        }
     }
-  }
-  return docs;
+    return docs;
 }
 /**
  * Build the question_sets config document from the generated questions.
@@ -103,7 +107,7 @@ function buildSetConfig(exam, setId, docs, now) {
   const countByDifficulty = { easy: 0, medium: 0, hard: 0, very_hard: 0 };
   for (const doc of docs) {
     countBySubject.set(doc.subjectArea, (countBySubject.get(doc.subjectArea) || 0) + 1);
-    if (countByDifficulty[doc.difficulty] != null) countByDifficulty[doc.difficulty] += 1;
+    if (countByDifficulty[doc.difficulty] !== null) countByDifficulty[doc.difficulty] += 1;
   }
 
   const distribution = {};
@@ -121,17 +125,17 @@ function buildSetConfig(exam, setId, docs, now) {
   const difficultyMix =
     total > 0
       ? {
-        easy: pct(countByDifficulty.easy),
-        medium: pct(countByDifficulty.medium),
-        hard: pct(countByDifficulty.hard),
-        very_hard: pct(countByDifficulty.very_hard),
-      }
+          easy: pct(countByDifficulty.easy),
+          medium: pct(countByDifficulty.medium),
+          hard: pct(countByDifficulty.hard),
+          very_hard: pct(countByDifficulty.very_hard),
+        }
       : {
-        easy: Number(fallbackMix.easy) || 0,
-        medium: Number(fallbackMix.medium) || 0,
-        hard: Number(fallbackMix.hard) || 0,
-        very_hard: Number(fallbackMix.very_hard) || 0,
-      };
+          easy: Number(fallbackMix.easy) || 0,
+          medium: Number(fallbackMix.medium) || 0,
+          hard: Number(fallbackMix.hard) || 0,
+          very_hard: Number(fallbackMix.very_hard) || 0,
+        };
 
   return {
     setId,
@@ -150,9 +154,9 @@ function buildSetConfig(exam, setId, docs, now) {
 /**
  * Seed a default question set (and sample questions) for one exam into `db`.
  *
- * @param {import{"mongodb").Db} db The exam's own database.
+ * @param {import("mongodb").Db} db The exam's own database.
  * @param {object} exam An ExamDefinition from the shared registry.
- * @param [{samplesPerSubject?: number, clean?: boolean}] [opts]
+ * @param {{samplesPerSubject?: number, clean?: boolean}} [opts]
  * @returns {Promise<{setId: string, questionsSeeded: number}>}
  */
 export async function seedExamSet(db, exam, opts = {}) {
@@ -185,14 +189,13 @@ export async function seedExamSet(db, exam, opts = {}) {
   }
 
   const config = buildSetConfig(exam, setId, docs, now);
-  await db.collection('question_sets').updateOne({
-    _id: new ObjectId(setId) },
+  await db.collection('question_sets').updateOne(
+    { _id: new ObjectId(setId) },
     {
       $set: config,
       $setOnInsert: { _id: new ObjectId(setId), assignmentCount: 0, createdAt: now },
     },
     { upsert: true },
-  });
-
+  );
   return { setId, questionsSeeded };
 }

@@ -22,9 +22,18 @@ const ONBOARDING_ALLOWED_EXACT = new Set(['/dashboard', '/practice', '/practice-
 
 const ONBOARDING_ALLOWED_PREFIXES = ['/mock-exam', '/study-plan'];
 
+/** Strip the active exam slug prefix (e.g. /upcat/dashboard -> /dashboard). */
+function stripExamPrefix(page: string): string {
+  const slug = getActiveExamSlug();
+  if (page === `/${slug}`) return '/';
+  if (page.startsWith(`/${slug}/`)) return page.slice(slug.length + 1);
+  return page;
+}
+
 function shouldCheckOnboardingForPage(page: string): boolean {
-  if (ONBOARDING_ALLOWED_EXACT.has(page)) return true;
-  return ONBOARDING_ALLOWED_PREFIXES.some((prefix) => page.startsWith(prefix));
+  const stripped = stripExamPrefix(page);
+  if (ONBOARDING_ALLOWED_EXACT.has(stripped)) return true;
+  return ONBOARDING_ALLOWED_PREFIXES.some((prefix) => stripped.startsWith(prefix));
 }
 
 interface OnboardingCheckCache {
@@ -357,7 +366,7 @@ export const helpApi = {
   skipOnboarding: (flowId: string, payload: { stepsCompleted: number }) => unwrap<{ skipped: true }>(apiClient.post(API_ROUTES.HELP.ONBOARDING_SKIP(flowId), payload)),
 
   checkOnboarding: async (page: string) => {
-    const normalizedPage = normalizePage(page);
+    const normalizedPage = stripExamPrefix(normalizePage(page));
     if (!shouldCheckOnboardingForPage(normalizedPage)) {
       return { items: [] };
     }

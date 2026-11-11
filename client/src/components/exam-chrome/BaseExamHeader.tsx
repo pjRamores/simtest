@@ -575,7 +575,7 @@ function DrawerLink({ to, onClick, exact, children }: { to: string; onClick: () 
 function CapIcon({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path d="M2 9.5 12 4110 5.5L12 15 2 9.5Z" fill="currentColor" opacity="0.95" />
+      <path d="M2 9.5 12 4 22 9.5 12 15 2 9.5Z" fill="currentColor" opacity="0.95" />
       <path d="M6 11.5v4.2c0 .9 2.7 2.3 6 2.3s6-1.4 6-2.3v-4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <path d="M21 10v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
