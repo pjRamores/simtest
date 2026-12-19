@@ -337,7 +337,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (submission.promoCode) {
         const promo = await validatePromoCode(db, submission.userId, submission.promoCode);
         if (promo.valid && promo.promo) {
-            await recordPromoUse(db, promo.promo._id, submission.userId, submission._id);
+            const claimed = await recordPromoUse(db, promo.promo._id, submission.userId, submission._id);
+            if (!claimed) {
+                await logActivity(db, {
+                    actorId: admin._id,
+                    actorRole: 'admin',
+                    action: 'admin.payment.promo.limit_reached',
+                    targetType: 'payment_submission',
+                    targetId: submission._id,
+                    metadata: { promoCode: submission.promoCode, userId: submission.userId.toString() },
+                });
+            }
         }
     }
 

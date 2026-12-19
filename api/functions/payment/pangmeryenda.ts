@@ -3,7 +3,7 @@ import { RATE_WINDOWS } from '@simtest/shared';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getPaymentConfig, getPlanById } from '../../src/paymentConfig.js';
-import { applyPromoDiscount, validatePromoCode } from '../../src/payments.js';
+import { applyPromoDiscount, cleanPromoCode, recordPromoUse, validatePromoCode } from '../../src/payments.js';
 import { PangMeryendaService } from '../../src/pangmeryenda.js';
 import { tryDecrypt } from '../../src/encryption.js';
 import { grantPremium } from '../../src/subscription.js';
@@ -84,7 +84,14 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
         source: 'pangmeryenda',
         paymentId: tx._id,
       });
-      
+
+      if (tx.promoCode) {
+        const promo = await validatePromoCode(db, tx.userId, String(tx.promoCode));
+        if (promo.valid && promo.promo) {
+          await recordPromoUse(db, promo.promo._id, tx.userId, null);
+        }
+      }
+
       await db.collection('pangmeryenda_transactions').updateOne(
         { _id: tx._id },
         {
@@ -163,12 +170,14 @@ if (req.method === 'POST' && !transactionId) {
   }
 
   let amount = plan.price;
+  let promoCode: string | null = null;
   if (body.promoCode) {
     const promo = await validatePromoCode(db, user._id, body.promoCode);
     if (!promo.valid) {
       return res.status(400).json({ success: false, error: promo.reason ?? 'Invalid promo code' });
     }
     amount = applyPromoDiscount(plan, promo.promo);
+    promoCode = cleanPromoCode(body.promoCode);
   }
 
   const service = buildServiceFromConfig(config);
@@ -189,6 +198,7 @@ if (req.method === 'POST' && !transactionId) {
     pangmeryendaPaymentUrl: created.paymentUrl,
     amount,
     currency: 'PHP',
+    promoCode,
     status: 'initiated',
     webhookReceived: false,
     webhookReceivedAt: null,

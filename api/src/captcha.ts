@@ -6,8 +6,9 @@
  * server-side session storage.
  */
 import crypto from 'node:crypto';
+import { getCaptchaSecret } from './security/secrets.js';
 
-const SECRET = process.env.CAPTCHA_SECRET || process.env.JWT_SECRET || 'captcha-dev-secret';
+const SECRET = getCaptchaSecret();
 const TTL_MS = 10 * 60_000;
 
 export interface CaptchaIssued {

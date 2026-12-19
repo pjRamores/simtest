@@ -34,8 +34,9 @@ import {
   PUZZLE_TRACK_WIDTH,
 } from '@simtest/shared';
 import { getDb } from '../db.js';
+import { getJwtSecret } from './secrets.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = getJwtSecret();
 const CAPTCHA_AUDIENCE = 'captcha';
 
 interface CaptchaDoc {

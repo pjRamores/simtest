@@ -26,6 +26,9 @@ function loadKey(): Buffer {
     // Allow a 32+ char passphrase too — derived deterministically.
     return crypto.createHash('sha256').update(raw).digest();
   }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('ENCRYPTION_KEY is not configured (expected 64-char hex or 32+ char passphrase)');
+  }
   if (!warningAboutFallback) {
     // eslint-disable-next-line no-console
     console.warn('[encryption] ENCRYPTION_KEY missing or malformed; using dev fallback. ' + 'Set ENCRYPTION_KEY to a 64-character hex string in production.');

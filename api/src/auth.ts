@@ -13,9 +13,10 @@ import jwt from 'jsonwebtoken';
 import { type Document, ObjectId, type WithId } from 'mongodb';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getDb } from './db.js';
+import { getJwtSecret } from './security/secrets.js';
 import type { UserRole } from '@simtest/shared';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = getJwtSecret();
 const JWT_EXPIRY = (process.env.JWT_EXPIRY || '7d') as jwt.SignOptions['expiresIn'];
 
 export interface JwtPayload {
@@ -47,7 +48,7 @@ export function verifyToken(token: string): JwtPayload {
 
 export function extractToken(req: VercelRequest): JwtPayload | null {
     const header = req.headers.authorization;
-    if (!header?.startsWith('Bearer')) return null;
+    if (!header?.startsWith('Bearer ')) return null;
     try {
         const decoded = verifyToken(header.slice(7));
         // Backwards-compat: tokens issued before role was added default to reviewee.
@@ -66,6 +67,10 @@ export function extractToken(req: VercelRequest): JwtPayload | null {
 export async function requireUser(req: VercelRequest, res: VercelResponse): Promise<WithId<AuthedUser> | null> {
     const payload = extractToken(req);
     if (!payload) {
+        res.status(401).json({ success: false, error: 'Unauthorized' });
+        return null;
+    }
+    if (!ObjectId.isValid(payload.userId)) {
         res.status(401).json({ success: false, error: 'Unauthorized' });
         return null;
     }

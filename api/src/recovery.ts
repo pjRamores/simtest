@@ -7,8 +7,9 @@ import * as bcrypt from '@node-rs/bcrypt';
 import jwt from 'jsonwebtoken';
 import { type Db, ObjectId, type WithId } from 'mongodb';
 import { RECOVERY_CODE_ALPHABET, RECOVERY_CODE_COUNT, RECOVERY_TOKEN_TTL_SECONDS, SECURITY_QUESTIONS_REQUIRED } from '@simtest/shared';
+import { getJwtSecret } from './security/secrets.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = getJwtSecret();
 
 export interface RecoveryJwtPayload {
     userId: string;
@@ -54,7 +55,7 @@ export async function hashRecoveryCodes(plain: string[]): Promise<RecoveryCodeEn
 
 /** Normalize input for comparison - uppercase, strip dashes and whitespace. */
 export function normalizeCode(input: string): string {
-    return input.toUpperCase().replace(/[ \s-]+ /g, '');
+    return input.toUpperCase().replace(/[\s-]+/g, '');
 }
 
 export async function consumeRecoveryCode(db: Db, userId: ObjectId, submitted: string): Promise<boolean> {

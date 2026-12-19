@@ -22,12 +22,12 @@ export interface InspectResult {
 
 const MAX_DEPTH = 6;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-const MONGO_OPERATOR = /^$$[a-zA-Z]$/;
+const MONGO_OPERATOR = /^\$[a-zA-Z]/;
 const SCRIPT_TAG = /<\s*script\b[^>]*>|<\s*\/\s*script\s*>/i;
 const ON_HANDLER = /\bon[a-z]+\s*=/i;
 const JS_URI = /javascript\s*:/i;
 const NULL_BYTE = /\u0000/;
-const PATH_TRAVERSAL = /(\.\.。[/\\]){2,}|^.\.。[/\\]/;
+const PATH_TRAVERSAL = /(?:\.\.[\\/])|(?:[\\/]\.\.[\\/])|(?:\.\.$)/;
 
 export function inspectPayload(value: unknown): InspectResult {
   const out: InspectResult = { threats: [], paths: [] };
@@ -100,7 +100,8 @@ function cleaningString(s: string): string {
   v = v.replace(/<\s*script\b[^>]*>[\s\S]*?<\s*\/\s*script\s*>/gi, '');
   v = v.replace(/<\s*script\b[^>]*>/gi, '');
   v = v.replace(/\bon[a-z]+\s*=\s*"[^"]*"/gi, '');
-  v = v.replace(/\bon[a-z]+\s*=\s*"[^']*"/gi, '');
-  v = v.replace(/\javascript\s*:/gi, '');
+  v = v.replace(/\bon[a-z]+\s*=\s*'[^']*'/gi, '');
+  v = v.replace(/\bon[a-z]+\s*=\s*[^\s>]+/gi, '');
+  v = v.replace(/javascript\s*:/gi, '');
   return v;
 }

@@ -17,8 +17,9 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { extractCaptchaToken } from './captcha.js';
+import { getJwtSecret } from './secrets.js';
 
-const SECRET = process.env.JWT_SECRET || 'dev-secret';
+const SECRET = getJwtSecret();
 const TIMING_DEFAULT_MAX_AGE_MS = 30 * 60 * 1000; // 30 minutes
 
 // — Header analysis ----------------------------------------------------------------------------------

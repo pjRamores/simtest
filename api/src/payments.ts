@@ -5,10 +5,11 @@ import { grantPremium, isPremiumActive, normalizeSubscription } from './subscrip
 
 export async function nextPaymentSubmissionNumber(db: Db): Promise<string> {
     const col = db.collection('counters');
-    await col.updateOne({ _id: 'payment_submission' as unknown as ObjectId }, { $inc: { value: 1 } }, { upsert: true });
-    const doc = await col.findOne<{ value?: number }>({
-        _id: 'payment_submission' as unknown as ObjectId,
-    });
+    const doc = (await col.findOneAndUpdate(
+        { _id: 'payment_submission' as unknown as ObjectId },
+        { $inc: { value: 1 } },
+        { upsert: true, returnDocument: 'after' },
+    )) as unknown as { value?: number } | null;
     const value = doc?.value ?? 1;
     return `PAY-${String(value).padStart(6, '0')}`;
 }
@@ -74,19 +75,45 @@ export function applyPromoDiscount(plan: PremiumPlan, promo: PromoCode | null): 
     return Math.max(0, Math.round(amount));
 }
 
-export async function recordPromoUse(db: Db, promoId: ObjectId | string, userId: ObjectId, submissionId: ObjectId | null): Promise<void> {
+export async function recordPromoUse(db: Db, promoId: ObjectId | string, userId: ObjectId, submissionId: ObjectId | null): Promise<boolean> {
     const normalizedPromoId = typeof promoId === 'string' ? new ObjectId(promoId) : promoId;
-    await db.collection('promo_codes').updateOne({ _id: normalizedPromoId }, {
-        $inc: { currentUses: 1 },
-        $push: {
-            usedBy: {
-                userId,
-                usedAt: new Date().toISOString(),
-                submissionId,
-            },
+    // Atomic claim: only increment when global and per-user limits are not yet reached.
+    // Losers get modifiedCount 0 instead of over-redeeming under concurrency.
+    const res = await db.collection('promo_codes').updateOne(
+        {
+            _id: normalizedPromoId,
+            $and: [
+                { $or: [{ maxUses: null }, { $expr: { $lt: ['$currentUses', '$maxUses'] } }] },
+                {
+                    $expr: {
+                        $lt: [
+                            {
+                                $size: {
+                                    $filter: {
+                                        input: { $ifNull: ['$usedBy', []] },
+                                        cond: { $eq: ['$$this.userId', userId] },
+                                    },
+                                },
+                            },
+                            { $ifNull: ['$maxUsesPerUser', 1] },
+                        ],
+                    },
+                },
+            ],
         },
-        $set: { updatedAt: new Date().toISOString() },
-    } as never);
+        {
+            $inc: { currentUses: 1 },
+            $push: {
+                usedBy: {
+                    userId,
+                    usedAt: new Date().toISOString(),
+                    submissionId,
+                },
+            },
+            $set: { updatedAt: new Date().toISOString() },
+        } as never,
+    );
+    return (res.modifiedCount ?? 0) > 0;
 }
 export async function redeemPromoCode(
   db: Db,
@@ -130,12 +157,24 @@ export async function redeemPromoCode(
     plan = { ...plan, isLifetime: true, duration: 0, id: `${plan.id}_lifetime_${promo._id.toString()}` };
   }
 
-  const updatedSub = await grantPremium(db, {
-    userId,
-    plan,
-    source: 'promo_code',
-  });
-  await recordPromoUse(db, promo._id, userId, null);
+  // Claim atomically before granting so concurrent redeems cannot over-use.
+  const claimed = await recordPromoUse(db, promo._id, userId, null);
+  if (!claimed) {
+    return { redeemed: false, result: null, reason: 'Code usage limit reached' };
+  }
+
+  let updatedSub;
+  try {
+    updatedSub = await grantPremium(db, {
+      userId,
+      plan,
+      source: 'promo_code',
+    });
+  } catch (err) {
+    // Best-effort compensation: release the claim when granting fails.
+    await db.collection('promo_codes').updateOne({ _id: promo._id } as never, { $inc: { currentUses: -1 } } as never).catch(() => undefined);
+    throw err;
+  }
 
   return {
     redeemed: true,

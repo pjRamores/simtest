@@ -12,8 +12,9 @@ import jwt from 'jsonwebtoken';
 import { USER_SESSION_RETENTION_DAYS } from '@simtest/shared';
 import { getDb } from '../db.js';
 import { type JwtPayload, signToken } from '../auth.js';
+import { getJwtSecret } from './secrets.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+const JWT_SECRET = getJwtSecret();
 
 export interface CreateSessionInput {
   userId: ObjectId;

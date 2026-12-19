@@ -26,7 +26,7 @@ export function extractClientIp(req: VercelRequest): string {
 export function isValidIp(value: string): boolean {
   if (!value || value.length > 45) return false;
   // IPv4
-  if (/^\d{1,3}(.\d{1,3}){3}$/.test(value)) {
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(value)) {
     return value.split('.').every((n) => {
       const x = Number(n);
       return Number.isInteger(x) && x >= 0 && x <= 255;
@@ -44,7 +44,7 @@ export function newRequestId(): string {
 export function endpointKey(method: string, url: string): string {
   // Strip query string and trailing slash.
   const path = (url.split('?')[0] || '/').replace(/\/$/, '') || '/';
-  return `${method.toUpperCase()}${path}`;
+  return `${method.toUpperCase()} ${path}`;
 }
 
 /** Find the longest matching configured key for an endpoint (prefix match). */

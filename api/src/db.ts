@@ -51,10 +51,8 @@ function makeMonitoredDb(db: Db): Db {
 
             return (...args: unknown[]) => {
               const started = process.hrtime.bigint();
-              try {
-                const result = value.apply(collTarget, args) as unknown;
-
-                const after = Number(process.hrtime.bigint() - started) / 1_000_000;
+              const elapsedMs = () => Number(process.hrtime.bigint() - started) / 1_000_000;
+              const finish = (after: number) => {
                 trackDbQuery(after);
                 metricsCollector.histogram('db.query.duration', after, {
                   collection: name,
@@ -71,22 +69,33 @@ function makeMonitoredDb(db: Db): Db {
                     duration: Math.round(after),
                   });
                 }
+              };
+              try {
+                const result = value.apply(collTarget, args) as unknown;
 
                 if (result && typeof (result as Promise<unknown>).then === 'function') {
-                  return (result as Promise<unknown>).catch((error: unknown) => {
-                    metricsCollector.counter('db.query.error', 1, {
-                      collection: name,
-                      operation: String(collProp),
-                      errorType: error instanceof Error ? error.name : 'UnknownError',
-                    });
-                    getRequestLogger().error('Database query failed', error as Error, {
-                      collection: name,
-                      operation: String(collProp),
-                    });
-                    throw error;
-                  });
+                  return (result as Promise<unknown>).then(
+                    (v: unknown) => {
+                      finish(elapsedMs());
+                      return v;
+                    },
+                    (error: unknown) => {
+                      finish(elapsedMs());
+                      metricsCollector.counter('db.query.error', 1, {
+                        collection: name,
+                        operation: String(collProp),
+                        errorType: error instanceof Error ? error.name : 'UnknownError',
+                      });
+                      getRequestLogger().error('Database query failed', error as Error, {
+                        collection: name,
+                        operation: String(collProp),
+                      });
+                      throw error;
+                    },
+                  );
                 }
 
+                finish(elapsedMs());
                 return result;
               } catch (error) {
                 metricsCollector.counter('db.query.error', 1, {

@@ -180,7 +180,7 @@ export function withSecurity(opts: WithSecurityOptions = {}) {
                 }
             }
 
-            // 6. Input sanitization
+            // 6. Input sanitization (body + query)
             if (req.body && typeof req.body === 'object') {
                 const inspection = inspectPayload(req.body);
                 if (inspection.threats.length > 0) {
@@ -197,6 +197,24 @@ export function withSecurity(opts: WithSecurityOptions = {}) {
                         void adjustThreatScore(ctx.clientIp, t === 'xss_attempt' ? 'xss_attempt' : t === 'proto_pollution' ? 'proto_pollution' : 'injection_attempt');
                     }
                     (req as { body: unknown }).body = sanitizePayload(req.body);
+                }
+            }
+            if (req.query && typeof req.query === 'object') {
+                const inspection = inspectPayload(req.query);
+                if (inspection.threats.length > 0) {
+                    for (const t of inspection.threats) {
+                        const evType = t === 'xss_attempt' ? 'input.xss_attempt' : t === 'proto_pollution' ? 'input.proto_pollution' : 'input.injection_attempt';
+                        void logSecurityEvent({
+                            type: evType,
+                            severity: 'high',
+                            source: srcFromCtx(ctx),
+                            target: {type: 'endpoint', value: ctx.endpoint},
+                            details: {threat: t, paths: inspection.paths.slice(0, 5)},
+                            action: {taken: 'sanitized', automated: true},
+                        });
+                        void adjustThreatScore(ctx.clientIp, t === 'xss_attempt' ? 'xss_attempt' : t === 'proto_pollution' ? 'proto_pollution' : 'injection_attempt');
+                    }
+                    (req as { query: unknown }).query = sanitizePayload(req.query);
                 }
             }
 
