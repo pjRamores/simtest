@@ -4,9 +4,61 @@ import { EXAM_CATEGORY_LABELS, listExamsByCategory } from '@simtest/shared';
 import { useAuthStore } from '@/stores/authStore';
 import { useAdminExamStore } from '@/stores/adminExamStore';
 
+type NavIconName =
+  | 'grid' | 'chart' | 'layers' | 'layout' | 'swap' | 'image' | 'book' | 'help'
+  | 'check' | 'chat' | 'play' | 'flag' | 'users' | 'clock' | 'mega' | 'pen'
+  | 'mail' | 'search' | 'sliders' | 'activity' | 'target' | 'key' | 'trophy'
+  | 'card' | 'inbox' | 'toggle' | 'ticket' | 'lock' | 'shield' | 'doc' | 'list';
+
 interface NavSection {
   heading: string;
-  items: { to: string; label: string; icon: string; end?: boolean }[];
+  items: { to: string; label: string; icon: NavIconName; end?: boolean }[];
+}
+
+/** Inline stroke-SVG glyph for an admin nav item (replaces text-glyph placeholders). */
+function AdminNavIcon({ name }: { name: NavIconName }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    'aria-hidden': true,
+    className: 'h-4 w-4',
+  } as const;
+  const paths: Record<NavIconName, JSX.Element> = {
+    grid: (<g><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></g>),
+    chart: (<g><path d="M3 20h18" strokeLinecap="round" /><path d="M6 20v-5M11 20V8M16 20v-8" strokeLinecap="round" /></g>),
+    layers: (<g><path d="M12 3l9 5-9 5-9-5 9-5z" strokeLinejoin="round" /><path d="M3 13l9 5 9-5" strokeLinejoin="round" /></g>),
+    layout: (<g><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" strokeLinecap="round" /></g>),
+    swap: (<g><path d="M7 4L3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    image: (<g><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="M3 17l5-5 4 4 3-3 6 6" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    book: (<path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v13" strokeLinecap="round" strokeLinejoin="round" />),
+    help: (<g><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7" strokeLinecap="round" /><path d="M12 17h.01" strokeLinecap="round" /></g>),
+    check: (<path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />),
+    chat: (<path d="M4 6h16v9H9l-5 4V6z" strokeLinejoin="round" />),
+    play: (<g><circle cx="12" cy="12" r="9" /><path d="M10 8.5l6 3.5-6 3.5v-7z" strokeLinejoin="round" /></g>),
+    flag: (<g><path d="M5 21V4" strokeLinecap="round" /><path d="M5 4h12l-3 4 3 4H5" strokeLinejoin="round" /></g>),
+    users: (<g><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" strokeLinecap="round" /><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M17.8 14.3a6.5 6.5 0 0 1 3.7 5.7" strokeLinecap="round" /></g>),
+    clock: (<g><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    mega: (<g><path d="M3 10v4h4l7 4V6l-7 4H3z" strokeLinejoin="round" /><path d="M17 9a4 4 0 0 1 0 6" strokeLinecap="round" /></g>),
+    pen: (<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z" strokeLinejoin="round" />),
+    mail: (<g><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    search: (<g><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" strokeLinecap="round" /></g>),
+    sliders: (<g><path d="M4 7h8M18 7h2M4 17h2M12 17h8" strokeLinecap="round" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></g>),
+    activity: (<path d="M3 12h4l3 8 4-16 3 8h4" strokeLinecap="round" strokeLinejoin="round" />),
+    target: (<g><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></g>),
+    key: (<g><circle cx="8" cy="15" r="4" /><path d="M11 12L20 3M15 5l3 3" strokeLinecap="round" /></g>),
+    trophy: (<g><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    card: (<g><rect x="2.5" y="6" width="19" height="13" rx="2" /><path d="M2.5 10h19" strokeLinecap="round" /></g>),
+    inbox: (<g><path d="M3 13l3-8h12l3 8v7H3v-7z" strokeLinejoin="round" /><path d="M3 13h5l2 3h4l2-3h5" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    toggle: (<g><rect x="2" y="7" width="20" height="10" rx="5" /><circle cx="16" cy="12" r="2.5" /></g>),
+    ticket: (<g><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a3 3 0 0 0 0 6v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a3 3 0 0 0 0-6V8z" strokeLinejoin="round" /><path d="M13 6v2M13 11v2M13 16v2" strokeLinecap="round" /></g>),
+    lock: (<g><rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" strokeLinecap="round" /></g>),
+    shield: (<g><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    doc: (<g><path d="M7 3h7l4 4v14H7V3z" strokeLinejoin="round" /><path d="M14 3v4h4" strokeLinecap="round" strokeLinejoin="round" /></g>),
+    list: (<g><path d="M8 6h13M8 12h13M8 18h13" strokeLinecap="round" /><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" strokeLinecap="round" /></g>),
+  };
+  return <svg {...common}>{paths[name]}</svg>;
 }
 
 type SectionCollapseState = Record<string, boolean>;
@@ -15,77 +67,77 @@ const NAV: NavSection[] = [
   {
     heading: 'Overview',
     items: [
-      { to: '/admin', label: 'Dashboard', icon: '⚙', end: true },
-      { to: '/admin/analytics', label: 'Analytics', icon: '⚙' },
+      { to: '/admin', label: 'Dashboard', icon: 'grid', end: true },
+      { to: '/admin/analytics', label: 'Analytics', icon: 'chart' },
     ],
   },
   {
     heading: 'Content',
     items: [
-      { to: '/admin/exam-catalog', label: 'Exam Catalog', icon: '❶' },
-      { to: '/admin/questions/import-export', label: 'Import / Export', icon: '❶' },
-      { to: '/admin/questions/media', label: 'Media Library', icon: '❶' },
-      { to: '/admin/passages', label: 'Passages', icon: '❶' },
-      { to: '/admin/questions', label: 'Questions', icon: '❷' },
-      { to: '/admin/questions/workflow', label: 'Question Workflow', icon: '❷' },
-      { to: '/admin/item-analysis', label: 'Item Analysis', icon: '❷' },
-      { to: '/admin/question-sets', label: 'Question Sets', icon: '❷' },
-      { to: '/admin/help/articles', label: 'Help Articles', icon: '❷' },
-      { to: '/admin/help/contextual', label: 'Contextual Help', icon: '❷' },
-      { to: '/admin/help/onboarding', label: 'Onboarding Flows', icon: '✓' },
-      { to: '/admin/help/analytics', label: 'Help Analytics', icon: '❷' },
-      { to: '/admin/content-flags', label: 'Reported Issues', icon: '✓' },
+      { to: '/admin/exam-catalog', label: 'Exam Catalog', icon: 'layers' },
+      { to: '/admin/questions/import-export', label: 'Import / Export', icon: 'swap' },
+      { to: '/admin/questions/media', label: 'Media Library', icon: 'image' },
+      { to: '/admin/passages', label: 'Passages', icon: 'book' },
+      { to: '/admin/questions', label: 'Questions', icon: 'help' },
+      { to: '/admin/questions/workflow', label: 'Question Workflow', icon: 'check' },
+      { to: '/admin/item-analysis', label: 'Item Analysis', icon: 'chart' },
+      { to: '/admin/question-sets', label: 'Question Sets', icon: 'layers' },
+      { to: '/admin/help/articles', label: 'Help Articles', icon: 'book' },
+      { to: '/admin/help/contextual', label: 'Contextual Help', icon: 'chat' },
+      { to: '/admin/help/onboarding', label: 'Onboarding Flows', icon: 'play' },
+      { to: '/admin/help/analytics', label: 'Help Analytics', icon: 'chart' },
+      { to: '/admin/content-flags', label: 'Reported Issues', icon: 'flag' },
     ],
   },
   {
     heading: 'People',
     items: [
-      { to: '/admin/users', label: 'Users', icon: '❶' },
-      { to: '/admin/exams', label: 'Exam Sessions', icon: '❶' },
-      { to: '/admin/practice-sessions', label: 'Practice Sessions', icon: '❶' },
+      { to: '/admin/users', label: 'Users', icon: 'users' },
+      { to: '/admin/exams', label: 'Exam Sessions', icon: 'clock' },
+      { to: '/admin/practice-sessions', label: 'Practice Sessions', icon: 'clock' },
     ],
   },
   {
     heading: 'Platform',
     items: [
-      { to: '/admin/announcements', label: 'Announcements', icon: '❶' },
-      { to: '/admin/Settings', label: 'Settings', icon: '❶' },
-      { to: '/admin/scoring', label: 'Scoring', icon: '❶' },
-      { to: '/admin/auth-providers', label: 'Social Login', icon: '❶' },
-      { to: '/admin/gamification', label: 'Gamification', icon: '❶' },
-      { to: '/admin/payment/config', label: 'Subscription', icon: '❶' },
-      { to: '/admin/payment/submissions', label: 'Submissions', icon: '❶' },
-      { to: '/admin/features', label: 'Feature Limits', icon: '❶' },
-      { to: '/admin/promo-codes', label: 'Promo Codes', icon: '❶' },
-      { to: '/admin/security', label: 'Security', icon: '❶' },
-      { to: '/admin/monitoring', label: 'Monitoring', icon: '❶' },
-      { to: '/admin/audit-log', label: 'Audit Log', icon: '❶' },
+      { to: '/admin/announcements', label: 'Announcements', icon: 'mega' },
+      { to: '/admin/Settings', label: 'Settings', icon: 'sliders' },
+      { to: '/admin/scoring', label: 'Scoring', icon: 'target' },
+      { to: '/admin/auth-providers', label: 'Social Login', icon: 'key' },
+      { to: '/admin/gamification', label: 'Gamification', icon: 'trophy' },
+      { to: '/admin/payment/config', label: 'Subscription', icon: 'card' },
+      { to: '/admin/payment/submissions', label: 'Submissions', icon: 'inbox' },
+      { to: '/admin/features', label: 'Feature Limits', icon: 'toggle' },
+      { to: '/admin/promo-codes', label: 'Promo Codes', icon: 'ticket' },
+      { to: '/admin/security', label: 'Security', icon: 'lock' },
+      { to: '/admin/monitoring', label: 'Monitoring', icon: 'activity' },
+      { to: '/admin/audit-log', label: 'Audit Log', icon: 'list' },
     ],
   },
   {
     heading: 'Support',
     items: [
-      { to: '/admin/support', label: 'Support Dashboard', icon: '❶', end: true },
-      { to: '/admin/support/tickets', label: 'Tickets', icon: '❶' },
-      { to: '/admin/support/identity-disputes', label: 'Identity Disputes', icon: '❶' },
-      { to: '/admin/data-requests', label: 'Data Requests', icon: '❶' },
+      { to: '/admin/support', label: 'Support Dashboard', icon: 'chat', end: true },
+      { to: '/admin/support/tickets', label: 'Tickets', icon: 'inbox' },
+      { to: '/admin/support/identity-disputes', label: 'Identity Disputes', icon: 'shield' },
+      { to: '/admin/data-requests', label: 'Data Requests', icon: 'doc' },
     ],
   },
   {
     heading: 'Marketing',
     items: [
-      { to: '/admin/blog', label: 'Blog Posts', icon: '❶' },
-      { to: '/admin email-campaigns', label: 'Email Campaigns', icon: '❶' },
-      { to: '/admin/seo', label: 'SEO & Redirects', icon: '❶' },
-      { to: '/admin/ads', label: 'Ads', icon: '❶' },
+      { to: '/admin/blog', label: 'Blog Posts', icon: 'pen' },
+      { to: '/admin email-campaigns', label: 'Email Campaigns', icon: 'mail' },
+      { to: '/admin/seo', label: 'SEO & Redirects', icon: 'search' },
+      { to: '/admin/ads', label: 'Ads', icon: 'mega' },
     ],
   },
   {
     heading: 'Study Plan',
     items: [
-      { to: '/admin/study-plans/templates', label: 'Templates', icon: '❶' },
-      { to: '/admin/study-plans/lessons', label: 'Lessons', icon: '❶' },
-      { to: '/admin/study-plans/analytics', label: 'Analytics', icon: '❶' },
+      { to: '/admin/study-plans/templates', label: 'Templates', icon: 'layout' },
+      { to: '/admin/study-plans/lessons', label: 'Lessons', icon: 'book' },
+      { to: '/admin/study-plans/analytics', label: 'Analytics', icon: 'chart' },
     ],
   },
 ];
@@ -244,8 +296,10 @@ export default function AdminLayout() {
           aria-controls={`admin-nav-group-${slugify(section.heading)}`}
         >
           <span>{section.heading}</span>
-          <span aria-hidden className="text-[10px] text-slate-500">
-            {collapsedSections[section.heading] ? '□' : '□'}
+          <span aria-hidden className="text-slate-500">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className={`h-3 w-3 transition-transform ${collapsedSections[section.heading] ? '' : 'rotate-180'}`}>
+              <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
         </button>
       )}
@@ -262,7 +316,7 @@ export default function AdminLayout() {
                   isNavItemActive(item, location.pathname) ? 'bg-primary-50 font-semibold text-primary-700' : 'text-slate-700 hover:bg-slate-100',
                 ].join(' ')}
               >
-                <span aria-hidden>{item.icon}</span>
+                <span aria-hidden className="shrink-0"><AdminNavIcon name={item.icon} /></span>
                 <span>{item.label}</span>
               </NavLink>
             </li>
@@ -278,7 +332,9 @@ export default function AdminLayout() {
 <div className="flex min-w-0 flex-1 flex-col">
   <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 shadow-sm lg:px-8">
     <button type="button" onClick={() => setOpen(true)} className="rounded-md p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
-      =
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-5 w-5">
+        <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+      </svg>
     </button>
     <div className="min-w-0 flex-1">
       <p className="truncate text-xs text-slate-500">
