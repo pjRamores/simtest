@@ -109,7 +109,7 @@ if (loading) {
   );
 }
 return (
-  <div className="mx-auto max-w-3x1 space-y-8 px-4 py-10">
+  <div className="mx-auto max-w-3xl space-y-8 px-4 py-10">
     <Seo title="Settings" description="Manage your account and linked sign-in providers." noindex />
 
     <header>

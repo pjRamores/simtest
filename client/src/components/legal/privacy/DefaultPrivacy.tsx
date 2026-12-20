@@ -28,11 +28,11 @@ export default function DefaultPrivacy({ exam }: ExamPageContentProps) {
     const brand = exam ? exam.name : HUB_BRAND.name;
     const examShort = exam ? exam.shortName : 'their target exam';
     return (
-        <div className="mx-auto max-w-3x1 px-4 py-12">
+        <div className="mx-auto max-w-3xl px-4 py-12">
             <Seo title={`Privacy Policy | ${brand}`} description={`Learn how ${brand} protects your data and your privacy while you prepare.`} bare />
 <header className="border-b border-gray-200 pb-6">
   <p className="text-sm font-semibold uppercase tracking-widest text-primary-600">Legal</p>
-  <h1 className="mt-2 text-4x1 font-bold tracking-tight text-gray-900">Privacy Policy</h1>
+  <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900">Privacy Policy</h1>
   <p className="mt-3 text-sm text-gray-500">
     Last updated: <time>{LAST_UPDATED}</time>
   </p>
@@ -42,7 +42,7 @@ export default function DefaultPrivacy({ exam }: ExamPageContentProps) {
 </header>
 
 {/* — Table of Contents -------------------------------- */}
-<nav aria-label="Table of contents" className="mt-8 rounded-2x1 border border-gray-200 bg-white p-6">
+<nav aria-label="Table of contents" className="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
   <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">Contents</h2>
   <ol className="mt-3 grid gap-2 sm:grid-cols-2">
     {SECTIONS.map((s) => (

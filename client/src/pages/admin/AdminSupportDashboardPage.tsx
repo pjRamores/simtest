@@ -124,7 +124,7 @@ function Kpi({ label, value, accent }: { label: string; value: number | string; 
   return (
     <div className={`rounded-xl border border-${accent}-200 bg-${accent}-50 p-4 shadow-sm`}>
       <p className={`text-xs font-semibold uppercase tracking-wide text-${accent}-700`}>{label}</p>
-      <p className="mt-1 text-2x1 font-bold text-gray-900">{value}</p>
+      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
     </div>
   );
 }

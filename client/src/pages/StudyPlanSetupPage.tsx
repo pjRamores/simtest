@@ -79,7 +79,7 @@ const submit = async () => {
   }
 };
 return (
-  <div className="mx-auto max-w-4x1 space-y-6 px-4 py-8">
+  <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
 <Seo title="Study Plan Setup" description="Configure your personalized UPCAT study plan." />
 <h1 className="text-3xl font-black tracking-tight text-slate-900">Study Plan Setup Wizard</h1>
 

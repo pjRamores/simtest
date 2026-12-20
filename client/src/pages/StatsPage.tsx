@@ -25,6 +25,7 @@ import { useExam } from '@/contexts/ExamContext';
 import Seo from '@/components/Seo';
 import { API_ROUTES, type Difficulty, DIFFICULTY_LABELS, type SubjectArea } from '@simtest/shared';
 import { useSubjectMeta } from '@/hooks/useSubjectMeta';
+import SubjectIcon from '@/components/SubjectIcon';
 
 // --- Types ---
 interface OverviewData {
@@ -483,8 +484,9 @@ export default function StatsPage() {
         return (
             <div>
                 <div className="mb-1 flex items-center justify-between text-sm">
-        <span className="font-medium text-gray-800">
-          {meta.icon} {meta.label}
+        <span className="inline-flex items-center gap-1.5 font-medium text-gray-800">
+          <SubjectIcon name={meta.label} />
+          {meta.label}
         </span>
                     <span className="text-gray-600">
           {stat.correct}/{stat.totalQuestions} • <strong>{stat.accuracy}%</strong>
@@ -511,7 +513,7 @@ export default function StatsPage() {
                     <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-gray-900">{weak.subtopic}</p>
                         <p className="text-[11px] text-gray-500">
-                            {meta.icon} {meta.label} • {weak.correct}/{weak.totalAttempted} correct
+                            <SubjectIcon name={meta.label} className="mr-0.5 inline h-3 w-3" /> {meta.label} • {weak.correct}/{weak.totalAttempted} correct
                         </p>
                     </div>
                     <span className="text-sm font-bold text-amber-600">{weak.accuracy}%</span>

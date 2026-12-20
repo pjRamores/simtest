@@ -7,6 +7,7 @@ import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import Seo from '@/components/Seo';
 import { DIFFICULTY_LABELS, type Difficulty, isAnswerProvided, type MatchPrompt, type RichContentBlock, type SubjectArea, type UserAnswer } from '@simtest/shared';
 import { useSubjectMeta } from '@/hooks/useSubjectMeta';
+import SubjectIcon from '@/components/SubjectIcon';
 
 export interface ReviewQ {
     _id: string;
@@ -144,7 +145,7 @@ return (
     >
       {availableSubjects.map((s) => (
         <option key={s} value={s}>
-          {subjectMeta(s).icon} {subjectMeta(s).label}
+          {subjectMeta(s).label}
         </option>
       ))}
     </select>
@@ -315,8 +316,9 @@ function QuestionCard({
     <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
       <header className="mb-3 flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold text-gray-700">Question {displayNumber}</span>
-        <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
-          {meta.icon} {meta.label}
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
+          <SubjectIcon name={meta.label} className="h-3 w-3" />
+          {meta.label}
         </span>
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${difficultyBadge}`}>{DIFFICULTY_LABELS[q.difficulty]}</span>
         <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-medium capitalize ${statusBadge}`}>{status}</span>

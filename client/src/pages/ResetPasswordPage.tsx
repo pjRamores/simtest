@@ -27,7 +27,7 @@ export default function ResetPasswordPage() {
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </div>
-                    <h1 className="mt-5 text-2x1 font-bold text-gray-900">Invalid Link</h1>
+                    <h1 className="mt-5 text-2xl font-bold text-gray-900">Invalid Link</h1>
                     <p className="mt-2 text-sm text-gray-600">This password reset link is invalid or has expired.</p>
                     <Link to="/forgot-password" className="btn-primary mt-6 inline-block">
                         Request New Link

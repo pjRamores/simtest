@@ -257,7 +257,7 @@ function AchievementCard({ achievement }: { achievement: UserAchievement }) {
     <div className={`relative rounded-xl border p-4 transition ${achievement.unlocked ? `${styles.border} ${styles.bg}` : 'border-slate-200 bg-slate-50 opacity-75'}`}>
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-x1 ${
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-xl ${
             achievement.unlocked ? `${styles.iconBg} ${styles.iconText}` : 'bg-slate-200 text-slate-400'
           }`}
         >

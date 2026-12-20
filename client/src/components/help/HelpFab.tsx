@@ -105,7 +105,7 @@ export default function HelpFab() {
                     <button type="button" className="absolute inset-0 bg-black/30" onClick={() => setOpen(false)}
                             aria-label="Close"/>
                     <section
-                        className="absolute bottom-0 right-0 w-full max-w-md rounded-t-2x1 border border-slate-200 bg-white p-4 shadow-x1 sm:bottom-4 sm:right-4 sm:rounded-2x1">
+                        className="absolute bottom-0 right-0 w-full max-w-md rounded-t-2xl border border-slate-200 bg-white p-4 shadow-x1 sm:bottom-4 sm:right-4 sm:rounded-2xl">
                         <div className="mb-2 flex items-center justify-between gap-3">
                             <h3 className="text-base font-semibold text-slate-900">What can I help with?</h3>
                             <button type="button" onClick={() => setOpen(false)}

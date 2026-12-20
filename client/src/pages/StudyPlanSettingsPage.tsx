@@ -25,7 +25,7 @@ export default function StudyPlanSettingsPage() {
   }, []);
 
   if (!planId) {
-    return <div className="mx-auto max-w-3x1 px-4 py-8 text-slate-500">No active plan available to adjust.</div>;
+    return <div className="mx-auto max-w-3xl px-4 py-8 text-slate-500">No active plan available to adjust.</div>;
   }
 
   const save = async () => {
@@ -45,9 +45,9 @@ export default function StudyPlanSettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3x1 space-y-5 px-4 py-8">
+    <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
       <Seo title="Study Plan Settings" description="Adjust your study schedule and pacing." />
-      <h1 className="text-2x1 font-bold text-slate-900">Study Plan Settings</h1>
+      <h1 className="text-2xl font-bold text-slate-900">Study Plan Settings</h1>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
         <label className="block text-sm font-medium">Hours per day: {hours.toFixed(1)}</label>

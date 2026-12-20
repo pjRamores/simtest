@@ -148,14 +148,14 @@ export default function ExamSubjectPage() {
             </div>
           </div>
         </header>
-        <div className="mx-auto max-w-4x1 px-4 py-12">
+        <div className="mx-auto max-w-4xl px-4 py-12">
           <AdSlot slotId="subject_in_content" />
 
           {domainDetail ? (
             <>
               {subject.tasks && subject.tasks.length > 0 && (
                 <section className="mt-8">
-                  <h2 className="text-2x1 font-bold text-gray-900">Task statements</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">Task statements</h2>
                   <p className="mt-2 text-sm text-gray-500">What you should be able to do in this domain, per the official exam guide.</p>
                   <ol className="mt-4 space-y-3">
                     {subject.tasks.map((t, i) => (
@@ -178,7 +178,7 @@ export default function ExamSubjectPage() {
 
               {content.objectives.length > 0 && (
                 <section className="mt-8">
-                  <h2 className="text-2x1 font-bold text-gray-900">{objectivesHeading}</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">{objectivesHeading}</h2>
                   <ol className="mt-4 space-y-3">
                     {content.objectives.map((o, i) => (
                       <li key={o} className="flex gap-3">
@@ -196,7 +196,7 @@ export default function ExamSubjectPage() {
 
           {otherSubjects.length > 0 &&
             <section className="mt-12">
-              <h2 className="text-2x1 font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-gray-900">
                 Other {exam.shortName} {nounPlural.toLowerCase()}
               </h2>
               <div className="mt-4 flex flex-wrap gap-3">

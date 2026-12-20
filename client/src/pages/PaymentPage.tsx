@@ -89,10 +89,10 @@ export default function PaymentPage() {
         }
     }
     return (
-        <div className="mx-auto max-w-4x1 px-4 py-10">
+        <div className="mx-auto max-w-4xl px-4 py-10">
             <Seo title="Payment" description="Complete your premium plan payment." noindex />
 
-            <h1 className="text-2x1 font-bold text-slate-900">Complete Payment</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Complete Payment</h1>
             <p className="mt-1 text-sm text-slate-600">
                 Plan: {selectedPlan.name} • ${selectedPlan.price}
             </p>

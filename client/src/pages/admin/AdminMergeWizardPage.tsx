@@ -119,9 +119,9 @@ const execute = async () => {
   }
 };
 return (
-  <div className="mx-auto max-w-3x1 space-y-6 p-6">
+  <div className="mx-auto max-w-3xl space-y-6 p-6">
 <Seo title="Merge accounts" noindex />
-<h1 className="text-2x1 font-bold text-gray-900">Merge accounts</h1>
+<h1 className="text-2xl font-bold text-gray-900">Merge accounts</h1>
 <ol className="flex flex-wrap gap-2 text-xs">
   {['Primary', 'Secondary', 'Strategy', 'Re-auth', 'Confirm', 'Done'].map((label, i) => (
     <li key={label}

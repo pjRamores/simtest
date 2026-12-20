@@ -40,11 +40,11 @@ const INITIAL_FORM: FormState = {
 export default function DefaultContact({ exam }: ExamPageContentProps) {
   const brand = exam ? exam.name : HUB_BRAND.name;
   return (
-    <div className="mx-auto max-w-6x1 px-4 py-12 sm:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
       <Seo title={`Contact Us | ${brand}`} description={`Get in touch with the ${brand} team. Questions, bug reports, and partnerships welcome.`} bare />
-      <header className="mx-auto max-w-3x1 text-center">
+      <header className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-primary-600">Get in touch</p>
-        <h1 className="mt-2 text-4x1 font-bold tracking-tight text-gray-900">Contact &amp; Connect</h1>
+        <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900">Contact &amp; Connect</h1>
         <p className="mt-3 text-base text-gray-600">
           Questions about {exam ? `the ${exam.shortName}` : 'the exams we support'}; bug reports, feature ideas, or content corrections – we read every message.
         </p>
@@ -69,12 +69,12 @@ function DeveloperCard() {
   const glyph = exam?.chrome?.brandGlyph ?? '#';
 
   return (
-    <div className="rounded-2x1 border border-gray-200 bg-white p-8 shadow-sm">
+    <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
       <div className="flex items-center gap-4">
         {/* Avatar placeholder: gradient + glyph for team */}
         <div
           aria-hidden
-          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700 text-2x1 font-bold text-white shadow-lg
+          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700 text-2xl font-bold text-white shadow-lg
           shadow-primary-200 ring-4 ring-white"
         >
           {glyph}
@@ -164,9 +164,9 @@ function ContactForm() {
 
     if (submitted) {
         return (
-            <div className="rounded-2x1 border border-green-200 bg-green-50 p-10 text-center">
+            <div className="rounded-2xl border border-green-200 bg-green-50 p-10 text-center">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-3xl"></div>
-                <h2 className="mt-4 text-2x1 font-bold text-gray-900">Message sent!</h2>
+                <h2 className="mt-4 text-2xl font-bold text-gray-900">Message sent!</h2>
                 <p className="mt-2 text-sm text-gray-600">Thanks for reaching out. We'll review your message and get back to you at the email you provided.</p>
                 <button type="button" onClick={() => setSubmitted(false)} className="btn-secondary mt-6 text-sm">
                     Send another message
