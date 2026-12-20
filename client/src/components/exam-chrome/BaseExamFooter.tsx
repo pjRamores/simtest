@@ -44,7 +44,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
     <footer role="contentinfo" className="mt-auto bg-slate-900 text-slate-300">
       {!comingSoon && !onPracticePage && (
         <section className="bg-gradient-to-r from-primary-700 to-primary-900 text-white">
-          <div className="mx-auto flex max-w-6x1 flex-col items-start justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-xl font-bold sm:text-2xl">Ready to raise your {exam.shortName} score?</h2>
               <p className="mt-1 text-sm text-primary-100">Take a full-length, timed simulation and see exactly where you stand.</p>
@@ -55,7 +55,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
           </div>
         </section>
       )}
-      <div className="mx-auto max-w-6x1 px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: brand + tagline + disclaimer */}
           <div>

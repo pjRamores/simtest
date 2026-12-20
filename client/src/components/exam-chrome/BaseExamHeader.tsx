@@ -114,7 +114,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
     <>
       {!comingSoon && !onPracticePage && (
         <div className="bg-primary-800 text-primary-50">
-          <div className="mx-auto flex max-w-6x1 items-center justify-between gap-3 px-4 py-1.5 text-xs">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
             <p className="font-medium">@ Practice the {exam.fullExamName} like it's exam day.</p>
             <Link to={xp('/practice')} className="hidden shrink-0 font-semibold underline-offset-2 hover:underline sm:inline">
               Start practicing →
@@ -123,7 +123,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
         </div>
       )}
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/85 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/70">
-        <div className="mx-auto flex max-w-6x1 items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link
             to={isAuthenticated ? (isAdmin ? '/admin' : xp('/dashboard')) : homePath}
             className="group flex items-center gap-2 text-lg font-bold text-primary-600 hover:text-primary-700 transition-colors"
@@ -329,7 +329,7 @@ function UserMenu({
       {open && (
         <div
           role="menu"
-          className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-x1 border border-gray-200 bg-white shadow-x1 ring-1 ring-black/5"
+          className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl ring-1 ring-black/5"
         >
           <div className="border-b border-gray-100 px-4 py-3">
             <p className="text-sm font-semibold text-gray-900">
@@ -434,7 +434,7 @@ function MobileDrawer({
   return createPortal(
     <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" className="fixed inset-0 z-[80] md:hidden">
       <div onClick={onClose} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
-      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2x1">
+      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
           <span className="flex items-center gap-2 font-bold text-primary-600">
             {glyph ? (

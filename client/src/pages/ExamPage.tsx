@@ -12,7 +12,7 @@ const ANSWER_KEYS: AnswerLetter[] = ['A', 'B', 'C', 'D'];
 
 export function formatOfflineBannerText(isOnline: boolean, pendingSyncCount: number): string | null {
     if (isOnline) return null;
-    return `You are offline — answers are saved locally${pendingSyncCount > 0 ? `${pendingSyncCount} pending` : ''}`;
+    return `You are offline — answers are saved locally${pendingSyncCount > 0 ? ` (${pendingSyncCount} pending)` : ''}`;
 }
 
 export function derivePendingSyncCount(isOnline: boolean, dirtyCount: number, currentPending: number): number {
@@ -207,7 +207,7 @@ const minutes = Math.floor(remaining / 60);
 const seconds = remaining % 60;
 const lowTime = remaining <= 5 * 60;
 const criticalTime = remaining <= 30;
-const offlineBannerText = formatOfflineBannerText(isOnline, 0);
+const offlineBannerText = formatOfflineBannerText(isOnline, derivePendingSyncCount(isOnline, states.filter((s) => s.dirty).length, 0));
 const shouldBlurExamBody = isPaused || pausingVisual;
 
 if (loading || !startedAt) {

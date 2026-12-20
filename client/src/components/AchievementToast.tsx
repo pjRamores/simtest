@@ -51,10 +51,10 @@ export default function AchievementToast({ events, onClose, durationMs = 4000 }:
 
   return (
     <div className="fixed bottom-6 right-6 z-[60] w-full max-w-sm px-4 pointer-events-none sm:px-0" role="status" aria-live="polite">
-      <div className={`pointer-events-auto rounded-2x1 bg-gradient-to-br ${gradient} p-1 shadow-2x1 animate-toast-in`}>
+      <div className={`pointer-events-auto rounded-2xl bg-gradient-to-br ${gradient} p-1 shadow-2xl animate-toast-in`}>
         <div className="rounded-[14px] bg-white p-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-x1 bg-gradient-to-br from-amber-200 to-amber-400 text-2x1">¥</div>
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-200 to-amber-400 text-amber-900"><svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z" strokeLinecap="round" strokeLinejoin="round"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
             <div className="flex-1">
               <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Achievement unlocked · {event.rarity}</div>
               <h3 className="mt-0.5 font-bold text-slate-900">{event.title}</h3>

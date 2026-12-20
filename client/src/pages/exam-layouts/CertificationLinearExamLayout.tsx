@@ -464,7 +464,7 @@ function FinalSubmitModal({
   const unanswered = totalQuestions - answeredCount;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
         <h2 className="text-lg font-semibold text-slate-900">End the exam?</h2>
         <p className="mt-2 text-sm text-slate-600">
           You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.
