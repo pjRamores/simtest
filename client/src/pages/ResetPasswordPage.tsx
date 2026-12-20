@@ -5,6 +5,7 @@ import { API_ROUTES, validatePassword } from '@simtest/shared';
 import PasswordStrengthBar from '@/components/PasswordStrengthBar';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
+import { useToastStore } from '@/stores/toastStore';
 export default function ResetPasswordPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -13,6 +14,7 @@ export default function ResetPasswordPage() {
     const [confirmNewPassword, setConfirmNewPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const addToast = useToastStore((s) => s.addToast);
     const [errors, setErrors] = useState({ 
         password: undefined as string | undefined, 
         confirm: undefined as string | undefined 
@@ -69,7 +71,8 @@ export default function ResetPasswordPage() {
             // addToast('success', 'Password reset successfully!');
             navigate('/login', { replace: true });
         } catch (err: unknown) {
-            // addToast('error', (err as { response?: { data?: { error?: string } } })?.response?.data?.error || 'Reset failed. The link may have expired.');
+            const apiErr = err as { response?: { data?: { error?: string } } };
+            addToast('error', apiErr?.response?.data?.error || 'Reset failed. The link may have expired.');
         } finally {
             setIsLoading(false);
         }
@@ -86,9 +89,9 @@ export default function ResetPasswordPage() {
                 <form onSubmit={handleSubmit} className="mt-8 space-y-4">
                     {/* New password */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700">New password</label>
+                        <label htmlFor="reset-password" className="block text-sm font-medium text-gray-700">New password</label>
                         <div className="relative mt-1">
-                            <input
+                            <input id="reset-password"
                                 type={showPassword ? 'text' : 'password'}
                                 required
                                 className={`input-field pr-10 ${errors.password ? 'input-error' : ''}`}
@@ -102,8 +105,8 @@ export default function ResetPasswordPage() {
                             <button
                                 type="button"
                                 onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
                                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                                tabIndex={-1}
                             >
                                 {showPassword ? (
                                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -131,8 +134,8 @@ export default function ResetPasswordPage() {
 
                     {/* Confirm new password */}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700">Confirm new password</label>
-                        <input
+                        <label htmlFor="reset-confirm-password" className="block text-sm font-medium text-gray-700">Confirm new password</label>
+                        <input id="reset-confirm-password"
                             type="password"
                             required
                             className={`input-field mt-1 ${errors.confirm ? 'input-error' : ''}`}

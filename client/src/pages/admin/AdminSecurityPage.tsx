@@ -291,8 +291,8 @@ function IpsTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <label className="text-sm text-gray-600">Min threat score:</label>
-        <input value={minScore} onChange={(e) => setMinScore(e.target.value.replace(/\D/g, ''))} className="w-20 rounded border border-gray-300 px-2 py-1 text-sm" />
+        <label htmlFor="sec-min-score" className="text-sm text-gray-600">Min threat score:</label>
+        <input id="sec-min-score" value={minScore} onChange={(e) => setMinScore(e.target.value.replace(/\D/g, ''))} className="w-20 rounded border border-gray-300 px-2 py-1 text-sm" />
         <BlockRangeForm onDone={reload} />
       </div>
       {!data ? (

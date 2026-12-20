@@ -40,9 +40,9 @@ export default function AdminStudyPlanTemplatesPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold text-slate-900">Study Plan Templates</h1>
       <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="text-sm font-medium">Create template</label>
+        <label htmlFor="template-name" className="text-sm font-medium">Create template</label>
         <div className="mt-2 flex gap-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Template name" />
+          <input id="template-name" value={name} onChange={(e) => setName(e.target.value)} className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Template name" />
           <button type="button" onClick={create} className="rounded bg-sky-600 px-3 py-2 text-sm font-semibold text-white">
             Create
           </button>

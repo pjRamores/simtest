@@ -65,8 +65,9 @@ return (
     />
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <label className="text-xs font-medium text-slate-600">Status</label>
+        <label htmlFor="blog-status-filter" className="text-xs font-medium text-slate-600">Status</label>
         <select
+          id="blog-status-filter"
           value={filter}
           onChange={(e) => {
             setPage(1);

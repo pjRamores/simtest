@@ -77,10 +77,10 @@ export default function ConfirmDialog({
       <p className="text-sm text-slate-700">{message}</p>
       {confirmText && (
         <div className="mt-4">
-          <label className="block text-xs font-medium text-slate-600">
+          <label htmlFor="confirm-text-input" className="block text-xs font-medium text-slate-600">
             Type <span className="font-mono font-semibold">{confirmText}</span> to confirm
           </label>
-          <input
+          <input id="confirm-text-input"
             type="text"
             value={typed}
             onChange={(e) => setTyped(e.target.value)}

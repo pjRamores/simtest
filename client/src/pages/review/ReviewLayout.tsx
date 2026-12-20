@@ -136,8 +136,9 @@ return (
 {/* Subject selector */}
 {showSubjectFilter && (
   <div>
-    <label className="mb-1 block text-xs font-medium text-gray-500">Subject</label>
+    <label htmlFor="review-subject-filter" className="mb-1 block text-xs font-medium text-gray-500">Subject</label>
     <select
+      id="review-subject-filter"
       className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
       value={jumpSubject ?? ''}
       onChange={(e) => setJumpSubject(e.target.value as SubjectArea)}

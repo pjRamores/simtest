@@ -154,30 +154,35 @@ export default function PaymentPage() {
                                 value={referenceNumber}
                                 onChange={(e) => setReferenceNumber(e.target.value)}
                                 placeholder="Reference/Transaction Number"
+                                aria-label="Reference or transaction number"
                                 className="rounded-md border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
                             />
                             <input
                                 value={senderName}
                                 onChange={(e) => setSenderName(e.target.value)}
                                 placeholder="Sender name (optional)"
+                                aria-label="Sender name (optional)"
                                 className="rounded-md border border-slate-300 px-3 py-2 text-sm"
                             />
                             <input
                                 value={senderNumber}
                                 onChange={(e) => setSenderNumber(e.target.value)}
                                 placeholder="Sender number/account (optional)"
+                                aria-label="Sender number or account (optional)"
                                 className="rounded-md border border-slate-300 px-3 py-2 text-sm"
                             />
                             <textarea
                                 value={notes}
                                 onChange={(e) => setNotes(e.target.value)}
                                 placeholder="Additional notes (optional)"
+                                aria-label="Additional notes (optional)"
                                 rows={3}
                                 className="rounded-md border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
                             />
                             <input
                                 type="file"
                                 accept="image/jpeg,image/png,image/webp"
+                                aria-label="Payment proof screenshot"
                                 onChange={(e) => setScreenshot(e.target.files?.[0] ?? null)}
                                 className="rounded-md border border-slate-300 px-3 py-2 text-sm sm:col-span-2"
                             />

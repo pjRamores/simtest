@@ -65,13 +65,13 @@ export default function StudyPlanSettingsPage() {
       <h1 className="text-2xl font-bold text-slate-900">Study Plan Settings</h1>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="block text-sm font-medium">Hours per day: {hours.toFixed(1)}</label>
-        <input type="range" min={0.5} max={6} step={0.5} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-2 w-full" />
+        <label htmlFor="plan-hours" className="block text-sm font-medium">Hours per day: {hours.toFixed(1)}</label>
+        <input id="plan-hours" type="range" min={0.5} max={6} step={0.5} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-2 w-full" />
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="block text-sm font-medium">Target exam date</label>
-        <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} className="mt-1 rounded border border-slate-300 px-2 py-1" />
+        <label htmlFor="plan-target-date" className="block text-sm font-medium">Target exam date</label>
+        <input id="plan-target-date" type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} className="mt-1 rounded border border-slate-300 px-2 py-1" />
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">

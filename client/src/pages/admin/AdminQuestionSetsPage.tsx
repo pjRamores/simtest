@@ -412,8 +412,9 @@ return (
   <div className="space-y-4 text-sm">
     {/* Name */}
     <div>
-      <label className="mb-1 block text-xs font-semibold text-slate-700">Name *</label>
+      <label htmlFor="qs-name" className="mb-1 block text-xs font-semibold text-slate-700">Name *</label>
       <input
+        id="qs-name"
         type="text"
         value={form.name}
         onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
@@ -424,8 +425,9 @@ return (
 
     {/* Description */}
     <div>
-      <label className="mb-1 block text-xs font-semibold text-slate-700">Description</label>
+      <label htmlFor="qs-description" className="mb-1 block text-xs font-semibold text-slate-700">Description</label>
       <textarea
+        id="qs-description"
         value={form.description}
         onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
         rows={2}
@@ -443,11 +445,12 @@ return (
 
     {/* Priority */}
     <div>
-      <label className="mb-1 block text-xs font-semibold text-slate-700">
+      <label htmlFor="qs-priority" className="mb-1 block text-xs font-semibold text-slate-700">
         Priority
         <span className="ml-1 font-normal text-slate-500">(1-100; lower value = higher priority when selecting sets for users)</span>
       </label>
       <input
+        id="qs-priority"
         type="number"
         min={1}
         max={100}

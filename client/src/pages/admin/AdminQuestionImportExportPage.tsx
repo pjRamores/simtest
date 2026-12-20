@@ -354,10 +354,10 @@ export default function AdminQuestionImportExportPage() {
         </div>
 
         <div className="mt-3">
-          <label className="text-sm font-medium text-slate-700">
+          <label htmlFor="import-source" className="text-sm font-medium text-slate-700">
             Source <span className="text-rose-600">*</span>
           </label>
-          <QuestionSourceField value={source} onChange={setSource} required />
+          <QuestionSourceField id="import-source" value={source} onChange={setSource} required />
           <p className="mt-1 text-xs text-slate-400">Applied to every question in this import for data-lineage / audit tracking.</p>
         </div>
 
