@@ -2,23 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build --workspace=client",
   "outputDirectory": "client/dist",
-  "functions": [
+  "functions": {
     "api/functions/**/*.ts": {
       "runtime": "@vercel/node@3.2.0"
-    },
-  ],
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/execute-deletions",
-      "schedule": "0 * * * *
+      "schedule": "0 * * * *"
     },
       {
       "path": "/api/cron/cleanup-exports",
-      "schedule": "0 */6 * * *
+      "schedule": "0 */6 * * *"
     },
     {
       "path": "/api/cron/auto-close-tickets",
-      "schedule": "0 3 * * *
+      "schedule": "0 3 * * *"
     },
       {
       "path": "/api/cron/inactivity-check",
@@ -30,51 +30,51 @@
     },
       {
       "path": "/api/cron/study-reminders",
-      "schedule": "0,30 * * * *
+      "schedule": "0,30 * * * *"
     },
     {
       "path": "/api/cron/streak-warnings",
-      "schedule": "0 19 * * *
+      "schedule": "0 19 * * *"
     },
       {
       "path": "/api/cron/threat-score-decay",
-      "schedule": "0 * * * *
+      "schedule": "0 * * * *"
     },
     {
       "path": "/api/cron/security-cleanup",
-      "schedule": "*/15 * * * *
+      "schedule": "*/15 * * * *"
     },
       {
       "path": "/api/cron/security-report",
-      "schedule": "0 0 * * *
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/ip-intelligence-aggregation",
-      "schedule": "30 0 * * *
+      "schedule": "30 0 * * *"
     },
       {
       "path": "/api/cron/monitoring-health-checks",
-      "schedule": "*/5 * * * *
+      "schedule": "*/5 * * * *"
     },
     {
       "path": "/api/cron/monitoring-alert-rules",
-      "schedule": "*/5 * * * *
+      "schedule": "*/5 * * * *"
     },
       {
       "path": "/api/cron/maintenance-auto-start",
-      "schedule": "* * * * *
+      "schedule": "* * * * *"
     },
     {
       "path": "/api/cron/maintenance-auto-end",
-      "schedule": "* * * * *
+      "schedule": "* * * * *"
     },
       {
       "path": "/api/cron/sync-queue-cleanup",
-      "schedule": "*/30 * * * *
+      "schedule": "*/30 * * * *"
     },
     {
       "path": "/api/cron/email-campaign-dispatch",
-      "schedule": "* * * **
+      "schedule": "0 * * * *"
     }
   ],
     "rewrites": [
@@ -83,52 +83,52 @@
     "destination": "/api/functions/auth/providers"
   },
     {
-    "source": "/apiauth/social/:provider/start",
-    "destination": "/apiauth/social/start?provider=:provider"
+    "source": "/api/auth/social/:provider/start",
+    "destination": "/api/functions/auth/social/start?provider=:provider"
   },
     {
-    "source": "/apiauth/social/:provider/callback",
-    "destination": "/apiauth/social/callback?provider=:provider"
+    "source": "/api/auth/social/:provider/callback",
+    "destination": "/api/functions/auth/social/callback?provider=:provider"
   },
     {
-    "source": "/apiauth/linked-accounts",
-    "destination": "/apiauth/linked-accounts"
+    "source": "/api/auth/linked-accounts",
+    "destination": "/api/functions/auth/linked-accounts"
   },
     {
-    "source": "/apiauth/unlink",
-    "destination": "/apiauth/unlink"
+    "source": "/api/auth/unlink",
+    "destination": "/api/functions/auth/unlink"
   },
     {
-    "source": "/apiauth/set-password",
-    "destination": "/apiauth/set-password"
+    "source": "/api/auth/set-password",
+    "destination": "/api/functions/auth/set-password"
   },
     {
-    "source": "/apiauth/recovery-codes/generate",
-    "destination": "/apiauth/recovery-codes?action=generate"
+    "source": "/api/auth/recovery-codes/generate",
+    "destination": "/api/functions/auth/recovery-codes?action=generate"
   },
     {
-    "source": "/apiauth/recovery-codes/status",
-    "destination": "/apiauth/recovery-codes?action=status"
+    "source": "/api/auth/recovery-codes/status",
+    "destination": "/api/functions/auth/recovery-codes?action=status"
   },
     {
-    "source": "/apiauth/recovery-codes/verify",
-    "destination": "/apiauth/recovery-codes?action=verify"
+    "source": "/api/auth/recovery-codes/verify",
+    "destination": "/api/functions/auth/recovery-codes?action=verify"
   },
     {
-    "source": "/apiauth/security-questions/set",
-    "destination": "/apiauth/security-questions?action=set"
+    "source": "/api/auth/security-questions/set",
+    "destination": "/api/functions/auth/security-questions?action=set"
   },
     {
-    "source": "/apiauth/security-questions/lookup",
-    "destination": "/apiauth/security-questions?action=lookup"
+    "source": "/api/auth/security-questions/lookup",
+    "destination": "/api/functions/auth/security-questions?action=lookup"
   },
     {
-    "source": "/apiauth/security-questions/verify",
-    "destination": "/apiauth/security-questions?action=verify"
+    "source": "/api/auth/security-questions/verify",
+    "destination": "/api/functions/auth/security-questions?action=verify"
   },
     {
-    "source": "/apiauth/recover-account",
-    "destination": "/apiauth/recover-account"
+    "source": "/api/auth/recover-accounts",
+    "destination": "/api/functions/auth/recover-accounts"
   },
     {
     "source": "/api/auth/:path*",
@@ -169,10 +169,9 @@
     {
     "source": "/api/support/tickets/guest",
     "destination": "/api/functions/support/guest"
-  }
-]
-{
-"source": "/api/support/tickets/:ticketNumber/messages",
+  },
+    {
+    "source": "/api/support/tickets/:ticketNumber/messages",
 "destination": "/api/functions/support/tickets?ticketNumber=:ticketNumber&messages=1"
 },
 {
@@ -362,11 +361,10 @@
 {
 "source": "/api/admin/practice-sessions/:id",
 "destination": "/api/functions/admin/practice-sessions/detail?id=:id"
-},
-}
-{
-"source": "/api/admin/practice-sessions",
-"destination": "/api/functions/admin/practice-sessions"
+  },
+    {
+    "source": "/api/admin/practice-sessions",
+    "destination": "/api/functions/admin/practice-sessions"
 },
 {
 "source": "/api/admin/content-flags/summary",
@@ -805,7 +803,7 @@
 "destination": "/index.html"
 }
 ],
-{"headers": [
+"headers": [
 {
 "source": "/(.*)",
 "headers": [
@@ -831,7 +829,7 @@
 },
 {
 "key": "Content-Security-Policy",
-"value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.google.com https://*.googleletagservices.com; style-src 'self' 'unsafe-inline'
+"value": "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.google.com https://*.googleletagservices.com; style-src 'self' 'unsafe-inline'"
 }
 ]
 },
@@ -844,4 +842,5 @@
     }
   ]
 }
-]"}
+]
+}

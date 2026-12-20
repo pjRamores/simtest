@@ -81,7 +81,7 @@ export const DEFAULT_MONITORING_CONFIG: MonitoringConfig = {
       error: 1,
       fatal: 1,
     },
-    sensitiveFields: ['password', 'passwordHash', 'token', 'apiKey', 'apiSecret', 'creditCard', 'ssn', 'refreshToken', 'verificationToken', 'authorization', 'cookie'],
+    sensitiveFields: ['password', 'passwordHash', 'token', 'apiKey', 'apiSecret', 'secret', 'clientSecret', 'privateKey', 'recoveryCode', 'creditCard', 'ssn', 'refreshToken', 'verificationToken', 'authorization', 'cookie'],
     maxLogSize: 10_000,
     retentionDays: {
       debug: 7,

@@ -134,6 +134,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const coreDb = await getDb();
   const examDb = await getExamDbForRequest(req);
+  if (!ObjectId.isValid(payload.userId)) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
+  }
   const userOid = new ObjectId(payload.userId);
 
   const questionSet = await pickQuestionSetForUser(examDb, userOid);

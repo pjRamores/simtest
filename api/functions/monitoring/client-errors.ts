@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
 import { extractToken } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
-import { createLogger } from '../../src/monitoring/logger.js';
+import { createLogger, redactForLog } from '../../src/monitoring/logger.js';
 
 const logger = createLogger('client');
 
@@ -34,13 +34,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const userId = token?.userId && ObjectId.isValid(token.userId) ? token.userId : null;
 
   try {
+    const rawMetadata = typeof body.metadata === 'object' && body.metadata ? (body.metadata as Record<string, unknown>) : null;
+    // Unauthenticated intake: redact secrets/PII and cap size before storing.
+    const metadata = rawMetadata ? (redactForLog(rawMetadata) as Record<string, unknown> | null) : null;
     const payload = {
       message,
       url,
       userAgent,
       stack,
       componentStack,
-      metadata: typeof body.metadata === 'object' && body.metadata ? (body.metadata as Record<string, unknown>) : null,
+      metadata,
       tags,
       origin: 'browser',
       userId,
@@ -81,17 +84,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         code: null,
         originalError: componentStack ? { componentStack } : null,
       },
-      data: typeof body.metadata === 'object' && body.metadata ? body.metadata : null,
+      data: metadata,
       tags: ['client-error', ...tags],
       performance: null,
       trace: null,
     });
 
     return res.status(200).json({ success: true });
-  } catch (error) {
+  } catch {
     return res.status(500).json({
       success: false,
-      error: error instanceof Error ? error.message : 'Failed to record client error',
+      error: 'Failed to record client error',
     });
   }
 }

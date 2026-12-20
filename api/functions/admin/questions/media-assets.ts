@@ -129,6 +129,13 @@ async function createAsset(req: VercelRequest, res: VercelResponse, adminId: Obj
     return res.status(400).json({ success: false, error: 'filename, mimeType, and base64Data are required' });
   }
 
+  if (!/^(image|audio|video)\/[a-z0-9.+-]+$/i.test(mimeType)) {
+    return res.status(415).json({ success: false, error: 'Only image, audio, or video uploads are allowed' });
+  }
+  if (base64Data.length > Math.ceil(MAX_BYTES * 4 / 3) + 16) {
+    return res.status(413).json({ success: false, error: 'Asset exceeds 8MB limit' });
+  }
+
   const buffer = Buffer.from(base64Data, 'base64');
   if (buffer.length === 0) {
     return res.status(400).json({ success: false, error: 'Uploaded file is empty' });

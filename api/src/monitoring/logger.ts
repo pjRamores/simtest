@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from 'mongodb';
 import { getRawDb } from '../db.js';
-import { getMonitoringConfig } from './config.js';
+import { DEFAULT_MONITORING_CONFIG, getMonitoringConfig } from './config.js';
 import { metricsCollector } from './metrics.js';
 import type { ApplicationLogEntry, LoggerContext, LogLevel, LogPerformanceData, MonitoringRequestContext } from './types.js';
 
@@ -74,6 +74,19 @@ function sanitizeValue(value: unknown, sensitive: string[], maxLogSize: number, 
 
 function requestFromContext(ctx: LoggerContext): MonitoringRequestContext | null {
   return ctx.request ?? null;
+}
+
+/**
+ * Redact an arbitrary value for log output using the default sensitive-field
+ * list. Safe to call from sync contexts (stdout emit, unauthenticated intake)
+ * where the DB-backed monitoring config is unavailable.
+ */
+export function redactForLog(value: unknown): unknown {
+  return sanitizeValue(
+    safeSerialize(value),
+    DEFAULT_MONITORING_CONFIG.logging.sensitiveFields,
+    DEFAULT_MONITORING_CONFIG.logging.maxLogSize,
+  );
 }
 
 export interface LoggerWriteInput {
@@ -215,12 +228,12 @@ export class Logger {
       status: request?.statusCode ?? null,
       requestId: request?.requestId ?? null,
     };
-    if (input.data) line.data = input.data;
+    if (input.data) line.data = redactForLog(input.data);
     if (input.error) {
       line.error = {
         name: input.error.name,
-        message: input.error.message,
-        ...(input.error.stack ? {stack: input.error.stack} : {}),
+        message: sanitizeValue(input.error.message, DEFAULT_MONITORING_CONFIG.logging.sensitiveFields, 2000),
+        ...(input.error.stack ? {stack: truncateString(input.error.stack, 4000)} : {}),
       };
     }
     const emit = input.level === 'warn' ? console.warn : console.error;

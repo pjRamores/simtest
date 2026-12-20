@@ -2,7 +2,8 @@ import crypto from 'node:crypto';
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const MAX_SIZE = Number(process.env.PAYMENT_SCREENSHOTS_MAX_SIZE ?? 5 * 1024 * 1024);
+export const MAX_PAYMENT_SCREENSHOT_BYTES = Number(process.env.PAYMENT_SCREENSHOTS_MAX_SIZE ?? 5 * 1024 * 1024);
+const MAX_SIZE = MAX_PAYMENT_SCREENSHOT_BYTES;
 const BUCKET = process.env.PAYMENT_SCREENSHOTS_BUCKET ?? '';
 const REGION = process.env.AWS_REGION || process.env.AWS_DEFAULT_REGION || 'ap-southeast-1';
 

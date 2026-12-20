@@ -4,7 +4,7 @@ import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getChannelById, getPaymentConfig, getPlanById } from '../../src/paymentConfig.js';
 import { parseMultipart } from '../../src/multipart.js';
-import { assertPaymentImage, uploadPaymentScreenshot } from '../../src/paymentStorage.js';
+import { MAX_PAYMENT_SCREENSHOT_BYTES, assertPaymentImage, uploadPaymentScreenshot } from '../../src/paymentStorage.js';
 import { nextPaymentSubmissionNumber, validatePromoCode } from '../../src/payments.js';
 import { logActivity } from '../../src/activityLog.js';
 import { sendPaymentSubmissionReceivedEmail } from '../../src/email.js';
@@ -46,7 +46,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const parsed = await parseMultipart(req);
+  let parsed;
+  try {
+    parsed = await parseMultipart(req, {
+      maxFileBytes: MAX_PAYMENT_SCREENSHOT_BYTES,
+      maxFiles: 1,
+      allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+    });
+  } catch (err) {
+    return res.status(413).json({ success: false, error: err instanceof Error ? err.message : 'Invalid upload' });
+  }
   const fields = parsed.fields;
   const screenshot = parsed.files.screenshot;
   if (!screenshot) {
@@ -91,11 +100,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  assertPaymentImage({
-    mimeType: screenshot.mimeType,
-    size: screenshot.size,
-    buffer: screenshot.buffer
-  });
+  try {
+    assertPaymentImage({
+      mimeType: screenshot.mimeType,
+      size: screenshot.size,
+      buffer: screenshot.buffer
+    });
+  } catch (err) {
+    return res.status(400).json({ success: false, error: err instanceof Error ? err.message : 'Invalid screenshot' });
+  }
 
   if (promoCode) {
     const promo = await validatePromoCode(db, user._id, promoCode);

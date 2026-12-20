@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { ObjectId, ObjectId as objectId } from 'mongodb';
+import { ObjectId } from 'mongodb';
 import { requireSessionAccess, sanitizeUserAnswer } from '../../src/examHelpers.js';
 import type { UserAnswer } from '@simtest/shared';
 
@@ -11,7 +11,7 @@ interface AnswerBody {
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
-    res.setHeader('Allow', ' POST');
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
@@ -20,7 +20,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { examDb: db, sessionOid, userOid } = ctx;
 
   const { questionId, answer, timeSpent } = (req.body ?? {}) as AnswerBody;
-  if (!questionId || !objectId.isValid(questionId)) {
+  if (!questionId || !ObjectId.isValid(questionId)) {
     return res.status(400).json({ success: false, error: 'Invalid questionId is required' });
   }
   const sanitizedAnswer = sanitizeUserAnswer(answer);

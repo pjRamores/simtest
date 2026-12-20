@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ObjectId } from 'mongoose';
+import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
@@ -38,12 +38,8 @@ describe('exam flag + review integration', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
-  it('keeps exam marker and report status distinct in review', async () => {
+  it('flags a question and reflects it in review', async () => {
     const flags: Array<{ _id: ObjectId; questionId: ObjectId; userId: ObjectId; reason: string }> = [];
-
-    // Example logic for processing review results
-    flags.push({ _id: new ObjectId(), questionId: new ObjectId(), userId: new ObjectId(), reason: 'string' });
-  });
   const questionsColl = {
     findOne: vi.fn().mockResolvedValue({ _id: questionOid }),
     updateOne: vi.fn().mockResolvedValue({ matchedCount: 1, modifiedCount: 1 }),
@@ -156,8 +152,9 @@ describe('exam flag + review integration', () => {
   expect(reviewQuestion._id).toBe(questionOid.toString());
   expect(reviewQuestion.isFlagged).toBe(true);
   expect(reviewQuestion.isReported).toBe(false);
-});
-it('rejects invalid flag reason and does not create question_flags row', async () => {
+  });
+
+  it('rejects invalid flag reason and does not create question_flags row', async () => {
   const questionFlagsColl = {
     insertOne: vi.fn(),
     find: vi.fn().mockReturnValue({ toArray: vi.fn().mockResolvedValue([]) }),
@@ -206,4 +203,5 @@ it('rejects invalid flag reason and does not create question_flags row', async (
   expect(flagRes.statusCode).toBe(400);
   expect((flagRes.body as any).error).toMatch(/invalid reason/i);
   expect(questionFlagsColl.insertOne).not.toHaveBeenCalled();
+  });
 });

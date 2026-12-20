@@ -25,7 +25,13 @@ export function sanitizeUserAnswer(answer: unknown): UserAnswer | undefined {
   }
   if (Array.isArray(answer)) {
     if (answer.length > 40) return undefined;
-    const arr = answer.map((x) => String(x).trim()).filter((x) => x.length > 0 && x.length <= 8);
+    const arr: string[] = [];
+    for (const x of answer) {
+      if (typeof x !== 'string') return undefined;
+      const t = x.trim();
+      if (t.length === 0 || t.length > 8) return undefined;
+      arr.push(t);
+    }
     return arr;
   }
   if (typeof answer === 'object') {
@@ -33,9 +39,10 @@ export function sanitizeUserAnswer(answer: unknown): UserAnswer | undefined {
     if (entries.length > 40) return undefined;
     const obj: Record<string, string> = {};
     for (const [k, v] of entries) {
-      const key = String(k).trim().slice(0, 16);
-      const val = String(v).trim().slice(0, 8);
-      if (key.length === 0 || val.length === 0) continue;
+      const key = k.trim();
+      if (typeof v !== 'string') return undefined;
+      const val = v.trim();
+      if (key.length === 0 || key.length > 16 || val.length === 0 || val.length > 8) return undefined;
       obj[key] = val;
     }
     return obj;
@@ -99,6 +106,10 @@ export async function requireSessionAccess(req: VercelRequest, res: VercelRespon
     res.status(401).json({ success: false, error: 'Unauthorized' });
     return null;
   }
+  if (!ObjectId.isValid(payload.userId)) {
+    res.status(401).json({ success: false, error: 'Unauthorized' });
+    return null;
+  }
 
   const sessionId =
     (typeof (req as any).params?.sessionId === 'string' && (req as any).params.sessionId) ||
@@ -112,12 +123,21 @@ export async function requireSessionAccess(req: VercelRequest, res: VercelRespon
 
   const coreDb = await getCoreDb();
   const examDb = await getExamDbForRequest(req);
+  const userOid = new ObjectId(payload.userId);
+  const sessionOid = new ObjectId(sessionId);
+  // Ownership check: the session must belong to the calling user. Handlers
+  // re-fetch the session for their own needs; this is a cheap covered guard.
+  const owned = await examDb.collection('exam_sessions').findOne({ _id: sessionOid, userId: userOid }, { projection: { _id: 1 } });
+  if (!owned) {
+    res.status(404).json({ success: false, error: 'Session not found' });
+    return null;
+  }
   return {
     db: coreDb,
     coreDb,
     examDb,
-    userOid: new ObjectId(payload.userId),
-    sessionOid: new ObjectId(sessionId),
+    userOid,
+    sessionOid,
   };
 }
 
