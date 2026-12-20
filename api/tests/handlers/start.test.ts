@@ -2,17 +2,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeCursor, makeMockDb } from '../helpers/mockDb.js';
-import { extractToken } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import { registerQuestionSetAssignment } from '../../../src/examSets.js';
-import handler from '../../../functions/exam/start.js';
+import { extractToken } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import { registerQuestionSetAssignment } from '../../src/examSets.js';
+import handler from '../../functions/exam/start.js';
 
 vi.mock('../../src/auth.js', () => ({ extractToken: vi.fn() }));
 vi.mock('../../src/db.js', () => ({ getDb: vi.fn() }));
 vi.mock('../../src/examRequest.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../src/examRequest.js')>();
   const dbModule = await import('../../src/db.js');
-  return { ...actual, getExamDbForRequest: (_req: any) => (dbModule.getDb as any()) };
+  return { ...actual, getExamDbForRequest: (_req: any) => (dbModule.getDb as any)() };
 });
 vi.mock('../../src/examSets.js', async () => {
   const actual = await vi.importActual<typeof import('../../src/examSets.js')>('../../src/examSets.js');
@@ -187,8 +187,7 @@ it('answers stored in session have sessionId and totalQuestions matching respons
         ],
         correctAnswer: 'A',
       }),
-    ]);
-  });
+    ])};
 
   const questionsColl = makeCollection({
     find: vi.fn().mockReturnValue(choiceFindCursor),

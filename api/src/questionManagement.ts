@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { ObjectId } from 'mongodb';
 import { MAX_INLINE_MEDIA_BYTES } from '@simtest/shared';
+import { sanitizeHtml } from './security/sanitize.js';
 
 export type QuestionPublicationStatus = 'draft' | 'in_review' | 'published' | 'archived';
 
@@ -158,7 +159,9 @@ export function normalizeRichContentBlocks(input: unknown): RichContentBlock[] {
     blocks.push({
       id,
       type: type as RichContentBlock['type'],
-      text,
+      // Admin-authored HTML is rendered raw in clients: strip scripts, event
+      // handlers, and javascript: URIs at write time.
+      text: type === 'html' && typeof text === 'string' ? sanitizeHtml(text) : text,
       assetId,
       dataUrl: normalizeInlineDataUrl(obj.dataUrl, type),
       mimeType,

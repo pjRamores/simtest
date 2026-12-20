@@ -9,8 +9,24 @@
 import { randomUUID } from 'node:crypto';
 import type { VercelRequest } from '@vercel/node';
 
+/**
+ * Declared edge-proxy IPs. When set (comma-separated), proxy headers are only
+ * believed if the TCP peer is one of these IPs; otherwise the socket address
+ * is used. When unset, headers are trusted as before (spoofable) — set this
+ * in production to close X-Forwarded-For spoofing of rate limits/whitelists.
+ */
+function trustedProxyIps(): Set<string> | null {
+  const list = (process.env.TRUSTED_PROXY_IPS || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return list.length > 0 ? new Set(list) : null;
+}
+
 /** Best-effort client IP extraction (Vercel + Cloudflare aware). */
 export function extractClientIp(req: VercelRequest): string {
+  const socketIp = typeof req.socket?.remoteAddress === 'string' ? req.socket.remoteAddress : null;
+  const trusted = trustedProxyIps();
+  if (trusted && (!socketIp || !trusted.has(socketIp))) {
+    return socketIp && isValidIp(socketIp) ? socketIp : '0.0.0.0';
+  }
   const h = req.headers;
   const pick = (v: string | string[] | undefined): string | null => {
     if (!v) return null;

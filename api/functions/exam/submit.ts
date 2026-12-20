@@ -1,10 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ObjectId } from 'mongodb';
 import { requireSessionAccess } from '../../src/examHelpers.js';
-import { getExam, getExamSubjectKeys, resolveExamScoring, type SubjectArea, XP_REWARDS } from '@simtest/shared';
-import { scoreSessionEntries, type SessionScoreEntry } from '../../src/examScoring.js';
+import { type SubjectArea, XP_REWARDS } from '@simtest/shared';
+import { finalizeExamSession } from '../../src/finalizeExamSession.js';
 import { getExamSlug } from '../../src/examRequest.js';
-import { getPlatformSettings } from '../../src/platformSettings.js';
 import type { RewardContext } from '../../src/gamification.js';
 import { applyRewards, bumpStats, ensureGamification, updateDailyStreak } from '../../src/gamification.js';
 import { bumpScoreThresholdCounters } from '../../src/achievements.js';
@@ -25,112 +24,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const db = coreDb;
   const slug = getExamSlug(req);
 
-  const session = await examDb.collection('exam_sessions').findOne({
-    _id: sessionOid,
-    userId: userOid,
-  });
-  if (!session) {
-    return res.status(404).json({ success: false, error: 'Session not found' });
-  }
-  if (session.status === 'completed' && session.score) {
-    return res.status(200).json({
-      success: true,
-      data: { sessionId: sessionOid.toString(), score: session.score, alreadyScored: true },
-    });
-  }
-  if (session.status === 'abandoned') {
-    return res.status(400).json({ success: false, error: 'Session was abandoned' });
-  }
-
-  const entries = (session.questions ?? []) as {
-    questionId: ObjectId;
-    userAnswer: import('@simtest/shared').UserAnswer;
-    timeSpent: number | null;
-    flagged?: boolean;
-    type?: string;
-    correctAnswer?: string | null;
-    correctAnswers?: string[];
-    correctOrder?: string[];
-    correctMatches?: Record<string, string>;
-  }[];
-
   const flaggedQuestionIds = Array.isArray(req.body?.flaggedQuestionIds)
     ? (req.body.flaggedQuestionIds as unknown[]).filter((id): id is string => typeof id === 'string' && ObjectId.isValid(id))
     : [];
   const flaggedSet = new Set(flaggedQuestionIds);
 
-  const questionIds = entries.map((e) => e.questionId);
-  const questionDocs = await examDb.collection('questions')
-    .find({ _id: { $in: questionIds } })
-    .project({
-      subjectArea: 1,
-      type: 1,
-      correctAnswer: 1,
-      correctAnswers: 1,
-      correctOrder: 1,
-      correctMatches: 1,
-    })
-    .toArray();
-
-  const byId = new Map(questionDocs.map((q) => [
-    q._id.toString(),
-    {
-      subjectArea: q.subjectArea as SubjectArea,
-      type: q.type as string | undefined,
-      correctAnswer: q.correctAnswer as string | null | undefined,
-      correctAnswers: q.correctAnswers as string[] | undefined,
-      correctOrder: q.correctOrder as string[] | undefined,
-      correctMatches: q.correctMatches as Record<string, string> | undefined,
-    },
-  ]));
-
-  const normalizedEntries: SessionScoreEntry[] = entries.map((entry) => ({
-    questionId: entry.questionId.toString(),
-    userAnswer: entry.userAnswer,
-    timeSpent: entry.timeSpent,
-    type: entry.type,
-    correctAnswer: entry.correctAnswer,
-    correctAnswers: entry.correctAnswers,
-    correctOrder: entry.correctOrder,
-    correctMatches: entry.correctMatches,
-  }));
-
-  const platformSettings = await getPlatformSettings(db);
-  const scoringExam = getExam(getExamSlug(req));
-  const scoringConfig = resolveExamScoring({
-    mapping: {
-      default: platformSettings.scoring,
-      byCategory: platformSettings.scoringByCategory,
-      bySlug: platformSettings.scoringByExam,
-    },
-    slug: scoringExam?.slug,
-    category: scoringExam?.category,
-    examPassingPercentage: scoringExam?.examConfig.passingPercentage,
+  // Shared scoring + atomic completion pipeline (load, guard, score, flip).
+  const finalized = await finalizeExamSession({
+    examDb,
+    coreDb,
+    sessionOid,
+    userOid,
+    slug,
+    examSlug: getExamSlug(req),
+    flaggedIds: flaggedSet,
   });
-
-  const { updatedEntries: scoredEntries, score } = scoreSessionEntries(normalizedEntries, byId, scoringConfig, getExamSubjectKeys(getExamSlug(req)));
-  const scoredByQuestionId = new Map(scoredEntries.map((entry) => [entry.questionId, entry]));
-  const updatedEntries = entries.map((entry) => {
-    const scored = scoredByQuestionId.get(entry.questionId.toString());
-    return {
-      ...entry,
-      isCorrect: scored?.isCorrect ?? false,
-      flagged: flaggedSet.has(entry.questionId.toString()),
-    };
-  });
-
-  const completedAt = new Date();
-  await examDb.collection('exam_sessions').updateOne(
-    { _id: sessionOid },
-    {
-      $set: {
-        status: 'completed',
-        completedAt,
-        score,
-        questions: updatedEntries,
-      },
-    },
-  );
+  if (finalized.outcome === 'missing') {
+    return res.status(404).json({ success: false, error: 'Session not found' });
+  }
+  if (finalized.outcome === 'already') {
+    return res.status(200).json({
+      success: true,
+      data: { sessionId: sessionOid.toString(), score: finalized.score, alreadyScored: true },
+    });
+  }
+  if (finalized.outcome === 'abandoned') {
+    return res.status(400).json({ success: false, error: 'Session was abandoned' });
+  }
+  if (finalized.outcome === 'conflict') {
+    return res.status(409).json({ success: false, error: 'Session was already finalized' });
+  }
+  const { score, updatedEntries, scoredEntries, byId, completedAt } = finalized;
 
   // — Gamification: streak + XP + achievements —
   // 1) Look up the user to know if this is their first exam (for the bonus).

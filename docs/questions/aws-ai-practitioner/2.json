@@ -839,7 +839,6 @@
   "objectives": ["Describe data preparation for fine-tuning including curation, governance, labeling, and representativeness"],
   "tags": ["domain-3", "fine-tuning", "data-governance"],
   "isScenarioBased": false
-}
 },
 {
   "subjectArea": "Applications of Foundation Models",

@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from './helpers/mockReqRes.js';
-import handler from '../functions/sync/answers.js';
+import handler from '../functions/sync/answer.js';
 
 const mocks = vi.hoisted(() => ({
   requireUser: vi.fn(),
   getDb: vi.fn(),
-})));
+}));
 
 vi.mock('../src/auth.js', () => ({
   requireUser: mocks.requireUser,
@@ -24,7 +24,7 @@ describe('sync answers conflict edge cases', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireUser.mockResolvedValue({ _id: new ObjectId() } as never);
-  };
+  });
 
   it('returns 409 conflict when session is already submitted', async () => {
     const sessionId = new ObjectId();

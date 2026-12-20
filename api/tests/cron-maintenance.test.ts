@@ -17,7 +17,7 @@ vi.mock('../src/cronAuth.js', () => ({
 
 vi.mock('../src/db.js', () => ({
   getDb: mocks.getDb,
-})));
+}));
 
 vi.mock('../src/maintenance.js', () => ({
   activateMaintenanceWindow: mocks.activateMaintenanceWindow,
@@ -60,7 +60,7 @@ describe('maintenance cron handlers', () => {
 
     const body = res.body as {
       success: boolean;
-      data: { started: number; errors: Array<{ error: string }} };
+      data: { started: number; errors: Array<{ error: string }> };
     };
     expect(body.success).toBe(true);
     expect(body.data.started).toBe(1);

@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../../src/auth.js';
 import { getDb } from '../../../src/db.js';
 import { logActivity } from '../../../src/activityLog.js';
@@ -37,9 +38,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             db.collection('payment_submissions').countDocuments({ status: 'pending' }),
         ]);
 
-        const mapped = await Promise.all([
+        // One batched user lookup instead of N+1, and a flat Promise.all over
+        // the per-row mappers (the old code awaited an array containing the
+        // promise array, serializing pending promises into the response).
+        const submitterIds = [...new Set(
+            items.map((row: any) => row.userId?.toString()).filter((id: unknown): id is string => typeof id === 'string'),
+        )];
+        const submitters = submitterIds.length > 0
+            ? await db.collection('users')
+                .find({ _id: { $in: submitterIds.map((id) => new ObjectId(id)) } })
+                .project({ firstName: 1, lastName: 1, email: 1 })
+                .toArray()
+            : [];
+        const submittersById = new Map(submitters.map((u) => [u._id.toString(), u]));
+        const mapped = await Promise.all(
             items.map(async (row: any) => {
-                const user = await db.collection('users').findOne({ _id: row.userId });
+                const user = submittersById.get(row.userId?.toString());
                 return {
                     submissionNumber: row.submissionNumber,
                     user: user
@@ -58,7 +72,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                     createdAt: row.createdAt,
                 };
             }),
-        ]);
+        );
 
         return res.status(200).json({
             success: true,
@@ -209,10 +223,35 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const now = new Date();
+    // Atomic claim: only one admin can take this submission out of the reviewable
+    // pool. Losers re-read and report the current state instead of double-granting.
+    const claimed = await db.collection('payment_submissions').updateOne(
+        { _id: submission._id, status: { $in: ['pending', 'reviewing'] } },
+        {
+            $set: {
+                status: 'processing',
+                updatedAt: now,
+                review: {
+                    reviewedBy: admin._id,
+                    reviewedAt: now,
+                    decision: body.decision,
+                    rejectionReason: null,
+                    adminNotes: body.adminNotes || null,
+                },
+            },
+        },
+    );
+    if (claimed.matchedCount === 0) {
+        const latest = await db.collection('payment_submissions').findOne({ _id: submission._id });
+        if (!latest) {
+            return res.status(404).json({ success: false, error: 'Submission not found' });
+        }
+        return res.status(409).json({ success: false, error: `Submission is already ${latest.status}` });
+    }
 
     if (body.decision === 'rejected') {
-        await db.collection('payment_submissions').updateOne(
-            { _id: submission._id },
+        const rejected = await db.collection('payment_submissions').updateOne(
+            { _id: submission._id, status: 'processing' },
             {
                 $set: {
                     status: 'rejected',
@@ -227,6 +266,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                 },
             },
         );
+        if (rejected.matchedCount === 0) {
+            return res.status(409).json({ success: false, error: 'Submission is no longer reviewable' });
+        }
 
         const user = await db.collection('users').findOne({ _id: submission.userId });
         if (user?.email) {
@@ -257,13 +299,42 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(400).json({ success: false, error: 'Plan no longer exists' });
     }
 
-    const subscription = await grantPremium(db, {
-        userId: submission.userId,
-        plan,
-        source: 'manual_payment',
-        paymentId: submission._id,
-        grantedBy: admin._id,
-    });
+    // Consume the promo before granting so a lost promo race cannot over-use it.
+    // The payment itself is real, so approval proceeds but is audit-logged.
+    if (submission.promoCode) {
+        const promo = await validatePromoCode(db, submission.userId, submission.promoCode);
+        if (promo.valid && promo.promo) {
+            const promoClaimed = await recordPromoUse(db, promo.promo._id, submission.userId, submission._id);
+            if (!promoClaimed) {
+                await logActivity(db, {
+                    actorId: admin._id,
+                    actorRole: 'admin',
+                    action: 'admin.payment.promo.limit_reached',
+                    targetType: 'payment_submission',
+                    targetId: submission._id,
+                    metadata: { promoCode: submission.promoCode, userId: submission.userId.toString() },
+                });
+            }
+        }
+    }
+
+    let subscription;
+    try {
+        subscription = await grantPremium(db, {
+            userId: submission.userId,
+            plan,
+            source: 'manual_payment',
+            paymentId: submission._id,
+            grantedBy: admin._id,
+        });
+    } catch (err) {
+        // Release the claim so the submission returns to the reviewable pool.
+        await db.collection('payment_submissions').updateOne(
+            { _id: submission._id, status: 'processing' },
+            { $set: { status: submission.status, updatedAt: new Date(), review: null } },
+        ).catch(() => undefined);
+        return res.status(500).json({ success: false, error: 'Failed to grant premium. The submission was returned to review.' });
+    }
     const channel = config.manual.channels.find((c: any) => c.id === submission.channel);
     if (channel) {
         const date = now.toISOString().slice(0, 10);
@@ -312,8 +383,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         } as never);
     }
 
-    await db.collection('payment_submissions').updateOne(
-        { _id: submission._id },
+    const finalized = await db.collection('payment_submissions').updateOne(
+        { _id: submission._id, status: 'processing' },
         {
             $set: {
                 status: 'approved',
@@ -333,22 +404,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             },
         },
     );
-
-    if (submission.promoCode) {
-        const promo = await validatePromoCode(db, submission.userId, submission.promoCode);
-        if (promo.valid && promo.promo) {
-            const claimed = await recordPromoUse(db, promo.promo._id, submission.userId, submission._id);
-            if (!claimed) {
-                await logActivity(db, {
-                    actorId: admin._id,
-                    actorRole: 'admin',
-                    action: 'admin.payment.promo.limit_reached',
-                    targetType: 'payment_submission',
-                    targetId: submission._id,
-                    metadata: { promoCode: submission.promoCode, userId: submission.userId.toString() },
-                });
-            }
-        }
+    if (finalized.matchedCount === 0) {
+        return res.status(409).json({ success: false, error: 'Submission changed state during approval' });
     }
 
     const user = await db.collection('users').findOne({ _id: submission.userId });

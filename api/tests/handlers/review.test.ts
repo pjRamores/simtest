@@ -167,7 +167,7 @@ it('falls back to DB choices and correctAnswer for legacy sessions without store
 
     expect(res.statusCode).toBe(200);
     const q = (res.body as any).data.questions[0];
-    expect(q.choices).toEqual(SESSION_CHOICES);
+    expect(q.choices).toEqual(DB_CHOICES);
     expect(q.correctAnswer).toBe('C'); // original DB answer
 });
 it('includes rationale in review response (rationale exposed after session is complete)', async () => {
@@ -206,7 +206,7 @@ it('filters questions by subjectArea when provided', async () => {
   expect(res.statusCode).toBe(200);
   const questions = (res.body as any).data.questions;
   expect(questions).toHaveLength(1);
-  expect(questions[0].id).toBe(scienceId.toString());
+  expect(questions[0]._id).toBe(scienceId.toString());
   expect(questions[0].subjectArea).toBe('Science');
 });
 
@@ -266,5 +266,6 @@ it('returns session metadata including score and completedAt', async () => {
   expect(sessionData.score.percentage).toBe(100);
   expect(sessionData.completedAt).toBeTruthy();
   expect(sessionData.totalQuestions).toBe(1);
-}
+});
+
 });

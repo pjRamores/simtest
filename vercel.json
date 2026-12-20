@@ -75,6 +75,42 @@
     {
       "path": "/api/cron/email-campaign-dispatch",
       "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/cron/expire-stale-submissions",
+      "schedule": "15 * * * *"
+    },
+    {
+      "path": "/api/cron/check-expired-subscriptions",
+      "schedule": "30 * * * *"
+    },
+    {
+      "path": "/api/cron/subscription-expiry-reminder",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/study-plan-reminders",
+      "schedule": "0 18 * * *"
+    },
+    {
+      "path": "/api/cron/study-plan-adaptation-check",
+      "schedule": "20 5 * * *"
+    },
+    {
+      "path": "/api/cron/reset-channel-daily-limits",
+      "schedule": "5 0 * * *"
+    },
+    {
+      "path": "/api/cron/reset-channel-monthly-limits",
+      "schedule": "10 0 1 * *"
+    },
+    {
+      "path": "/api/cron/check-channel-limits",
+      "schedule": "45 * * * *"
+    },
+    {
+      "path": "/api/cron/question-media-cleanup",
+      "schedule": "30 2 * * 0"
     }
   ],
     "rewrites": [

@@ -16,7 +16,7 @@ import {
 } from '@simtest/shared';
 import { pickQuestionSetForUser, type QuestionSetConfigDoc, registerQuestionSetAssignment } from '../../src/examSets.js';
 import { getExamDbForRequest, getExamSlug } from '../../src/examRequest.js';
-import { LimitReachedError, PaywallError, requireFeature, trackFeatureUsage } from '../../src/subscription.js';
+import { claimFeatureUsage, LimitReachedError, PaywallError, requireFeature } from '../../src/subscription.js';
 
 type ExamDifficulty = 'easy' | 'medium' | 'hard' | 'very_hard';
 const EXAM_DIFFICULTIES: readonly ExamDifficulty[] = Array.from(new Set<ExamDifficulty>([...(DIFFICULTIES as readonly ExamDifficulty[]), 'very_hard']));
@@ -295,15 +295,56 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     createdAt: now,
   };
 
-  const result = await examDb.collection('exam_sessions').insertOne(sessionDoc);
-  await registerQuestionSetAssignment(examDb, userOid, questionSet.setId, result.insertedId);
-  if (userExists) {
-    await trackFeatureUsage(coreDb, userOid, 'mock_exam_access', 'monthly');
+  let insertedId;
+  try {
+    const result = await examDb.collection('exam_sessions').insertOne(sessionDoc);
+    insertedId = result.insertedId;
+  } catch (err: any) {
+    if (err?.code === 11000) {
+      // Lost the race: another concurrent start created the in-progress session.
+      const existing = await examDb.collection('exam_sessions').findOne({ userId: userOid, status: 'in_progress' }, { projection: { _id: 1 } });
+      return res.status(409).json({
+        success: false,
+        error: 'You already have an in-progress mock exam. Resume it before starting a new one.',
+        sessionId: existing?._id?.toString(),
+      });
+    }
+    throw err;
   }
+  if (userExists) {
+    try {
+      // Atomic re-check: concurrent starters beyond the limit lose here.
+      await claimFeatureUsage(coreDb, userOid, 'mock_exam_access');
+    } catch (err) {
+      // Release the session we just created so the user is not stuck with an unmetered session.
+      await examDb.collection('exam_sessions').deleteOne({ _id: insertedId, userId: userOid, status: 'in_progress' }).catch(() => undefined);
+      if (err instanceof LimitReachedError) {
+        return res.status(429).json({
+          success: false,
+          error: `You've used ${err.used} of ${err.limit} mock exams this month. Upgrade to Premium for unlimited access.`,
+          featureId: err.featureId,
+          used: err.used,
+          limit: err.limit,
+          period: err.period,
+          upgradeUrl: '/pricing',
+        });
+      }
+      if (err instanceof PaywallError) {
+        return res.status(403).json({
+          success: false,
+          error: 'This feature requires Premium.',
+          featureId: err.featureId,
+          upgradeUrl: '/pricing',
+        });
+      }
+      throw err;
+    }
+  }
+  await registerQuestionSetAssignment(examDb, userOid, questionSet.setId, insertedId);
   return res.status(201).json({
     success: true,
     data: {
-      sessionId: result.insertedId.toString(),
+      sessionId: insertedId.toString(),
       setId: questionSet.setId,
       totalQuestions: sessionQuestions.length,
       timeLimit: config.timeLimit,

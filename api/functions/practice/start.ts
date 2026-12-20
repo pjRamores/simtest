@@ -12,7 +12,7 @@ import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getExamDbForRequest } from '../../src/examRequest.js';
 import { defaultPracticeSessionCard, PRACTICE_LIMITS, selectCardsForSession } from '../../src/practice.js';
-import { isPremiumActive, LimitReachedError, normalizeSubscription, PaywallError, requireFeature, trackFeatureUsage } from '../../src/subscription.js';
+import { claimFeatureUsage, isPremiumActive, LimitReachedError, normalizeSubscription, PaywallError, requireFeature } from '../../src/subscription.js';
 import { getPaymentConfig } from '../../src/paymentConfig.js';
 import type { PracticeMode, PracticeStartPayload, PracticeStartResponse, MatchPrompt, QuestionChoice, RichContentBlock, SubjectArea } from '@simtest/shared';
 import { PRACTICE_MODES } from '@simtest/shared';
@@ -74,8 +74,8 @@ const paymentConfig = await getPaymentConfig(coreDb);
 const questionLimitFeature = paymentConfig.featureGating.features.find((f) => f.id === 'practice_question_count');
 const sub = normalizeSubscription(user as unknown as Record<string, unknown>);
 const tier = isPremiumActive(sub) ? 'premium' : 'free';
-const configuredMax = questionLimitFeature?.hasLimit && questionLimitFeature.limits ? questionLimitFeature.limits[tier] : null;
-const maxQuestions = configuredMax !== null ? Math.min(baseMaxQuestions, configuredMax) : baseMaxQuestions;
+const configuredMax = questionLimitFeature?.hasLimit && questionLimitFeature.limits ? questionLimitFeature.limits[tier] ?? null : null;
+const maxQuestions = configuredMax != null ? Math.min(baseMaxQuestions, configuredMax) : baseMaxQuestions;
 
 const { dueCards, newCards, weakSubjects } = await selectCardsForSession(examDb, user._id, {
   mode,
@@ -187,7 +187,33 @@ const data: PracticeStartResponse & { weakSubjects: string[] } = {
   weakSubjects,
 };
 
-await trackFeatureUsage(coreDb, user._id, 'practice_test_access', 'daily');
+try {
+  // Atomic re-check: concurrent starters beyond the daily limit lose here.
+  await claimFeatureUsage(coreDb, user._id, 'practice_test_access');
+} catch (err) {
+  // Release the session we just created so the user is not stuck with an unmetered session.
+  await examDb.collection('practice_sessions').deleteOne({ _id: ins.insertedId, userId: user._id, status: 'in_progress' }).catch(() => undefined);
+  if (err instanceof LimitReachedError) {
+    return res.status(429).json({
+      success: false,
+      error: `You've used ${err.used} of ${err.limit} practice tests today. Upgrade to Premium for unlimited access.`,
+      featureId: err.featureId,
+      used: err.used,
+      limit: err.limit,
+      period: err.period,
+      upgradeUrl: '/pricing',
+    });
+  }
+  if (err instanceof PaywallError) {
+    return res.status(403).json({
+      success: false,
+      error: 'This feature requires Premium.',
+      featureId: err.featureId,
+      upgradeUrl: '/pricing',
+    });
+  }
+  throw err;
+}
 
 return res.status(200).json({ success: true, data });
 }

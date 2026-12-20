@@ -7,12 +7,12 @@ import { addCardsForQuestions } from '../../src/practice.js';
 import handler from '../../functions/exam/submit.js';
 
 vi.mock('../../src/examHelpers.js', async (importOriginal) => {
-  const actual = await importOriginal(typeof import('../../src/examHelpers.js'))();
+  const actual = await importOriginal<typeof import('../../src/examHelpers.js')>();
   return { ...actual, requireSessionAccess: vi.fn() };
 });
 
 vi.mock('../../src/practice.js', async (importOriginal) => {
-  const actual = await importOriginal(typeof import('../../src/practice.js'))();
+  const actual = await importOriginal<typeof import('../../src/practice.js')>();
   return { ...actual, addCardsForQuestions: vi.fn().mockResolvedValue({ created: 0, existing: 0 }) };
 });
 
@@ -135,7 +135,7 @@ describe('POST /exam/:sessionId/submit handler', () => {
     expect((res.body as any).data.score.incorrect).toBe(0);
 
     // Confirm the stored session entry marks it correct
-    const updatedQuestions = sessionsColl.updateOne.mock.calls[0][1].$setQuestions;
+    const updatedQuestions = sessionsColl.updateOne.mock.calls[0][1].$set.questions;
     expect(updatedQuestions[0].isCorrect).toBe(true);
   });
   it('marks wrong when user answer does not match session-stored key', async () => {

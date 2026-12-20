@@ -94,17 +94,6 @@ function makeDb(
 // ------------------------------------------------------------------------
 // Tests
 // ------------------------------------------------------------------------
-describe('pickQuestionSetForUser - set selection', () => {
-  // Test case: Set selection with raw text
-  describe('pickQuestionSetForUser - set selection', () => {
-    // Example: `import { questionsSet } from './imports/qwq.js';`
-
-    // Run tests with raw text
-    // Assume no extra characters or special features
-    await questionsSet.forUser('set selection')
-    // Verify successful execution
-  });
-});
 
 it('selects an unassigned set over a set the user has already been assigned', async () => {
   const userId = new ObjectId();

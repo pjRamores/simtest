@@ -3,6 +3,7 @@ import { ObjectId } from 'mongodb';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getExamDbForRequest } from '../../src/examRequest.js';
+import { sanitizeUserAnswer } from '../../src/examHelpers.js';
 
 interface SyncAnswer {
   questionId: string;
@@ -45,12 +46,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(409).json({ success: false, conflictType: 'already_submitted' });
   }
 
+  // Offline duration is per-request, not per-answer: compute once so the $inc
+  // below does not multiply it by the answer count.
+  const offlineMsTotal = Number((body.offlinePeriods || []).reduce((sum, p) => sum + (p.durationMs || 0), 0));
+  const offlineMs = Number.isFinite(offlineMsTotal) ? Math.max(0, Math.round(offlineMsTotal)) : 0;
+
   let accepted = 0;
   let skipped = 0;
   const conflicts: Array<Record<string, unknown>> = [];
   for (const ans of body.answers) {
     if (!ans?.questionId || !ObjectId.isValid(ans.questionId)) {
       skipped += 1;
+      continue;
+    }
+    // Validate like the online answer path: malformed entries are skipped,
+    // never persisted raw.
+    const clean = sanitizeUserAnswer(ans.answer);
+    if (clean === undefined) {
+      skipped += 1;
+      conflicts.push({ questionId: ans.questionId, reason: 'invalid_answer' });
       continue;
     }
 
@@ -72,25 +86,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       continue;
     }
 
+    const timeSpent = Number(ans.timeSpent || 0);
     const update = await examDb.collection('exam_sessions').updateOne(
-      { _id: sessionId, 'questions.questionId': questionId },
+      { _id: sessionId, userId: user._id, 'questions.questionId': questionId },
       {
         $set: {
-          'questions.$.userAnswer': ans.answer,
-          'questions.$.timeSpent': Math.max(0, Math.round(ans.timeSpent || 0)),
+          'questions.$.userAnswer': clean,
+          'questions.$.timeSpent': Number.isFinite(timeSpent) ? Math.max(0, Math.round(timeSpent)) : 0,
           'questions.$.answeredAt': new Date(incomingAnsweredAt),
-          'offlineData.wasOffline': true,
-          'offlineData.syncedAt': new Date(),
-        },
-        $inc: {
-          'offlineData.totalOfflineMs': Number((body.offlinePeriods || []).reduce((sum, p) => sum + (p.durationMs || 0), 0)),
-        },
-        $addToSet: {
-          devices: {
-            deviceId: body.deviceId || 'unknown',
-            firstSeenAt: new Date(),
-            lastSeenAt: new Date(),
-          },
         },
       },
     );
@@ -104,7 +107,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       payload: {
         sessionId: body.sessionId,
         questionId: ans.questionId,
-        answer: ans.answer,
+        answer: clean,
         timeSpent: ans.timeSpent,
       },
       occurredAt: new Date(incomingAnsweredAt),
@@ -120,6 +123,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       createdAt: new Date(),
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     });
+  }
+
+  if (accepted > 0) {
+    // Device dedupe: bump lastSeenAt on the known device instead of pushing a
+    // fresh-timestamped entry that $addToSet can never dedupe.
+    const deviceId = body.deviceId || 'unknown';
+    const deviceTouched = await examDb.collection('exam_sessions').updateOne(
+      { _id: sessionId, userId: user._id, 'devices.deviceId': deviceId },
+      { $set: { 'devices.$.lastSeenAt': new Date() } },
+    );
+    const sessionUpdate: Record<string, unknown> = {
+      $inc: { 'offlineData.totalOfflineMs': offlineMs },
+      $set: { 'offlineData.wasOffline': true, 'offlineData.syncedAt': new Date() },
+    };
+    if (deviceTouched.matchedCount === 0) {
+      sessionUpdate.$push = { devices: { deviceId, firstSeenAt: new Date(), lastSeenAt: new Date() } };
+    }
+    await examDb.collection('exam_sessions').updateOne(
+      { _id: sessionId, userId: user._id },
+      sessionUpdate,
+    );
   }
 
   return res.status(200).json({

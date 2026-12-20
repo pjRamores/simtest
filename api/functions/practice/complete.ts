@@ -78,8 +78,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const startedAt = session.startedAt instanceof Date ? session.startedAt : new Date(session.startedAt);
   const durationMs = Math.max(0, completedAt.getTime() - startedAt.getTime());
 
-  await examDb.collection('practice_sessions').updateOne(
-    { _id: sessionOid },
+  // Atomic transition: only the first concurrent complete flips the status.
+  // Losers re-read and take the idempotent already-completed path.
+  const claimed = await examDb.collection('practice_sessions').updateOne(
+    { _id: sessionOid, userId: user._id, status: { $ne: 'completed' } },
     {
       $set: {
         status: 'completed',
@@ -91,6 +93,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     },
   );
+  if (claimed.matchedCount === 0) {
+    const latest = await examDb.collection('practice_sessions').findOne({ _id: sessionOid, userId: user._id });
+    if (latest?.status === 'completed') {
+      return res.status(200).json({
+        success: true,
+        data: {
+          sessionId: sessionOid.toString(),
+          totalAnswered: latest.totalAnswered ?? 0,
+          totalCorrect: latest.totalCorrect ?? 0,
+          accuracyPct: latest.accuracyPct ?? 0,
+          durationMs: latest.durationMs ?? 0,
+          alreadyCompleted: true,
+        },
+      });
+    }
+    return res.status(409).json({ success: false, error: 'Session was already finalized' });
+  }
 
   // Gamification: stats + XP + weekly challenge + achievements
   await bumpStats(coreDb, user._id, slug, {

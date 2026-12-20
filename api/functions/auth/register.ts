@@ -7,7 +7,8 @@ import { logActivity } from '../../src/activityLog.js';
 import { getPlatformSettings } from '../../src/platformSettings.js';
 import { defaultSubscription } from '../../src/subscription.js';
 import { validateEmail, validatePassword, VERIFICATION_TOKEN_EXPIRY_HOURS } from '@simtest/shared';
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+import { withSecurity } from '../../src/security/middleware.js';
+async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method != 'POST') {
         return res.status(405).json({ success: false, error: 'Method not allowed' });
     }
@@ -112,3 +113,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     });
 }
+
+export default withSecurity({ endpoint: 'POST /api/auth/register' })(handler);

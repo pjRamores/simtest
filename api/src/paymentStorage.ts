@@ -40,6 +40,9 @@ export async function uploadPaymentScreenshot(input: { userId: string; filename:
   const key = `payment-screenshots/${input.userId}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
 
   if (!s3 || !BUCKET) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Payment screenshot storage is not configured');
+    }
     const b64 = input.buffer.toString('base64');
     return {
       key,

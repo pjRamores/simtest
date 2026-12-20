@@ -12,7 +12,9 @@ import { issueCaptcha, verifyCaptcha } from '../../src/captcha.js';
 import { clientIp, rateLimit } from '../../src/oidc/rateLimit.js';
 import { emptyResolution, emptyVerification, nextTicketNumber, type SupportTicketDoc } from '../../src/support.js';
 import { sendTicketReceivedEmail } from '../../src/email.js';
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+import { withSecurity } from '../../src/security/middleware.js';
+
+async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'GET') {
     // GET /api/support/captcha — issue a new challenge.
     const c = issueCaptcha();
@@ -121,3 +123,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   return res.status(201).json({ success: true, data: { ticketNumber, ticketId: r.insertedId.toString() } });
 }
+
+// Auto-detected endpoint: keeps GET /api/support/captcha and POST distinct.
+export default withSecurity()(handler);

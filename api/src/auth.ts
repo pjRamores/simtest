@@ -23,6 +23,8 @@ export interface JwtPayload {
     userId: string;
     email: string;
     role: UserRole;
+    /** Session token id (present on tokens minted via signTokenWithSession). */
+    jti?: string;
     /** Issued-at timestamp in seconds (filled in automatically by jsonwebtoken). */
     iat?: number;
 }
@@ -89,6 +91,18 @@ export async function requireUser(req: VercelRequest, res: VercelResponse): Prom
     if (user.tokenInvalidatedAt && issuedAtMs && issuedAtMs < new Date(user.tokenInvalidatedAt).getTime()) {
         res.status(401).json({ success: false, error: 'Session expired. Please sign in again.' });
         return null;
+    }
+    // Per-session revocation: tokens minted with a jti are checked against the
+    // sessions table. Legacy tokens without a jti rely on tokenInvalidatedAt.
+    if (typeof payload.jti === 'string' && payload.jti) {
+        const revoked = await db.collection('user_sessions').findOne(
+            { jti: payload.jti, userId: user._id, revoked: true },
+            { projection: { _id: 1 } },
+        );
+        if (revoked) {
+            res.status(401).json({ success: false, error: 'Session expired. Please sign in again.' });
+            return null;
+        }
     }
     return user;
 }

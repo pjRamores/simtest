@@ -7,6 +7,16 @@ import { logActivity } from '../../../src/activityLog.js';
 
 const MAX_BYTES = Number(process.env.QUESTION_MEDIA_MAX_BYTES ?? 8 * 1024 * 1024);
 
+/** Magic-byte check for raster images; other types rely on the MIME allowlist + size cap. */
+function hasExpectedMagicBytes(buffer: Buffer, mimeType: string): boolean {
+  const b = buffer;
+  if (mimeType === 'image/jpeg') return b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+  if (mimeType === 'image/png') return b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+  if (mimeType === 'image/webp') return b.length > 12 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP';
+  if (mimeType === 'image/gif') return b.length > 6 && b.toString('ascii', 0, 6) === 'GIF87a' || b.length > 6 && b.toString('ascii', 0, 6) === 'GIF89a';
+  return true;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const admin = await requireAdmin(req, res);
   if (!admin) return;
@@ -132,6 +142,12 @@ async function createAsset(req: VercelRequest, res: VercelResponse, adminId: Obj
   if (!/^(image|audio|video)\/[a-z0-9.+-]+$/i.test(mimeType)) {
     return res.status(415).json({ success: false, error: 'Only image, audio, or video uploads are allowed' });
   }
+  // SVG can carry scripts and is served back with its stored Content-Type:
+  // never store it. Raster images must match their magic bytes (same check
+  // as payment screenshots) so a script can't ride in as image/png.
+  if (mimeType.toLowerCase() === 'image/svg+xml') {
+    return res.status(415).json({ success: false, error: 'SVG uploads are not allowed' });
+  }
   if (base64Data.length > Math.ceil(MAX_BYTES * 4 / 3) + 16) {
     return res.status(413).json({ success: false, error: 'Asset exceeds 8MB limit' });
   }
@@ -142,6 +158,9 @@ async function createAsset(req: VercelRequest, res: VercelResponse, adminId: Obj
   }
   if (buffer.length > MAX_BYTES) {
     return res.status(413).json({ success: false, error: 'Asset exceeds 8MB limit' });
+  }
+  if (!hasExpectedMagicBytes(buffer, mimeType.toLowerCase())) {
+    return res.status(400).json({ success: false, error: 'File content does not match its MIME type' });
   }
 
   const sha256 = createHash('sha256').update(buffer).digest('hex');

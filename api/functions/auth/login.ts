@@ -12,6 +12,7 @@ import { awardXp, updateDailyStreak } from '../../src/gamification.js';
 import { evaluateAchievements } from '../../src/achievements.js';
 import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
 import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../src/help.js';
+import { withSecurity } from '../../src/security/middleware.js';
 
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 
@@ -47,7 +48,7 @@ function lockedUntil(failedCount: number): Date | null {
   }
   return null;
 }
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
@@ -60,7 +61,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const emailKey = String(email).toLowerCase().trim();
   const denyLogin = (reason: string) =>
     // eslint-disable-next-line no-console
-    console.warn(`[auth/login] denied email=${emailKey || '(none)'} reason=${reason}`);
+    console.warn(`[auth/login] denied email=${emailKey ? emailKey.replace(/^(.).*(@.*)$/, '$1***$2') : '(none)'} reason=${reason}`);
 
   const db = await getDb();
   const user = await db.collection('users').findOne({ email: emailKey });
@@ -235,3 +236,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     },
   });
 }
+
+export default withSecurity({ endpoint: 'POST /api/auth/login' })(handler);

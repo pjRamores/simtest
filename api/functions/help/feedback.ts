@@ -1,8 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getDb } from '../../src/db.js';
 import { resolveOptionalUser } from '../../src/help.js';
+import { withSecurity } from '../../src/security/middleware.js';
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -17,7 +18,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (typeof helpfulRaw !== 'boolean') {
     return res.status(400).json({ success: false, error: 'Body.helpful must be boolean' });
   }
-  const comment = String((req.body as { comment?: unknown } | undefined)?.comment ?? '').trim();
+  const comment = String((req.body as { comment?: unknown } | undefined)?.comment ?? '').trim().slice(0, 2000);
+  const userAgent = String(req.headers['user-agent'] ?? '').slice(0, 500) || null;
 
   const db = await getDb();
   const article = await db.collection('help_articles').findOne({ slug, status: 'published' });
@@ -40,9 +42,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       comment: comment || null,
       userId: user?._id ?? null,
       createdAt: new Date(),
-      userAgent: req.headers['user-agent'] ?? null,
+      userAgent,
     }),
   ]);
 
   return res.status(200).json({ success: true, data: { recorded: true } });
 }
+
+export default withSecurity({ endpoint: 'POST /api/help/feedback' })(handler);

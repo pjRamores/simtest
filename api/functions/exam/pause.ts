@@ -3,7 +3,7 @@ import { requireSessionAccess } from '../../src/examHelpers.js';
 
 function parseDate(value: unknown): Date | null {
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
-  if (typeof value === 'string' && typeof value === 'number') {
+  if (typeof value === 'string' || typeof value === 'number') {
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? null : d;
   }

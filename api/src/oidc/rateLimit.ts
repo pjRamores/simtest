@@ -7,6 +7,7 @@
  * this without changing call sites.
  */
 import type { VercelRequest } from '@vercel/node';
+import { extractClientIp } from '../security/requestContext.js';
 
 interface Bucket {
   hits: number[];
@@ -15,12 +16,9 @@ interface Bucket {
 const STORE = new Map<string, Bucket>();
 
 export function clientIp(req: VercelRequest): string {
-  const fwd = req.headers['x-forwarded-for'];
-  if (typeof fwd === 'string' && fwd.length > 0) return fwd.split(',')[0]!.trim();
-  if (Array.isArray(fwd) && fwd[0]) return fwd[0]!.split(',')[0]!.trim();
-  const real = req.headers['x-real-ip'];
-  if (typeof real === 'string' && real) return real;
-  return req.socket?.remoteAddress ?? 'unknown';
+  // Single choke point: trusted-proxy handling lives in extractClientIp.
+  const ip = extractClientIp(req);
+  return ip === '0.0.0.0' ? 'unknown' : ip;
 }
 
 export function rateLimit(args: { bucket: string; key: string; limit: number; windowMs: number }): { allowed: boolean; retryAfterSec: number } {

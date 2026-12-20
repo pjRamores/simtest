@@ -1,13 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
-import { getDb } from '../../../src/db.js';
+import { getDb } from '../../src/db.js';
 import * as bcrypt from '@node-rs/bcrypt';
-import { signTokenWithSession } from '../../../src/security/sessions.js';
-import { updateDailyStreak } from '../../../src/gamification.js';
-import handler from '../../../functions/auth/login.js';
+import { signTokenWithSession } from '../../src/security/sessions.js';
+import { updateDailyStreak } from '../../src/gamification.js';
+import handler from '../../functions/auth/login.js';
 
 vi.mock('../../src/db.js', () => ({ getDb: vi.fn() }));
+vi.mock('../../src/security/middleware.js', () => ({ withSecurity: () => (handler: unknown) => handler }));
 vi.mock('@node-rs/bcrypt', () => ({ verify: vi.fn() }));
 vi.mock('../../src/security/sessions.js', () => ({ signTokenWithSession: vi.fn() }));
 vi.mock('../../src/security/requestContext.js', () => ({ extractClientIp: vi.fn().mockReturnValue('127.0.0.1') }));
@@ -16,12 +17,12 @@ vi.mock('../../src/email.js', () => ({ sendAccountLockedEmail: vi.fn() }));
 vi.mock('../../src/gamification.js', () => ({
   awardXp: vi.fn(),
   updateDailyStreak: vi.fn(),
-})));
+}));
 vi.mock('../../src/achievements.js', () => ({ evaluateAchievements: vi.fn() }));
 vi.mock('../../src/subscription.js', () => ({
   isPremiumActive: vi.fn().mockReturnValue(false),
   normalizeSubscription: vi.fn().mockReturnValue({}),
-})));
+}));
 vi.mock('../../src/help.js', () => ({
   normalizeContextualPage: vi.fn().mockReturnValue('/dashboard'),
   checkOnboardingTriggers: vi.fn().mockReturnValue(null),
@@ -50,12 +51,10 @@ function makeUser(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
-describe('POST /auth/login handler', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockSignTokenWithSession.mockResolvedValue({ token: 'signed-jwt-token' } as any);
-    mockUpdateDailyStreak.mockResolvedValue({ info: {}, firstOfDay: false } as any);
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+  mockSignTokenWithSession.mockResolvedValue({ token: 'signed-jwt-token' } as any);
+  mockUpdateDailyStreak.mockResolvedValue({ info: {}, firstOfDay: false } as any);
 });
 // — Method guard —
 

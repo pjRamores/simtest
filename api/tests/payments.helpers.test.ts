@@ -17,7 +17,6 @@ const basePlan: PremiumPlan = {
   usedBy: [],
   createdAt: new Date().toISOString(),
   createdBy: 'test',
-  ...overrides,
 };
 
 function promo(overrides: Partial<PromoCode>): PromoCode {

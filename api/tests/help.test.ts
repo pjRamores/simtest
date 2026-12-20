@@ -112,7 +112,7 @@ it('gets article detail with related articles', async () => {
 
   expect(res.statusCode).toBe(200);
   const body = res.body as {
-    data: { article: { slug: string; title: string }; relatedArticles: Array<{ slug: string }> } };
+    data: { article: { slug: string; title: string }; relatedArticles: Array<{ slug: string }> };
   };
   expect(body.data.article.slug).toBe('how-practice-test-works');
   expect(body.data.article.title).toBe('How Practice Tests Work');
@@ -148,7 +148,6 @@ it('search returns highlighted excerpts', async () => {
   const body = res.body as { data: { items: Array<{ excerpt: string }> } };
   expect(body.data.items[0]?.excerpt).toContain('<mark>');
   expect(updateOne).toHaveBeenCalledTimes(1);
-});
 });
 describe('contextual help and onboarding checks', () => {
   beforeEach(() => {

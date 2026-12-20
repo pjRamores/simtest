@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { getExamSubjectKeys } from '@simtest/share';
+import { getExamSubjectKeys } from '@simtest/shared';
 import { validateQuestionPayload } from '../functions/admin/questions/index.js';
 
 const subjects = getExamSubjectKeys('aws-ai-practitioner');
 
 function loadFixture(name: string): Record<string, unknown>[] {
-  const url = new URL(`../../../docs/questions/aws-ai-practitioner/${name}`, import.meta.url);
+  const url = new URL(`../../docs/questions/aws-ai-practitioner/${name}`, import.meta.url);
   return JSON.parse(readFileSync(fileURLToPath(url), 'utf8'));
 }
 
@@ -39,5 +39,5 @@ describe('AWS AI Practitioner question fixtures import cleanly', () => {
         expect(types.has('matching')).toBe(true);
       });
     });
-  })
+  }
 });

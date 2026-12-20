@@ -1,16 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { getAllExamDbs } from '../../src/db.js';
+import { requireCronAuth } from '../../src/cronAuth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
-  const secret = String(req.headers['x-cron-secret'] ?? '');
-  const expected = String(process.env.CRON_SECRET ?? '');
-  if (!expected || secret !== expected) {
-    return res.status(401).json({ success: false, error: 'Unauthorized' });
-  }
+  if (!requireCronAuth(req, res)) return;
 
   const examDbs = await getAllExamDbs();
   const staleSoftDeletedAt = new Date(Date.now() - 1000 * 60 * 60 * 24 * 14);

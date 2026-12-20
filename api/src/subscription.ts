@@ -239,6 +239,73 @@ export async function trackFeatureUsage(db: Db, userId: ObjectId, featureId: str
   return nextCount;
 }
 
+/**
+ * Atomically check a feature gate and consume one unit of usage.
+ * Throws PaywallError/LimitReachedError like requireFeature, but the
+ * check-and-increment happens in a single findOneAndUpdate so concurrent
+ * callers cannot both pass the check on the last remaining unit.
+ * Unlimited features fall back to plain tracking (no limit to bypass).
+ */
+export async function claimFeatureUsage(db: Db, userId: ObjectId, featureId: string): Promise<number> {
+  const config = await getPaymentConfig(db);
+  const user = (await db.collection('users').findOne({ _id: userId })) as WithId<Document> | null;
+  if (!user) throw new Error('User not found');
+  const feature = config.featureGating.features.find((f) => f.id === featureId);
+  if (!feature) throw new Error('Unknown feature');
+  if (config.activePaymentType === 'free') {
+    return getUsageCount(normalizeSubscription(user as Record<string, unknown>), featureId, feature.limitPeriod ?? 'total');
+  }
+  if (feature.accessLevel === 'disabled') throw new Error('Feature disabled');
+
+  const sub = normalizeSubscription(user as Record<string, unknown>);
+  const tier: SubscriptionTier = isPremiumActive(sub) ? 'premium' : 'free';
+  if (feature.accessLevel === 'premium' && tier !== 'premium') {
+    throw new PaywallError(featureId, 'Premium feature');
+  }
+  if (!feature.hasLimit || !feature.limits || !feature.limitPeriod) {
+    return trackFeatureUsage(db, userId, featureId, feature.limitPeriod ?? 'total');
+  }
+  const limit = feature.limits[tier];
+  if (limit === null) {
+    return trackFeatureUsage(db, userId, featureId, feature.limitPeriod);
+  }
+
+  const token = periodToken(feature.limitPeriod);
+  const nowIso = new Date().toISOString();
+  const path = `subscription.usage.${featureId}`;
+  const updated = (await db.collection('users').findOneAndUpdate(
+    {
+      _id: userId,
+      $or: [{ [`${path}.period`]: { $ne: token } }, { [`${path}.count`]: { $lt: limit } }],
+    },
+    [
+      {
+        $set: {
+          [path]: {
+            count: {
+              $cond: [{ $eq: [`$${path}.period`, token] }, { $add: [`$${path}.count`, 1] }, 1],
+            },
+            period: token,
+            lastUsedAt: nowIso,
+          },
+          updatedAt: new Date(),
+        },
+      },
+    ],
+    { returnDocument: 'after' },
+  )) as unknown as WithId<Document> | null;
+
+  if (!updated) {
+    const fresh = (await db.collection('users').findOne({ _id: userId })) as WithId<Document> | null;
+    const used = fresh
+      ? getUsageCount(normalizeSubscription(fresh as Record<string, unknown>), featureId, feature.limitPeriod)
+      : limit;
+    throw new LimitReachedError(featureId, used, limit, feature.limitPeriod);
+  }
+  const usage = (updated as unknown as Record<string, any>).subscription?.usage?.[featureId];
+  return typeof usage?.count === 'number' ? usage.count : limit;
+}
+
 export class PaywallError extends Error {
   featureId: string;
 

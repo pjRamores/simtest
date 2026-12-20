@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
-import { requireAdmin } from '../../../src/auth.js';
-import { getDb } from '../../../src/db.js';
-import handler from '../../../functions/admin/seo/index.js';
+import { requireAdmin } from '../../src/auth.js';
+import { getDb } from '../../src/db.js';
+import handler from '../../functions/admin/seo/index.js';
 
 vi.mock('../../src/auth.js', () => ({
   requireAdmin: vi.fn(),
@@ -16,20 +16,18 @@ vi.mock('../../src/activityLog.js', () => ({ logActivity: vi.fn() }));
 
 const mockRequireAdmin = vi.mocked(requireAdmin);
 const mockGetDb = vi.mocked(getDb);
-describe('admin SEO handler', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+beforeEach(() => {
+  vi.clearAllMocks();
 
-    mockRequireAdmin.mockResolvedValue({
-      _id: new ObjectId(),
-      email: 'a@b.test',
-      firstName: 'A',
-      lastName: 'B',
-      role: 'admin',
-      isActive: true,
-      isVerified: true,
-    } as never);
-  });
+  mockRequireAdmin.mockResolvedValue({
+    _id: new ObjectId(),
+    email: 'a@b.test',
+    firstName: 'A',
+    lastName: 'B',
+    role: 'admin',
+    isActive: true,
+    isVerified: true,
+  } as never);
 });
 it('rejects unknown resource', async () => {
   mockGetDb.mockResolvedValue(makeMockDb() as never);

@@ -218,6 +218,17 @@ async function setupIndexes() {
 
   const paymentSubmissions = db.collection('payment_submissions');
   await paymentSubmissions.createIndex({ submissionNumber: 1 }, { unique: true, name: 'submission_number_unique' });
+  // One live pending submission per user: concurrent double-submit fails fast
+  // on duplicate key instead of creating two pending rows.
+  await paymentSubmissions.createIndex(
+    { userId: 1 },
+    { unique: true, name: 'user_pending_unique', partialFilterExpression: { status: 'pending' } },
+  ).catch((err: unknown) => console.warn('[setup-indexes] user_pending_unique skipped:', (err as Error).message));
+  // A bank reference backs at most one live submission per channel.
+  await paymentSubmissions.createIndex(
+    { channel: 1, referenceNumber: 1 },
+    { unique: true, name: 'channel_reference_unique', partialFilterExpression: { status: { $in: ['pending', 'reviewing', 'processing', 'approved'] } } },
+  ).catch((err: unknown) => console.warn('[setup-indexes] channel_reference_unique skipped:', (err as Error).message));
   await paymentSubmissions.createIndex({ userId: 1, status: 1, createdAt: -1 }, { name: 'user_status_recent' });
   await paymentSubmissions.createIndex({ status: 1, createdAt: 1 }, { name: 'status_created' });
   await paymentSubmissions.createIndex({ expiresAt: 1 }, { name: 'expires_ttl', expireAfterSeconds: 0 });
@@ -311,6 +322,12 @@ async function createContentIndexes(db: Db) {
   await questionMediaAssets.createIndex({ isDeleted: 1, createdAt: -1 }, { name: 'media_active_recent' });
 
   // — Exam sessions: dashboards & monitor
+  // One in-progress mock exam per user: makes concurrent double-starts fail
+  // fast on duplicate key instead of creating two active sessions.
+  await db.collection('exam_sessions').createIndex(
+    { userId: 1 },
+    { name: 'user_in_progress_unique', unique: true, partialFilterExpression: { status: 'in_progress' } },
+  );
   await db.collection('exam_sessions').createIndex({ status: 1, startedAt: -1 }, { name: 'status_started' });
   await db.collection('exam_sessions').createIndex({ status: 1, completedAt: -1 }, { name: 'status_completed' });
   await db.collection('exam_sessions').createIndex({ userId: 1, setId: 1, createdAt: -1 }, { name: 'user_set_recent' });

@@ -24,7 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const isVerified = req.query.isVerified;
 
   const match: Record<string, unknown> = {};
-  if (role && (role === 'admin' || role === 're vie wee')) match.role = role;
+  if (role && (role === 'admin' || role === 'reviewee')) match.role = role;
   if (isActive === 'true') match.isActive = true;
   if (isActive === 'false') match.isActive = false;
   if (isVerified === 'true') match.isVerified = true;
@@ -34,6 +34,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     match.$or = [{ email: r }, { firstName: r }, { lastName: r }];
   }
 
+  // Hard cap: the export materializes every row in memory before sending.
+  const MAX_EXPORT_ROWS = 20000;
   const users = await db
     .collection('users')
     .aggregate([
@@ -50,6 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             lastLoginAt: 1,
         },
       },
+      { $limit: MAX_EXPORT_ROWS },
     ])
     .toArray();
 
@@ -81,7 +84,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     u.firstName ?? '',
     u.lastName ?? '',
     u.email ?? '',
-    u.role ?? 're vie wee',
+    u.role ?? 'reviewee',
     String(u.isActive ?? true),
     String(u.isVerified ?? false),
     u.createdAt instanceof Date ? u.createdAt.toISOString() : String(u.createdAt ?? ''),
@@ -107,7 +110,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 }
 
 function csvCell(value: string): string {
-  const needsQuote = /[",\n]/.test(value);
-  const escaped = value.replace(/"/g, '""');
+  // Neutralize formula injection: spreadsheet apps execute cells starting
+  // with =,+,-,@ even when quoted.
+  const safe = /^[=+\-@]/.test(value) ? `'${value}` : value;
+  const needsQuote = /[",\n]/.test(safe);
+  const escaped = safe.replace(/"/g, '""');
   return needsQuote ? `"${escaped}"` : escaped;
 }

@@ -78,6 +78,14 @@ export function sanitizePayload<T>(value: T): T {
   return clean(value, 0) as T;
 }
 
+/**
+ * Strip scripts, event-handler attributes, and javascript: URIs from an HTML
+ * string. Used for admin-authored HTML that is rendered raw in clients.
+ */
+export function sanitizeHtml(html: string): string {
+  return cleaningString(html);
+}
+
 function clean(value: unknown, depth: number): unknown {
   if (depth > MAX_DEPTH) return undefined;
   if (value === null || value === undefined) return value;

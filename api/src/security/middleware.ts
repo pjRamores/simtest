@@ -57,7 +57,7 @@ export interface WithSecurityOptions {
     maxBodyBytes?: number;
 }
 
-export type SecurityHandler = (req: VercelRequest, res: VercelResponse, ctx: SecurityContext) => Promise<void> | void;
+export type SecurityHandler = (req: VercelRequest, res: VercelResponse, ctx: SecurityContext) => unknown;
 
 const ADMIN_WHITELIST = new Set(
     (process.env.ADMIN_WHITELIST_IPS || '')

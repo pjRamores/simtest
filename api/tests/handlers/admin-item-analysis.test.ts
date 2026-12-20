@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { requireAdmin } from '../../src/auth.js';
 import { getExamDbForRequest } from '../../src/examRequest.js';
-import handler from '../functions/admin/item-analysis.js';
+import handler from '../../functions/admin/item-analysis.js';
 import { makeCollection, makeCursor, makeMockDb } from '../helpers/mockDb.js';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 
-vi.mock('../../../src/auth.js', () => ({ requireAdmin: vi.fn() }));
-vi.mock('../../../src/examRequest.js', () => ({ getExamDbForRequest: vi.fn() }));
+vi.mock('../../src/auth.js', () => ({ requireAdmin: vi.fn() }));
+vi.mock('../../src/examRequest.js', () => ({ getExamDbForRequest: vi.fn() }));
 
 const mockRequireAdmin = vi.mocked(requireAdmin);
 const mockGetExamDb = vi.mocked(getExamDbForRequest);
@@ -39,7 +39,7 @@ describe('admin item analysis handler', () => {
         makeCursor([
           {
             score: { correct: 1, total: 2 },
-            questions: [response(testId, 2, true, 'A'), { ...response(testId, 2, false, 'B') }, questionVersion: undefined }],
+            questions: [response(questionId, 2, true, 'A'), { ...response(questionId, 2, false, 'B'), questionVersion: undefined }],
           },
         ]),
       ),
@@ -76,7 +76,7 @@ describe('admin item analysis handler', () => {
       ),
     });
     const questions = makeCollection({
-      find: vi.fn().mockReturnValue(makeCursor([question(hardQuestionId, 1, 'Hard item')], question(easyQuestionId, 1, 'Easy item'))))
+      find: vi.fn().mockReturnValue(makeCursor([question(hardQuestionId, 1, 'Hard item'), question(easyQuestionId, 1, 'Easy item')]))
     });
     mockGetExamDb.mockResolvedValue(makeMockDb({ exam_sessions: sessions, questions }) as never);
 

@@ -4,10 +4,11 @@ import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
 import { getDb } from '../../src/db.js';
 import { sendVerificationEmail } from '../../src/email.js';
 import { logActivity } from '../../src/activityLog.js';
-import { getPlatformSettings } from '../../../src/platformSettings.js';
+import { getPlatformSettings } from '../../src/platformSettings.js';
 import handler from '../../functions/auth/register.js';
 
 vi.mock('../../src/db.js', () => ({ getDb: vi.fn() }));
+vi.mock('../../src/security/middleware.js', () => ({ withSecurity: () => (handler: unknown) => handler }));
 vi.mock('../../src/email.js', () => ({ sendVerificationEmail: vi.fn() }));
 vi.mock('../../src/activityLog.js', () => ({ logActivity: vi.fn() }));
 vi.mock('../../src/platformSettings.js', () => ({ getPlatformSettings: vi.fn() }));
@@ -16,17 +17,15 @@ const mockGetDb = vi.mocked(getDb);
 const mockSendVerificationEmail = vi.mocked(sendVerificationEmail);
 const mockLogActivity = vi.mocked(logActivity);
 const mockGetPlatformSettings = vi.mocked(getPlatformSettings);
-describe('POST /auth/register handler', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockGetPlatformSettings.mockResolvedValue({
-      registration: {
-        isOpen: true,
-        allowEmailSignup: true,
-        requireEmailVerification: true,
-      },
-    } as any);
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+  mockGetPlatformSettings.mockResolvedValue({
+    registration: {
+      isOpen: true,
+      allowEmailSignup: true,
+      requireEmailVerification: true,
+    },
+  } as any);
 });
 
 it('continues registration when verification email send fails', async () => {
@@ -101,7 +100,6 @@ it('does not send verification email when email verification is disabled', async
   const insertedUser = (users.insertOne as any).mock.calls[0][0];
   expect(insertedUser.isVerified).toBe(true);
   expect(insertedUser.verificationToken).toBeUndefined();
-});
 });
 
 describe('POST /auth/register handler - validation guards', () => {

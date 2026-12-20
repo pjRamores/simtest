@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { CONTACT_LIMITS, CONTACT_SUBJECTS, validateEmail } from '@simtest/shared';
 import { getDb } from '../src/db.js';
+import { withSecurity } from '../src/security/middleware.js';
 
 /**
  * POST /api/contact - public contact form.
@@ -10,7 +11,7 @@ import { getDb } from '../src/db.js';
  * per-email rate limit (CONTACT_LIMITS.maxPerHour), and stores the message
  * in `contact_messages` for the admin support dashboard.
  */
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ success: false, error: 'Method not allowed' });
@@ -54,3 +55,5 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
   return res.status(201).json({ success: true, data: { sent: true } });
 }
+
+export default withSecurity({ endpoint: 'POST /api/contact' })(handler);

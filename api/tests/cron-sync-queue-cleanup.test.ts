@@ -19,7 +19,7 @@ describe('sync queue cleanup cron', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireCronAuth.mockReturnValue(true);
-  };
+  });
 
   it('cleans expired and stale sync/recovery documents', async () => {
     const queueDeleteMany = vi.fn().mockResolvedValueOnce({ deletedCount: 3 }).mockResolvedValueOnce({ deletedCount: 7 });

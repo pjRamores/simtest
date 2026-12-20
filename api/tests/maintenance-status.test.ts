@@ -1,20 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from './helpers/mockReqRes.js';
-import { getDb } from '../../src/db.js';
-import { buildMaintenanceStatus } from '../../src/maintenance.js';
-import handler from '../../functions/maintenance/status.js';
+import { getDb } from '../src/db.js';
+import { buildMaintenanceStatus } from '../src/maintenance.js';
+import handler from '../functions/maintenance/status.js';
 
-vi.mock('../../src/db.js', () => ({
+vi.mock('../src/db.js', () => ({
   getDb: vi.fn(),
 }));
 
-vi.mock('../../src/maintenance.js', () => ({
+vi.mock('../src/maintenance.js', () => ({
   buildMaintenanceStatus: vi.fn(),
 }));
 
-const mockGetDb = vi.mock(getDb);
-const mockBuildMaintenanceStatus = vi.mock(buildMaintenanceStatus);
+const mockGetDb = vi.mocked(getDb);
+const mockBuildMaintenanceStatus = vi.mocked(buildMaintenanceStatus);
 
 describe('maintenance status endpoint', () => {
   beforeEach(() => {

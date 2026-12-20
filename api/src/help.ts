@@ -136,16 +136,25 @@ function escapeRegExp(input: string): string {
   return input.replace(/[.*+?^${()}|[\ ]\\]/g, '\\$&');
 }
 
+function escapeExcerptHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 export function highlightExcerpt(text: string, term: string, radius = 90): string {
   if (!text) return '';
-  if (!term.trim()) return text.slice(0, radius * 2);
-  const regex = new RegExp(escapeRegExp(term), 'i');
-  const match = regex.exec(text);
-  if (!match || match.index < 0) return text.slice(0, radius * 2);
+  // Escape before highlighting: excerpts render as raw HTML in clients, so any
+  // markup in the source body must be inert. Both sides are escaped so match
+  // offsets stay consistent.
+  const safeText = escapeExcerptHtml(text);
+  const safeTerm = escapeExcerptHtml(term);
+  if (!safeTerm.trim()) return safeText.slice(0, radius * 2);
+  const regex = new RegExp(escapeRegExp(safeTerm), 'i');
+  const match = regex.exec(safeText);
+  if (!match || match.index < 0) return safeText.slice(0, radius * 2);
   const start = Math.max(0, match.index - radius);
-  const end = Math.min(text.length, match.index + match[0].length + radius);
-  const chunk = text.slice(start, end);
-  return chunk.replace(regex, (m) => `<mark>${m}</mark>`);
+  const end = Math.min(safeText.length, match.index + match[0].length + radius);
+  const chunk = safeText.slice(start, end);
+  return chunk.replace(new RegExp(escapeRegExp(safeTerm), 'i'), (m) => `<mark>${m}</mark>`);
 }
 
 export async function resolveOptionalUser(db: Db, req: VercelRequest): Promise<(AuthedUser & { _id: ObjectId }) | null> {

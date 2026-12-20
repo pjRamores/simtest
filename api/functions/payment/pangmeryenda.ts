@@ -58,10 +58,13 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
     }
 
     const now = new Date();
-    await db.collection('pangmeryenda_transactions').updateOne(
-      { _id: tx._id },
+    // Atomic claim: only the first concurrent webhook leaves the terminal-state
+    // guard behind. Losers see matchedCount 0 and take the idempotent path.
+    const claimed = await db.collection('pangmeryenda_transactions').updateOne(
+      { _id: tx._id, status: { $nin: ['completed', 'failed', 'cancelled', 'processing'] } },
       {
         $set: {
+          status: 'processing',
           webhookReceived: true,
           webhookReceivedAt: now,
           webhookPayload: req.body ?? null,
@@ -70,14 +73,28 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
         },
       },
     );
-    
+    if (claimed.matchedCount === 0) {
+      return res.status(200).json({ received: true, idempotent: true });
+    }
+
     if (payload.event === 'payment.completed' || payload.status === 'completed') {
       const plan = getPlanById(config, String(tx.planId));
       if (!plan) {
-        await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id }, { $set: { status: 'failed', errorMessage: 'Plan not found', updatedAt: new Date() } });
+        await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id, status: 'processing' }, { $set: { status: 'failed', errorMessage: 'Plan not found', updatedAt: new Date() } });
         return res.status(200).json({ received: true });
       }
-      
+
+      // Consume the promo before granting so concurrent webhooks cannot over-use it.
+      // The payment itself is real, so a lost promo race still grants premium but is
+      // flagged on the transaction for ops reconciliation.
+      let promoClaimed = true;
+      if (tx.promoCode) {
+        const promo = await validatePromoCode(db, tx.userId, String(tx.promoCode));
+        if (promo.valid && promo.promo) {
+          promoClaimed = await recordPromoUse(db, promo.promo._id, tx.userId, null);
+        }
+      }
+
       const sub = await grantPremium(db, {
         userId: tx.userId,
         plan,
@@ -85,19 +102,13 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
         paymentId: tx._id,
       });
 
-      if (tx.promoCode) {
-        const promo = await validatePromoCode(db, tx.userId, String(tx.promoCode));
-        if (promo.valid && promo.promo) {
-          await recordPromoUse(db, promo.promo._id, tx.userId, null);
-        }
-      }
-
       await db.collection('pangmeryenda_transactions').updateOne(
-        { _id: tx._id },
+        { _id: tx._id, status: 'processing' },
         {
           $set: {
             status: 'completed',
             completedAt: new Date(),
+            promoClaimed,
             'subscriptionGranted.applied': true,
             'subscriptionGranted.startDate': sub.premium?.startDate ? new Date(sub.premium.startDate) : null,
             'subscriptionGranted.endDate': sub.premium?.endDate ? new Date(sub.premium.endDate) : null,
@@ -105,7 +116,7 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
           },
         },
       );
-      
+
       const user = await db.collection('users').findOne({ _id: tx.userId });
       if (user?.email) {
         await sendPangMeryendaPaymentConfirmedEmail(user.email, {
@@ -115,9 +126,9 @@ if (req.method === 'POST' && (url.includes('/webhook') || req.query.action === '
         }).catch(() => undefined);
       }
     } else if (payload.event === 'payment.failed' || payload.status === 'failed') {
-      await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id }, { $set: { status: 'failed', updatedAt: new Date() } });
+      await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id, status: 'processing' }, { $set: { status: 'failed', updatedAt: new Date() } });
     } else if (payload.event === 'payment.refunded' || payload.status === 'refunded') {
-      await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id }, { $set: { status: 'refunded', updatedAt: new Date() } });
+      await db.collection('pangmeryenda_transactions').updateOne({ _id: tx._id, status: 'processing' }, { $set: { status: 'refunded', updatedAt: new Date() } });
     }
   } catch {
     // Always acknowledge webhook deliveries so retries do not storm.

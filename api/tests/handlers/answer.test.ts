@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
-import { requireSessionAccess } from '../../../src/examHelpers.js';
-import handler from '../../../functions/exam/answer.js';
+import { requireSessionAccess } from '../../src/examHelpers.js';
+import handler from '../../functions/exam/answer.js';
 
 vi.mock('../../src/examHelpers.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../src/examHelpers.js')>();
@@ -77,7 +77,7 @@ describe('POST /exam/:sessionId/answer handler', () => {
 
     await handler(req, res);
 
-    expect(res.statusCode).toBe(404);
+    expect(res.statusCode).toBe(400);
     expect((res.body as any).error).toMatch(/invalid answer/i);
   });
 

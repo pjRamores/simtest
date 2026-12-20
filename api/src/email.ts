@@ -24,7 +24,7 @@ function panel(inner: string, accent = '#4f46e5'): string {
 async function safeSend(args: { to: string; subject: string; html: string; replyTo?: string }): Promise<void> {
   if (!process.env.RESEND_API_KEY) {
     // eslint-disable-next-line no-console
-    console.log(`[email:noop] to=${args.to} subject=${args.subject}`);
+    console.log(`[email:noop] to=${args.to.replace(/^(.).*(@.*)$/, '$1***$2')} subject=${args.subject}`);
     return;
   }
   await resend.emails.send({

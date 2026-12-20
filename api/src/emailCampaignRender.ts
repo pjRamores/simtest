@@ -4,6 +4,8 @@
  * with a mandatory unsubscribe footer.
  */
 
+import { sanitizeHtml } from './security/sanitize.js';
+
 const APP_URL = process.env.APP_URL || 'http://localhost:5173';
 
 function escapeHtml(s: string): string {
@@ -115,7 +117,7 @@ export function wrapEmail(innerHtml: string, ctx: PersonalizationContext): strin
 /** Full render pipeline: tokens -> (markdown|html) -> shell. */
 export function renderCampaignHtml(body: string, format: 'markdown' | 'html', ctx: PersonalizationContext): string {
   const tokenized = applyTokens(body, ctx);
-  const inner = format === 'markdown' ? markdownToHtml(tokenized) : tokenized;
+  const inner = format === 'markdown' ? markdownToHtml(tokenized) : sanitizeHtml(tokenized);
   return wrapEmail(inner, ctx);
 }
 

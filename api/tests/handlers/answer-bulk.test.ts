@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
 import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
 import { makeCollection, makeMockDb } from '../helpers/mockDb.js';
-import { requireSessionAccess } from '../../../src/examHelpers.js';
-import handler from '../../../functions/exam/answer-bulk.js';
+import { requireSessionAccess } from '../../src/examHelpers.js';
+import handler from '../../functions/exam/answer-bulk.js';
 
 vi.mock('../../src/examHelpers.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../src/examHelpers.js')>();
@@ -122,7 +122,7 @@ describe('POST /exam/:sessionId/answer-bulk handler', () => {
     // Only one valid operation should have been issued
     const bulkWriteOps = sessionsColl.bulkWrite.mock.calls[0][0];
     expect(bulkWriteOps).toHaveLength(1);
-    expect(bulkWriteOps[0].updateOne.filter('questions.questionId').toString()).toBe(validId.toString());
+    expect(bulkWriteOps[0].updateOne.filter['questions.questionId'].toString()).toBe(validId.toString());
   });
 
   it('persists all valid answers in one bulkWrite call and reports modified count', async () => {

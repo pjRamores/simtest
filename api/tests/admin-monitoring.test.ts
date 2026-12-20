@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ObjectId } from 'mongodb';
-import { makeMockRequest, makeMockResponse } from '../helpers/mockReqRes.js';
+import { makeMockRequest, makeMockResponse } from './helpers/mockReqRes.js';
 import { requireAdmin } from '../src/auth.js';
 import { getDb } from '../src/db.js';
 import { healthCheckRunner, summarizeHealth } from '../src/monitoring/health.js';
@@ -17,6 +17,7 @@ vi.mock('../src/auth.js', () => ({
 
 vi.mock('../src/db.js', () => ({
     getDb: vi.fn(),
+    getRawDb: vi.fn(),
 }));
 
 vi.mock('../src/monitoring/health.js', () => ({
@@ -29,14 +30,17 @@ vi.mock('../src/monitoring/health.js', () => ({
     },
 }));
 
-vi.mock('../src/monitoring/alerts.js', () => ({
+vi.mock('../src/monitoring/alerts.js', async (importOriginal) => {
+    const actual = await importOriginal();
+    return { ...actual,
     acknowledledgeAlert: vi.fn(),
     resolveAlert: vi.fn(),
     silenceAlert: vi.fn(),
     fireAlert: vi.fn(),
     evaluateAlertRules: vi.fn(),
     defaultAlertRulesSeed: vi.fn(() => []),
-}));
+    };
+});
 
 vi.mock('../src/monitoring/config.js', () => ({
     saveMonitoringConfig: vi.fn(),
@@ -86,7 +90,7 @@ describe('admin monitoring endpoint', () => {
           };
         }
         return { find: vi.fn().mockReturnValue({ toArray: vi.fn().mockResolvedValue([]) }) };
-      });
+      })
     };
 
     mockGetDb.mockResolvedValue(db as never);
