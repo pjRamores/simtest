@@ -371,6 +371,17 @@ function Stat({ value, label, suffix }: { value: number; label: string; suffix?:
 }
 
 /* --- Exam card ------------------------------------------------------------*/
+
+/** Picks legible monogram text for a tile color: white on dark tiles, slate-900 on light ones. */
+function tileTextColor(hex: string): string {
+  const f = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const lum =
+    0.2126 * f(parseInt(hex.slice(1, 3), 16) / 255) +
+    0.7152 * f(parseInt(hex.slice(3, 5), 16) / 255) +
+    0.0722 * f(parseInt(hex.slice(5, 7), 16) / 255);
+  return 1.05 / (lum + 0.05) >= 4.5 ? '#ffffff' : '#0f172a';
+}
+
 function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
   const visibility = useExamVisibilityFilter();
   const comingSoon = isExamComingSoon(exam, visibility);
@@ -391,8 +402,8 @@ function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
     >
       <div className="flex items-center justify-between">
         <span
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm transition group-hover:scale-110"
-          style={{ backgroundColor: exam.theme.primary[600] }}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold shadow-sm transition group-hover:scale-110"
+          style={{ backgroundColor: exam.theme.primary[600], color: tileTextColor(exam.theme.primary[600]) }}
         >
           {exam.shortName.slice(0, 2).toUpperCase()}
         </span>

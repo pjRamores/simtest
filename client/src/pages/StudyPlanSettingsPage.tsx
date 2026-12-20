@@ -82,6 +82,7 @@ export default function StudyPlanSettingsPage() {
               key={day}
               type="button"
               onClick={() => toggleDay(day)}
+              aria-pressed={studyDays.includes(day)}
               className={`rounded border px-3 py-1 text-sm ${studyDays.includes(day) ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300'}`}
             >
               {day}
