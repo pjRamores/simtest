@@ -117,7 +117,7 @@ const unlockAccount = async () => {
 };
 
 const status = SUPPORT_TICKET_STATUS_META[ticket.status] ?? { label: ticket.status, color: 'slate' };
-const type = SUPPORT_TICKET_TYPE_META[ticket.type] ?? { icon: '🌀', label: ticket.type };
+const type = SUPPORT_TICKET_TYPE_META[ticket.type] ?? { label: ticket.type };
 return (
   <div className="p-6">
 <Seo title={`Ticket ${ticket.ticketNumber}`} noindex={true} />
@@ -136,7 +136,7 @@ return (
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type?.icon} {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createdAt).toLocaleString()}
+        {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </div>
 

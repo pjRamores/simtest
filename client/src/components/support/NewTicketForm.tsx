@@ -44,7 +44,7 @@ export default function NewTicketForm({ defaultType, onCreated }: Props) {
         <select value={type} onChange={(e) => setType(e.target.value as SupportTicketType)} className="input-field mt-1">
           {SUPPORT_TICKET_TYPES.map((t) => (
             <option key={t} value={t}>
-              {SUPPORT_TICKET_TYPE_META[t].icon} {SUPPORT_TICKET_TYPE_META[t].label}
+              {SUPPORT_TICKET_TYPE_META[t].label}
             </option>
           ))}
         </select>

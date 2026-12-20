@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
+import SubjectIcon from '@/components/SubjectIcon';
 import { useAuthStore } from '@/stores/authStore';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
@@ -100,7 +101,7 @@ export default function ExamSubjectPage() {
             </nav>
 
             <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-primary-700">
-              <span className="text-2xl">{subject.icon}</span>
+              <span className="text-primary-600"><SubjectIcon name={subject.label} className="h-7 w-7" /></span>
               <span>
                 {exam.shortName} {nounSingular}
               </span>
@@ -206,7 +207,7 @@ export default function ExamSubjectPage() {
                     to={`${homePath}/subjects/${s.slug}`}
                     className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:border-primary-300 hover:text-primary-700"
                   >
-                    <span aria-hidden>{s.icon}</span>
+                    <span aria-hidden className="text-primary-600"><SubjectIcon name={s.label} className="h-4 w-4" /></span>
                     {s.label}
                   </Link>
                 ))}

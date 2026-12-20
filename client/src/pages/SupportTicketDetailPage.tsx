@@ -88,7 +88,7 @@ return (
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type.icon}{type.label} · opened {new Date(ticket.createdAt).toLocaleString()}
+        {type.label} · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </header>
 

@@ -60,7 +60,7 @@ export default function AdminSupportDashboardPage() {
             {Object.entries(data.byType).map(([t, n]) => (
               <li key={t} className="flex justify-between">
                 <span>
-                  {SUPPORT_TICKET_TYPE_META[t as keyof typeof SUPPORT_TICKET_TYPE_META]?.icon} {SUPPORT_TICKET_TYPE_META[t as keyof typeof SUPPORT_TICKET_TYPE_META]?.label ?? t}
+                  {SUPPORT_TICKET_TYPE_META[t as keyof typeof SUPPORT_TICKET_TYPE_META]?.label ?? t}
                 </span>
                 <span className="font-mono text-gray-700">{n}</span>
               </li>

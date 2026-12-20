@@ -3,6 +3,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { type ExamDefinition, EXAM_CATEGORY_DESCRIPTIONS, EXAM_CATEGORY_LABELS, type FaqItem, faqSchema, isExamComingSoon, listExamsByCategory, organizationSchema, webApplicationSchema } from '@simtest/shared';
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
+import FeatureGlyph from '@/components/FeatureGlyph';
 import { usePublicSettingsStore, useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -236,10 +237,10 @@ return (
     </div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {[
-        { icon: '⊙', title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror each real test.' },
-        { icon: '🖍', title: 'Instant scoring', desc: 'Scores and per-subject breakdowns the moment you submit.' },
-        { icon: '❤️', title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
-        { icon: '🔑', title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
+        { title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror each real test.' },
+        { title: 'Instant scoring', desc: 'Scores and per-subject breakdowns the moment you submit.' },
+        { title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
+        { title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
       ].map((f, i) => (
         <div
           key={f.title}
@@ -247,8 +248,8 @@ return (
           style={{ transitionDelay: `${120 + i * 80}ms` }}
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
         >
-          <div className="text-3xl" aria-hidden>
-            {f.icon}
+          <div className="text-primary-600" aria-hidden>
+            <FeatureGlyph index={i} />
           </div>
           <h3 className="mt-3 font-semibold text-slate-900">{f.title}</h3>
           <p className="mt-1 text-sm text-slate-600">{f.desc}</p>
