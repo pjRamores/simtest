@@ -440,6 +440,44 @@ const SUBJECT_BG: Record<string, string> = {
 };
 
 function Subjects() {
+function SubjectIcon({ subject }: { subject: string }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    'aria-hidden': true,
+    className: 'h-7 w-7',
+  } as const;
+  switch (subject) {
+    case 'Mathematics':
+      return (
+        <svg {...common}>
+          <path d="M18 4H6l6 8-6 8h12" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'Science':
+      return (
+        <svg {...common}>
+          <path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-3.5L14 8V3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M7.5 15h9" strokeLinecap="round" />
+        </svg>
+      );
+    case 'Reading Comprehension':
+      return (
+        <svg {...common}>
+          <path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v13" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <path d="M4 5h16M4 12h16M4 19h10" strokeLinecap="round" />
+        </svg>
+      );
+  }
+}
+
   return (
     <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4">
@@ -459,7 +497,7 @@ function Subjects() {
                 style={{ transitionDelay: `${i * 60}ms` }}
                 className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 ${palette}`}>{meta.icon}</div>
+                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 ${palette}`}><SubjectIcon subject={subject} /></div>
                 <h3 className="mt-4 text-base font-semibold text-gray-900">{meta.label}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{SUBJECT_DESCRIPTIONS[subject]}</p>
               </div>

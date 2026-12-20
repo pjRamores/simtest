@@ -17,7 +17,7 @@ describe('landing render check', () => {
         <LandingPage />
       </MemoryRouter>
     );
-    expect(html).toContain('max-w-7xl');
+    expect(html).toContain('max-w-6xl');
     expect(html).not.toMatch(/max-w-7x1|text-[0-9]+x1|rounded-2x1|blur-3x1/);
     expect(html).not.toContain('bg-clip-text');
     expect(html).toContain('<details');
