@@ -11,6 +11,7 @@ import { ACHIEVEMENT_CATEGORIES, ACHIEVEMENT_RARITIES } from '@simtest/shared';
 import { adminGamificationApi } from '@/lib/gamificationApi';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 type Tab = 'overview' | 'achievements' | 'challenges' | 'grant';
 
@@ -92,6 +93,8 @@ function OverviewTab() {
   );
 }
 function AchievementsTab() {
+  const [pendingReseed, setPendingReseed] = useState(false);
+  const [pendingDeactivateId, setPendingDeactivateId] = useState<string | null>(null);
   const addToast = useToastStore((s) => s.addToast);
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<Array<Record<string, unknown>>>([]);
@@ -112,7 +115,6 @@ function AchievementsTab() {
   }, [load]);
 
   const reseed = async () => {
-    if (!confirm('Re-seed default achievement catalog? Existing entries with the same id will be updated.')) return;
     try {
       await adminGamificationApi.seedAchievements();
       addToast('success', 'Achievement catalog seeded.');
@@ -123,7 +125,6 @@ function AchievementsTab() {
   };
 
   const deactivate = async (id: string) => {
-    if (!confirm(`Deactivate achievement "${id}"?`)) return;
     try {
       await adminGamificationApi.deactivateAchievement(id);
       addToast('success', 'Achievement deactivated.');
@@ -137,11 +138,35 @@ function AchievementsTab() {
 
   return (
     <>
+      <ConfirmDialog
+        isOpen={pendingReseed}
+        title="Re-seed default achievement catalog?"
+        message="Existing entries with the same id will be updated."
+        confirmLabel="Re-seed"
+        onConfirm={async () => {
+          setPendingReseed(false);
+          await reseed();
+        }}
+        onClose={() => setPendingReseed(false)}
+      />
+      <ConfirmDialog
+        isOpen={pendingDeactivateId !== null}
+        title={`Deactivate achievement "${pendingDeactivateId ?? ''}"?`}
+        message="Users will no longer be able to earn this achievement."
+        confirmLabel="Deactivate"
+        variant="danger"
+        onConfirm={async () => {
+          const id = pendingDeactivateId;
+          setPendingDeactivateId(null);
+          if (id) await deactivate(id);
+        }}
+        onClose={() => setPendingDeactivateId(null)}
+      />
       <div className="mb-3 flex items-center justify-between">
         <p className="text-sm text-slate-600">
           {items.length} achievement{items.length === 1 ? '' : 's'}. 
         </p>
-        <button type="button" onClick={reseed} className="rounded-md bg-primary-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-700">
+        <button type="button" onClick={() => setPendingReseed(true)} className="rounded-md bg-primary-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-primary-700">
           Re-seed defaults
         </button>
       </div>
@@ -168,10 +193,20 @@ function AchievementsTab() {
                 <td className="px-3 py-2 text-slate-600">{String(a.rarity)}</td>
                 <td className="px-3 py-2 text-right">{String(a.xpReward)}</td>
                 <td className="px-3 py-2 text-right">{String(a.points)}</td>
-                <td className="px-3 py-2 text-center">{a.isActive ? '√' : '-'}</td>
+                <td className="px-3 py-2 text-center">
+                  {a.isActive ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-label="Active" role="img" className="inline h-4 w-4 text-emerald-600">
+                      <path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    <span className="text-slate-300" aria-hidden>
+                      –
+                    </span>
+                  )}
+                </td>
                 <td className="px-3 py-2 text-right">
                   {a.isActive ? (
-                    <button type="button" onClick={() => deactivate(String(a.id))} className="text-xs text-rose-600 hover:underline">
+                    <button type="button" onClick={() => setPendingDeactivateId(String(a.id))} className="text-xs text-rose-600 hover:underline">
                       Deactivate
                     </button>
                   ) : null}

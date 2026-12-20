@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { API_ROUTES } from '@simtest/shared';
 import apiClient from '@/lib/api';
 import Modal from '@/components/Modal';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { useToastStore } from '@/stores/toastStore';
 
 interface Plan {
@@ -91,6 +92,7 @@ export default function AdminPaymentConfigPage() {
   const [editingPlan, setEditingPlan] = useState<Plan | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [savingPlan, setSavingPlan] = useState(false);
+  const [pendingDeletePlan, setPendingDeletePlan] = useState<string | null>(null);
   const addToast = useToastStore((s) => s.addToast);
   const subscriptionEnabled = activePaymentType !== 'free';
   const load = async () => {
@@ -175,7 +177,6 @@ export default function AdminPaymentConfigPage() {
   };
 
   const deletePlan = async (planId: string) => {
-    if (!confirm('Delete this plan?')) return;
     try {
       const updatedPlans = plans.filter((p) => p.id !== planId);
       if (updatedPlans.length === 0 || !updatedPlans.some((p) => p.isActive)) {
@@ -293,6 +294,19 @@ export default function AdminPaymentConfigPage() {
   }
   return (
     <div className="flex flex-col gap-6">
+      <ConfirmDialog
+        isOpen={pendingDeletePlan !== null}
+        title="Delete this plan?"
+        message="The plan will be removed permanently. Existing subscriptions are not affected."
+        confirmLabel="Delete"
+        variant="danger"
+        onConfirm={async () => {
+          const id = pendingDeletePlan;
+          setPendingDeletePlan(null);
+          if (id) await deletePlan(id);
+        }}
+        onClose={() => setPendingDeletePlan(null)}
+      />
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-slate-900">Subscription Configuration</h2>
         <p className="mt-1 text-sm text-slate-600">Enable subscription to enforce feature limits and premium unlocks. Disable subscription to remove feature restrictions.</p>
@@ -648,7 +662,7 @@ export default function AdminPaymentConfigPage() {
                       <button type="button" onClick={() => openEditPlanModal(p)} className="mr-2 text-xs text-primary-600 hover:underline">
                         Edit
                       </button>
-                      <button type="button" onClick={() => deletePlan(p.id)} className="text-xs text-rose-600 hover:underline">
+                      <button type="button" onClick={() => setPendingDeletePlan(p.id)} className="text-xs text-rose-600 hover:underline">
                         Delete
                       </button>
                     </td>

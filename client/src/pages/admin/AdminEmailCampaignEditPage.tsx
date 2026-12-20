@@ -6,6 +6,7 @@ import { adminApi } from '@/lib/adminApi';
 import { renderMarkdown } from '@/lib/markdown';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 type FormState = {
   name: string;
@@ -121,6 +122,8 @@ export default function AdminEmailCampaignEditPage() {
   const [preview, setPreview] = useState<RecipientPreview | null>(null);
   const [previewing, setPreviewing] = useState(false);
   const [testEmail, setTestEmail] = useState('');
+  const [pendingSend, setPendingSend] = useState(false);
+  const [pendingCancelCampaign, setPendingCancelCampaign] = useState(false);
   const exams = useMemo(() => listImplementedExams(), []);
 
   useEffect(() => {
@@ -194,7 +197,6 @@ export default function AdminEmailCampaignEditPage() {
   const sendCampaign = async () => {
     const saved = campaign ?? (await save());
     if (!saved) return;
-    if (!window.confirm(`Show "${saved.name}" now? This will email all matching recipients.`)) return;
     try {
       const r = await adminApi.sendCampaign(saved._id);
       addToast('success', `Queued for ${r.recipients} recipient(s)`);
@@ -216,6 +218,37 @@ export default function AdminEmailCampaignEditPage() {
     );
   return (
     <div className="space-y-6">
+      <ConfirmDialog
+        isOpen={pendingSend}
+        title={`Send "${campaign?.name ?? form.name}" now?`}
+        message="This will email all matching recipients. This cannot be undone."
+        confirmLabel="Send now"
+        variant="danger"
+        onConfirm={async () => {
+          setPendingSend(false);
+          await sendCampaign();
+        }}
+        onClose={() => setPendingSend(false)}
+      />
+      <ConfirmDialog
+        isOpen={pendingCancelCampaign}
+        title="Cancel this campaign?"
+        message="Queued and scheduled sends will be stopped."
+        confirmLabel="Cancel campaign"
+        variant="danger"
+        onConfirm={async () => {
+          setPendingCancelCampaign(false);
+          try {
+            if (!campaign) return;
+            await adminApi.cancelCampaign(campaign._id);
+            addToast('success', 'Campaign cancelled');
+            navigate('/admin/email-campaigns');
+          } catch {
+            addToast('error', 'Cancel failed');
+          }
+        }}
+        onClose={() => setPendingCancelCampaign(false)}
+      />
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-bold text-slate-900">{isNew ? 'New Campaign' : 'Edit Campaign'}</h1>
         <div className="flex gap-2">
@@ -229,7 +262,7 @@ export default function AdminEmailCampaignEditPage() {
           </button>
           <button
             type="button"
-            onClick={() => void sendCampaign()}
+            onClick={() => setPendingSend(true)}
             disabled={saving || !providerConfigured}
             className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
             title={providerConfigured ? '' : 'Selected provider is not configured'}
@@ -401,16 +434,7 @@ export default function AdminEmailCampaignEditPage() {
             campaign && ['queued', 'sending', 'scheduled'].includes(campaign.status) && (
               <button
                 type="button"
-                onClick={async () => {
-                  if (!window.confirm('Cancel this campaign?')) return;
-                  try {
-                    await adminApi.cancelCampaign(campaign._id);
-                    addToast('success', 'Campaign cancelled');
-                    navigate('/admin/email-campaigns');
-                  } catch {
-                    addToast('error', 'Cancel failed');
-                  }
-                }}
+                onClick={() => setPendingCancelCampaign(true)}
                 className="rounded-md border border-rose-300 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50"
               >
                 Cancel campaign

@@ -129,7 +129,7 @@ return (
 <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
   {/* Thread */}
   <div className="lg:col-span-2">
-    <div className="rounded-t-x1 border border-gray-200 bg-white p-4 shadow-sm">
+    <div className="rounded-t-xl border border-gray-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg font-bold">
           <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
@@ -147,7 +147,7 @@ return (
       ))}
     </div>
 
-    <form onSubmit={submitReply} className="rounded-b-x1 border border-gray-200 bg-white p-4 shadow-sm">
+    <form onSubmit={submitReply} className="rounded-b-xl border border-gray-200 bg-white p-4 shadow-sm">
       <textarea
         required
         rows={3}

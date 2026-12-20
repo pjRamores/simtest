@@ -60,8 +60,8 @@ export default function AdminStudyPlanLessonsPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-4">
+        <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="text-slate-500">
             <tr>
               <th className="py-2">Title</th>

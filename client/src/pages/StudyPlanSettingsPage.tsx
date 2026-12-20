@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { studyPlanApi } from '@/lib/studyPlanApi';
+import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
 
 export default function StudyPlanSettingsPage() {
@@ -7,6 +8,7 @@ export default function StudyPlanSettingsPage() {
   const [hours, setHours] = useState(2);
   const [targetDate, setTargetDate] = useState('');
   const [studyDays, setStudyDays] = useState<number[]>([1, 2, 3, 4, 5]);
+  const addToast = useToastStore((s) => s.addToast);
 
   useEffect(() => {
     void studyPlanApi
@@ -29,12 +31,25 @@ export default function StudyPlanSettingsPage() {
   }
 
   const save = async () => {
-    await studyPlanApi.reschedulePlan(planId, {
-      newHoursPerDay: hours,
-      newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`).toISOString() : undefined,
-      newStudyDays: studyDays,
-    });
-    alert('Plan updated.');
+    try {
+      await studyPlanApi.reschedulePlan(planId, {
+        newHoursPerDay: hours,
+        newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`).toISOString() : undefined,
+        newStudyDays: studyDays,
+      });
+      addToast('success', 'Study plan updated.');
+    } catch {
+      addToast('error', 'Could not update your study plan. Please try again.');
+    }
+  };
+
+  const runPlanAction = (action: () => Promise<unknown>, okMessage: string, errMessage: string) => async () => {
+    try {
+      await action();
+      addToast('success', okMessage);
+    } catch {
+      addToast('error', errMessage);
+    }
   };
 
   const toggleDay = (day: number) => {
@@ -79,13 +94,25 @@ export default function StudyPlanSettingsPage() {
         <button type="button" onClick={save} className="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white">
           Save Changes
         </button>
-        <button type="button" onClick={() => void studyPlanApi.pausePlan(planId)} className="rounded-lg border border-amber-500 px-4 py-2 text-amber-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.pausePlan(planId), 'Study plan paused.', 'Could not pause your study plan.')}
+          className="rounded-lg border border-amber-500 px-4 py-2 text-amber-700"
+        >
           Pause Plan
         </button>
-        <button type="button" onClick={() => void studyPlanApi.resumePlan(planId)} className="rounded-lg border border-emerald-500 px-4 py-2 text-emerald-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.resumePlan(planId), 'Study plan resumed.', 'Could not resume your study plan.')}
+          className="rounded-lg border border-emerald-500 px-4 py-2 text-emerald-700"
+        >
           Resume
         </button>
-        <button type="button" onClick={() => void studyPlanApi.abandonPlan(planId)} className="rounded-lg border border-rose-500 px-4 py-2 text-rose-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.abandonPlan(planId), 'Study plan abandoned.', 'Could not abandon your study plan.')}
+          className="rounded-lg border border-rose-500 px-4 py-2 text-rose-700"
+        >
           Abandon
         </button>
       </div>

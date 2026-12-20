@@ -71,7 +71,7 @@ export default function StudyPlanAnalyticsPage() {
           </section>
 
           {analytics.readinessEstimate?.recommendation && (
-            <section className=" rounded-x1 border border-sky-200 bg-sky-50 p-4">
+            <section className=" rounded-xl border border-sky-200 bg-sky-50 p-4">
               <h2 className="font-semibold text-sky-900">Readiness Recommendation</h2>
               <p className="mt-2 text-sm text-sky-800">{analytics.readinessEstimate.recommendation}</p>
               {analytics.readinessEstimate.recommendation.toLowerCase().includes('mock exam') && (
@@ -86,7 +86,7 @@ export default function StudyPlanAnalyticsPage() {
               )}
             </section>
           )}
-          <section className="rounded-x1 border border-slate-200 bg-white p-4">
+          <section className="rounded-xl border border-slate-200 bg-white p-4">
             <h2 className="font-semibold text-slate-900">Subject Progress</h2>
             <div className="mt-3 space-y-2">
               {(analytics.subjectProgress ?? []).map((s: any) => (

@@ -33,7 +33,7 @@ export default function ConfirmDialog({
   const matches = !confirmText || typed.trim() === confirmText;
 
   const buttonClass =
-    variant === 'danger' ? 'bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50' : 'bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50';
+    variant === 'danger' ? 'bg-rose-600 text-white hover:bg-rose-700 disabled:opacity-50' : 'bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50';
 
   return (
     <Modal

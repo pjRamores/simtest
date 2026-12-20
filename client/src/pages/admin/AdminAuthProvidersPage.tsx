@@ -14,7 +14,7 @@ import Modal from '@/components/Modal';
 import Badge from '@/components/admin/Badge';
 import StatCard from '@/components/admin/StatCard';
 import AdminNavIcon from '@/components/admin/AdminNavIcon';
-import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { useToastStore } from '@/stores/toastStore';
 
 async function unwrap<T>(promise: Promise<{ data: { data: T } }>): Promise<T> {

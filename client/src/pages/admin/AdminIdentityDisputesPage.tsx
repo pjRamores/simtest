@@ -55,7 +55,7 @@ export default function AdminIdentityDisputesPage() {
       ) : !data || data.disputes.length === 0 ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-gray-500">No disputes match these filters.</p>
       ) : (
-        <div className="overflow-x-auto rounded-x1 border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
           <table className="min-w-full text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
               <tr>

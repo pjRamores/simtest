@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
 import Badge from '@/components/admin/Badge';
-import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import Modal from '@/components/Modal';
 import { adminApi, type AdminQuestionSet, type SetSubjectAvailability } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';

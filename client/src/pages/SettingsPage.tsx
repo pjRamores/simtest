@@ -35,6 +35,7 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
 import Modal from '@/components/Modal';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import SocialLoginButtons from '@/components/SocialLoginButtons';
 import PasswordStrengthBar from '@/components/PasswordStrengthBar';
 import NotificationsSection from '@/components/NotificationsSection';
@@ -515,6 +516,7 @@ function RecoveryCodesSection() {
   const [codes, setCodes] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [confirmingRegen, setConfirmingRegen] = useState(false);
 
   const load = async () => {
     try {
@@ -529,7 +531,6 @@ function RecoveryCodesSection() {
   }, []);
 
   const generate = async () => {
-    if (status?.hasRecoveryCodes && !window.confirm('Generating new codes will invalidate your existing recovery codes. Continue?')) return;
     setBusy(true);
     try {
       const r = await recoveryApi.generateCodes();
@@ -571,9 +572,21 @@ function RecoveryCodesSection() {
           ? `${status.unusedCount}/${status.totalCount} codes remaining • generated ${status.generatedAt ? new Date(status.generatedAt).toLocaleDateString() : '-'}`
           : `You have no recovery codes yet. Generate ${RECOVERY_CODE_COUNT} codes you can store securely.`}
       </p>
-      <button onClick={generate} disabled={busy} className="btn-primary">
+      <button onClick={status?.hasRecoveryCodes ? () => setConfirmingRegen(true) : generate} disabled={busy} className="btn-primary">
         {busy ? 'Generating...' : status.hasRecoveryCodes ? 'Regenerate codes' : 'Generate codes'}
       </button>
+      <ConfirmDialog
+        isOpen={confirmingRegen}
+        title="Regenerate recovery codes?"
+        message="Generating new codes will invalidate your existing recovery codes. Continue?"
+        confirmLabel="Regenerate"
+        variant="danger"
+        onConfirm={async () => {
+          setConfirmingRegen(false);
+          await generate();
+        }}
+        onClose={() => setConfirmingRegen(false)}
+      />
 
       <Modal isOpen={!!codes} onClose={() => confirmed && setCodes(null)} title="Save your recovery codes" hideCloseButton={!confirmed}>
         <div className="space-y-3 text-sm">
@@ -804,6 +817,7 @@ function DeletionFlow({ hasPassword, onScheduled, onExecuted }: { hasPassword: b
     const [confirmation, setConfirmation] = useState('');
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
+    const [confirmingCancel, setConfirmingCancel] = useState(false);
 const load = async () => {
   try {
     const r = await deletionApi.current();
@@ -852,7 +866,6 @@ const submit = async (e: React.FormEvent) => {
 
 const cancel = async () => {
   if (!pending) return;
-  if (!window.confirm('Cancel your pending deletion request?')) return;
   try {
     await deletionApi.cancel(pending._id);
     addToast('success', 'Deletion cancelled.');
@@ -884,12 +897,23 @@ if (pending && (pending.status === 'pending' || pending.status === 'processing')
       <div className="mt-2">
         <button
           type="button"
-          onClick={() => void cancel()}
+          onClick={() => setConfirmingCancel(true)}
           className="rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
         >
           Cancel deletion
         </button>
       </div>
+      <ConfirmDialog
+        isOpen={confirmingCancel}
+        title="Cancel your pending deletion request?"
+        message="Your account and data will be kept. You can request deletion again at any time."
+        confirmLabel="Keep my account"
+        onConfirm={async () => {
+          setConfirmingCancel(false);
+          await cancel();
+        }}
+        onClose={() => setConfirmingCancel(false)}
+      />
     </div>
   );
 }

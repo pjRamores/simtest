@@ -187,7 +187,7 @@ function HelpOverlay({ item, onClose, onDismiss }: { item: ContextualHelpPoint; 
   return (
     <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true">
       <button type="button" aria-label="Close help" className="absolute inset-0 bg-black/20" onClick={onClose} />
-      <div className="absolute left-1/2 top-24 w-[min(92vw,420px)] -translate-x-1/2 rounded-x1 border border-slate-200 bg-white p-4 shadow-xl">
+      <div className="absolute left-1/2 top-24 w-[min(92vw,420px)] -translate-x-1/2 rounded-xl border border-slate-200 bg-white p-4 shadow-xl">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
           <button type="button" className="rounded p-1 text-slate-500 hover:bg-slate-100" onClick={onClose}>
