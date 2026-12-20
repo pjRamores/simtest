@@ -7,6 +7,7 @@ import { SUPPORT_TICKET_STATUS_META, SUPPORT_TICKET_TYPE_META, type SupportDashb
 import { adminSupportApi } from '@/lib/supportApi';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
+import StatusBadge from '@/components/support/StatusBadge';
 
 export default function AdminSupportDashboardPage() {
   const [data, setData] = useState<SupportDashboardSummary | null>(null);
@@ -109,7 +110,7 @@ export default function AdminSupportDashboardPage() {
                       {SUPPORT_TICKET_TYPE_META[t.type]?.label} · {new Date(t.createdAt).toLocaleString()}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
+                  <StatusBadge label={status.label} color={status.color} />
                 </Link>
               </li>
             )
@@ -120,10 +121,20 @@ export default function AdminSupportDashboardPage() {
   );
 }
 
+const KPI_ACCENTS: Record<string, { border: string; bg: string; text: string }> = {
+  blue: { border: 'border-blue-200', bg: 'bg-blue-50', text: 'text-blue-700' },
+  amber: { border: 'border-amber-200', bg: 'bg-amber-50', text: 'text-amber-700' },
+  purple: { border: 'border-purple-200', bg: 'bg-purple-50', text: 'text-purple-700' },
+  slate: { border: 'border-slate-200', bg: 'bg-slate-50', text: 'text-slate-700' },
+  emerald: { border: 'border-emerald-200', bg: 'bg-emerald-50', text: 'text-emerald-700' },
+  indigo: { border: 'border-indigo-200', bg: 'bg-indigo-50', text: 'text-indigo-700' },
+};
+
 function Kpi({ label, value, accent }: { label: string; value: number | string; accent: string }) {
+  const styles = KPI_ACCENTS[accent] ?? KPI_ACCENTS.slate!;
   return (
-    <div className={`rounded-xl border border-${accent}-200 bg-${accent}-50 p-4 shadow-sm`}>
-      <p className={`text-xs font-semibold uppercase tracking-wide text-${accent}-700`}>{label}</p>
+    <div className={`rounded-xl border ${styles.border} ${styles.bg} p-4 shadow-sm`}>
+      <p className={`text-xs font-semibold uppercase tracking-wide ${styles.text}`}>{label}</p>
       <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
     </div>
   );

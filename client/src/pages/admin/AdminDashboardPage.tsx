@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import StatCard from '@/components/admin/StatCard';
+import AdminNavIcon from '@/components/admin/AdminNavIcon';
 import Spinner from '@/components/Spinner';
 import { adminApi } from '@/lib/adminApi';
 import type { ActivityLogEntry, AdminDashboardSummary } from '@simtest/shared';
@@ -41,24 +42,24 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total Users" value={summary.users.total} hint={`${summary.users.active} active`} icon={<span>●</span>} accent="violet" />
-        <StatCard label="Verified" value={summary.users.verified} hint={`${summary.users.unverified} pending`} icon={<span>☑</span>} accent="emerald" />
-        <StatCard label="Today" value={summary.users.newToday} hint={`${summary.users.newThisWeek} this week`} icon={<span>🌙</span>} accent="indigo" />
-        <StatCard label="This Month" value={summary.users.newThisMonth} hint="new sign-ups" icon={<span>🌙</span>} accent="amber" />
+        <StatCard label="Total Users" value={summary.users.total} hint={`${summary.users.active} active`} icon={<AdminNavIcon name="users" />} accent="violet" />
+        <StatCard label="Verified" value={summary.users.verified} hint={`${summary.users.unverified} pending`} icon={<AdminNavIcon name="check" />} accent="emerald" />
+        <StatCard label="Today" value={summary.users.newToday} hint={`${summary.users.newThisWeek} this week`} icon={<AdminNavIcon name="calendar" />} accent="indigo" />
+        <StatCard label="This Month" value={summary.users.newThisMonth} hint="new sign-ups" icon={<AdminNavIcon name="calendar" />} accent="amber" />
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Questions" value={summary.questions.total} hint={`${summary.questions.flagged} flagged`} icon={<span>?</span>} accent="violet" />
-        <StatCard label="Passages" value={summary.platform.totalPassages} icon={<span>🐬</span>} accent="indigo" />
-        <StatCard label="Recently Added" value={summary.questions.recentlyAdded} hint="last 7 days" icon={<span>🐬</span>} accent="emerald" />
-        <StatCard label="Open Contact Msgs" value={summary.platform.openContactMessages} icon={<span>🐬</span>} accent="rose" />
+        <StatCard label="Questions" value={summary.questions.total} hint={`${summary.questions.flagged} flagged`} icon={<AdminNavIcon name="help" />} accent="violet" />
+        <StatCard label="Passages" value={summary.platform.totalPassages} icon={<AdminNavIcon name="book" />} accent="indigo" />
+        <StatCard label="Recently Added" value={summary.questions.recentlyAdded} hint="last 7 days" icon={<AdminNavIcon name="doc" />} accent="emerald" />
+        <StatCard label="Open Contact Msgs" value={summary.platform.openContactMessages} icon={<AdminNavIcon name="mail" />} accent="rose" />
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Total Exams" value={summary.exams.totalSessions} hint={`${summary.exams.activeRightNow} in progress`} icon={<span>🐬</span>} accent="violet" />
-        <StatCard label="Today" value={summary.exams.completedToday} hint={`${summary.exams.completedThisWeek} this week`} icon={<span>🐬</span>} accent="indigo" />
-        <StatCard label="Avg Score" value={`${summary.exams.averageScore.toFixed(1)}%`} icon={<span>🐬</span>} accent="emerald" />
-        <StatCard label="Completion" value={`${summary.exams.averageCompletionRate.toFixed(1)}%`} icon={<span>🐬</span>} accent="amber" />
+        <StatCard label="Total Exams" value={summary.exams.totalSessions} hint={`${summary.exams.activeRightNow} in progress`} icon={<AdminNavIcon name="layers" />} accent="violet" />
+        <StatCard label="Today" value={summary.exams.completedToday} hint={`${summary.exams.completedThisWeek} this week`} icon={<AdminNavIcon name="calendar" />} accent="indigo" />
+        <StatCard label="Avg Score" value={`${summary.exams.averageScore.toFixed(1)}%`} icon={<AdminNavIcon name="target" />} accent="emerald" />
+        <StatCard label="Completion" value={`${summary.exams.averageCompletionRate.toFixed(1)}%`} icon={<AdminNavIcon name="check" />} accent="amber" />
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

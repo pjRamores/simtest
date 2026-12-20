@@ -182,7 +182,12 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
         </div>
       </div>
       <div className="text-right">
-        <div className="text-2xl">❤ {profile.streak.current}</div>
+        <div className="flex items-center justify-end gap-1.5 text-2xl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-6 w-6 text-orange-500">
+            <path d="M12 22c4.4 0 7.5-3 7.5-7 0-3-2-5.5-3.5-7C14.5 6.5 13 5 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.3C4.6 8.4 4.5 10 4.5 11.5 4.5 17 7.6 22 12 22z" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {profile.streak.current}
+        </div>
         <div className="text-[10px] uppercase tracking-wide text-slate-500">day streak</div>
         <div className="text-[10px] font-semibold text-amber-700">×{profile.streak.multiplier.toFixed(2)} XP</div>
       </div>
@@ -259,7 +264,12 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
     className="mt-6 block rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 shadow-sm transition hover:from-emerald-100 hover:to-teal-100"
   >
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-2xl text-white shadow-md">🎧</div>
+      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-7 w-7">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
+        </svg>
+      </div>
       <div className="flex-1 min-w-0">
         <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Today's Study Session</div>
         <div className="font-bold text-slate-900">
@@ -267,7 +277,6 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
         </div>
         <div className="mt-1 text-xs text-slate-600">Continue your personalized curriculum</div>
       </div>
-      <div className="mt-1 text-xs text-slate-600">Open Plan →</div>
     </div>
     <div className="text-right text-sm font-semibold text-emerald-700">Open Plan →</div>
   </Link>

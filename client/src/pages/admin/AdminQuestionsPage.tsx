@@ -248,9 +248,11 @@ export default function AdminQuestionsPage() {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && (setPage(1), refresh())}
             placeholder="Search question text..."
+            aria-label="Search question text"
             className="rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-primary-500 focus:outline-none"
           />
           <select
+            aria-label="Filter by subject"
             value={subjectArea}
             onChange={(e) => {
               setSubjectArea(e.target.value as SubjectArea | '');
@@ -266,6 +268,7 @@ export default function AdminQuestionsPage() {
             ))}
           </select>
           <select
+            aria-label="Filter by difficulty"
             value={difficulty}
             onChange={(e) => {
               setDifficulty(e.target.value as Difficulty | '');
@@ -281,6 +284,7 @@ export default function AdminQuestionsPage() {
             ))}
           </select>
           <select
+            aria-label="Filter by question type"
             value={questionType}
             onChange={(e) => {
               setQuestionType(e.target.value);
@@ -318,6 +322,7 @@ export default function AdminQuestionsPage() {
             Include deleted
           </label>
           <select
+            aria-label="Filter by publication status"
             value={publicationStatus}
             onChange={(e) => {
               setPublicationStatus(e.target.value as QuestionPublicationStatus | '');

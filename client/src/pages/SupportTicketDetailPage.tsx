@@ -8,6 +8,7 @@ import { supportApi } from '@/lib/supportApi';
 import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
+import StatusBadge from '@/components/support/StatusBadge';
 export default function SupportTicketDetailPage() {
   const { ticketNumber = '' } = useParams<{ ticketNumber: string }>();
   const addToast = useToastStore((s: any) => s.addToast);
@@ -85,7 +86,7 @@ return (
         <h1 className="text-lg font-bold text-gray-900">
           <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
         </h1>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
+        <StatusBadge label={status.label} color={status.color} />
       </div>
       <p className="mt-1 text-xs text-gray-500">
         {type.label} · opened {new Date(ticket.createdAt).toLocaleString()}

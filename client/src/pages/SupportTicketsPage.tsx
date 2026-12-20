@@ -11,6 +11,7 @@ import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
 import Modal from '@/components/Modal';
 import NewTicketForm from '@/components/support/NewTicketForm';
+import StatusBadge from '@/components/support/StatusBadge';
 
 export default function SupportTicketsPage() {
   const addToast = useToastStore((s) => s.addToast);
@@ -67,7 +68,7 @@ export default function SupportTicketsPage() {
                       {type.label} · updated {new Date(t.updatedAt).toLocaleDateString()}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
+                  <StatusBadge label={status.label} color={status.color} />
                 </Link>
               </li>
             );

@@ -367,7 +367,7 @@ export default function AdminQuestionImportExportPage() {
             onClick={() => void browseJsonFile()}
             className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
-            📄 Browse JSON file...
+            Browse JSON file…
           </button>
           <button type="button" onClick={clearImportData} className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
             Clear
@@ -821,7 +821,16 @@ function DuplicateCompareModal({
                     : 'rounded-md border border-emerald-300 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50'
                 }
               >
-                {included ? '✓ Will be imported — click to skip' : 'Include in import'}
+                {included ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden className="h-4 w-4">
+                      <path d="M4 12.5l5 5L20 6.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    Will be imported — click to skip
+                  </span>
+                ) : (
+                  'Include in import'
+                )}
               </button>
             </div>
           )}

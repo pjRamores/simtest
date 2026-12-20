@@ -6,6 +6,7 @@ import { isExamComingSoon } from '@simtest/shared';
 import { useAuthStore } from '@/stores/authStore';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
+import NavMenuIcon, { type NavMenuIconName } from '@/components/NavMenuIcon';
 
 /* -------------------------------------------------------------------------
 * Base exam-scoped header.
@@ -341,10 +342,10 @@ function UserMenu({
             {!isAdmin &&
               (comingSoon ?? (
                 <>
-                  <MenuLink to="/settings" icon="👈">
+                  <MenuLink to="/settings" icon="sliders">
                     Settings
                   </MenuLink>
-                  <MenuLink to={xp('/help')} icon="👈">
+                  <MenuLink to={xp('/help')} icon="help">
                     Help Center
                   </MenuLink>
                 </>
@@ -356,7 +357,7 @@ function UserMenu({
                 className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
                 focus:outline-none"
               >
-                <span aria-hidden>←</span> Admin Panel
+                <span aria-hidden className="shrink-0"><NavMenuIcon name="shield" /></span> Admin Panel
               </Link>
             )}
           </div>
@@ -367,7 +368,7 @@ function UserMenu({
               onClick={onLogout}
               className="flex items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
             >
-              <span aria-hidden>🔘</span> Logout
+              <span aria-hidden className="shrink-0"><NavMenuIcon name="logout" /></span> Logout
             </button>
           </div>
         </div>
@@ -375,10 +376,10 @@ function UserMenu({
     </div>
   );
 }
-function MenuLink({ to, icon, children }: { to: string; icon: string; children: React.ReactNode }) {
+function MenuLink({ to, icon, children }: { to: string; icon: NavMenuIconName; children: React.ReactNode }) {
   return (
     <Link to={to} role="menuitem" className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none">
-      <span aria-hidden>{icon}</span> {children}
+      <span aria-hidden className="shrink-0"><NavMenuIcon name={icon} /></span> {children}
     </Link>
   );
 }
@@ -453,7 +454,7 @@ function MobileDrawer({
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6112 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>

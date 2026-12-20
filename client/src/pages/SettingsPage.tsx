@@ -127,7 +127,7 @@ return (
       </dl>
       {!hasPassword && emailSignupEnabled &&
         <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          ☆ You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
+          You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
         </p>
       }
     </Section>

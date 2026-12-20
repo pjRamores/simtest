@@ -333,7 +333,12 @@ function QuestionCard({
             className="flex w-full items-center justify-between gap-2 text-left font-semibold text-amber-900"
             aria-expanded={showPassage}
           >
-            <span>◁ {q.passage.title}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className={`h-4 w-4 transition-transform ${showPassage ? 'rotate-180' : ''}`}>
+                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {q.passage.title}
+            </span>
             <span className="text-xs font-medium text-amber-700">{showPassage ? 'Hide passage' : 'Show passage'}</span>
           </button>
           {showPassage && (
@@ -369,7 +374,13 @@ function QuestionCard({
           title="Report a content issue with this question to admins"
           disabled={isReported}
         >
-          {isReported ? '△ Issue reported' : '△ Report a content issue'}
+          <span className="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-3.5 w-3.5">
+              <path d="M5 21V4" strokeLinecap="round" />
+              <path d="M5 4h12l-3 4 3 4H5" strokeLinejoin="round" />
+            </svg>
+            {isReported ? 'Issue reported' : 'Report a content issue'}
+          </span>
         </button>
       </div>
     </article>

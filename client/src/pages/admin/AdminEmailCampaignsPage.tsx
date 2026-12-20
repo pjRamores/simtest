@@ -68,7 +68,8 @@ export default function AdminEmailCampaignsPage() {
               className={`rounded-full px-3 py-1 text-xs font-medium ${p.configured ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
               title={p.configured ? 'Credentials configured' : 'Not configured'}
             >
-              {providerLabel(p.id)} {p.configured ? '✓' : '-'}
+              <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${p.configured ? 'bg-emerald-500' : 'bg-slate-300'}`} aria-hidden />
+              {providerLabel(p.id)}
             </span>
           ))}
         </div>
