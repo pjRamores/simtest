@@ -146,10 +146,10 @@ const statsDifficulty = lazy(() => import('./functions/stats/difficulty-breakdow
 app.get('/api/stats/overview', adapt(statsOverview));
 app.get('/api/stats/summary', adapt(statsSummary));
 app.get('/api/stats/leaderboard', adapt(statsLeaderboard));
-app.get('/api/stats/weak-area', adapt(statsWeakAreas));
+app.get('/api/stats/weak-areas', adapt(statsWeakAreas));
 app.get('/api/stats/progress-over-time', adapt(statsProgress));
 app.get('/api/stats/subject-breakdown', adapt(statsSubject));
-app.get('/api/stats/difficulty', adapt(statsDifficulty));
+app.get('/api/stats/difficulty-breakdown', adapt(statsDifficulty));
 
 // — Announcements —
 const announcements = lazy(() => import('./functions/announcements.js'));
@@ -1077,6 +1077,8 @@ const status = lazy(() => import('./functions/status.js'));
 app.get('/api/status', adapt(status));
 app.delete('/api/account', adapt(account));
 app.post('/api/account', adapt(account));
+app.get('/api/account/data-export', adapt(accountExport));
+app.post('/api/account/data-export', adapt(accountExport));
 app.get('/api/account/data-export/:requestId', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { requestId: req.params.requestId });
   return adapt(accountExport)(req as never, res as never);
