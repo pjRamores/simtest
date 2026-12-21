@@ -91,7 +91,7 @@ export default function StudyPlanSettingsPage() {
         </div>
       </section>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button type="button" onClick={save} className="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white">
           Save Changes
         </button>

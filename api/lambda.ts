@@ -241,6 +241,10 @@ app.post('/api/study-plan/generate', (req, res) => {
   return adapt(studyPlanPlans)(req as never, res as never);
 });
 
+app.get('/api/study-plan/active', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'active' });
+  return adapt(studyPlanPlans)(req as never, res as never);
+});
 app.get('/api/study-plan/calendar', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'calendar' });
   return adapt(studyPlanPlans)(req as never, res as never);

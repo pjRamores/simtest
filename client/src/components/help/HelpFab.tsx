@@ -47,7 +47,11 @@ export default function HelpFab() {
 
     async function replayTour() {
         try {
-            await helpApi.onboardingFlow(replayFlowId, {page: location.pathname, manual: true});
+            const replay = await helpApi.onboardingFlow(replayFlowId, {page: location.pathname, manual: true});
+            if (!replay.flow) {
+                addToast('error', 'This tour is not available right now.');
+                return;
+            }
             localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({
                 flowId: replayFlowId,
                 stepIndex: 0,

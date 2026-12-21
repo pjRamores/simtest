@@ -24,7 +24,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
   const exam = useExam();
   const comingSoon = isExamComingSoon(exam, useExamVisibilityFilter());
   const cfg = config ?? exam.chrome;
-  const base = `${exam.slug}`;
+  const base = `/${exam.slug}`;
   const homePath = base;
   const xp = useExamPath();
   // Hide the practice CTA banner while already in a practice flow.

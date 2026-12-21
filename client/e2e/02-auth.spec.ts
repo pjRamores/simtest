@@ -101,7 +101,7 @@ test('login: shows error for wrong password', async ({ page }) => {
     const isError = url.includes('/login') || /invalid|incorrect|wrong|credentials/i.test(body ?? '');
     expect(isError).toBe(true);
   } finally {
-    await teardownTestUser(user.email);
+    await teardownTestUser(user?.email);
   }
 });
 
@@ -115,7 +115,7 @@ test('login: successful login redirects to dashboard', async ({ page }) => {
     // Dashboard heading must be visible
     await expect(page.locator('h1, h2').first()).toBeVisible();
   } finally {
-    await teardownTestUser(user.email);
+    await teardownTestUser(user?.email);
   }
 });
 

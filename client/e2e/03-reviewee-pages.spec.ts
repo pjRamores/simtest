@@ -6,21 +6,19 @@
  * Covers: Dashboard, Stats, Settings, Support list.
  */
 import { expect, test } from '@playwright/test';
-import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
+import { getSharedTestUser, type TestUser } from './helpers/user';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
-import { isApiAvailable } from './helpers/api';
+import { apiGet, apiPost, isApiAvailable } from './helpers/api';
+import { assertPageHealthy, collectPageIssues } from './helpers/traverse';
 
 let user: TestUser;
 
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  user = await createTestUser();
+  user = await getSharedTestUser();
 });
 
-test.afterAll(async () => {
-  await teardownTestUser(user.email);
-});
 
 // --------------------------------------------------
 // Dashboard
@@ -120,4 +118,120 @@ test('support: tickets page loads for authenticated user', async ({ page }) => {
   // "New ticket" button
   const newBtn = page.getByRole('button', { name: /new.*ticket|open.*ticket/i });
   await expect(newBtn).toBeVisible({ timeout: 8_000 });
+});
+
+// ----------------------------------------
+// Profile (canonical exam-scoped page)
+// ----------------------------------------
+
+test('profile: exam-scoped profile loads with user info, no errors', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/upcat/profile');
+  await waitForPageReady(page);
+  await expect(page).toHaveURL(/\/upcat\/profile/);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect, { expectText: /level|achievement|trophy|streak|profile/i });
+});
+
+// ----------------------------------------
+// Settings payments
+// ----------------------------------------
+
+test('settings/payments: page loads cleanly', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/settings/payments');
+  await waitForPageReady(page);
+  await expect(page).toHaveURL(/\/settings\/payments/);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect, { expectText: /payment|billing|subscription|plan/i });
+});
+
+// ----------------------------------------
+// Support ticket detail
+// ----------------------------------------
+
+test('support: ticket detail renders (creating a ticket when none exist)', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  let ticketNumber: string | undefined;
+  const listed = await apiGet('/support/tickets', user.token);
+  const tickets = (listed.body as { data?: { items?: { ticketNumber?: string }[] } })?.data?.items ?? [];
+  ticketNumber = tickets.find((t) => t.ticketNumber)?.ticketNumber;
+  if (!ticketNumber) {
+    const created = await apiPost(
+      '/support/tickets',
+      { type: 'general_support', subject: 'E2E traversal ticket', description: 'Created by reviewer traversal spec.', priority: 'low' },
+      user.token,
+    );
+    ticketNumber =
+      (created.body as { data?: { ticketNumber?: string; ticket?: { ticketNumber?: string } } })?.data?.ticketNumber ??
+      (created.body as { data?: { ticket?: { ticketNumber?: string } } })?.data?.ticket?.ticketNumber;
+  }
+  expect(ticketNumber, 'expected a ticket number from list or create').toBeTruthy();
+
+  const finishCollect = collectPageIssues(page);
+  await page.goto(`/support/${ticketNumber}`);
+  await waitForPageReady(page);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect, { expectText: /ticket|support|message|e2e traversal/i });
+});
+
+// ----------------------------------------
+// Pricing + payment-status pages (reviewer context)
+// ----------------------------------------
+
+test('pricing: loads for authenticated reviewer', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/pricing');
+  await waitForPageReady(page);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect, { expectText: /pricing|plan|premium|free/i });
+});
+
+for (const status of ['success', 'processing', 'failed', 'cancelled'] as const) {
+  test(`payment/${status}: status page renders cleanly`, async ({ page }) => {
+    await injectAuthToken(page, user.token);
+    const finishCollect = collectPageIssues(page);
+    await page.goto(`/payment/${status}`);
+    await waitForPageReady(page);
+    await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+    await assertPageHealthy(page, finishCollect);
+  });
+}
+
+test('payment/:planId: plan button links to a healthy checkout page', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/pricing');
+  await waitForPageReady(page);
+  const planBtn = page.getByRole('button', { name: /choose|select|subscribe|get started|upgrade/i }).first();
+  await expect(planBtn).toBeVisible({ timeout: 10_000 });
+  await planBtn.click();
+  await expect(page).toHaveURL(/\/payment\//, { timeout: 15_000 });
+  await waitForPageReady(page);
+  await assertPageHealthy(page, finishCollect, { expectText: /payment|pay|qr|scan|plan/i });
+});
+
+// ----------------------------------------
+// Exam landing + mock-exam analytics
+// ----------------------------------------
+
+test('exam landing: /upcat renders for reviewer', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/upcat');
+  await waitForPageReady(page);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect);
+});
+
+test('mock-exam: analytics page loads (not a start flow)', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  await page.goto('/upcat/mock-exam');
+  await waitForPageReady(page);
+  await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
+  await assertPageHealthy(page, finishCollect, { expectText: /analy|study.?plan|performance|overview/i });
 });

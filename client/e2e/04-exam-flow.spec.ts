@@ -16,7 +16,7 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
-  await teardownTestUser(user.email);
+  await teardownTestUser(user?.email);
 });
 
 // ---------------------------------------------------------------------------

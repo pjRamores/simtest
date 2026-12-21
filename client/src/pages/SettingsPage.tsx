@@ -485,7 +485,11 @@ function ReplayButton({ flowId, label }: { flowId: string; label: string }) {
       className="rounded-md border border-sky-300 px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
       onClick={async () => {
         try {
-          await helpApi.onboardingFlow(flowId, { manual: true });
+          const replay = await helpApi.onboardingFlow(flowId, { manual: true });
+          if (!replay.flow) {
+            addToast('error', 'This tour is not available right now.');
+            return;
+          }
           localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] }));
           window.location.href = '/dashboard';
         } catch {

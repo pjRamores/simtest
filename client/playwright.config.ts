@@ -26,7 +26,13 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  timeout: 60_000,
+  // Generous per-test budget: auth rate limits (429) are absorbed with
+  // Retry-After backoff, which can legitimately idle a test for ~60s.
+  timeout: 180_000,
+  // One shared test user per run (see e2e/global-setup.ts): creating a
+  // fresh user per file trips the hourly auth rate limits.
+  globalSetup: './e2e/global-setup',
+  globalTeardown: './e2e/global-teardown',
 
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
 
