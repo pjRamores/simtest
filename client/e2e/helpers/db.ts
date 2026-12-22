@@ -59,6 +59,20 @@ async function getDb() {
   return _client.db(MONGODB_DB);
 }
 
+/** Exam-scoped DB (study plans live per exam, not in core). */
+async function getExamDb() {
+  if (!MONGODB_URI) {
+    throw new Error('Missing MONGODB_URI for E2E DB helper (env and api/.env were both empty).');
+  }
+  if (!_client) {
+    _client = new MongoClient(MONGODB_URI);
+    await _client.connect();
+  }
+  const slug = process.env.E2E_EXAM_SLUG ?? 'upcat';
+  const name = process.env.MONGODB_EXAM_DB ?? `simtest_${slug}`;
+  return _client.db(name);
+}
+
 export async function forceVerifyUser(email: string) {
   const db = await getDb();
   await db.collection('users').updateOne(
@@ -99,6 +113,34 @@ export async function createVerifiedReviewee(params: { email: string; password: 
     createdAt: now,
     updatedAt: now,
   });
+}
+
+/**
+ * Reset feature-quota usage for a dedicated test account (mock exams,
+ * practice tests, etc. all count usage under `subscription.usage`).
+ * Restores the account to fresh-quota state without deleting anything.
+ */
+export async function resetFeatureUsage(email: string) {
+  const db = await getDb();
+  await db
+    .collection('users')
+    .updateOne({ email: email.toLowerCase() }, { $unset: { 'subscription.usage': '' } });
+}
+
+/**
+ * Abandon any active/paused study plan for a dedicated test account so a
+ * new plan can always be generated (maxActive gate). Scoped to the e2e
+ * exam database.
+ */
+export async function abandonActiveStudyPlans(email: string) {
+  const coreDb = await getDb();
+  const user = await coreDb.collection('users').findOne({ email: email.toLowerCase() });
+  if (!user) return;
+  const examDb = await getExamDb();
+  await examDb.collection('study_plans').updateMany(
+    { userId: user._id, status: { $in: ['active', 'paused'] } },
+    { $set: { status: 'abandoned', abandonedAt: new Date(), updatedAt: new Date() } },
+  );
 }
 
 export async function deleteTestUser(email: string) {

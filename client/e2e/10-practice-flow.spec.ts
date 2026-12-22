@@ -5,7 +5,8 @@
  * Session completion -> Stats tracking.
  */
 import { expect, test } from '@playwright/test';
-import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
+import { getSharedTestUser, type TestUser } from './helpers/user';
+import { resetFeatureUsage } from './helpers/db';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 import { isApiAvailable } from './helpers/api';
 import { assertPageHealthy, collectPageIssues } from './helpers/traverse';
@@ -15,11 +16,9 @@ let user: TestUser;
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  user = await createTestUser();
-});
-
-test.afterAll(async () => {
-  await teardownTestUser(user?.email);
+  // Dedicated dummy reviewer account (never deleted); reset usage quotas.
+  user = await getSharedTestUser();
+  await resetFeatureUsage(user.email);
 });
 
 // ------------------------------------------------------------

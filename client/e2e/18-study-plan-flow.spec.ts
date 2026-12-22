@@ -7,7 +7,8 @@
  * feature-gate quotas, so one per-file user covers the whole flow.
  */
 import { expect, test } from '@playwright/test';
-import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
+import { getSharedTestUser, type TestUser } from './helpers/user';
+import { abandonActiveStudyPlans, resetFeatureUsage } from './helpers/db';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 import { apiGet, apiPost, isApiAvailable } from './helpers/api';
 import { assertPageHealthy, collectPageIssues } from './helpers/traverse';
@@ -17,11 +18,11 @@ let user: TestUser;
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  user = await createTestUser();
-});
-
-test.afterAll(async () => {
-  await teardownTestUser(user?.email);
+  // Dedicated dummy reviewer account (never deleted): fresh quotas and no
+  // leftover active plan (maxActive gate) so runs are idempotent.
+  user = await getSharedTestUser();
+  await resetFeatureUsage(user.email);
+  await abandonActiveStudyPlans(user.email);
 });
 
 interface FullPlan {

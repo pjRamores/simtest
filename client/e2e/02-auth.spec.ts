@@ -8,7 +8,7 @@
  */
 import { expect, test } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
-import { createTestUser, teardownTestUser } from './helpers/user';
+import { getSharedTestUser } from './helpers/user';
 import { loginViaUi } from './helpers/ui';
 import { isApiAvailable } from './helpers/api';
 
@@ -25,10 +25,6 @@ const STATUS_OK = {
     registration: { isOpen: true, allowEmailSignup: true },
   },
 };
-
-test.afterAll(async () => {
-  await teardownTestUser(E2E_EMAIL);
-});
 
 test('register: shows validation errors on empty submit', async ({ page }) => {
   await page.route('**/api/status', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(STATUS_OK) }));
@@ -86,37 +82,29 @@ test('register: creates new account successfully', async ({ page }) => {
 test('login: shows error for wrong password', async ({ page }) => {
   const apiUp = await isApiAvailable();
   test.skip(!apiUp, 'API server not available');
-  // Use a pre-existing verified user
-  const user = await createTestUser();
-  try {
-    await page.route('**/api/status', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(STATUS_OK) }));
-    await page.goto('/login');
-    await page.getByPlaceholder('juan@example.com').fill(user.email);
-    await page.locator('input[type="password"]').fill('WrongPassw0rd!');
-    await page.getByRole('button', { name: /sign in|log in/i }).click();
-    await page.waitForTimeout(1000);
-    // Still on login or error message visible
-    const body = await page.textContent('body');
-    const url = page.url();
-    const isError = url.includes('/login') || /invalid|incorrect|wrong|credentials/i.test(body ?? '');
-    expect(isError).toBe(true);
-  } finally {
-    await teardownTestUser(user?.email);
-  }
+  // Dedicated dummy reviewer account (never deleted).
+  const user = await getSharedTestUser();
+  await page.route('**/api/status', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(STATUS_OK) }));
+  await page.goto('/login');
+  await page.getByPlaceholder('juan@example.com').fill(user.email);
+  await page.locator('input[type="password"]').fill('WrongPassw0rd!');
+  await page.getByRole('button', { name: /sign in|log in/i }).click();
+  await page.waitForTimeout(1000);
+  // Still on login or error message visible
+  const body = await page.textContent('body');
+  const url = page.url();
+  const isError = url.includes('/login') || /invalid|incorrect|wrong|credentials/i.test(body ?? '');
+  expect(isError).toBe(true);
 });
 
 test('login: successful login redirects to dashboard', async ({ page }) => {
   const apiUp = await isApiAvailable();
   test.skip(!apiUp, 'API server not available');
-  const user = await createTestUser();
-  try {
-    await loginViaUi(page, user.email, user.password);
-    expect(page.url()).toContain('/dashboard');
-    // Dashboard heading must be visible
-    await expect(page.locator('h1, h2').first()).toBeVisible();
-  } finally {
-    await teardownTestUser(user?.email);
-  }
+  const user = await getSharedTestUser();
+  await loginViaUi(page, user.email, user.password);
+  expect(page.url()).toContain('/dashboard');
+  // Dashboard heading must be visible
+  await expect(page.locator('h1, h2').first()).toBeVisible();
 });
 
 test('forgot-password: form accepts an email and shows feedback', async ({ page }) => {

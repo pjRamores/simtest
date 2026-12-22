@@ -25,7 +25,11 @@ const RETRYABLE_AFTER_SEC = 90;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function requestWithRetry(input: string, init: RequestInit): Promise<{ status: number; body: unknown }> {
+async function requestWithRetry(
+  input: string,
+  init: RequestInit,
+  maxAttempts: number = MAX_ATTEMPTS,
+): Promise<{ status: number; body: unknown }> {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(input, init);
     if (res.status !== 429) {
@@ -39,7 +43,7 @@ async function requestWithRetry(input: string, init: RequestInit): Promise<{ sta
     const retryAfterSec = Number(res.headers.get('retry-after'));
     await res.text().catch(() => undefined);
     const retryable = Number.isFinite(retryAfterSec) && retryAfterSec > 0 && retryAfterSec <= RETRYABLE_AFTER_SEC;
-    if (!retryable || attempt >= MAX_ATTEMPTS) {
+    if (!retryable || attempt >= maxAttempts) {
       if (!retryable) {
         console.log(
           `[e2e] rate limited with Retry-After ${Number.isFinite(retryAfterSec) ? retryAfterSec : 'unknown'}s — ` +
@@ -49,9 +53,32 @@ async function requestWithRetry(input: string, init: RequestInit): Promise<{ sta
       return { status: 429, body: { error: 'rate_limited', retryAfter: retryAfterSec } };
     }
     const waitMs = retryAfterSec * 1000;
-    console.log(`[e2e] rate limited (attempt ${attempt}/${MAX_ATTEMPTS}); waiting ${Math.round(waitMs / 1000)}s before retry...`);
+    console.log(`[e2e] rate limited (attempt ${attempt}/${maxAttempts}); waiting ${Math.round(waitMs / 1000)}s before retry...`);
     await sleep(waitMs);
   }
+}
+
+/**
+ * Login with extended minute-scale retries for the single setup login.
+ * A concurrent load spike (or another suite) can saturate the 5/min login
+ * bucket in bursts; those drain within minutes, so riding them out beats
+ * failing the whole run. Hour-scale 429s still fail fast. Each attempt is
+ * one login POST — negligible against the hourly budget.
+ */
+export async function loginWithRetry(
+  path: string,
+  body: unknown,
+  maxAttempts = 10,
+): Promise<{ status: number; body: unknown }> {
+  return requestWithRetry(
+    `${API}${path}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    },
+    maxAttempts,
+  );
 }
 
 export async function apiPost(path: string, body: unknown, token?: string) {

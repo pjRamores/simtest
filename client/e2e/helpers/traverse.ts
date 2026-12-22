@@ -102,6 +102,29 @@ export async function assertPageHealthy(page: Page, finishCollect: () => IssueCo
   if (!options.skipOverflow) await assertNoOverflow(page);
 }
 
+/** Same-origin anchors with their targets: { path, target } (target may be null). */
+export async function sameOriginAnchors(page: Page): Promise<{ path: string; target: string | null }[]> {
+  const origin = new URL(page.url()).origin;
+  return page.$$eval(
+    'a[href]',
+    (anchors, selfOrigin) => {
+      const out: { path: string; target: string | null }[] = [];
+      for (const a of anchors) {
+        const href = a.getAttribute('href') ?? '';
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.toLowerCase().startsWith('javascript:')) continue;
+        try {
+          const url = new URL(href, selfOrigin);
+          if (url.origin === selfOrigin) out.push({ path: url.pathname + url.search, target: a.getAttribute('target') });
+        } catch {
+          // Ignore unparseable hrefs; assertLinksWellFormed covers malformed ones.
+        }
+      }
+      return out;
+    },
+    origin,
+  );
+}
+
 /** Unique same-origin link targets currently rendered on the page. */
 export async function internalLinkTargets(page: Page): Promise<string[]> {
   const hrefs = await page.$$eval('a[href]', (anchors) => anchors.map((a) => a.getAttribute('href') ?? ''));

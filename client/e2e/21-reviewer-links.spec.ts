@@ -9,16 +9,19 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { getSharedTestUser, type TestUser } from './helpers/user';
+import { resetFeatureUsage } from './helpers/db';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 import { apiGet, apiPost, isApiAvailable } from './helpers/api';
-import { collectPageIssues, internalLinkTargets } from './helpers/traverse';
+import { collectPageIssues, internalLinkTargets, sameOriginAnchors } from './helpers/traverse';
 
 let user: TestUser;
 
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
+  // Dedicated dummy reviewer account (never deleted); reset usage quotas.
   user = await getSharedTestUser();
+  await resetFeatureUsage(user.email);
 });
 
 // Links that must never be followed by an automated crawl: auth/token flows,
@@ -106,6 +109,80 @@ test('reviewer links: static pages resolve', async ({ page }) => {
   const { consoleErrors, failedRequests } = finishCollect();
   const report = `console errors:\n${consoleErrors.join('\n')}\nfailed requests:\n${failedRequests.join('\n')}`;
   expect(consoleErrors, `page issues during crawl:\n${report} during crawl:\n${consoleErrors.join('\n')}`).toEqual([]);
+});
+
+test('reviewer links: clicking links navigates to real pages', async ({ page }) => {
+  await injectAuthToken(page, user.token);
+  const finishCollect = collectPageIssues(page);
+  // Dismiss the cookie banner once so it never intercepts pointer events.
+  await page.goto('/upcat/dashboard');
+  await waitForPageReady(page);
+  const acceptCookies = page.getByRole('button', { name: /accept/i });
+  if ((await acceptCookies.count()) > 0) {
+    await acceptCookies.first().click().catch(() => undefined);
+  }
+
+  const seeds = [
+    '/upcat',
+    '/upcat/dashboard',
+    '/upcat/profile',
+    '/upcat/stats',
+    '/upcat/leaderboard',
+    '/upcat/practice',
+    '/upcat/practice-test/configure',
+    '/upcat/practice/stats',
+    '/upcat/study-plan',
+    '/upcat/study-plan/setup',
+    '/upcat/terms',
+    '/upcat/privacy',
+    '/upcat/contact',
+    '/upcat/help',
+    '/settings',
+    '/settings/payments',
+    '/support',
+    '/pricing',
+  ];
+  const clicked = new Set<string>();
+  let clicks = 0;
+  const failures: string[] = [];
+  for (const seed of seeds) {
+    await page.goto(seed);
+    await waitForPageReady(page);
+    for (const { path, target } of await sameOriginAnchors(page)) {
+      if (clicked.has(path) || !shouldFollow(path)) continue;
+      if (target === '_blank') continue; // New tabs: href already proven by the goto crawl.
+      if (/\/exam\/[^/]+|\/results\/[^/]+|\/review\/[^/]+|\/practice\/[^/]{8,}|\/support\/[^/]+|\/payment\/[^/]+/.test(path)) continue;
+      clicked.add(path);
+      const link = page.locator(`a[href="${path}"]`).first();
+      if ((await link.count()) === 0) continue;
+      try {
+        await link.scrollIntoViewIfNeeded({ timeout: 5_000 });
+        await link.click({ timeout: 10_000 });
+        clicks++;
+        await page.waitForLoadState('domcontentloaded', { timeout: 15_000 });
+        const notFound = await page.locator('h1').getByText('Page not found', { exact: true }).count();
+        const routeError = await page.locator('h1').getByText('Page failed to load', { exact: true }).count();
+        if (notFound > 0 || routeError > 0) {
+          failures.push(`click from ${seed} -> ${path}: landed on ${notFound > 0 ? '404' : 'route error'} page`);
+        }
+        await page.goBack();
+        await waitForPageReady(page);
+      } catch (e) {
+        failures.push(`click from ${seed} -> ${path}: ${(e as Error).message.split('\n')[0]}`);
+        await page.goto(seed).catch(() => undefined);
+        await waitForPageReady(page);
+      }
+    }
+  }
+  expect(failures, `broken link clicks:\n${failures.join('\n')}`).toEqual([]);
+  expect(clicked.size, `click pass covered too few unique links (clicks=${clicks})`).toBeGreaterThan(20);
+  expect(clicks, `too few actual clicks (found=${clicked.size})`).toBeGreaterThan(15);
+  const { consoleErrors, failedRequests } = finishCollect();
+  const report =
+    `--- console errors (${consoleErrors.length}) ---\n${consoleErrors.join('\n')}` +
+    `\n--- failed requests (${failedRequests.length}) ---\n${failedRequests.join('\n')}`;
+  expect(consoleErrors, `click pass issues on reviewer pages:\n${report}`).toEqual([]);
+  expect(failedRequests, `click pass issues on reviewer pages:\n${report}`).toEqual([]);
 });
 
 test('reviewer links: support ticket detail resolves', async ({ page }) => {

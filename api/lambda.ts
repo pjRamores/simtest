@@ -250,6 +250,13 @@ app.get('/api/study-plan/calendar', (req, res) => {
   return adapt(studyPlanPlans)(req as never, res as never);
 });
 
+app.get('/api/study-plan/:planId/today', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, {
+    planId: req.params.planId,
+    action: 'today',
+  });
+  return adapt(studyPlanPlans)(req as never, res as never);
+});
 app.get('/api/study-plan/:planId', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, {
     planId: req.params.planId,

@@ -187,7 +187,7 @@ export default function StatsPage() {
     return (
         <div className="mx-auto max-w-7xl px-4 py-10">
             <Seo title="My Statistics" description={`Track your ${exam.shortName} preparation progress and identify weak areas.`} noindex  ogTitle="My Statistics"/>
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">Your Statistics</h1>
                     <p className="mt-1 text-gray-500">Track your {exam.shortName} preparation progress.</p>
@@ -245,7 +245,7 @@ export default function StatsPage() {
                                 </PeriodPill>
                             ))}
                         </div>
-                        <div className="h-64 animate-fade-in">
+                        <div className="h-64 animate-fade-in overflow-hidden">
                             {progress === null ? (
                                 <SkeletonChart />
                             ) : progress.length === 0 ? (
@@ -290,7 +290,7 @@ export default function StatsPage() {
                                     ))}
                                 </div>
                                 {/* Radar */}
-                                <div className="h-64 min-h-56">
+                                <div className="h-64 min-h-56 overflow-hidden">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <RadarChart
                                             data={subjects.map((s) => ({
@@ -317,7 +317,7 @@ export default function StatsPage() {
                             <EmptyState message="No data yet." />
                         ) : (
                             <div className="grid gap-6 sm:grid-cols-2">
-                                <div className="h-56">
+                                <div className="h-56 overflow-hidden">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <PieChart>
                                             <Pie
