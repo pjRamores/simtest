@@ -312,7 +312,7 @@ export default function AdminLayout() {
           value={adminExamSlug}
           onChange={(e) => setAdminExamSlug(e.target.value)}
           title="Content exam – which exam's data the admin content pages read and write"
-          className="max-w-[20rem] rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+          className="max-w-[9rem] rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 sm:max-w-[20rem]"
         >
           {examGroups.map((group) => (
             <optgroup key={group.category} label={EXAM_CATEGORY_LABELS[group.category]}>

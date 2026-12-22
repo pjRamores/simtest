@@ -7,7 +7,7 @@ import { useToastStore } from '@/stores/toastStore';
 import { usePersistedState } from '@/hooks/usePersistedState';
 
 interface ExamRow {
-  _id: string;
+  id: string;
   user?: { firstName?: string; lastName?: string; email?: string } | null;
   setName?: string | null;
   status: string;
@@ -164,7 +164,7 @@ export default function AdminExamsPage() {
             ))}
           </select>
         </div>
-        <DataTable columns={columns} rows={data?.items ?? []} getRowId={(r: ExamRow) => r._id} isLoading={loading} onRowClick={(r: ExamRow) => navigate(`/admin/exams/${r._id}`)} />
+        <DataTable columns={columns} rows={data?.items ?? []} getRowId={(r: ExamRow) => r.id} isLoading={loading} onRowClick={(r: ExamRow) => navigate(`/admin/exams/${r.id}`)} />
         <Pagination page={page} totalPages={data?.totalPages ?? 1} total={data?.total ?? 0} onPageChange={setPage} />
       </div>
   );

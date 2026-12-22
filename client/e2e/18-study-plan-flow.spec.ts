@@ -125,7 +125,9 @@ test('study-plan learning session starts, renders, and completes', async ({ page
   await apiPost(`/study-plan/${plan._id}/session/${firstSession.id}/activity/${firstActivity.id}/start`, {}, user.token);
 
   const finishCollect = collectPageIssues(page);
-  await page.goto(`/upcat/study-plan/session/${firstSession.id}`);
+  // Pass ?plan= like the hub's "Start Today's Session" link does: without it
+  // the page skips its session fetch and the API route goes unexercised.
+  await page.goto(`/upcat/study-plan/session/${firstSession.id}?plan=${plan._id}`);
   await waitForPageReady(page);
   await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 10_000 });
   await assertPageHealthy(page, finishCollect, { expectText: /session|activity|lesson|study/i });

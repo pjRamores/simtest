@@ -238,7 +238,7 @@ return (
                     ) : null}
                   </p>
                 </div>
-                <div className="flex shrink-0 items-center gap-5">
+                <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
                   <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
                     Template
                     <TemplateSelect

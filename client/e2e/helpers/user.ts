@@ -94,12 +94,39 @@ export function sharedAuthFilePath(): string {
 }
 
 /**
+ * Path of the shared ADMIN test-user file (same guarantees as above).
+ * Populated when E2E_ADMIN_PASSWORD is set; specs skip otherwise.
+ */
+export function sharedAdminAuthFilePath(): string {
+  return process.env.E2E_SHARED_ADMIN_AUTH_FILE ?? join(tmpdir(), 'simtest-e2e-shared-admin.json');
+}
+
+/**
  * Returns the shared test user created once per run by global setup.
  * Falls back to a fresh per-file user when the shared file is absent
  * (e.g. global setup was skipped), preserving standalone-file behavior.
  * Prefer this for specs that only need an authenticated token; keep
  * createTestUser for specs that mutate credentials or need isolation.
  */
+/**
+ * Returns the shared admin test user when global setup provisioned one,
+ * or null when admin specs should skip (no E2E_ADMIN_PASSWORD configured).
+ * Never throws and never creates accounts.
+ */
+export async function getSharedAdminUser(): Promise<TestUser | null> {
+  try {
+    if (existsSync(sharedAdminAuthFilePath())) {
+      const data = JSON.parse(readFileSync(sharedAdminAuthFilePath(), 'utf8')) as Partial<TestUser>;
+      if (data.email && data.token && data.password) {
+        return data as TestUser;
+      }
+    }
+  } catch {
+    // Fall through to null below.
+  }
+  return null;
+}
+
 export async function getSharedTestUser(): Promise<TestUser> {
   try {
     if (existsSync(sharedAuthFilePath())) {

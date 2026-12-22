@@ -11,6 +11,7 @@ import { randomUUID } from 'node:crypto';
 import { getSharedTestUser } from './helpers/user';
 import { loginViaUi } from './helpers/ui';
 import { isApiAvailable } from './helpers/api';
+import { waitForLoginBucket } from './helpers/db';
 
 const suffix = randomUUID().slice(0, 8);
 const E2E_EMAIL = `pw_auth_${suffix}@upcat-playwright.test`;
@@ -101,6 +102,9 @@ test('login: successful login redirects to dashboard', async ({ page }) => {
   const apiUp = await isApiAvailable();
   test.skip(!apiUp, 'API server not available');
   const user = await getSharedTestUser();
+  // The wrong-password test above consumes bucket room; wait for a quiet
+  // bucket so this genuine login is not throttled by the previous attempt.
+  await waitForLoginBucket();
   await loginViaUi(page, user.email, user.password);
   expect(page.url()).toContain('/dashboard');
   // Dashboard heading must be visible

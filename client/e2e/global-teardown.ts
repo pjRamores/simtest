@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync, unlinkSync } from 'node:fs';
 import { deleteTestUser } from './helpers/db';
-import { sharedAuthFilePath } from './helpers/user';
+import { sharedAdminAuthFilePath, sharedAuthFilePath } from './helpers/user';
 
 export default async function globalTeardown() {
   try {
@@ -24,10 +24,12 @@ export default async function globalTeardown() {
   } catch {
     // Best effort: never fail the run on cleanup.
   } finally {
-    try {
-      unlinkSync(sharedAuthFilePath());
-    } catch {
-      // Already gone.
+    for (const file of [sharedAuthFilePath(), sharedAdminAuthFilePath()]) {
+      try {
+        if (existsSync(file)) unlinkSync(file);
+      } catch {
+        // Already gone.
+      }
     }
   }
 }

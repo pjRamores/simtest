@@ -15,9 +15,11 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { isApiAvailable, loginWithRetry } from './helpers/api';
-import { sharedAuthFilePath, type TestUser } from './helpers/user';
+import { waitForLoginBucket } from './helpers/db';
+import { sharedAdminAuthFilePath, sharedAuthFilePath, type TestUser } from './helpers/user';
 
 const DUMMY_EMAIL = process.env.E2E_DUMMY_EMAIL ?? 'reviewee1@simtest.com';
+const DUMMY_ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL ?? 'admin@simtest.com';
 
 export default async function globalSetup() {
   if (!(await isApiAvailable())) {
@@ -43,6 +45,10 @@ export default async function globalSetup() {
         'export E2E_DUMMY_PASSWORD (and optionally E2E_DUMMY_EMAIL) before running.',
     );
   }
+  // Wait for a quiet login bucket first: parallel suites or probes can
+  // saturate the 5/min + 20/hr per-IP limits, and a single setup login is
+  // cheaper than a failed run.
+  await waitForLoginBucket(10 * 60_000);
   const login = await loginWithRetry('/auth/login', { email: DUMMY_EMAIL, password });
   const token = (login.body as { data?: { token?: string } } | null)?.data?.token;
   if (login.status === 429 || !token) {
@@ -63,4 +69,22 @@ export default async function globalSetup() {
     { mode: 0o600 },
   );
   console.log(`[e2e] shared dummy user ready: ${DUMMY_EMAIL}`);
+
+  // Optional admin login for the admin-role specs (22-*). Skipped silently
+  // when E2E_ADMIN_PASSWORD is unset; admin specs self-skip in that case.
+  const adminPassword = process.env.E2E_ADMIN_PASSWORD;
+  if (adminPassword) {
+    const adminLogin = await loginWithRetry('/auth/login', { email: DUMMY_ADMIN_EMAIL, password: adminPassword });
+    const adminToken = (adminLogin.body as { data?: { token?: string } } | null)?.data?.token;
+    if (adminLogin.status === 429 || !adminToken) {
+      console.log(`[e2e] admin login unavailable (status ${adminLogin.status}); admin specs will skip.`);
+      return;
+    }
+    writeFileSync(
+      sharedAdminAuthFilePath(),
+      JSON.stringify({ email: DUMMY_ADMIN_EMAIL, token: adminToken, firstName: 'Platform', lastName: 'Admin', password: adminPassword }),
+      { mode: 0o600 },
+    );
+    console.log(`[e2e] shared admin user ready: ${DUMMY_ADMIN_EMAIL}`);
+  }
 }

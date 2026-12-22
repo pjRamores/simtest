@@ -97,8 +97,8 @@ async function lookup(req: VercelRequest, res: VercelResponse) {
   const db = await getDb();
   const user = await db.collection('users').findOne({ email });
   // Always return a 200 envelope to avoid revealing whether the email exists.
-  const sec = user?.security as { securityQuestions?: StoredSecurityQuestion[] };
-  const questions = sec.securityQuestions?.map((q) => q.question);
+  const sec = user?.security as { securityQuestions?: StoredSecurityQuestion[] } | undefined;
+  const questions = sec?.securityQuestions?.map((q) => q.question) ?? [];
   return res.status(200).json({ success: true, data: { questions } });
 }
 
