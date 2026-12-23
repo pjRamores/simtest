@@ -181,7 +181,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
           <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <div className="hidden md:block">
-                <UserMenu user={user} isAdmin={isAdmin} comingSoon={comingSoon} open={menuOpen} setOpen={setMenuOpen} onLogout={handleLogout} />
+                <UserMenu user={user} isAdmin={isAdmin} open={menuOpen} setOpen={setMenuOpen} onLogout={handleLogout} />
               </div>
             ) : (
               <div className="hidden items-center gap-2 md:flex">
@@ -290,14 +290,12 @@ function NavItem({
 function UserMenu({
   user,
   isAdmin,
-  comingSoon,
   open,
   setOpen,
   onLogout
 }: {
   user: { firstName: string; lastName: string; email: string } | null;
   isAdmin: boolean;
-  comingSoon: boolean;
   open: boolean;
   setOpen: (v: boolean) => void;
   onLogout: () => void;
@@ -344,26 +342,28 @@ function UserMenu({
             <p className="truncate text-xs text-gray-500">{user?.email}</p>
           </div>
           <div className="py-1">
-            {!isAdmin &&
-              (comingSoon ?? (
-                <>
-                  <MenuLink to="/settings" icon="sliders">
-                    Settings
-                  </MenuLink>
-                  <MenuLink to={xp('/help')} icon="help">
-                    Help Center
-                  </MenuLink>
-                </>
-              ))}
+            {!isAdmin && (
+              <>
+                <MenuLink to="/settings" icon="sliders">
+                  Settings
+                </MenuLink>
+                <MenuLink to={xp('/help')} icon="help">
+                  Help Center
+                </MenuLink>
+              </>
+            )}
             {isAdmin && (
-              <Link
-                to="/admin"
-                role="menuitem"
-                className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
-                focus:outline-none"
-              >
-                <span aria-hidden className="shrink-0"><NavMenuIcon name="shield" /></span> Admin Panel
-              </Link>
+              <>
+                <MenuLink to="/admin" icon="shield">
+                  <span className="font-semibold text-primary-700">Admin Panel</span>
+                </MenuLink>
+                <MenuLink to="/admin/settings" icon="sliders">
+                  Platform Settings
+                </MenuLink>
+                <MenuLink to={xp('/help')} icon="help">
+                  Help Center
+                </MenuLink>
+              </>
             )}
           </div>
           <div className="border-t border-gray-100 py-1">
