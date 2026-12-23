@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import NavMenuIcon, { type NavMenuIconName } from '@/components/NavMenuIcon';
+import { accountMenuItemsFor } from '@/components/accountMenuItems';
 import ExamMark, { examMarkKey } from '@/components/exam/ExamMark';
 
 /* -------------------------------------------------------------------------
@@ -223,7 +224,6 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
           homePath={homePath}
           brandLabel={brandShort}
           glyph={cfg?.brandGlyph}
-          comingSoon={comingSoon}
           onFeaturesClick={goToFeatures}
           onLogout={handleLogout}
         />
@@ -342,29 +342,11 @@ function UserMenu({
             <p className="truncate text-xs text-gray-500">{user?.email}</p>
           </div>
           <div className="py-1">
-            {!isAdmin && (
-              <>
-                <MenuLink to="/settings" icon="sliders">
-                  Settings
-                </MenuLink>
-                <MenuLink to={xp('/help')} icon="help">
-                  Help Center
-                </MenuLink>
-              </>
-            )}
-            {isAdmin && (
-              <>
-                <MenuLink to="/admin" icon="shield">
-                  <span className="font-semibold text-primary-700">Admin Panel</span>
-                </MenuLink>
-                <MenuLink to="/admin/settings" icon="sliders">
-                  Platform Settings
-                </MenuLink>
-                <MenuLink to={xp('/help')} icon="help">
-                  Help Center
-                </MenuLink>
-              </>
-            )}
+            {accountMenuItemsFor(isAdmin ? 'admin' : 'reviewee').map((item) => (
+              <MenuLink key={item.key} to={item.to(xp)} icon={item.icon}>
+                {item.emphasize ? <span className="font-semibold text-primary-700">{item.label}</span> : item.label}
+              </MenuLink>
+            ))}
           </div>
           <div className="border-t border-gray-100 py-1">
             <button
@@ -402,7 +384,6 @@ function MobileDrawer({
   homePath,
   brandLabel,
   glyph,
-  comingSoon,
   onFeaturesClick,
   onLogout,
 }: {
@@ -417,7 +398,6 @@ function MobileDrawer({
   homePath: string;
   brandLabel: string;
   glyph?: string;
-  comingSoon: boolean;
   onFeaturesClick: (e: React.MouseEvent) => void;
   onLogout: () => void;
 }) {
@@ -487,40 +467,11 @@ function MobileDrawer({
           )}
           {isAuthenticated && (
             <>
-              {!isAdmin && (
-                <>
-                  <DrawerLink to={xp('/dashboard')} onClick={onClose}>
-                    Dashboard
-                  </DrawerLink>
-                  <DrawerLink to={xp('/profile')} onClick={onClose}>
-                    Profile & XP
-                  </DrawerLink>
-                  <DrawerLink to={xp('/leaderboard')} onClick={onClose}>
-                    Leaderboard
-                  </DrawerLink>
-                  <DrawerLink to={xp('/practice')} onClick={onClose}>
-                    Review
-                  </DrawerLink>
-                  {!comingSoon && (
-                    <>
-                      <DrawerLink to={xp('/practice/stats')} onClick={onClose}>
-                        Review Stats
-                      </DrawerLink>
-                      <DrawerLink to={xp('/stats')} onClick={onClose}>
-                        Stats
-                      </DrawerLink>
-                    </>
-                  )}
-                  <DrawerLink to="/settings" onClick={onClose}>
-                    Settings
-                  </DrawerLink>
-                </>
-              )}
-              {isAdmin && (
-                <NavLink to="/admin" onClick={onClose} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50">
-                  Admin Panel
-                </NavLink>
-              )}
+              {accountMenuItemsFor(isAdmin ? 'admin' : 'reviewee').map((item) => (
+                <DrawerLink key={item.key} to={item.to(xp)} onClick={onClose}>
+                  {item.label}
+                </DrawerLink>
+              ))}
             </>
           )}
           <hr className="my-2 border-gray-100" />
