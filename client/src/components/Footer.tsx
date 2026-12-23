@@ -32,13 +32,13 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 {/* Column 1: brand + tagline + disclaimer */}
 <div>
-  <Link to={homePath} className="inline-flex items-center gap-2 text-lg font-bold text-white">
-    <span className="text-2xl">®</span>
-    {brandName}
+  <Link to={homePath} className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-white">
+    <FooterCapIcon className="h-5 w-5 text-primary-400" />
+    <span>{brandName}</span>
   </Link>
   <p className="mt-3 text-sm leading-relaxed text-slate-400">{tagline}</p>
-  <p className="mt-4 rounded-md border border-slate-700/60 bg-slate-800/60 p-3 text-xs leading-relaxed text-slate-400">
-    <strong className="text-slate-200">Disclaimer:</strong> {disclaimer}
+  <p className="mt-4 text-xs leading-relaxed text-slate-400">
+    <strong className="font-medium text-slate-200">Disclaimer:</strong> {disclaimer}
   </p>
 </div>
 
@@ -129,9 +129,19 @@ export default function Footer() {
 function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link to={to} className="text-slate-400 transition hover:text-white">
+      <Link to={to} className="text-slate-400 transition-colors hover:text-white">
         {children}
       </Link>
     </li>
+  );
+}
+
+function FooterCapIcon({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+      <path d="M2 9.5 12 4 22 9.5 12 15 2 9.5Z" fill="currentColor" opacity="0.95" />
+      <path d="M6 11.5v4.2c0 .9 2.7 2.3 6 2.3s6-1.4 6-2.3v-4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M21 10v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
   );
 }

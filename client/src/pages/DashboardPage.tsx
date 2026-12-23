@@ -195,63 +195,67 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
   </Link>
 )}
 
-<div className="mt-6 rounded-xl border border-primary-200 bg-gradient-to-br from-primary-50 to-secondary-50 p-5 shadow-sm">
-  <div>
-    <div>
-      <h2 className="text-lg font-semibold text-primary-900">Choose Your Study Mode</h2>
-      <p className="mt-1 text-sm text-primary-700">Pick a quick drill session or a full timed simulation based on what you need today.</p>
-    </div>
+<div className="mt-6">
+  <div className="mb-4">
+    <h2 className="font-display text-lg font-bold text-slate-900">Choose your study mode</h2>
+    <p className="mt-0.5 text-sm text-slate-600">Pick a quick drill session or a full timed simulation based on what you need today.</p>
   </div>
-  <div className="mt-5 grid gap-4 md:grid-cols-2">
+  <div className="grid items-stretch gap-4 md:grid-cols-2">
     <button
       type="button"
       disabled={starting}
       onClick={handleStart}
       data-tour="mock-card"
-      className={`w-full rounded-xl border border-primary-200 bg-white/80 p-4 text-left shadow-sm transition
-        hover:bg-white cursor-pointer
-        focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
+      className="flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-wait"
       title={hasInProgress ? 'Resume your in-progress mock exam' : 'Start full mock exam'}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold text-primary-900">Mock Exam</h3>
-          <p className="mt-1 text-sm text-slate-600">Take a full timed exam to simulate real test conditions and measure your current readiness.</p>
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-base font-bold text-slate-900">Mock Exam</h3>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
+            {starting && <Spinner className="h-3.5 w-3.5" />}
+            {starting ? 'Loading…' : 'Timed'}
+          </span>
         </div>
-        {starting ? (
-          <div className="flex items-center gap-2 rounded-full bg-secondary-100 px-2 py-1 text-xs font-semibold text-secondary-700">
-            <Spinner />
-            <span>Loading</span>
-          </div>
-        ) : (
-          <div className="rounded-full bg-secondary-100 px-2 py-1 text-xs font-semibold text-secondary-700">Timed</div>
-        )}
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Take a full timed exam to simulate real test conditions and measure your current readiness.
+        </p>
       </div>
-      {starting ? (
-        <div className="mt-4">
-          <p className="text-xs text-slate-500">{hasInProgress ? 'Opening your in-progress mock exam...' : 'Preparing your mock exam...'}</p>
-        </div>
-      ) : hasInProgress ? (
-        <div className="mt-4">
-          <p className="text-xs text-slate-500">In progress exam detected</p>
-        </div>
-      ) : null}
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+        <span className="text-slate-500">
+          {starting
+            ? hasInProgress
+              ? 'Opening your in-progress mock exam…'
+              : 'Preparing your mock exam…'
+            : hasInProgress
+              ? 'In-progress exam ready to resume'
+              : 'Full-length simulation'}
+        </span>
+        <span className="font-semibold text-primary-700 whitespace-nowrap shrink-0">
+          {hasInProgress ? 'Resume →' : 'Start →'}
+        </span>
+      </div>
     </button>
 
-    <Link to="/practice" data-tour="review-card" className="block rounded-xl border border-primary-200 bg-white/80 p-4 shadow-sm transition hover:bg-white">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold text-primary-900">Review</h3>
-          <p className="mt-1 text-sm text-slate-600">Review cards at your own pace, focus on weak areas, and build retention with quick sessions.</p>
+    <Link
+      to="/practice"
+      data-tour="review-card"
+      className="flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-display text-base font-bold text-slate-900">Review</h3>
+          <span className="text-xs font-medium text-primary-700 whitespace-nowrap shrink-0">Flexible</span>
         </div>
-        <div className="rounded-full bg-primary-100 px-2 py-1 text-xs font-semibold text-primary-700">Flexible</div>
-        <div>
-          <div className="mt-4">
-            <p className="text-xs text-slate-500">
-              {practiceDue ? `${practiceDue.dueToday} due today • ${practiceDue.deckSize} cards in your practice deck` : 'Deck stats loading...'}
-            </p>
-          </div>
-        </div>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Review cards at your own pace, focus on weak areas, and build retention with quick sessions.
+        </p>
+      </div>
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+        <span className="tabular-nums text-slate-500">
+          {practiceDue ? `${practiceDue.dueToday} due today · ${practiceDue.deckSize} in deck` : 'Loading deck stats…'}
+        </span>
+        <span className="font-semibold text-primary-700 whitespace-nowrap shrink-0">Open →</span>
       </div>
     </Link>
   </div>
@@ -261,24 +265,24 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
   <Link
     to={`/study-plan?from=dashboard&plan=${studyToday.planId}`}
     data-tour="study-plan-card"
-    className="mt-6 block rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-5 shadow-sm transition hover:from-emerald-100 hover:to-teal-100"
+    className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-5 transition-colors hover:bg-emerald-50"
   >
-    <div className="flex flex-wrap items-center gap-4">
-      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-7 w-7">
+    <div className="flex min-w-0 flex-1 items-center gap-4">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-6 w-6">
           <rect x="3" y="5" width="18" height="16" rx="2" />
           <path d="M3 10h18M8 3v4M16 3v4" strokeLinecap="round" />
         </svg>
       </div>
-      <div className="flex-1 min-w-0">
-        <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Today's Study Session</div>
-        <div className="font-bold text-slate-900">
+      <div className="min-w-0 flex-1">
+        <div className="text-xs font-medium text-emerald-700">Today&apos;s study session</div>
+        <div className="truncate font-display font-bold text-slate-900">
           Day {studyToday.dayNumber}: {studyToday.title}
         </div>
-        <div className="mt-1 text-xs text-slate-600">Continue your personalized curriculum</div>
+        <div className="mt-0.5 text-xs text-slate-600">Continue your personalized curriculum</div>
       </div>
     </div>
-    <div className="text-right text-sm font-semibold text-emerald-700">Open Plan →</div>
+    <span className="text-sm font-semibold text-emerald-700 whitespace-nowrap shrink-0">Open plan →</span>
   </Link>
 )}
 
@@ -346,9 +350,9 @@ const hasInProgress = sessions.some((s) => s.status === 'in_progress');
 }
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
+    <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+      <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-slate-900">{value}</p>
     </div>
   );
 }
@@ -373,11 +377,11 @@ function SessionRow({ session }: { session: SessionSummary }) {
         <p className="text-sm font-medium text-gray-900">{formatted}</p>
         <p className="text-xs text-gray-500">{session.totalQuestions} questions</p>
       </div>
-      <div className="flex items-center gap-3">
-        {session.percentage !== null && <span className="text-sm font-semibold text-gray-900">{session.percentage}%</span>}
+      <div className="flex items-center gap-4">
+        {session.percentage !== null && <span className="text-sm font-semibold tabular-nums text-slate-900">{session.percentage}%</span>}
         <StatusBadge status={session.status} />
-        <Link to={target} className="text-sm font-medium text-primary-600 hover:underline">
-          {session.status === 'in_progress' ? 'Resume ->' : 'View ->'}
+        <Link to={target} className="text-sm font-medium text-primary-700 whitespace-nowrap shrink-0 hover:underline">
+          {session.status === 'in_progress' ? 'Resume →' : 'View →'}
         </Link>
       </div>
     </li>
@@ -386,15 +390,15 @@ function SessionRow({ session }: { session: SessionSummary }) {
 
 function StatusBadge({ status }: { status: SessionSummary['status'] }) {
   const styles: Record<SessionSummary['status'], string> = {
-    completed: 'bg-green-100 text-green-700',
-    in_progress: 'bg-blue-100 text-blue-700',
-    abandoned: 'bg-gray-200 text-gray-600',
+    completed: 'text-emerald-700',
+    in_progress: 'text-sky-700',
+    abandoned: 'text-slate-500',
   };
   const label: Record<SessionSummary['status'], string> = {
     completed: 'Completed',
-    in_progress: 'In Progress',
+    in_progress: 'In progress',
     abandoned: 'Abandoned',
   };
 
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}>{label[status]}</span>;
+  return <span className={`whitespace-nowrap text-xs font-medium ${styles[status]}`}>{label[status]}</span>;
 }

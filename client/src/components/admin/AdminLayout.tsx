@@ -50,7 +50,7 @@ const NAV: NavSection[] = [
     heading: 'Platform',
     items: [
       { to: '/admin/announcements', label: 'Announcements', icon: 'mega' },
-      { to: '/admin/Settings', label: 'Settings', icon: 'sliders' },
+      { to: '/admin/settings', label: 'Settings', icon: 'sliders' },
       { to: '/admin/scoring', label: 'Scoring', icon: 'target' },
       { to: '/admin/auth-providers', label: 'Social Login', icon: 'key' },
       { to: '/admin/gamification', label: 'Gamification', icon: 'trophy' },
@@ -76,7 +76,7 @@ const NAV: NavSection[] = [
     heading: 'Marketing',
     items: [
       { to: '/admin/blog', label: 'Blog Posts', icon: 'pen' },
-      { to: '/admin email-campaigns', label: 'Email Campaigns', icon: 'mail' },
+      { to: '/admin/email-campaigns', label: 'Email Campaigns', icon: 'mail' },
       { to: '/admin/seo', label: 'SEO & Redirects', icon: 'search' },
       { to: '/admin/ads', label: 'Ads', icon: 'mega' },
     ],

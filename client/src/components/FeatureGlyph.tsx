@@ -1,18 +1,47 @@
-/**
- * Decorative glyphs cycled across marketing feature cards. Feature icons in
- * exam/CMS data are free-form emoji strings, so cards render this index-based
- * SVG set instead of raw data glyphs.
- */
-export default function FeatureGlyph({ index }: { index: number }) {
-  const glyphs = [
-    <g key="timer"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 2.5" strokeLinecap="round" strokeLinejoin="round" /></g>,
-    <path key="bolt" d="M13 2 4 14h6l-1 8 9-12h6l1-8z" strokeLinejoin="round" />,
-    <path key="chart" d="M5 20v-6M11 20V6M17 20v-9" strokeLinecap="round" />,
-    <g key="target"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></g>,
-  ];
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-8 w-8">
-      {glyphs[index % glyphs.length]}
-    </svg>
-  );
+export interface FeatureGlyphProps {
+  index: number;
+  className?: string;
+}
+
+export default function FeatureGlyph({ index, className = 'h-6 w-6' }: FeatureGlyphProps) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.75,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    className,
+    'aria-hidden': true,
+  };
+
+  switch (index % 4) {
+    case 0:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg {...common}>
+          <path d="M9 12.5 11.2 14.7 15.5 10" />
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg {...common}>
+          <path d="M4 20V11M10 20V5M16 20v-7M22 20H2" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <path d="M12 6.5c-2.2-1.4-5.2-1.5-8-.5v12c2.8-1 5.8-.9 8 .5 2.2-1.4 5.2-1.5 8-.5V6c-2.8-1-5.8-.9-8 .5Z" />
+          <path d="M12 6.5V18.5" />
+        </svg>
+      );
+  }
 }

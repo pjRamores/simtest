@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Modal from '@/components/Modal';
 
-interface Props {
+export interface ConfirmDialogProps {
   isOpen: boolean;
   title: string;
   message: string;
-  /** When set, the user must type this exact text to enable confirmation. */
   confirmText?: string;
   confirmLabel?: string;
   cancelLabel?: string;
-  variant?: 'danger' | 'primary';
+  variant?: 'default' | 'primary' | 'danger';
+  loading?: boolean;
   isLoading?: boolean;
   onConfirm: () => void | Promise<void>;
   onClose: () => void;
@@ -22,73 +22,70 @@ export default function ConfirmDialog({
   confirmText,
   confirmLabel = 'Confirm',
   cancelLabel = 'Cancel',
-  variant = 'primary',
+  variant = 'default',
+  loading = false,
   isLoading = false,
   onConfirm,
   onClose,
-}: Props) {
+}: ConfirmDialogProps) {
   const [typed, setTyped] = useState('');
-  const [busy, setBusy] = useState(false);
+  const busy = loading || isLoading;
+  const requiresMatch = Boolean(confirmText);
+  const canConfirm = !busy && (!requiresMatch || typed === confirmText);
 
-  const matches = !confirmText || typed.trim() === confirmText;
+  useEffect(() => {
+    if (!isOpen) setTyped('');
+  }, [isOpen]);
 
-  const buttonClass =
-    variant === 'danger' ? 'bg-rose-600 text-white hover:bg-rose-700 disabled:opacity-50' : 'bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50';
+  const confirmClasses =
+    variant === 'danger'
+      ? 'inline-flex items-center justify-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 disabled:opacity-50'
+      : 'btn-primary !px-4 !py-2';
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={() => {
-        setTyped('');
-        onClose();
-      }}
+      onClose={onClose}
+      size="sm"
       title={title}
       footer={
-        <div className="flex justify-end gap-2">
+        <>
           <button
             type="button"
-            onClick={() => {
-              setTyped('');
-              onClose();
-            }}
-            className="rounded-md border border-slate-200 px-4 py-2 text-sm hover:bg-slate-50"
+            disabled={busy}
+            onClick={onClose}
+            className="btn-secondary !px-4 !py-2"
           >
             {cancelLabel}
           </button>
           <button
             type="button"
-            disabled={!matches || busy || isLoading}
-            onClick={async () => {
-              setBusy(true);
-              try {
-                await onConfirm();
-                setTyped('');
-              } finally {
-                setBusy(false);
-              }
-            }}
-            className={`rounded-md px-4 py-2 text-sm font-semibold ${buttonClass}`}
+            disabled={!canConfirm}
+            onClick={() => void onConfirm()}
+            className={confirmClasses}
           >
-            {busy ? 'Working...' : confirmLabel}
+            {busy ? 'Please wait…' : confirmLabel}
           </button>
-        </div>
+        </>
       }
     >
-      <p className="text-sm text-slate-700">{message}</p>
-      {confirmText && (
+      <p className="text-sm leading-relaxed text-slate-600">{message}</p>
+      {requiresMatch && (
         <div className="mt-4">
-          <label htmlFor="confirm-text-input" className="block text-xs font-medium text-slate-600">
-            Type <span className="font-mono font-semibold">{confirmText}</span> to confirm
+          <label className="mb-1.5 block text-xs font-medium text-slate-600">
+            Type <span className="font-mono font-semibold text-slate-900">{confirmText}</span> to confirm
           </label>
-          <input id="confirm-text-input"
+          <input
             type="text"
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-            autoFocus
+            placeholder={confirmText}
+            className="input-field font-mono text-sm"
+            autoComplete="off"
           />
         </div>
       )}
     </Modal>
   );
 }
+

@@ -146,13 +146,12 @@ function Hero() {
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7" data-reveal>
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
-            <span className="h-2 w-2 rounded-full bg-primary-500" />
-            Built for serious UPCAT prep
-          </span>
+          <p className="text-sm font-semibold text-primary-700">
+            Independent UPCAT mock exam prep
+          </p>
 
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Ace the <span className="text-primary-600">UPCAT</span> with Realistic Practice Exams
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            Ace the <span className="text-primary-700">UPCAT</span> with realistic practice exams
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">
@@ -186,8 +185,8 @@ function Hero() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs uppercase tracking-wide text-gray-500">{label}</dt>
-      <dd className="mt-1 text-2xl font-bold text-gray-900">{value}</dd>
+      <dt className="text-xs font-medium text-slate-500">{label}</dt>
+      <dd className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900">{value}</dd>
     </div>
   );
 }
@@ -215,12 +214,19 @@ function StudentIllustration() {
             <li
               key={opt.letter}
               className={[
-                'flex items-center gap-3 rounded-lg border px-3 py-2 transition',
-                opt.state === 'selected' ? 'border-primary-500 bg-primary-50 text-primary-900' : 'border-gray-200 text-gray-700',
+                'flex items-center gap-3 rounded-lg border px-3 py-2 transition-colors',
+                opt.state === 'selected' ? 'border-primary-600 bg-primary-50 text-primary-900 font-medium' : 'border-slate-200 text-slate-700',
               ].join(' ')}
             >
-              {opt.letter}
-              {opt.text}
+              <span
+                className={[
+                  'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold',
+                  opt.state === 'selected' ? 'bg-primary-600 text-white' : 'bg-slate-100 text-slate-600',
+                ].join(' ')}
+              >
+                {opt.letter}
+              </span>
+              <span className="tabular-nums">{opt.text}</span>
             </li>
           ))}
         </ul>

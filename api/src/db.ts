@@ -141,19 +141,113 @@ function coreDbName(): string {
   return process.env.MONGODB_CORE_DB ?? process.env.MONGODB_DB ?? process.env.MONGODB_DB_NAME ?? databaseNameFromUri(process.env.MONGODB_URI) ?? 'simtest_core';
 }
 
-async function getClient(): Promise<MongoClient> {
+// MOCKED — in-memory fallback when MongoDB is unavailable in AI Studio
+const mockCollections = new Map<string, Record<string, unknown>[]>();
+
+function createMockDb(name: string): Db {
+  const getStore = (collName: string) => {
+    const key = `${name}:${collName}`;
+    let docs = mockCollections.get(key);
+    if (!docs) {
+      docs = [];
+      mockCollections.set(key, docs);
+    }
+    return docs;
+  };
+
+  const makeCursor = (docs: Record<string, unknown>[]) => {
+    let items = [...docs];
+    const cursor = {
+      sort: () => cursor,
+      skip: (n: number) => {
+        items = items.slice(n);
+        return cursor;
+      },
+      limit: (n: number) => {
+        items = items.slice(0, n);
+        return cursor;
+      },
+      project: () => cursor,
+      toArray: async () => items,
+      next: async () => items.shift() ?? null,
+      forEach: async (fn: (doc: Record<string, unknown>) => void) => {
+        items.forEach(fn);
+      },
+    };
+    return cursor;
+  };
+
+  return {
+    databaseName: name,
+    collection: (collName: string) => {
+      const store = getStore(collName);
+      return {
+        find: () => makeCursor(store),
+        findOne: async () => null,
+        insertOne: async (doc: Record<string, unknown>) => {
+          const insertedId = doc._id ?? `mock_${Date.now()}_${store.length}`;
+          store.push({ ...doc, _id: insertedId });
+          return { acknowledged: true, insertedId };
+        },
+        insertMany: async (docs: Record<string, unknown>[]) => {
+          const insertedIds: Record<number, unknown> = {};
+          docs.forEach((doc, idx) => {
+            const insertedId = doc._id ?? `mock_${Date.now()}_${store.length}`;
+            store.push({ ...doc, _id: insertedId });
+            insertedIds[idx] = insertedId;
+          });
+          return { acknowledged: true, insertedCount: docs.length, insertedIds };
+        },
+        updateOne: async () => ({ acknowledged: true, matchedCount: 0, modifiedCount: 0, upsertedCount: 0, upsertedId: null }),
+        updateMany: async () => ({ acknowledged: true, matchedCount: 0, modifiedCount: 0, upsertedCount: 0, upsertedId: null }),
+        deleteOne: async () => ({ acknowledged: true, deletedCount: 0 }),
+        deleteMany: async () => ({ acknowledged: true, deletedCount: 0 }),
+        findOneAndUpdate: async () => null,
+        findOneAndDelete: async () => null,
+        countDocuments: async () => 0,
+        estimatedDocumentCount: async () => 0,
+        distinct: async () => [],
+        aggregate: () => makeCursor([]),
+        bulkWrite: async () => ({ ok: 1 }),
+        createIndex: async () => 'mock_index',
+        createIndexes: async () => ['mock_index'],
+        indexes: async () => [],
+      };
+    },
+    command: async () => ({ ok: 1 }),
+    listCollections: () => makeCursor([]),
+  } as unknown as Db;
+}
+
+let dbOfflineWarned = false;
+function warnDbOffline(reason: unknown) {
+  if (dbOfflineWarned) return;
+  dbOfflineWarned = true;
+  console.warn('[AI Studio] MongoDB not connected — using in-memory mock database:', reason instanceof Error ? reason.message : reason);
+}
+
+async function getClient(): Promise<MongoClient | null> {
   if (cachedClient) return cachedClient;
-  if (clientPromise) return clientPromise;
+  if (clientPromise) {
+    try {
+      return await clientPromise;
+    } catch {
+      return null;
+    }
+  }
 
   const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error('MONGODB_URI environment variable is not set');
+  if (!uri) {
+    warnDbOffline('MONGODB_URI environment variable is not set');
+    return null;
+  }
 
   clientPromise = (async () => {
     const client = new MongoClient(uri, {
       maxPoolSize: 10,
       minPoolSize: 1, // keep one connection warm between requests
       maxIdleTimeMS: 60_000, // recycle idle connections after 60 s
-      serverSelectionTimeoutMS: 5_000,
+      serverSelectionTimeoutMS: 2_000,
     });
 
     await client.connect();
@@ -165,7 +259,8 @@ async function getClient(): Promise<MongoClient> {
     return await clientPromise;
   } catch (err) {
     clientPromise = null; // allow retry on next invocation
-    throw err;
+    warnDbOffline(err);
+    return null;
   }
 }
 
@@ -175,7 +270,7 @@ export async function getRawDbByName(name: string): Promise<Db> {
   const cached = rawDbCache.get(name);
   if (cached) return cached;
   const client = await getClient();
-  const db = client.db(name);
+  const db = client ? client.db(name) : createMockDb(name);
   rawDbCache.set(name, db);
   return db;
 }

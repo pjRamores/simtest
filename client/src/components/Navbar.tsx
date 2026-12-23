@@ -58,11 +58,11 @@ export default function Navbar() {
     }
   };
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/85 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
         <Link
           to={isAuthenticated ? (isAdmin ? '/admin' : xp('/dashboard')) : homePath}
-          className="group flex items-center gap-2 text-lg font-bold text-primary-600 hover:text-primary-700 transition-colors"
+          className="group flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-primary-700 whitespace-nowrap shrink-0 transition-colors hover:text-primary-800"
         >
           <CapIcon className="h-6 w-6" />
           <span>
@@ -79,7 +79,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop navigation links */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex">
           <NavItem to={homePath} exact>
             Home
           </NavItem>
@@ -87,31 +87,30 @@ export default function Navbar() {
             <a
               href={`${homePath}#features`}
               onClick={goToFeatures}
-              className="rounded-md px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 hover:text-primary-600 transition-colors"
+              className="whitespace-nowrap shrink-0 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
             >
               Features
             </a>
           )}
           {isAuthenticated && !isAdmin && <NavItem to={xp('/stats')}>Stats</NavItem>}
-          <NavItem to={`${base}/terms`}>Terms</NavItem>
-          <NavItem to={`${base}/privacy`}>Privacy</NavItem>
-          <NavItem to={`${base}/contact`}>Contact</NavItem>
           <NavItem to={`${base}/help`}>Help</NavItem>
+          <NavItem to={`${base}/contact`}>Contact</NavItem>
+          <NavItem to={`${base}/terms`}>Terms</NavItem>
         </nav>
 
         {/* Right side: auth controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 shrink-0">
           {isAuthenticated ? (
             <div className="hidden md:block">
               <UserMenu user={user} isAdmin={isAdmin} open={menuOpen} setOpen={setMenuOpen} onLogout={handleLogout} />
             </div>
           ) : (
-            <div className="hidden items-center gap-2 md:flex">
-              <Link to="/login" className="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-600 transition-colors">
-                Login
+            <div className="hidden items-center gap-3 md:flex">
+              <Link to="/login" className="whitespace-nowrap shrink-0 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
+                Log in
               </Link>
-              <Link to="/register" className="btn-primary !py-2 !px-4 text-xs">
-                Sign Up
+              <Link to="/register" className="btn-primary !py-2 !px-4 !text-xs">
+                Sign up
               </Link>
             </div>
           )}
@@ -123,9 +122,9 @@ export default function Navbar() {
             aria-label="Open menu"
             aria-expanded={drawerOpen}
             aria-controls="mobile-drawer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 md:hidden"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-6 w-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -156,9 +155,10 @@ function NavItem({ to, exact, children }: { to: string; exact?: boolean; childre
       to={to}
       end={exact}
       className={({ isActive }) =>
-        ['relative rounded-md px-3 py-1.5 text-sm transition-colors', isActive ? 'font-semibold text-primary-700' : 'text-gray-600 hover:bg-gray-100 hover:text-primary-600'].join(
-          ' ',
-        )
+        [
+          'relative whitespace-nowrap shrink-0 py-1.5 text-sm font-medium transition-colors',
+          isActive ? 'text-primary-700' : 'text-slate-600 hover:text-slate-900',
+        ].join(' ')
       }
     >
       {({ isActive }) => (
