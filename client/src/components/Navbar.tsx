@@ -262,13 +262,17 @@ function UserMenu({
               </>
             )}
             {isAdmin && (
-              <Link
-                to="/admin"
-                role="menuitem"
-                className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
-              >
-                <span aria-hidden className="shrink-0"><NavMenuIcon name="shield" /></span> Admin Panel
-              </Link>
+              <>
+                <MenuLink to="/admin" icon="shield">
+                  <span className="font-semibold text-primary-700">Admin Panel</span>
+                </MenuLink>
+                <MenuLink to="/admin/settings" icon="sliders">
+                  Platform Settings
+                </MenuLink>
+                <MenuLink to="/help" icon="help">
+                  Help Center
+                </MenuLink>
+              </>
             )}
           </div>
           <div className="border-t border-gray-100 py-1">
