@@ -99,14 +99,17 @@ test('login: shows error for wrong password', async ({ page }) => {
 });
 
 test('login: successful login redirects to dashboard', async ({ page }) => {
+  // The bucket wait below can legitimately take minutes under contention;
+  // give it room beyond the default per-test timeout.
+  test.setTimeout(420_000);
   const apiUp = await isApiAvailable();
   test.skip(!apiUp, 'API server not available');
   const user = await getSharedTestUser();
   // The wrong-password test above consumes bucket room; wait for a quiet
   // bucket so this genuine login is not throttled by the previous attempt.
-  // 300s rides out minute-scale contention (parallel suites, outside
+  // 360s rides out minute-scale contention (parallel suites, outside
   // load) while still failing fast on a truly saturated hour bucket.
-  await waitForLoginBucket(300_000);
+  await waitForLoginBucket(360_000);
   await loginViaUi(page, user.email, user.password);
   expect(page.url()).toContain('/dashboard');
   // Dashboard heading must be visible
