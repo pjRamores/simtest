@@ -104,7 +104,9 @@ test('login: successful login redirects to dashboard', async ({ page }) => {
   const user = await getSharedTestUser();
   // The wrong-password test above consumes bucket room; wait for a quiet
   // bucket so this genuine login is not throttled by the previous attempt.
-  await waitForLoginBucket();
+  // 300s rides out minute-scale contention (parallel suites, outside
+  // load) while still failing fast on a truly saturated hour bucket.
+  await waitForLoginBucket(300_000);
   await loginViaUi(page, user.email, user.password);
   expect(page.url()).toContain('/dashboard');
   // Dashboard heading must be visible
