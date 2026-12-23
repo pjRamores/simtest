@@ -412,9 +412,14 @@ function MobileDrawer({
                 </>
               )}
               {isAdmin && (
-                <NavLink to="/admin" onClick={onClose} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50">
-                  Admin Panel
-                </NavLink>
+                <>
+                  <NavLink to="/admin" onClick={onClose} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50">
+                    Admin Panel
+                  </NavLink>
+                  <DrawerLink to="/admin/settings" onClick={onClose}>
+                    Platform Settings
+                  </DrawerLink>
+                </>
               )}
             </>
           )}
