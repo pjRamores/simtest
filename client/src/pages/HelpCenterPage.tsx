@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { HUB_BRAND, type HelpCategoryInfo } from '@simtest/shared';
 import Seo from '@/components/Seo';
 import { helpApi } from '@/lib/helpApi';
+import HelpCategoryIcon from '@/components/help/HelpCategoryIcon';
 import { useOptionalExam, useExamPath } from '@/contexts/ExamContext';
 import { getExamHelpIntro } from '@/components/help/intro/registry';
 export default function HelpCenterPage() {
@@ -109,9 +110,7 @@ return (
             className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow"
           >
             <p className="text-primary-600">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-8 w-8">
-                <path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zm0 0v13" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <HelpCategoryIcon category={category.category} icon={category.icon} />
             </p>
             <p className="mt-2 font-semibold text-slate-900">{category.name}</p>
             <p className="mt-1 text-xs text-slate-600">{category.articleCount} article(s)</p>
