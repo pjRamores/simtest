@@ -5,6 +5,7 @@ import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 import { usePersistedState } from '@/hooks/usePersistedState';
 import type { BlogPostSummary, BlogStatus } from '@simtest/shared';
+import ConfirmDialog from '@/components/ConfirmDialog';
 export default function AdminBlogPage() {
     const addToast = useToastStore((s) => s.addToast);
     const [items, setItems] = useState<BlogPostSummary[] | null>(null);
@@ -13,6 +14,7 @@ export default function AdminBlogPage() {
     const [page, setPage] = useState(1);
     const [total, setTotal] = useState(0);
     const [pageSize, setPageSize] = useState(12);
+    const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null);
 const load = async () => {
   setLoading(true);
   try {
@@ -33,8 +35,7 @@ useEffect(() => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [page, filter]);
 
-const remove = async (id: string, title: string) => {
-  if (!confirm(`Delete blog post "${title}"? This is permanent.`)) return;
+const remove = async (id: string) => {
   try {
     await adminApi.deleteBlogPost(id);
     addToast('success', 'Post deleted.');
@@ -48,10 +49,25 @@ const remove = async (id: string, title: string) => {
 const totalPages = Math.max(1, Math.ceil(total / pageSize));
 return (
   <div className="space-y-4">
+    <ConfirmDialog
+      isOpen={pendingDelete !== null}
+      title={`Delete blog post "${pendingDelete?.title ?? ''}"?`}
+      message="This is permanent and cannot be undone."
+      confirmLabel="Delete"
+      variant="danger"
+      onConfirm={async () => {
+        if (!pendingDelete) return;
+        const { id } = pendingDelete;
+        setPendingDelete(null);
+        await remove(id);
+      }}
+      onClose={() => setPendingDelete(null)}
+    />
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <label className="text-xs font-medium text-slate-600">Status</label>
+        <label htmlFor="blog-status-filter" className="text-xs font-medium text-slate-600">Status</label>
         <select
+          id="blog-status-filter"
           value={filter}
           onChange={(e) => {
             setPage(1);
@@ -112,7 +128,7 @@ return (
                     </Link>
                     <button
                       type="button"
-                      onClick={() => remove(p._id, p.title)}
+                      onClick={() => setPendingDelete({ id: p._id, title: p.title })}
                       className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
                     >
                       Delete

@@ -58,7 +58,7 @@ export default function AccountPaymentsPage() {
       <Seo title="Subscription & Payments" description="Manage your premium subscription and payment history." noindex />
 
       <header>
-        <h1 className="text-2x1 font-bold text-gray-900">Subscription & payments</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Subscription & payments</h1>
         <p className="mt-1 text-sm text-gray-500">Track your subscription status and manual payment submissions.</p>
       </header>
 

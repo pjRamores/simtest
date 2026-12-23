@@ -56,7 +56,7 @@ export default function StudyPlanAnalyticsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5x1 space-y-4 px-4 py-8">
+    <div className="mx-auto max-w-5xl space-y-4 px-4 py-8">
       <Seo title="Study Plan Analytics" description="Track progress, assessments, and readiness." />
       <h1 className="text-2xl font-bold text-slate-900">Study Plan Analytics</h1>
       {!planId ? <p className="text-sm text-slate-500">No active plan.</p> : null}
@@ -71,7 +71,7 @@ export default function StudyPlanAnalyticsPage() {
           </section>
 
           {analytics.readinessEstimate?.recommendation && (
-            <section className=" rounded-x1 border border-sky-200 bg-sky-50 p-4">
+            <section className=" rounded-xl border border-sky-200 bg-sky-50 p-4">
               <h2 className="font-semibold text-sky-900">Readiness Recommendation</h2>
               <p className="mt-2 text-sm text-sky-800">{analytics.readinessEstimate.recommendation}</p>
               {analytics.readinessEstimate.recommendation.toLowerCase().includes('mock exam') && (
@@ -86,7 +86,7 @@ export default function StudyPlanAnalyticsPage() {
               )}
             </section>
           )}
-          <section className="rounded-x1 border border-slate-200 bg-white p-4">
+          <section className="rounded-xl border border-slate-200 bg-white p-4">
             <h2 className="font-semibold text-slate-900">Subject Progress</h2>
             <div className="mt-3 space-y-2">
               {(analytics.subjectProgress ?? []).map((s: any) => (
@@ -116,7 +116,7 @@ function Tile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4">
       <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-2x1 font-bold text-slate-900">{value}</p>
+      <p className="mt-1 text-2xl font-bold text-slate-900">{value}</p>
     </div>
   );
 }

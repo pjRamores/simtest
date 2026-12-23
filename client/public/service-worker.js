@@ -87,7 +87,7 @@ async function navigationHandler(request) {
     return fresh;
   } catch {
     const cache = await caches.open(SHELL_CACHE);
-    const cached = (await cache.match('/index.html')) || (await cache.match('/'));
+    const cached = (await cache.match('/index.html')) || await cache.match('/'));
     if (cached) return cached;
     return new Response(
       `<!doctype html><meta charset="utf-8"><title>Offline</title>
@@ -196,7 +196,7 @@ self.addEventListener('notificationclick', (event) => {
         }
       }
       await clients.openWindow(targetUrl);
-    })(),
+    }()),
   );
 });
 self.addEventListener('message', (event) => {

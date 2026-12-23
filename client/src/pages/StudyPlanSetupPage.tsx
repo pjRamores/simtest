@@ -79,7 +79,7 @@ const submit = async () => {
   }
 };
 return (
-  <div className="mx-auto max-w-4x1 space-y-6 px-4 py-8">
+  <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
 <Seo title="Study Plan Setup" description="Configure your personalized UPCAT study plan." />
 <h1 className="text-3xl font-black tracking-tight text-slate-900">Study Plan Setup Wizard</h1>
 
@@ -164,6 +164,7 @@ return (
           key={day}
           type="button"
           onClick={() => toggleStudyDay(day)}
+          aria-pressed={parameters.studyDaysPerWeek.includes(day)}
           className={`rounded-lg border px-3 py-1 text-sm ${parameters.studyDaysPerWeek.includes(day) ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300'}`}
         >
           {day === 1 ? 'Mon' : day === 2 ? 'Tue' : day === 3 ? 'Wed' : day === 4 ? 'Thu' : day === 5 ? 'Fri' : day === 6 ? 'Sat' : 'Sun'}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
-import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 import { type Passage, type SubjectArea } from '@simtest/shared';

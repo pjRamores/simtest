@@ -346,7 +346,10 @@ function hslToHex(h: number, s: number, l: number): string {
     Math.round((v + m) * 255)
       .toString(16)
       .padStart(2, '0');
-  return `${to(r)}${to(g)}${to(b)}`;
+  // Leading '#' is required: every consumer (React inline styles, CSS custom
+  // properties) uses these strings verbatim as CSS colors. Without it the
+  // declarations are invalid and silently dropped (e.g. invisible hub tiles).
+  return `#${to(r)}${to(g)}${to(b)}`;
 }
 
 /** Lightness per ramp stop (0-1), from lightest (50) to darkest (900). */

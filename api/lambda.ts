@@ -101,6 +101,30 @@ app.post('/api/auth/recovery-codes/verify', (req, res) => {
   return adapt(recoveryCodes)(req as never, res as never);
 });
 
+const authRecoverAccount = lazy(() => import('./functions/auth/recover-accounts.js'));
+const authSecurityQuestions = lazy(() => import('./functions/auth/security-questions.js'));
+// Account recovery + security questions: handlers exist but were never wired.
+app.post('/api/auth/recover-account', adapt(authRecoverAccount));
+app.post('/api/auth/security-questions/set', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'set' });
+  return adapt(authSecurityQuestions)(req as never, res as never);
+});
+app.get('/api/auth/security-questions/lookup', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'lookup' });
+  return adapt(authSecurityQuestions)(req as never, res as never);
+});
+app.post('/api/auth/security-questions/verify', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'verify' });
+  return adapt(authSecurityQuestions)(req as never, res as never);
+});
+
+const captchaGenerate = lazy(() => import('./functions/captcha/generate.js'));
+const captchaVerify = lazy(() => import('./functions/captcha/verify.js'));
+// Standalone CAPTCHA endpoints (only /api/support/captcha was wired).
+app.get('/api/captcha/generate', adapt(captchaGenerate));
+app.post('/api/captcha/generate', adapt(captchaGenerate));
+app.post('/api/captcha/verify', adapt(captchaVerify));
+
 // — Exam —
 const examStart = lazy(() => import('./functions/exam/start.js'));
 const examSessions = lazy(() => import('./functions/exam/sessions.js'));
@@ -146,10 +170,10 @@ const statsDifficulty = lazy(() => import('./functions/stats/difficulty-breakdow
 app.get('/api/stats/overview', adapt(statsOverview));
 app.get('/api/stats/summary', adapt(statsSummary));
 app.get('/api/stats/leaderboard', adapt(statsLeaderboard));
-app.get('/api/stats/weak-area', adapt(statsWeakAreas));
+app.get('/api/stats/weak-areas', adapt(statsWeakAreas));
 app.get('/api/stats/progress-over-time', adapt(statsProgress));
 app.get('/api/stats/subject-breakdown', adapt(statsSubject));
-app.get('/api/stats/difficulty', adapt(statsDifficulty));
+app.get('/api/stats/difficulty-breakdown', adapt(statsDifficulty));
 
 // — Announcements —
 const announcements = lazy(() => import('./functions/announcements.js'));
@@ -241,11 +265,30 @@ app.post('/api/study-plan/generate', (req, res) => {
   return adapt(studyPlanPlans)(req as never, res as never);
 });
 
+app.get('/api/study-plan/active', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'active' });
+  return adapt(studyPlanPlans)(req as never, res as never);
+});
 app.get('/api/study-plan/calendar', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'calendar' });
   return adapt(studyPlanPlans)(req as never, res as never);
 });
 
+app.get('/api/study-plan/:planId/today', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, {
+    planId: req.params.planId,
+    action: 'today',
+  });
+  return adapt(studyPlanPlans)(req as never, res as never);
+});
+app.get('/api/study-plan/:planId/session/:sessionId', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, {
+    planId: req.params.planId,
+    sessionId: req.params.sessionId,
+    action: 'session',
+  });
+  return adapt(studyPlanPlans)(req as never, res as never);
+});
 app.get('/api/study-plan/:planId', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, {
     planId: req.params.planId,
@@ -352,8 +395,20 @@ app.get('/api/study-plan/:planId/analytics', (req, res) => {
     Object.assign(req.query as Record<string, unknown>, { planId: req.params.planId, action: 'analytics' });
     return adapt(studyPlanPlans)(req as never, res as never);
 });
+app.get('/api/admin/study-plan/templates', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'templates' });
+  return adapt(studyPlanAdmin)(req as never, res as never);
+});
+app.post('/api/admin/study-plan/templates', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'templates' });
+  return adapt(studyPlanAdmin)(req as never, res as never);
+});
 app.put('/api/admin/study-plan/templates/:id', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'templates', id: req.params.id });
+  return adapt(studyPlanAdmin)(req as never, res as never);
+});
+app.put('/api/admin/study-plan/lessons/:id', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'lessons', id: req.params.id });
   return adapt(studyPlanAdmin)(req as never, res as never);
 });
 
@@ -367,6 +422,10 @@ app.post('/api/admin/study-plan/lessons', (req, res) => {
   return adapt(studyPlanAdmin)(req as never, res as never);
 });
 
+app.get('/api/admin/study-plan/analytics', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'analytics' });
+  return adapt(studyPlanAdmin)(req as never, res as never);
+});
 app.put('/api/admin/study-plan/analytics', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'analytics' });
   return adapt(studyPlanAdmin)(req as never, res as never);
@@ -445,6 +504,10 @@ app.get('/api/payment/pangmeryenda/cancelled', (req, res) => {
 });
 app.post('/api/payment/promo-code/redeem', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { action: 'redeem' });
+  return adapt(paymentPromo)(req as never, res as never);
+});
+app.post('/api/payment/promo-code/validate', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { action: 'validate' });
   return adapt(paymentPromo)(req as never, res as never);
 });
 
@@ -754,6 +817,22 @@ app.put('/api/admin/announcements/:id', adapt(adminAnnouncementsIndex));
 app.delete('/api/admin/announcements/:id', adapt(adminAnnouncementsIndex));
 app.post('/api/admin/announcements/publish', adapt(adminAnnouncementsPublisher));
 
+const adminDataRequests = lazy(() => import('./functions/admin/data-requests.js'));
+const adminDeletionLog = lazy(() => import('./functions/admin/deletion-log.js'));
+// Data-export requests + deletion audit log: handlers exist but were never wired.
+app.get('/api/admin/data-requests', adapt(adminDataRequests));
+app.put('/api/admin/data-requests/:id', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { id: req.params.id });
+  return adapt(adminDataRequests)(req as never, res as never);
+});
+app.get('/api/admin/deletion-log', adapt(adminDeletionLog));
+
+const adminPushTest = lazy(() => import('./functions/admin/push/test.js'));
+const adminPushBroadcast = lazy(() => import('./functions/admin/push/broadcast.js'));
+// Admin push test/broadcast: handlers exist but were never wired.
+app.post('/api/admin/push/test', adapt(adminPushTest));
+app.post('/api/admin/push/broadcast', adapt(adminPushBroadcast));
+
 // — Admin — Email campaigns
 const adminEmailCampaigns = lazy(() => import('./functions/admin/campaigns/index.js'));
 const adminEmailCampaignPreview = lazy(() => import('./functions/admin/campaigns/preview-count.js'));
@@ -879,6 +958,19 @@ app.post('/api/admin/users/:id/actions', adapt(adminUsersActions));
 app.post('/api/admin/users/:id/upgrade', adapt(adminUserSubscription));
 app.post('/api/admin/users/:id/downgrade', adapt(adminUserSubscription));
 app.post('/api/admin/users/:id/extend', adapt(adminUserSubscription));
+const adminUsersUnlock = lazy(() => import('./functions/admin/users/unlock.js'));
+// Per-action user routes (client calls these directly; the shared /:id/actions
+// route takes the action from the body instead).
+for (const userAction of ['deactivate', 'reactivate', 'reset-password', 'verify-email']) {
+  app.post(`/api/admin/users/:id/${userAction}`, (req, res) => {
+    Object.assign(req.query as Record<string, unknown>, { id: req.params.id, action: userAction });
+    return adapt(adminUsersActions)(req as never, res as never);
+  });
+}
+app.post('/api/admin/users/:userId/unlock', (req, res) => {
+  Object.assign(req.query as Record<string, unknown>, { userId: req.params.userId });
+  return adapt(adminUsersUnlock)(req as never, res as never);
+});
 
 // — Admin – Gamification
 const adminGamification = lazy(() => import('./functions/admin/gamification.js'));
@@ -1073,6 +1165,8 @@ const status = lazy(() => import('./functions/status.js'));
 app.get('/api/status', adapt(status));
 app.delete('/api/account', adapt(account));
 app.post('/api/account', adapt(account));
+app.get('/api/account/data-export', adapt(accountExport));
+app.post('/api/account/data-export', adapt(accountExport));
 app.get('/api/account/data-export/:requestId', (req, res) => {
   Object.assign(req.query as Record<string, unknown>, { requestId: req.params.requestId });
   return adapt(accountExport)(req as never, res as never);

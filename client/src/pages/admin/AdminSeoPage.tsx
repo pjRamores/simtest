@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isAxiosError } from 'axios';
 import Spinner from '@/components/Spinner';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { adminApi, type SeoOverridePageRow, type SitemapStatus } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 import type { SeoOverride, UrlRedirect } from '@simtest/shared';
@@ -44,6 +45,7 @@ function OverridesPanel() {
   const [loading, setLoading] = useState(true);
   const [publishing, setPublishing] = useState(false);
   const [lastPublished, setLastPublished] = useState<string | null>(null);
+  const [pendingResetPath, setPendingResetPath] = useState<string | null>(null);
 const load = async () => {
   setLoading(true);
   try {
@@ -63,7 +65,6 @@ useEffect(() => {
 }, []);
 
 const remove = async (path: string) => {
-  if (!confirm(`Remove SEO override for ${path}?`)) return;
   try {
     await adminApi.deleteSeoOverride(path);
     addToast('success', 'Override removed.');
@@ -108,6 +109,19 @@ if (loading) return <Spinner />;
 if (!rows) return null;
 return (
   <div className="space-y-4">
+    <ConfirmDialog
+      isOpen={pendingResetPath !== null}
+      title={`Remove SEO override for ${pendingResetPath ?? ''}?`}
+      message="The page will fall back to the default metadata."
+      confirmLabel="Remove override"
+      variant="danger"
+      onConfirm={async () => {
+        const path = pendingResetPath;
+        setPendingResetPath(null);
+        if (path) await remove(path);
+      }}
+      onClose={() => setPendingResetPath(null)}
+    />
     <section className="rounded-xl border border-amber-200 bg-amber-50 p-4">
       <div className="flex items-start justify-between">
         <div>
@@ -172,7 +186,7 @@ return (
                 {row.override && (
                   <button
                     type="button"
-                    onClick={() => remove(row.path)}
+                    onClick={() => setPendingResetPath(row.path)}
                     className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
                   >
                     Reset
@@ -299,6 +313,7 @@ function RedirectsPanel() {
     isActive: true,
   });
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 const load = async () => {
   setLoading(true);
   try {
@@ -338,7 +353,6 @@ const submit = async () => {
 };
 
 const remove = async (id: string) => {
-  if (!confirm('Delete this redirect?')) return;
   try {
     await adminApi.deleteRedirect(id);
     addToast('success', 'Redirect deleted.');
@@ -353,6 +367,19 @@ if (loading) return <Spinner />;
 if (!items) return null;
 return (
   <div className="space-y-4">
+    <ConfirmDialog
+      isOpen={pendingDeleteId !== null}
+      title="Delete this redirect?"
+      message="Visitors to the source URL will no longer be redirected."
+      confirmLabel="Delete"
+      variant="danger"
+      onConfirm={async () => {
+        const id = pendingDeleteId;
+        setPendingDeleteId(null);
+        if (id) await remove(id);
+      }}
+      onClose={() => setPendingDeleteId(null)}
+    />
     <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <h2 className="text-sm font-bold text-slate-700">{editingId ? 'Edit redirect' : 'Add redirect'}</h2>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
@@ -454,7 +481,7 @@ return (
                 </button>
                 <button
                   type="button"
-                  onClick={() => remove(r._id)}
+                  onClick={() => setPendingDeleteId(r._id)}
                   className="ml-2 rounded-md border border-rose-300 px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
                 >
                   Delete

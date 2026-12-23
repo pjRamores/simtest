@@ -11,6 +11,7 @@ import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
 import Modal from '@/components/Modal';
 import NewTicketForm from '@/components/support/NewTicketForm';
+import StatusBadge from '@/components/support/StatusBadge';
 
 export default function SupportTicketsPage() {
   const addToast = useToastStore((s) => s.addToast);
@@ -55,7 +56,7 @@ export default function SupportTicketsPage() {
         <ul className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           {tickets.map((t) => {
             const status = SUPPORT_TICKET_STATUS_META[t.status] ?? { label: t.status, color: 'slate' };
-            const type = SUPPORT_TICKET_TYPE_META[t.type] ?? { icon: '✉', label: t.type };
+            const type = SUPPORT_TICKET_TYPE_META[t.type] ?? { label: t.type };
             return (
               <li key={t._id}>
                 <Link to={`/support/${t.ticketNumber}`} className="flex items-start justify-between gap-4 px-4 py-3 hover:bg-gray-50">
@@ -64,10 +65,10 @@ export default function SupportTicketsPage() {
                       <span className="font-mono text-xs text-gray-500">{t.ticketNumber}</span> · {t.subject}
                     </p>
                     <p className="mt-0.5 truncate text-xs text-gray-500">
-                      {type.icon} {type.label} · updated {new Date(t.updatedAt).toLocaleDateString()}
+                      {type.label} · updated {new Date(t.updatedAt).toLocaleDateString()}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
+                  <StatusBadge label={status.label} color={status.color} />
                 </Link>
               </li>
             );

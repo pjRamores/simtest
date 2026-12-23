@@ -11,9 +11,7 @@ export default defineConfig({
     },
   },
   server: {
-    host: '0.0.0.0',
-    port: 3000,
-    allowedHosts: true,
+    port: 5173,
     // Pre-transform admin pages so first navigation between admin menus isn't
     // stalled by on-demand compilation (dev only; ignored by the build).
     warmup: {

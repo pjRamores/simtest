@@ -96,7 +96,9 @@ export async function adjustThreatScore(
       },
     };
     if (reason && !(doc?.riskFactors ?? []).includes(reason)) {
-      update.$addToSet = { riskFactors: { $each: [reason], $slice: -20 } };
+      // NOTE: $slice is only valid with $push ($addToSet rejects it) —
+      // uniqueness is already enforced by the check above.
+      update.$push = { riskFactors: { $each: [reason], $slice: -20 } };
     }
     await db.collection('ip_intelligence').updateOne({ _id: ip as never }, update);
     return { score: newScore, reputation };

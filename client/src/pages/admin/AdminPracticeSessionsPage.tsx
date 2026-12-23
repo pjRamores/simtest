@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import DataTable, { type DataTableColumn, Pagination } from '@/components/admin/DataTable';
 import Badge from '@/components/admin/Badge';
-import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 

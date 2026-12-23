@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
+import SubjectIcon from '@/components/SubjectIcon';
 import { useAuthStore } from '@/stores/authStore';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
@@ -23,7 +24,7 @@ export default function ExamSubjectPage() {
   const { subjectSlug = '' } = useParams<{ subjectSlug: string }>();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const subject = exam.subjects.find((s) => s.slug === subjectSlug);
-  const homePath = `${exam.slug}`;
+  const homePath = `/${exam.slug}`;
 
   if (!subject) {
     return (
@@ -100,7 +101,7 @@ export default function ExamSubjectPage() {
             </nav>
 
             <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-primary-700">
-              <span className="text-2xl">{subject.icon}</span>
+              <span className="text-primary-600"><SubjectIcon name={subject.label} className="h-7 w-7" /></span>
               <span>
                 {exam.shortName} {nounSingular}
               </span>
@@ -148,14 +149,14 @@ export default function ExamSubjectPage() {
             </div>
           </div>
         </header>
-        <div className="mx-auto max-w-4x1 px-4 py-12">
+        <div className="mx-auto max-w-4xl px-4 py-12">
           <AdSlot slotId="subject_in_content" />
 
           {domainDetail ? (
             <>
               {subject.tasks && subject.tasks.length > 0 && (
                 <section className="mt-8">
-                  <h2 className="text-2x1 font-bold text-gray-900">Task statements</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">Task statements</h2>
                   <p className="mt-2 text-sm text-gray-500">What you should be able to do in this domain, per the official exam guide.</p>
                   <ol className="mt-4 space-y-3">
                     {subject.tasks.map((t, i) => (
@@ -178,7 +179,7 @@ export default function ExamSubjectPage() {
 
               {content.objectives.length > 0 && (
                 <section className="mt-8">
-                  <h2 className="text-2x1 font-bold text-gray-900">{objectivesHeading}</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">{objectivesHeading}</h2>
                   <ol className="mt-4 space-y-3">
                     {content.objectives.map((o, i) => (
                       <li key={o} className="flex gap-3">
@@ -196,7 +197,7 @@ export default function ExamSubjectPage() {
 
           {otherSubjects.length > 0 &&
             <section className="mt-12">
-              <h2 className="text-2x1 font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-gray-900">
                 Other {exam.shortName} {nounPlural.toLowerCase()}
               </h2>
               <div className="mt-4 flex flex-wrap gap-3">
@@ -206,7 +207,7 @@ export default function ExamSubjectPage() {
                     to={`${homePath}/subjects/${s.slug}`}
                     className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:border-primary-300 hover:text-primary-700"
                   >
-                    <span aria-hidden>{s.icon}</span>
+                    <span aria-hidden className="text-primary-600"><SubjectIcon name={s.label} className="h-4 w-4" /></span>
                     {s.label}
                   </Link>
                 ))}

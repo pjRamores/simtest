@@ -13,7 +13,8 @@ import Spinner from '@/components/Spinner';
 import Modal from '@/components/Modal';
 import Badge from '@/components/admin/Badge';
 import StatCard from '@/components/admin/StatCard';
-import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import AdminNavIcon from '@/components/admin/AdminNavIcon';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import { useToastStore } from '@/stores/toastStore';
 
 async function unwrap<T>(promise: Promise<{ data: { data: T } }>): Promise<T> {
@@ -146,9 +147,9 @@ return (
 </section>
 
 <div className="grid gap-4 sm:grid-cols-3">
-  <StatCard label="Enabled providers" value={`${enabledCount} / ${SOCIAL_PROVIDERS.length}`} icon="⚡" />
-  <StatCard label="Linked accounts" value={totalLinked} icon="✓" />
-  <StatCard label="Social logins · 7d" value={totalLogins} icon="❤" />
+  <StatCard label="Enabled providers" value={`${enabledCount} / ${SOCIAL_PROVIDERS.length}`} icon={<AdminNavIcon name="key" />} />
+  <StatCard label="Linked accounts" value={totalLinked} icon={<AdminNavIcon name="check" />} />
+  <StatCard label="Social logins · 7d" value={totalLogins} icon={<AdminNavIcon name="users" />} />
 </div>
 
 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">

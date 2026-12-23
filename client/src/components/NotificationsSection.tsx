@@ -13,6 +13,7 @@ import { pushApi } from '@/lib/pushApi';
 import { disablePushOnThisDevice, ensurePushSubscription, isPushCapable } from '@/lib/pwa';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 const TYPE_LABELS: Record<keyof PushPreferences, { label: string; help: string }> = {
   daily_reminder: {
@@ -45,6 +46,7 @@ export default function NotificationsSection() {
   const [subs, setSubs] = useState<Subscription[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [enabling, setEnabling] = useState(false);
+  const [confirmingDisable, setConfirmingDisable] = useState(false);
   const reload = useCallback(async () => {
     try {
       const data = await pushApi.preferences();
@@ -93,7 +95,6 @@ export default function NotificationsSection() {
   };
 
   const onDisableDevice = async () => {
-    if (!confirm('Disable notifications on this device?')) return;
     const ok = await disablePushOnThisDevice();
     if (ok) {
       addToast('success', 'Notifications disabled on this device.');
@@ -137,6 +138,17 @@ export default function NotificationsSection() {
   const hasAny = (subs?.length ?? 0) > 0;
   return (
     <div className="space-y-4">
+      <ConfirmDialog
+        isOpen={confirmingDisable}
+        title="Disable notifications on this device?"
+        message="You will stop receiving push notifications on this device. You can re-enable them at any time."
+        confirmLabel="Disable"
+        onConfirm={async () => {
+          setConfirmingDisable(false);
+          await onDisableDevice();
+        }}
+        onClose={() => setConfirmingDisable(false)}
+      />
       {!hasAny && (
         <div className="rounded-lg border border-primary-100 bg-primary-50/50 p-4">
           <p className="text-sm text-primary-900">Get a gentle daily nudge, streak warnings, and achievement alerts — even when the app is closed.</p>
@@ -163,7 +175,7 @@ export default function NotificationsSection() {
           >
             {enabling ? 'Working...' : 'Re-enable on this device'}
           </button>
-          <button type="button" onClick={onDisableDevice} className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">
+          <button type="button" onClick={() => setConfirmingDisable(true)} className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50">
             Disable on this device
           </button>
         </div>

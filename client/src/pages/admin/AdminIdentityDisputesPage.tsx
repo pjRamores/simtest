@@ -37,7 +37,7 @@ export default function AdminIdentityDisputesPage() {
     <div className="space-y-4 p-6">
       <Seo title="Identity disputes" noindex />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2x1 font-bold text-gray-900">Identity disputes</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Identity disputes</h1>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="input-field text-sm">
           <option value="">All</option>
           <option value="open">Open</option>
@@ -55,7 +55,7 @@ export default function AdminIdentityDisputesPage() {
       ) : !data || data.disputes.length === 0 ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-sm text-gray-500">No disputes match these filters.</p>
       ) : (
-        <div className="overflow-x-auto rounded-x1 border border-gray-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
           <table className="min-w-full text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
               <tr>

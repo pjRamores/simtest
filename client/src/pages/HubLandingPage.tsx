@@ -3,6 +3,8 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { type ExamDefinition, EXAM_CATEGORY_DESCRIPTIONS, EXAM_CATEGORY_LABELS, type FaqItem, faqSchema, isExamComingSoon, listExamsByCategory, organizationSchema, webApplicationSchema } from '@simtest/shared';
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
+import FeatureGlyph from '@/components/FeatureGlyph';
+import ExamMark, { examMarkKey } from '@/components/exam/ExamMark';
 import { usePublicSettingsStore, useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -162,7 +164,7 @@ return (
     </div>
   </div>
 
-  <div className="mx-auto max-w-4x1 px-4 py-20 text-center">
+  <div className="mx-auto max-w-4xl px-4 py-20 text-center">
     <span
       data-panel-item
       className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 backdrop-blur"
@@ -170,10 +172,10 @@ return (
       <span className="h-2 w-2 rounded-full bg-sky-500" />
       Built for Philippine students & professionals
     </span>
-    <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5x1 lg:text-6x1">
+    <h1 data-panel-item style={{ transitionDelay: '80ms' }} className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
       Pass your next exam with <span className="bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">realistic practice</span>
     </h1>
-    <p data-panel-item style={{ transitionDelay: '160ms' }} className="mx-auto mt-5 max-w-2x1 text-lg leading-relaxed text-slate-600">
+    <p data-panel-item style={{ transitionDelay: '160ms' }} className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
       Choose your exam below to start timed mock tests, track your progress, and target your weak areas – from college admission to professional licensure and certification.
     </p>
 
@@ -229,26 +231,26 @@ return (
   </section>
 {/* Features */}
 <section id="features" data-panel className="flex flex-col justify-center py-24">
-  <div className="mx-auto w-full max-w-6x1 px-4">
+  <div className="mx-auto w-full max-w-6xl px-4">
     <div data-panel-item className="mb-10 text-center">
-      <h2 className="text-3x1 font-bold tracking-tight text-slate-900">One platform, every exam</h2>
+      <h2 className="text-3xl font-bold tracking-tight text-slate-900">One platform, every exam</h2>
       <p className="mt-2 text-slate-600">Realistic practice built the same way for every exam we support.</p>
     </div>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {[
-        { icon: '⊙', title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror each real test.' },
-        { icon: '🖍', title: 'Instant scoring', desc: 'Scores and per-subject breakdowns the moment you submit.' },
-        { icon: '❤️', title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
-        { icon: '🔑', title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
+        { title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror each real test.' },
+        { title: 'Instant scoring', desc: 'Scores and per-subject breakdowns the moment you submit.' },
+        { title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
+        { title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
       ].map((f, i) => (
         <div
           key={f.title}
           data-panel-item
           style={{ transitionDelay: `${120 + i * 80}ms` }}
-          className="rounded-2x1 border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
         >
-          <div className="text-3x1" aria-hidden>
-            {f.icon}
+          <div className="text-primary-600" aria-hidden>
+            <FeatureGlyph index={i} />
           </div>
           <h3 className="mt-3 font-semibold text-slate-900">{f.title}</h3>
           <p className="mt-1 text-sm text-slate-600">{f.desc}</p>
@@ -265,7 +267,7 @@ return (
 {/* Sticky category selector (below "One platform") */}
 {sectionIds.length > 1 && (
   <nav aria-label="Exam categories" className="sticky top-0 z-30 border-y border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-    <div className="mx-auto max-w-6x1 px-4 py-3">
+    <div className="mx-auto max-w-6xl px-4 py-3">
       {q ? (
         <p className="text-center text-xs text-slate-500">
           {matches.length} result{matches.length === 1 ? '' : 's'} for "{query}"
@@ -299,7 +301,7 @@ return (
 )}
 {/* Search results OR category panels */}
 {q ? (
-  <section className="mx-auto w-full max-w-6x1 px-4 py-16">
+  <section className="mx-auto w-full max-w-6xl px-4 py-16">
     {matches.length > 0 ? (
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {matches.map((exam, i) => (
@@ -308,7 +310,7 @@ return (
       </div>
     ) : (
       <div className="py-24 text-center">
-        <p className="text-4x1" aria-hidden="true">{'>'}</p>
+        <p className="text-4xl" aria-hidden="true">{'>'}</p>
         <p className="mt-3 text-slate-600">No exams match "{query}". Try a different keyword.</p>
       </div>
     )}
@@ -316,10 +318,10 @@ return (
 ) : (
   groups.map(({category, exams}, idx) => (
     <section key={category} id={`cat-${category}`} data-panel className={`scroll-mt-6 py-16 ${idx === groups.length - 1 ? 'min-h-screen' : ''}`}>
-      <div className="mx-auto w-full max-w-6x1 px-4">
+      <div className="mx-auto w-full max-w-6xl px-4">
         <div data-panel-item className="mb-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Category</p>
-          <h2 className="mt-1 text-3x1 font-bold tracking-tight text-slate-900">{EXAM_CATEGORY_LABELS[category]}</h2>
+          <h2 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">{EXAM_CATEGORY_LABELS[category]}</h2>
           <p className="mt-1 text-sm text-slate-500">{EXAM_CATEGORY_DESCRIPTIONS[category]}</p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -370,6 +372,17 @@ function Stat({ value, label, suffix }: { value: number; label: string; suffix?:
 }
 
 /* --- Exam card ------------------------------------------------------------*/
+
+/** Picks legible monogram text for a tile color: white on dark tiles, slate-900 on light ones. */
+function tileTextColor(hex: string): string {
+  const f = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const lum =
+    0.2126 * f(parseInt(hex.slice(1, 3), 16) / 255) +
+    0.7152 * f(parseInt(hex.slice(3, 5), 16) / 255) +
+    0.0722 * f(parseInt(hex.slice(5, 7), 16) / 255);
+  return 1.05 / (lum + 0.05) >= 4.5 ? '#ffffff' : '#0f172a';
+}
+
 function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
   const visibility = useExamVisibilityFilter();
   const comingSoon = isExamComingSoon(exam, visibility);
@@ -384,16 +397,20 @@ function ExamCard({ exam, index }: { exam: ExamDefinition; index: number }) {
     <Link
       to={`/${exam.slug}`}
       data-panel-item
-      className="group relative flex flex-col rounded-2x1 border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1
+      className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1
       hover:shadow-[0_18px_40px_-16px_var(--exam)]"
       style={style}
     >
       <div className="flex items-center justify-between">
         <span
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold text-white shadow-sm transition group-hover:scale-110"
-          style={{ backgroundColor: exam.theme.primary[600] }}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold shadow-sm transition group-hover:scale-110"
+          style={{ backgroundColor: exam.theme.primary[600], color: tileTextColor(exam.theme.primary[600]) }}
         >
-          {exam.shortName.slice(0, 2).toUpperCase()}
+          {examMarkKey(exam.slug) ? (
+            <ExamMark slug={exam.slug} className="h-5 w-5" />
+          ) : (
+            exam.shortName.slice(0, 2).toUpperCase()
+          )}
         </span>
         {comingSoon && <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">Coming soon</span>}
       </div>

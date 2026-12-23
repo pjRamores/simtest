@@ -20,11 +20,12 @@ import {
 } from 'recharts';
 import apiClient from '@/lib/api';
 import { studyPlanApi } from '@/lib/studyPlanApi';
-import { useAuthStore } from '@/stores/authStore';
 import { useExam } from '@/contexts/ExamContext';
 import Seo from '@/components/Seo';
 import { API_ROUTES, type Difficulty, DIFFICULTY_LABELS, type SubjectArea } from '@simtest/shared';
 import { useSubjectMeta } from '@/hooks/useSubjectMeta';
+import SubjectIcon from '@/components/SubjectIcon';
+import RankMedal from '@/components/RankMedal';
 
 // --- Types ---
 interface OverviewData {
@@ -112,7 +113,6 @@ const PALETTE = {
 
 const colorForAccuracy = (pct: number) => (pct >= 80 ? PALETTE.good : pct >= 60 ? PALETTE.okay : PALETTE.bad);
 export default function StatsPage() {
-    const me = useAuthStore((s) => s.user);
     const exam = useExam();
     const subjectMeta = useSubjectMeta();
     const [overview, setOverview] = useState<OverviewData | null>(null);
@@ -187,7 +187,7 @@ export default function StatsPage() {
     return (
         <div className="mx-auto max-w-7xl px-4 py-10">
             <Seo title="My Statistics" description={`Track your ${exam.shortName} preparation progress and identify weak areas.`} noindex  ogTitle="My Statistics"/>
-            <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">Your Statistics</h1>
                     <p className="mt-1 text-gray-500">Track your {exam.shortName} preparation progress.</p>
@@ -201,12 +201,12 @@ export default function StatsPage() {
             <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-help="st_practice_vs_mock">
                 {overview ? (
                     <>
-                        <OverviewCard icon="✍️" label="Exams Taken" value={overview.totalExamsTaken} />
+                        <OverviewCard icon="exams" label="Exams Taken" value={overview.totalExamsTaken} />
                         <OverviewCardCircle label="Avg Score" percentage={overview.averageScore} />
-                        <OverviewCard icon="🏆" label="Best Score" value={`${overview.highestScore}%`} accent="amber" />
-                        <OverviewCard icon="⏱️" label="Study Time" value={overview.totalTimeSpent.formatted} />
-                        <OverviewCard icon="🏆" label="Streak" value={`${overview.currentStreak}d`} accent="orange" />
-                        <OverviewCard icon="🎯" label="Accuracy" value={`${overview.overallAccuracy}%`} sub={`${overview.totalQuestionsAnswered} answered`} />
+                        <OverviewCard icon="best" label="Best Score" value={`${overview.highestScore}%`} accent="amber" />
+                        <OverviewCard icon="time" label="Study Time" value={overview.totalTimeSpent.formatted} />
+                        <OverviewCard icon="streak" label="Streak" value={`${overview.currentStreak}d`} accent="orange" />
+                        <OverviewCard icon="accuracy" label="Accuracy" value={`${overview.overallAccuracy}%`} sub={`${overview.totalQuestionsAnswered} answered`} />
                     </>
                 ) : (
                     Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
@@ -245,7 +245,7 @@ export default function StatsPage() {
                                 </PeriodPill>
                             ))}
                         </div>
-                        <div className="h-64 animate-fade-in">
+                        <div className="h-64 animate-fade-in overflow-hidden">
                             {progress === null ? (
                                 <SkeletonChart />
                             ) : progress.length === 0 ? (
@@ -290,7 +290,7 @@ export default function StatsPage() {
                                     ))}
                                 </div>
                                 {/* Radar */}
-                                <div className="h-64 min-h-56">
+                                <div className="h-64 min-h-56 overflow-hidden">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <RadarChart
                                             data={subjects.map((s) => ({
@@ -317,7 +317,7 @@ export default function StatsPage() {
                             <EmptyState message="No data yet." />
                         ) : (
                             <div className="grid gap-6 sm:grid-cols-2">
-                                <div className="h-56">
+                                <div className="h-56 overflow-hidden">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <PieChart>
                                             <Pie
@@ -394,7 +394,7 @@ export default function StatsPage() {
                         ) : leaderboard.length === 0 ? (
                             <EmptyState compact message="No rankings for this period yet." />
                         ) : (
-                            <LeaderboardTable rows={leaderboard} me={myRank} myEmail={me?.email} />
+                            <LeaderboardTable rows={leaderboard} me={myRank} />
                         )}
                     </Panel>
                 </div>
@@ -429,12 +429,27 @@ export default function StatsPage() {
         );
     }
 
-    function OverviewCard({ icon, label, value, sub, accent }: { icon: string; label: string; value: string | number; sub?: string; accent?: 'amber' | 'orange' }) {
+    type OverviewGlyphName = 'exams' | 'best' | 'time' | 'streak' | 'accuracy';
+    function OverviewGlyph({ name }: { name: OverviewGlyphName }) {
+        const paths: Record<OverviewGlyphName, JSX.Element> = {
+            exams: (<g><path d="M5 4h11l3 3v13H5V4z" strokeLinejoin="round" /><path d="M9 12h6M9 16h6" strokeLinecap="round" /></g>),
+            best: (<g><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4" strokeLinecap="round" strokeLinejoin="round" /></g>),
+            time: (<g><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" strokeLinecap="round" strokeLinejoin="round" /></g>),
+            streak: (<path d="M12 22c4.4 0 7.5-3 7.5-7 0-3-2-5.5-3.5-7C14.5 6.5 13 5 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.3C4.6 8.4 4.5 10 4.5 11.5 4.5 17 7.6 22 12 22z" strokeLinecap="round" strokeLinejoin="round" />),
+            accuracy: (<g><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="1" fill="currentColor" /></g>),
+        };
+        return (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-4 w-4">
+                {paths[name]}
+            </svg>
+        );
+    }
+    function OverviewCard({ icon, label, value, sub, accent }: { icon: OverviewGlyphName; label: string; value: string | number; sub?: string; accent?: 'amber' | 'orange' }) {
         const accentClass = accent === 'amber' ? 'text-amber-600' : accent === 'orange' ? 'text-orange-600' : 'text-gray-900';
         return (
             <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
                 <div className="flex items-center gap-1.5">
-                    <span aria-hidden>{icon}</span>
+                    <span aria-hidden><OverviewGlyph name={icon} /></span>
                     <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
                 </div>
                 <p className={`mt-1 text-2xl font-bold ${accentClass}`}>{value}</p>
@@ -483,8 +498,9 @@ export default function StatsPage() {
         return (
             <div>
                 <div className="mb-1 flex items-center justify-between text-sm">
-        <span className="font-medium text-gray-800">
-          {meta.icon} {meta.label}
+        <span className="inline-flex items-center gap-1.5 font-medium text-gray-800">
+          <SubjectIcon name={meta.label} />
+          {meta.label}
         </span>
                     <span className="text-gray-600">
           {stat.correct}/{stat.totalQuestions} • <strong>{stat.accuracy}%</strong>
@@ -511,7 +527,7 @@ export default function StatsPage() {
                     <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-gray-900">{weak.subtopic}</p>
                         <p className="text-[11px] text-gray-500">
-                            {meta.icon} {meta.label} • {weak.correct}/{weak.totalAttempted} correct
+                            <SubjectIcon name={meta.label} className="mr-0.5 inline h-3 w-3" /> {meta.label} • {weak.correct}/{weak.totalAttempted} correct
                         </p>
                     </div>
                     <span className="text-sm font-bold text-amber-600">{weak.accuracy}%</span>
@@ -526,7 +542,7 @@ export default function StatsPage() {
         );
     }
 
-    function LeaderboardTable({ rows, me, myEmail: _myEmail }: { rows: LeaderboardRow[]; me: LeaderboardRow | null; myEmail?: string }) {
+    function LeaderboardTable({ rows, me }: { rows: LeaderboardRow[]; me: LeaderboardRow | null }) {
         return (
             <div className="overflow-hidden rounded-lg border border-gray-100">
                 <table className="w-full text-sm">
@@ -559,10 +575,9 @@ export default function StatsPage() {
     }
 
     function LeaderboardRowItem({ row }: { row: LeaderboardRow }) {
-        const medal = row.rank === 1 ? '🥇' : row.rank === 2 ? '🥈' : row.rank === 3 ? '🥉' : '';
         return (
             <tr className={row.isMe ? 'bg-primary-50 font-semibold' : ''}>
-                <td className="px-3 py-2 text-gray-600">{medal || row.rank}</td>
+                <td className="px-3 py-2 text-gray-600"><RankMedal rank={row.rank} /></td>
                 <td className="px-2 py-2">
                     {row.firstName} {row.lastInitial}
                     {row.isMe && <span className="ml-1 text-xs text-primary-600">{row.rank}</span>}

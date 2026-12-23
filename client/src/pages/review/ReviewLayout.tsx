@@ -7,6 +7,7 @@ import QuestionContentBlocks from '@/components/exam/QuestionContentBlocks';
 import Seo from '@/components/Seo';
 import { DIFFICULTY_LABELS, type Difficulty, isAnswerProvided, type MatchPrompt, type RichContentBlock, type SubjectArea, type UserAnswer } from '@simtest/shared';
 import { useSubjectMeta } from '@/hooks/useSubjectMeta';
+import SubjectIcon from '@/components/SubjectIcon';
 
 export interface ReviewQ {
     _id: string;
@@ -135,8 +136,9 @@ return (
 {/* Subject selector */}
 {showSubjectFilter && (
   <div>
-    <label className="mb-1 block text-xs font-medium text-gray-500">Subject</label>
+    <label htmlFor="review-subject-filter" className="mb-1 block text-xs font-medium text-gray-500">Subject</label>
     <select
+      id="review-subject-filter"
       className="w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm"
       value={jumpSubject ?? ''}
       onChange={(e) => setJumpSubject(e.target.value as SubjectArea)}
@@ -144,7 +146,7 @@ return (
     >
       {availableSubjects.map((s) => (
         <option key={s} value={s}>
-          {subjectMeta(s).icon} {subjectMeta(s).label}
+          {subjectMeta(s).label}
         </option>
       ))}
     </select>
@@ -315,8 +317,9 @@ function QuestionCard({
     <article className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
       <header className="mb-3 flex flex-wrap items-center gap-2">
         <span className="text-sm font-semibold text-gray-700">Question {displayNumber}</span>
-        <span className="rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
-          {meta.icon} {meta.label}
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700">
+          <SubjectIcon name={meta.label} className="h-3 w-3" />
+          {meta.label}
         </span>
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${difficultyBadge}`}>{DIFFICULTY_LABELS[q.difficulty]}</span>
         <span className={`ml-auto rounded-full px-2 py-0.5 text-xs font-medium capitalize ${statusBadge}`}>{status}</span>
@@ -331,7 +334,12 @@ function QuestionCard({
             className="flex w-full items-center justify-between gap-2 text-left font-semibold text-amber-900"
             aria-expanded={showPassage}
           >
-            <span>◁ {q.passage.title}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className={`h-4 w-4 transition-transform ${showPassage ? 'rotate-180' : ''}`}>
+                <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {q.passage.title}
+            </span>
             <span className="text-xs font-medium text-amber-700">{showPassage ? 'Hide passage' : 'Show passage'}</span>
           </button>
           {showPassage && (
@@ -367,7 +375,13 @@ function QuestionCard({
           title="Report a content issue with this question to admins"
           disabled={isReported}
         >
-          {isReported ? '△ Issue reported' : '△ Report a content issue'}
+          <span className="inline-flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-3.5 w-3.5">
+              <path d="M5 21V4" strokeLinecap="round" />
+              <path d="M5 4h12l-3 4 3 4H5" strokeLinejoin="round" />
+            </svg>
+            {isReported ? 'Issue reported' : 'Report a content issue'}
+          </span>
         </button>
       </div>
     </article>

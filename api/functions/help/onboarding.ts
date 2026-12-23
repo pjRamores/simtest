@@ -82,7 +82,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const manual = manualParam === '' ? true : !(manualParam === '0' || manualParam === 'false');
     const result = await shouldServeFlow(examDb, user, flowId, page, manual);
     if (!result.flow) {
-      return res.status(404).json({ success: false, error: 'Flow not available', reason: result.reason });
+      // No tour for this page/user is a normal outcome, not an error: answer
+      // 200 with a null flow so pages without tours stay console-clean.
+      return res.status(200).json({ success: true, data: { flow: null, reason: result.reason } });
     }
     const exam = getExam(getExamSlug(req));
     const flow = exam ? resolveExamTokensDeep(result.flow, exam) : result.flow;

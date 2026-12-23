@@ -29,7 +29,8 @@ const SELECTOR_FALLBACKS: Record<string, string[]> = {
   "[data-tour='practice-card']": ["[data-tour='review-card']"],
 };
 
-function normalizeOnboardingFlow(flow: OnboardingFlow): OnboardingFlow {
+function normalizeOnboardingFlow(flow: OnboardingFlow | null): OnboardingFlow | null {
+  if (!flow) return null;
   if (flow._id !== 'new_user_tour') {
     return flow;
   }

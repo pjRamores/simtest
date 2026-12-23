@@ -148,7 +148,7 @@ if (loading) {
   );
 }
 return (
-  <div className="mx-auto max-w-5x1 px-4 py-8">
+  <div className="mx-auto max-w-5xl px-4 py-8">
 <Seo
   title="Practice Test | SimTest – Customize Your Review"
   description="Configure your own practice test. Choose subjects, topics, difficulty, and timing. Learn at your own pace with instant feedback."

@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 // Mock API_ROUTES since '@/simtest/shared' cannot be resolved
 const API_ROUTES = {
   ADMIN: {
-    PAYMENT_SUBMISSIONS: '/api/admin/payment-submissions',
-    PAYMENT_SUBMISSION_REVIEW: (submissionNumber: string) => `/api/admin/payment-submissions/${submissionNumber}/review`
+    PAYMENT_SUBMISSIONS: '/admin/payment/submissions',
+    PAYMENT_SUBMISSION_REVIEW: (submissionNumber: string) => `/admin/payment/submissions/${submissionNumber}/review`
   }
 };
 import apiClient from '@/lib/api';
@@ -33,9 +33,9 @@ export default function AdminPaymentSubmissionsPage() {
   }, []);
 
   const review = async (submissionNumber: string, action: 'approve' | 'reject') => {
-    await apiClient.post(API_ROUTES.ADMIN.PAYMENT_SUBMISSION_REVIEW(submissionNumber), {
-      action,
-      reason: action === 'reject' ? 'Rejected by admin' : undefined,
+    await apiClient.put(API_ROUTES.ADMIN.PAYMENT_SUBMISSION_REVIEW(submissionNumber), {
+      decision: action === 'approve' ? 'approved' : 'rejected',
+      rejectionReason: action === 'reject' ? 'Rejected by admin' : undefined,
     });
     setMessage(`Submission ${submissionNumber} ${action}d.`);
     await load();

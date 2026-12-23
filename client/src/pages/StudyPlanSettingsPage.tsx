@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { studyPlanApi } from '@/lib/studyPlanApi';
+import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
 
 export default function StudyPlanSettingsPage() {
@@ -7,6 +8,7 @@ export default function StudyPlanSettingsPage() {
   const [hours, setHours] = useState(2);
   const [targetDate, setTargetDate] = useState('');
   const [studyDays, setStudyDays] = useState<number[]>([1, 2, 3, 4, 5]);
+  const addToast = useToastStore((s) => s.addToast);
 
   useEffect(() => {
     void studyPlanApi
@@ -25,16 +27,29 @@ export default function StudyPlanSettingsPage() {
   }, []);
 
   if (!planId) {
-    return <div className="mx-auto max-w-3x1 px-4 py-8 text-slate-500">No active plan available to adjust.</div>;
+    return <div className="mx-auto max-w-3xl px-4 py-8 text-slate-500">No active plan available to adjust.</div>;
   }
 
   const save = async () => {
-    await studyPlanApi.reschedulePlan(planId, {
-      newHoursPerDay: hours,
-      newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`).toISOString() : undefined,
-      newStudyDays: studyDays,
-    });
-    alert('Plan updated.');
+    try {
+      await studyPlanApi.reschedulePlan(planId, {
+        newHoursPerDay: hours,
+        newTargetDate: targetDate ? new Date(`${targetDate}T00:00:00.000Z`).toISOString() : undefined,
+        newStudyDays: studyDays,
+      });
+      addToast('success', 'Study plan updated.');
+    } catch {
+      addToast('error', 'Could not update your study plan. Please try again.');
+    }
+  };
+
+  const runPlanAction = (action: () => Promise<unknown>, okMessage: string, errMessage: string) => async () => {
+    try {
+      await action();
+      addToast('success', okMessage);
+    } catch {
+      addToast('error', errMessage);
+    }
   };
 
   const toggleDay = (day: number) => {
@@ -45,18 +60,18 @@ export default function StudyPlanSettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3x1 space-y-5 px-4 py-8">
+    <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
       <Seo title="Study Plan Settings" description="Adjust your study schedule and pacing." />
-      <h1 className="text-2x1 font-bold text-slate-900">Study Plan Settings</h1>
+      <h1 className="text-2xl font-bold text-slate-900">Study Plan Settings</h1>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="block text-sm font-medium">Hours per day: {hours.toFixed(1)}</label>
-        <input type="range" min={0.5} max={6} step={0.5} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-2 w-full" />
+        <label htmlFor="plan-hours" className="block text-sm font-medium">Hours per day: {hours.toFixed(1)}</label>
+        <input id="plan-hours" type="range" min={0.5} max={6} step={0.5} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-2 w-full" />
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="block text-sm font-medium">Target exam date</label>
-        <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} className="mt-1 rounded border border-slate-300 px-2 py-1" />
+        <label htmlFor="plan-target-date" className="block text-sm font-medium">Target exam date</label>
+        <input id="plan-target-date" type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} className="mt-1 rounded border border-slate-300 px-2 py-1" />
       </section>
 
       <section className="rounded-xl border border-slate-200 bg-white p-4">
@@ -67,6 +82,7 @@ export default function StudyPlanSettingsPage() {
               key={day}
               type="button"
               onClick={() => toggleDay(day)}
+              aria-pressed={studyDays.includes(day)}
               className={`rounded border px-3 py-1 text-sm ${studyDays.includes(day) ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300'}`}
             >
               {day}
@@ -75,17 +91,29 @@ export default function StudyPlanSettingsPage() {
         </div>
       </section>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button type="button" onClick={save} className="rounded-lg bg-sky-600 px-4 py-2 font-semibold text-white">
           Save Changes
         </button>
-        <button type="button" onClick={() => void studyPlanApi.pausePlan(planId)} className="rounded-lg border border-amber-500 px-4 py-2 text-amber-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.pausePlan(planId), 'Study plan paused.', 'Could not pause your study plan.')}
+          className="rounded-lg border border-amber-500 px-4 py-2 text-amber-700"
+        >
           Pause Plan
         </button>
-        <button type="button" onClick={() => void studyPlanApi.resumePlan(planId)} className="rounded-lg border border-emerald-500 px-4 py-2 text-emerald-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.resumePlan(planId), 'Study plan resumed.', 'Could not resume your study plan.')}
+          className="rounded-lg border border-emerald-500 px-4 py-2 text-emerald-700"
+        >
           Resume
         </button>
-        <button type="button" onClick={() => void studyPlanApi.abandonPlan(planId)} className="rounded-lg border border-rose-500 px-4 py-2 text-rose-700">
+        <button
+          type="button"
+          onClick={runPlanAction(() => studyPlanApi.abandonPlan(planId), 'Study plan abandoned.', 'Could not abandon your study plan.')}
+          className="rounded-lg border border-rose-500 px-4 py-2 text-rose-700"
+        >
           Abandon
         </button>
       </div>

@@ -928,3 +928,28 @@ Manual review can take time depending on the payment channel. If it exceeds 24 h
 `,
   }),
 ];
+/**
+ * Idempotent help-content seeder used by `seed.js` and
+ * `seed-help-per-exam.js`. Upserts categories + articles only;
+ * onboarding flows and contextual help are admin-managed (0 here).
+ */
+export async function seedHelpSystem(db, { now = new Date() } = {}) {
+  for (const c of HELP_CATEGORIES) {
+    const { _id, ...rest } = c;
+    await db.collection('help_categories').updateOne(
+      { category: c.category },
+      { $set: { ...rest, updatedAt: now }, $setOnInsert: { createdAt: now } },
+      { upsert: true },
+    );
+  }
+  let articles = 0;
+  for (const a of HELP_ARTICLES) {
+    await db.collection('help_articles').updateOne(
+      { slug: a.slug },
+      { $set: { ...a, updatedAt: now }, $setOnInsert: { createdAt: now } },
+      { upsert: true },
+    );
+    articles++;
+  }
+  return { articles, onboardingFlows: 0, contextualHelp: 0 };
+}

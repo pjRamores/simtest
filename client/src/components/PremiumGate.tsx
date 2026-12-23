@@ -51,7 +51,12 @@ export default function PremiumGate({ featureId, children, fallback, showUpgrade
 
   return (
     <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-center">
-      <div className="text-2xl">🔒</div>
+      <div className="flex justify-center text-amber-600">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-8 w-8">
+          <rect x="4" y="10" width="16" height="10" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" strokeLinecap="round" />
+        </svg>
+      </div>
       <h3 className="mt-2 text-base font-semibold text-amber-900">Premium Feature</h3>
       <p className="mt-1 text-sm text-amber-800">{reason || 'Upgrade to Premium to unlock this feature.'}</p>
       <Link to="/pricing" className="mt-4 inline-flex rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700">

@@ -51,17 +51,17 @@ export default function AdminStudyPlanLessonsPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold text-slate-900">Study Lessons</h1>
       <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <label className="text-sm font-medium">Create lesson</label>
+        <label htmlFor="lesson-title" className="text-sm font-medium">Create lesson</label>
         <div className="mt-2 flex gap-2">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Lesson title" />
+          <input id="lesson-title" value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded border border-slate-300 px-3 py-2 text-sm" placeholder="Lesson title" />
           <button type="button" onClick={create} className="rounded bg-sky-600 px-3 py-2 text-sm font-semibold text-white">
             Create
           </button>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
-        <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white p-4">
+        <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="text-slate-500">
             <tr>
               <th className="py-2">Title</th>

@@ -40,7 +40,7 @@ export default function BootstrapDeckDialog({ isOpen, onClose, onSuccess }: Boot
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow-lg">
-        <h2 className="text-xl font-sembold text-slate-900">Build Your Practice Deck</h2>
+        <h2 className="text-xl font-semibold text-slate-900">Build Your Practice Deck</h2>
         <p className="mt-2 text-sm text-slate-600">Your deck is empty. Generate random cards to get started with spaced repetition practice.</p>
 
         <div className="mt-6 space-y-4">

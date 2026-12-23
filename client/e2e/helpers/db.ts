@@ -59,6 +59,61 @@ async function getDb() {
   return _client.db(MONGODB_DB);
 }
 
+/**
+ * Wait until the login rate-limit bucket has room for a UI login attempt.
+ * UI logins are single POSTs that cannot be retried across hour-scale
+ * windows; minute-scale bursts (parallel suites, probes) drain within
+ * minutes, so waiting for a quiet bucket beats failing the test.
+ * Resolves immediately when the bucket is already usable.
+ * Default budget fits inside the 180s test timeout with room left over
+ * for the login flow itself.
+ */
+export async function waitForLoginBucket(maxMs = 100_000): Promise<void> {
+  const db = await getDb();
+  const coll = db.collection('rate_limit_buckets');
+  const key = 'ip:::1:POST /api/auth/login#perHour:3600000';
+  const start = Date.now();
+  for (;;) {
+    const now = Date.now();
+    const doc = (await coll.findOne({ _id: key as never })) as {
+      window: { current: { count: number; startsAt: Date; expiresAt: Date }; previous: { count: number } };
+    } | null;
+    let est = 0;
+    if (doc) {
+      const cur = doc.window.current;
+      const prev = doc.window.previous;
+      const winMs = new Date(cur.expiresAt).getTime() - new Date(cur.startsAt).getTime();
+      const exp = new Date(cur.expiresAt).getTime();
+      if (now < exp) {
+        const overlap = Math.max(0, 1 - (now - new Date(cur.startsAt).getTime()) / winMs);
+        est = cur.count + Math.floor(prev.count * overlap);
+      } else {
+        const gap = now - exp;
+        est = gap >= winMs ? 1 : 1 + Math.floor(prev.count * (1 - gap / winMs));
+      }
+    }
+    if (est < 14) return;
+    if (now - start > maxMs) {
+      throw new Error(`Login rate-limit bucket stayed hot (est ${est}) for ${Math.round(maxMs / 1000)}s; re-run later.`);
+    }
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+}
+
+/** Exam-scoped DB (study plans live per exam, not in core). */
+async function getExamDb() {
+  if (!MONGODB_URI) {
+    throw new Error('Missing MONGODB_URI for E2E DB helper (env and api/.env were both empty).');
+  }
+  if (!_client) {
+    _client = new MongoClient(MONGODB_URI);
+    await _client.connect();
+  }
+  const slug = process.env.E2E_EXAM_SLUG ?? 'upcat';
+  const name = process.env.MONGODB_EXAM_DB ?? `simtest_${slug}`;
+  return _client.db(name);
+}
+
 export async function forceVerifyUser(email: string) {
   const db = await getDb();
   await db.collection('users').updateOne(
@@ -99,6 +154,34 @@ export async function createVerifiedReviewee(params: { email: string; password: 
     createdAt: now,
     updatedAt: now,
   });
+}
+
+/**
+ * Reset feature-quota usage for a dedicated test account (mock exams,
+ * practice tests, etc. all count usage under `subscription.usage`).
+ * Restores the account to fresh-quota state without deleting anything.
+ */
+export async function resetFeatureUsage(email: string) {
+  const db = await getDb();
+  await db
+    .collection('users')
+    .updateOne({ email: email.toLowerCase() }, { $unset: { 'subscription.usage': '' } });
+}
+
+/**
+ * Abandon any active/paused study plan for a dedicated test account so a
+ * new plan can always be generated (maxActive gate). Scoped to the e2e
+ * exam database.
+ */
+export async function abandonActiveStudyPlans(email: string) {
+  const coreDb = await getDb();
+  const user = await coreDb.collection('users').findOne({ email: email.toLowerCase() });
+  if (!user) return;
+  const examDb = await getExamDb();
+  await examDb.collection('study_plans').updateMany(
+    { userId: user._id, status: { $in: ['active', 'paused'] } },
+    { $set: { status: 'abandoned', abandonedAt: new Date(), updatedAt: new Date() } },
+  );
 }
 
 export async function deleteTestUser(email: string) {

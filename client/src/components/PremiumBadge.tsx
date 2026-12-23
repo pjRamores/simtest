@@ -13,7 +13,11 @@ export default function PremiumBadge({ compact, showTooltip = true }: PremiumBad
       }`}
       title={showTooltip ? 'Premium feature' : undefined}
     >
-      <span aria-hidden>★</span>
+      <span aria-hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3">
+          <path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7L12 2z" />
+        </svg>
+      </span>
       Premium
     </span>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import StatCard from '@/components/admin/StatCard';
+import AdminNavIcon from '@/components/admin/AdminNavIcon';
 import Spinner from '@/components/Spinner';
 import { adminApi } from '@/lib/adminApi';
 import { type Difficulty, DIFFICULTY_LABELS } from '@simtest/shared';
@@ -33,17 +34,17 @@ interface AnalyticsResp {
       accuracy: number;
       flagCount: number;
     }[];
-    easiest: typeof Empty;
-    mostUsed: typeof Empty;
-    mostFlagged: typeof Empty;
-    neverUsed: typeof Empty;
+    easiest: EmptyRow[];
+    mostUsed: EmptyRow[];
+    mostFlagged: EmptyRow[];
+    neverUsed: EmptyRow[];
   };
   subjectMetrics: Record<string, Record<string, number>>;
   engagementMetrics: { dau: number; wau: number; mau: number };
   flagsByStatus: Record<string, number>;
 }
 
-const Empty = [] as {
+type EmptyRow = {
   _id: string;
   preview: string;
   subjectArea: string;
@@ -51,7 +52,7 @@ const Empty = [] as {
   attempts: number;
   accuracy: number;
   flagCount: number;
-}[];
+};
 export default function AdminAnalyticsPage() {
   const [period, setPeriod] = useState<Period>('month');
   const [data, setData] = useState<AnalyticsResp | null>(null);
@@ -101,17 +102,17 @@ return (
     ) : (
       <>
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="DAU" value={data.engagementMetrics.dau} hint="Daily active" icon={<span>👥</span>} accent="emerald" />
-          <StatCard label="WAU" value={data.engagementMetrics.wau} hint="Weekly active" icon={<span>📅</span>} accent="indigo" />
-          <StatCard label="MAU" value={data.engagementMetrics.mau} hint="Monthly active" icon={<span>📈</span>} accent="violet" />
-          <StatCard label="Retention" value={`${data.userMetrics.retentionRate}%`} hint="≥2 completed exams" icon={<span>🔄</span>} accent="amber" />
+          <StatCard label="DAU" value={data.engagementMetrics.dau} hint="Daily active" icon={<AdminNavIcon name="users" />} accent="emerald" />
+          <StatCard label="WAU" value={data.engagementMetrics.wau} hint="Weekly active" icon={<AdminNavIcon name="calendar" />} accent="indigo" />
+          <StatCard label="MAU" value={data.engagementMetrics.mau} hint="Monthly active" icon={<AdminNavIcon name="chart" />} accent="violet" />
+          <StatCard label="Retention" value={`${data.userMetrics.retentionRate}%`} hint="≥2 completed exams" icon={<AdminNavIcon name="activity" />} accent="amber" />
         </section>
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Avg Score" value={`${data.examMetrics.averageScore}%`} icon={<span>🎯</span>} accent="violet" />
-          <StatCard label="Completion" value={`${data.examMetrics.completionRate}%`} icon={<span>✔</span>} accent="emerald" />
-          <StatCard label="Abandon" value={`${data.examMetrics.abandonmentRate}%`} icon={<span>⏹</span>} accent="rose" />
-          <StatCard label="Avg / question" value={`${data.examMetrics.averageTimePerQuestionSec.toFixed(1)}s`} icon={<span>⏱</span>} accent="indigo" />
+          <StatCard label="Avg Score" value={`${data.examMetrics.averageScore}%`} icon={<AdminNavIcon name="target" />} accent="violet" />
+          <StatCard label="Completion" value={`${data.examMetrics.completionRate}%`} icon={<AdminNavIcon name="check" />} accent="emerald" />
+          <StatCard label="Abandon" value={`${data.examMetrics.abandonmentRate}%`} icon={<AdminNavIcon name="stop" />} accent="rose" />
+          <StatCard label="Avg / question" value={`${data.examMetrics.averageTimePerQuestionSec.toFixed(1)}s`} icon={<AdminNavIcon name="clock" />} accent="indigo" />
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

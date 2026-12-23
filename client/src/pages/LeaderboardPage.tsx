@@ -8,6 +8,7 @@ import { useExam } from '@/contexts/ExamContext';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
+import RankMedal from '@/components/RankMedal';
 
 const SCOPE_LABEL: Record<LeaderboardScope, string> = {
   weekly: 'This Week',
@@ -71,7 +72,7 @@ export default function LeaderboardPage() {
         </div>
       ) : (
         <>
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="relative overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             {data.entries.length === 0 ? (
               <div className="p-8 text-center text-sm text-slate-500">No entries yet – be the first to earn XP this period!</div>
             ) : (
@@ -82,7 +83,14 @@ export default function LeaderboardPage() {
                     <th className="px-4 py-2 text-left">Reviewee</th>
                     <th className="px-4 py-2 text-right">Level</th>
                     <th className="px-4 py-2 text-right">XP</th>
-                    <th className="px-4 py-2 text-right">❖</th>
+                    <th className="px-4 py-2 text-right">
+                      <span className="inline-flex items-center gap-1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-4 w-4">
+                          <path d="M12 22c4.4 0 7.5-3 7.5-7 0-3-2-5.5-3.5-7C14.5 6.5 13 5 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.3C4.6 8.4 4.5 10 4.5 11.5 4.5 17 7.6 22 12 22z" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        <span className="sr-only">Streak</span>
+                      </span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm">
@@ -96,7 +104,7 @@ export default function LeaderboardPage() {
 
           {data.currentUser && !data.entries.some((e: LeaderboardEntry) => e.isCurrentUser) && (
             <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
-              <div className="text-xs font-sembold uppercase tracking-wide text-sky-700">Your position</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-sky-700">Your position</div>
               <div className="mt-2 grid grid-cols-5 items-center text-sm">
                 <span className="font-mono font-bold text-sky-900">#{data.currentUser.rank}</span>
                 <span className="col-span-2 text-slate-700">{data.currentUser.displayName}</span>
@@ -113,10 +121,9 @@ export default function LeaderboardPage() {
   );
 }
 function LeaderboardRow({ entry }: { entry: LeaderboardEntry }) {
-  const medal = entry.rank === 1 ? '❤' : entry.rank === 2 ? '❤' : entry.rank === 3 ? '❤' : null;
   return (
     <tr className={entry.isCurrentUser ? 'bg-sky-50 font-semibold' : 'hover:bg-slate-50'}>
-      <td className="px-4 py-3 font-mono">{medal ? <span className="text-lg">{medal}</span> : `${entry.rank}`}</td>
+      <td className="px-4 py-3 font-mono"><RankMedal rank={entry.rank} /></td>
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-sky-700">{entry.avatarInitials}</div>
