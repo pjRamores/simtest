@@ -24,7 +24,7 @@ export default function ExamSubjectPage() {
   const { subjectSlug = '' } = useParams<{ subjectSlug: string }>();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const subject = exam.subjects.find((s) => s.slug === subjectSlug);
-  const homePath = `${exam.slug}`;
+  const homePath = `/${exam.slug}`;
 
   if (!subject) {
     return (

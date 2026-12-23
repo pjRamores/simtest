@@ -65,8 +65,10 @@ async function getDb() {
  * windows; minute-scale bursts (parallel suites, probes) drain within
  * minutes, so waiting for a quiet bucket beats failing the test.
  * Resolves immediately when the bucket is already usable.
+ * Default budget fits inside the 180s test timeout with room left over
+ * for the login flow itself.
  */
-export async function waitForLoginBucket(maxMs = 5 * 60_000): Promise<void> {
+export async function waitForLoginBucket(maxMs = 100_000): Promise<void> {
   const db = await getDb();
   const coll = db.collection('rate_limit_buckets');
   const key = 'ip:::1:POST /api/auth/login#perHour:3600000';

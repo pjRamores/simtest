@@ -234,7 +234,7 @@ function ItemRow({ item, expanded, onToggle }: { item: ItemAnalysisRow; expanded
         <>
             <tr className="align-top">
                 <td className="max-w-md px-4 py-3">
-                    <Link to={`/admin questions/${item.questionId}`} className="font-medium text-slate-900 hover:text-primary-700">
+                    <Link to={`/admin/questions/${item.questionId}`} className="font-medium text-slate-900 hover:text-primary-700">
                         {item.preview || 'Untitled question'}
                     </Link>
                     <p className="mt-1 text-xs text-slate-500">

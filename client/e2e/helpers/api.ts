@@ -98,12 +98,20 @@ export async function apiGet(path: string, token?: string) {
   });
 }
 
-/** Returns true if the local API server is reachable. */
-export async function isApiAvailable(): Promise<boolean> {
-  try {
-    const res = await fetch(`${API}/status`, { signal: AbortSignal.timeout(3000) });
-    return res.ok;
-  } catch {
-    return false;
+/**
+ * Returns true if the local API server is reachable. Retries briefly:
+ * under parallel load a single 3s probe can time out even when the
+ * server is up, and a false negative skips whole spec files.
+ */
+export async function isApiAvailable(attempts = 4): Promise<boolean> {
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetch(`${API}/status`, { signal: AbortSignal.timeout(3000) });
+      if (res.ok) return true;
+    } catch {
+      // Fall through to retry.
+    }
+    if (i < attempts - 1) await sleep(2000);
   }
+  return false;
 }
