@@ -83,81 +83,72 @@ export default function ExamLayout({
       {/* — Top bar -------------- */}
       <header className="sticky top-0 z-30 border-b border-gray-200 bg-white shadow-sm">
         {!isOnline && <div className="bg-amber-500 px-4 py-1 text-center text-xs font-medium text-white">{offlineBannerText}</div>}
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="whitespace-nowrap text-sm font-semibold text-gray-700">
+        <div className="mx-auto flex max-w-7x1 items-center justify-between gap-4 px-4 py-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-sm font-semibold text-gray-700 whitespace-nowrap">
               Q {currentIndex + 1} <span className="text-gray-400">of {totalQuestions}</span>
             </span>
-            {curQuestion &&
-              (isCertification ? (
-                <span className="hidden truncate rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 sm:inline-block">
-                  {examTitle}
-                </span>
-              ) : (
-                <span className="hidden truncate rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 sm:inline-block">
-                  <svg
-                    className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 2h5l7 7-5 5-7-7V2z" strokeLinejoin="round" />
-                    <circle cx="5.5" cy="5.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                  {curQuestion.subjectArea}
-                </span>
-              ))}
-          </div>
-
-          <div
-            className={`rounded-lg px-4 py-1.5 font-mono text-base font-bold tabular-nums ${
-              criticalTime ? 'bg-red-100 text-red-700 ring-2 ring-red-400 animate-pulse' : lowTime ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'
-            }`}
-            data-help="ex_timer"
-            aria-live="polite"
-            aria-label={`Time remaining ${minutes}:${seconds}`}
-          >
-            {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
-          </div>
-
-          <div className="flex items-center gap-2">
-            {isPaused ? (
-              <button type="button" onClick={onResume} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">
-                Resume
-              </button>
-            ) : (
-              <button type="button" onClick={onPause} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-                Pause
-              </button>
+            {curQuestion && (
+              <span className="hidden truncate rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700 sm:inline-block">
+                {isCertification ? (
+                  examTitle
+                ) : (
+                  <>
+                    ❓ Default Subject {/* replaced icon */}
+                    Default Subject Label {/* replaced label */}
+                  </>
+                )}
+              </span>
             )}
-            <button type="button" onClick={onPauseAndExit} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-              Pause & Exit
-            </button>
-            <button
-              type="button"
-              onClick={onSubmitClick}
-              disabled={isPaused}
-              data-help="ex_finish_subtest"
-              className="rounded-lg bg-primary-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
-            >
-              {isCertification ? 'Review & submit' : 'Submit'}
-            </button>
           </div>
+        </div>
+
+        <div
+          className={`rounded-lg px-4 py-1.5 font-mono text-base font-bold tabular-nums ${
+            criticalTime ? 'bg-red-100 text-red-700 ring-2 ring-red-400 animate-pulse' : lowTime ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-700'
+          }`}
+          data-help="ex_timer"
+          aria-live="polite"
+          aria-label={`Time remaining ${minutes}:${seconds}`}
+        >
+          {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+        </div>
+
+        <div className="flex items-center gap-2">
+          {isPaused ? (
+            <button type="button" onClick={onResume} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700">
+              Resume
+            </button>
+          ) : (
+            <button type="button" onClick={onPause} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+              Pause
+            </button>
+          )}
+          <button type="button" onClick={onPauseAndExit} className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+            Pause & Exit
+          </button>
+          <button
+            type="button"
+            onClick={onSubmitClick}
+            disabled={isPaused}
+            data-help="ex_finish_subtest"
+            className="rounded-lg bg-primary-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+          >
+            {isCertification ? 'Review & submit' : 'Submit'}
+          </button>
         </div>
       </header>
       {isPaused && (
-        <div className="mx-auto mt-4 w-full max-w-7xl px-4">
+        <div className="mx-auto mt-4 w-full max-w-7x1 px-4">
           <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Exam is paused. Timer is stopped until you resume.</div>
         </div>
       )}
       {
         /* Main grid ------------------------------- */
       }
-      <div className={`mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 lg:flex-row ${compact ? 'gap-4 py-4' : 'gap-6 py-6'} ${hideNavigator ? 'lg:justify-center' : ''}`}>
+      <div className={`mx-auto flex w-full max-w-7x1 flex-1 flex-col px-4 lg:flex-row ${compact ? 'gap-4 py-4' : 'gap-6 py-6'} ${hideNavigator ? 'lg:justify-center' : ''}`}>
         {/* Question column */}
-        <div className={`flex-1 ${hideNavigator ? 'lg:max-w-3xl' : ''}`}>
+        <div className={`flex-1 ${hideNavigator ? 'lg:max-w-3x1' : ''}`}>
           {curQuestion ? (
             <article
               key={curQuestion._id}
@@ -225,8 +216,8 @@ function PassagePanel({ title, content, open, onToggle }: { title: string; conte
   return (
     <section className="mb-5 rounded-lg border border-amber-200 bg-amber-50/40">
       <button type="button" onClick={onToggle} className="flex w-full items-center justify-between px-4 py-2 text-left text-sm font-semibold text-amber-900" aria-expanded={open}>
-        <span className="inline-flex min-w-0 items-center gap-2"><svg className="h-4 w-4 flex-shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 1.5h5L12 4.5V14.5H4V1.5z" strokeLinejoin="round" /><path d="M9 1.5v3h3" strokeLinejoin="round" /></svg><span className="truncate">{title}</span></span>
-        <svg className={"transition-transform h-4 w-4 flex-shrink-0" + (open ? " rotate-180" : "")} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span>👣 {title}</span>
+        <span className={`transition-transform ${open ? 'rotate-180' : ''}`}>□</span>
       </button>
       {open && (
         <div className="border-t border-amber-200 px-4 py-3 text-sm leading-relaxed text-amber-950">
@@ -308,7 +299,7 @@ function SubmitConfirmModal({
   const unanswered = totalQuestions - answeredCount;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
         <h2 className="text-lg font-semibold text-gray-900">Submit your exam?</h2>
         <p className="mt-2 text-sm text-gray-600">
           You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.
@@ -366,7 +357,7 @@ function ReviewSummary({
   const unanswered = totalQuestions - answeredCount;
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4" role="dialog" aria-modal="true">
-      <div className="mx-auto my-6 w-full max-w-3xl rounded-xl bg-white p-6 shadow-2xl">
+      <div className="mx-auto my-6 w-full max-w-3x1 rounded-x1 bg-white p-6 shadow-2x1">
         <h2 className="text-lg font-semibold text-gray-900">Review before submitting</h2>
         <p className="mt-1 text-sm text-gray-600">
           <strong>{answeredCount}</strong> answered · <span className="text-orange-600">{unanswered} unanswered</span>

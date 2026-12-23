@@ -47,15 +47,15 @@ export default function StudyPlanSessionPage() {
   };
 
   if (!session) {
-    return <div className="mx-auto max-w-4xl px-4 py-8 text-slate-500">Loading session...</div>;
+    return <div className="mx-auto max-w-4x1 px-4 py-8 text-slate-500">Loading session...</div>;
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-4x1 space-y-6 px-4 py-8">
       <Seo title={session.title ? 'Study Session' : ''} description="Daily study session" />
-      <header className="rounded-2xl border border-slate-200 bg-white p-6">
+      <header className="rounded-2x1 border border-slate-200 bg-white p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-sky-700">Day {session.dayNumber}</p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">{session.title}</h1>
+        <h1 className="mt-1 text-2x1 font-bold text-slate-900">{session.title}</h1>
         <p className="mt-1 text-sm text-slate-600">Estimated time: {session.estimatedMinutes} minutes</p>
       </header>
 

@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
-import SubjectIcon from '@/components/SubjectIcon';
 import { type FaqItem, faqSchema, organizationSchema, SUBJECT_AREAS, getSubjectMeta, webApplicationSchema } from '@simtest/shared';
 
 const LANDING_FAQ: FaqItem[] = [
@@ -136,23 +135,23 @@ function Hero() {
 
   return (
     <section ref={heroRef} className="relative isolate overflow-hidden bg-gradient-to-b from-primary-50 via-white to-white">
-      <div aria-hidden className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary-200/40 blur-3xl" />
-      <div aria-hidden className="absolute top-40 -right-24 h-80 w-80 rounded-full bg-amber-100/60 blur-3xl" />
+      <div aria-hidden className="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-primary-200/40 blur-3x1" />
+      <div aria-hidden className="absolute top-40 -right-24 h-80 w-80 rounded-full bg-amber-100/60 blur-3x1" />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#e0e7ff_1px,transparent_1px),linear-gradient(to_bottom,#e0e7ff_1px,transparent_1px)] bg-[size:48px_48px]
         opacity-30 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]"
       />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:py-28 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-6x1 items-center gap-12 px-4 py-20 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-7" data-reveal>
           <span className="inline-flex items-center gap-2 rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-700">
             <span className="h-2 w-2 rounded-full bg-primary-500" />
             Built for serious UPCAT prep
           </span>
 
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-            Ace the <span className="text-primary-600">UPCAT</span> with Realistic Practice Exams
+          <h1 className="mt-5 text-4x1 font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5x1 lg:text-6x1">
+            Ace the <span className="bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">UPCAT</span> with Realistic Practice Exams
           </h1>
 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-600">
@@ -187,7 +186,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-xs uppercase tracking-wide text-gray-500">{label}</dt>
-      <dd className="mt-1 text-2xl font-bold text-gray-900">{value}</dd>
+      <dd className="mt-1 text-2x1 font-bold text-gray-900">{value}</dd>
     </div>
   );
 }
@@ -195,12 +194,12 @@ function Stat({ label, value }: { label: string; value: string }) {
 function StudentIllustration() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-md">
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary-500 to-primary-700 shadow-2xl shadow-primary-200" />
+      <div className="absolute inset-0 rounded-3x1 bg-gradient-to-br from-primary-500 to-primary-700 shadow-2x1 shadow-primary-200" />
 
-      <div className="absolute left-6 right-6 top-6 rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5">
+      <div className="absolute left-6 right-6 top-6 rounded-2x1 bg-white p-5 shadow-xl ring-1 ring-black/5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-primary-600">Question 42 / 100</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700"><svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" strokeLinecap="round" strokeLinejoin="round"/></svg>1:24:08</span>
+          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700">☝ 1:24:08</span>
         </div>
         <p className="mt-4 text-sm font-medium leading-snug text-gray-800">
           If <span className="font-mono">f(x) = 3x² - 2x + 5</span>, find <span className="font-mono">f(2)</span>.
@@ -226,8 +225,8 @@ function StudentIllustration() {
         </ul>
       </div>
 
-      <div className="absolute -bottom-4 -left-4 flex items-center gap-3 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-black/5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-emerald-600"><svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" strokeLinecap="round" strokeLinejoin="round"/><path d="M15 7h6v6" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
+      <div className="absolute -bottom-4 -left-4 flex items-center gap-3 rounded-2x1 bg-white p-4 shadow-xl ring-1 ring-black/5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 text-lg">☒</div>
         <div>
           <div className="text-xs text-gray-500">Avg. score</div>
           <div className="text-lg font-bold text-gray-900">+18%</div>
@@ -235,7 +234,7 @@ function StudentIllustration() {
       </div>
 
       <div className="absolute -right-2 top-1/2 flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 shadow-xl ring-1 ring-black/5">
-        <span className="text-orange-500"><svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-4-3.5-6-3.5-9.5-3 2-5 4.5-5 7-1-.5-2-1.5-2.5-2.5C6.5 12 5 13.9 5 15.5 5 19.2 7.6 22 12 22z" strokeLinejoin="round"/></svg></span>
+        <span className="text-xl">☒</span>
         <span className="text-sm font-bold text-gray-900">7-day streak</span>
       </div>
     </div>
@@ -243,62 +242,24 @@ function StudentIllustration() {
 }
 
 /* — FEATURES — ----------------------------------------------- */
-const FEATURE_ICON_CLASS = 'h-6 w-6';
-function FeatureIcon({ name }: { name: 'timer' | 'bolt' | 'chart' | 'refresh' }) {
-  const common = {
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.8,
-    'aria-hidden': true,
-    className: FEATURE_ICON_CLASS,
-  } as const;
-  switch (name) {
-    case 'timer':
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 7.5V12l3 2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'bolt':
-      return (
-        <svg {...common}>
-          <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'chart':
-      return (
-        <svg {...common}>
-          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" strokeLinecap="round" />
-        </svg>
-      );
-    case 'refresh':
-      return (
-        <svg {...common}>
-          <path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-  }
-}
 const FEATURES = [
   {
-    icon: 'timer' as const,
+    icon: '🔍',
     title: 'Realistic Exam Simulation',
     desc: 'Timed, randomized practice exams that cover every UPCAT subject area, just like the real test.',
   },
   {
-    icon: 'bolt' as const,
+    icon: '😭',
     title: 'Instant Scoring & Review',
     desc: 'See your score the moment you submit. Review every answer with detailed rationale and explanations.',
   },
   {
-    icon: 'chart' as const,
+    icon: '🔍',
     title: 'Smart Analytics',
     desc: 'Track your performance over time. Identify weak areas and watch your accuracy climb week after week.',
   },
   {
-    icon: 'refresh' as const,
+    icon: '🔍',
     title: 'Fresh Questions Every Time',
     desc: 'A unique exam is generated each session — no memorization shortcuts, no copy-paste cramming.',
   }
@@ -306,9 +267,9 @@ const FEATURES = [
 function Features() {
   return (
     <section id="features" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Everything you need to prepare.</h2>
+      <div className="mx-auto max-w-6x1 px-4">
+        <div className="mx-auto max-w-2x1 text-center" data-reveal>
+          <h2 className="text-3x1 font-bold tracking-tight text-gray-900 sm:text-4x1">Everything you need to prepare.</h2>
           <p className="mt-3 text-lg text-gray-600">Built by students, for students. A focused toolkit for serious UPCAT prep.</p>
         </div>
 
@@ -318,10 +279,10 @@ function Features() {
               key={f.title}
               data-reveal
               style={{ transitionDelay: `${i * 60}ms` }}
-              className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg"
+              className="group rounded-2x1 border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary-200 hover:shadow-lg"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 ring-1 ring-primary-100 transition-colors group-hover:bg-primary-100">
-                <FeatureIcon name={f.icon} />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-2x1 ring-1 ring-primary-100 transition-colors group-hover:bg-primary-100">
+                {f.icon}
               </div>
               <h3 className="mt-5 text-lg font-semibold text-gray-900">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-600">{f.desc}</p>
@@ -334,78 +295,45 @@ function Features() {
 }
 
 /* --- HOW IT WORKS ------------------------------------------------------------ */
-function StepIcon({ name }: { name: 'user' | 'play' | 'trend' }) {
-  const common = {
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    stroke: 'currentColor',
-    strokeWidth: 1.8,
-    'aria-hidden': true,
-    className: 'h-7 w-7',
-  } as const;
-  switch (name) {
-    case 'user':
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="8" r="3.5" />
-          <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" strokeLinecap="round" />
-        </svg>
-      );
-    case 'play':
-      return (
-        <svg {...common}>
-          <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
-          <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case 'trend':
-      return (
-        <svg {...common}>
-          <path d="M3 17l6-6 4 4 8-8" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M15 7h6v6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-  }
-}
 const STEPS = [
   {
     number: '1',
     title: 'Create your account',
     desc: "Sign up in under a minute. Verify your email and you're in.",
-    icon: 'user' as const,
+    icon: '☒'
   },
   {
     number: '2',
     title: 'Take a practice exam',
     desc: 'Choose your settings or jump straight into a full-length simulation.',
-    icon: 'play' as const,
+    icon: '☒'
   },
   {
     number: '3',
     title: 'Review your results and improve',
     desc: 'Read explanations, study your weak subtopics, and try again.',
-    icon: 'trend' as const,
-  },
+    icon: '☒'
+  }
 ];
 
 function HowItWorks() {
   return (
     <section className="bg-gradient-to-b from-white via-primary-50/50 to-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">How it works</h2>
+      <div className="mx-auto max-w-6x1 px-4">
+        <div className="mx-auto max-w-2x1 text-center" data-reveal>
+          <h2 className="text-3x1 font-bold tracking-tight text-gray-900 sm:text-4x1">How it works</h2>
           <p className="mt-3 text-lg text-gray-600">Three simple steps from sign-up to score improvement.</p>
         </div>
 
         <ol className="mt-14 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, idx) => (
             <li key={step.number} data-reveal style={{ transitionDelay: `${idx * 80}ms` }} className="relative">
-              <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+              <div className="rounded-2x1 border border-gray-200 bg-white p-8 shadow-sm">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white shadow-md shadow-primary-200">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white shadow-primary-200">
                     {step.number}
                   </span>
-                  <span className="text-primary-600"><StepIcon name={step.icon} /></span>
+                  <span className="text-3x1">{step.icon}</span>
                 </div>
                 <h3 className="mt-5 text-lg font-semibold text-gray-900">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">{step.desc}</p>
@@ -414,7 +342,7 @@ function HowItWorks() {
               {idx < STEPS.length - 1 && (
                 <div aria-hidden className="absolute right-[-22px] top-1/2 hidden -translate-y-1/2 text-primary-300 md:block">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M5 12h14m-6-616 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
               )}
@@ -443,9 +371,9 @@ const SUBJECT_BG: Record<string, string> = {
 function Subjects() {
   return (
     <section className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="mx-auto max-w-2xl text-center" data-reveal>
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">All four UPCAT subjects, covered.</h2>
+      <div className="mx-auto max-w-6x1 px-4">
+        <div className="mx-auto max-w-2x1 text-center" data-reveal>
+          <h2 className="text-3x1 font-bold tracking-tight text-gray-900 sm:text-4x1">All four UPCAT subjects, covered.</h2>
           <p className="mt-3 text-lg text-gray-600">Every subject area on the UPCAT has its own carefully curated question bank.</p>
         </div>
 
@@ -458,9 +386,9 @@ function Subjects() {
                 key={subject}
                 data-reveal
                 style={{ transitionDelay: `${i * 60}ms` }}
-                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="group flex flex-col rounded-2x1 border border-gray-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl ring-1 ${palette}`}><SubjectIcon name={subject} className="h-7 w-7" /></div>
+                <div className={`flex h-14 w-14 items-center justify-center rounded-2x1 bg-gradient-to-br text-3x1 ring-1 ${palette}`}>{meta.icon}</div>
                 <h3 className="mt-4 text-base font-semibold text-gray-900">{meta.label}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{SUBJECT_DESCRIPTIONS[subject]}</p>
               </div>
@@ -477,17 +405,17 @@ function Subjects() {
 function SocialProof() {
   return (
     <section className="bg-gradient-to-r from-primary-600 to-primary-700 py-16">
-      <div className="mx-auto max-w-4xl px-4 text-center text-white" data-reveal>
+      <div className="mx-auto max-w-4x1 px-4 text-center text-white" data-reveal>
         <p className="text-sm font-semibold uppercase tracking-widest text-primary-200">Join the community</p>
-        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Join 10,000+ students preparing for the UPCAT</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-primary-100">
+        <h2 className="mt-3 text-3x1 font-bold sm:text-4x1">Join 10,000+ students preparing for the UPCAT</h2>
+        <p className="mx-auto mt-4 max-w-2x1 text-base text-primary-100">
           Students everywhere are using UPCAT Simulator to sharpen their skills and walk into exam day with confidence.
         </p>
 
-        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-3 gap-4 text-center">
+        <div className="mx-auto mt-10 grid max-w-3x1 grid-cols-3 gap-4 text-center">
           <ProofStat value="10,000+" label="Active learners" />
           <ProofStat value="500,000+" label="Questions answered" />
-          <ProofStat value="4.8" label="Average rating" />
+          <ProofStat value="4.8*" label="Average rating" />
         </div>
       </div>
     </section>
@@ -497,7 +425,7 @@ function SocialProof() {
 function ProofStat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <div className="text-2xl font-bold">{value}</div>
+      <div className="text-2x1 font-bold">{value}</div>
       <div className="text-sm text-primary-100">{label}</div>
     </div>
   );
@@ -506,19 +434,16 @@ function ProofStat({ value, label }: { value: string; label: string }) {
 function Faq({ items }: { items: FaqItem[] }) {
   return (
     <section className="bg-white py-16">
-      <div className="mx-auto max-w-4xl px-4" data-reveal>
-        <h2 className="text-3xl font-bold text-center text-gray-900">Frequently Asked Questions</h2>
-        <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+      <div className="mx-auto max-w-4x1 px-4" data-reveal>
+        <h2 className="text-3x1 font-bold text-center text-gray-900">Frequently Asked Questions</h2>
+        <dl className="mt-8 space-y-6">
           {items.map((item) => (
-<details key={item.question} className="group py-5" data-reveal>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-gray-900">
-                {item.question}
-                <svg className="h-5 w-5 shrink-0 text-gray-400 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </summary>
-              <p className="mt-3 leading-relaxed text-gray-600">{item.answer}</p>
-            </details>
+            <div key={item.question} className="border-b border-gray-200 pb-6" data-reveal>
+              <dt className="text-lg font-semibold text-gray-900">{item.question}</dt>
+              <dd className="mt-2 text-gray-600">{item.answer}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
@@ -527,9 +452,9 @@ function Faq({ items }: { items: FaqItem[] }) {
 function FinalCta() {
   return (
     <section className="bg-gradient-to-r from-primary-600 to-primary-700 py-16">
-      <div className="mx-auto max-w-4xl px-4 text-center text-white" data-reveal>
-        <h2 className="text-3xl font-bold">Ready to start preparing?</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-primary-100">
+      <div className="mx-auto max-w-4x1 px-4 text-center text-white" data-reveal>
+        <h2 className="text-3x1 font-bold">Ready to start preparing?</h2>
+        <p className="mx-auto mt-4 max-w-2x1 text-base text-primary-100">
           Join thousands of students who trust UPCAT Simulator to help them ace the UPCAT.
         </p>
         <Link to="/register" className="btn-white mt-8 inline-block">

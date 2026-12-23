@@ -24,7 +24,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
   const exam = useExam();
   const comingSoon = isExamComingSoon(exam, useExamVisibilityFilter());
   const cfg = config ?? exam.chrome;
-  const base = `/${exam.slug}`;
+  const base = `${exam.slug}`;
   const homePath = base;
   const xp = useExamPath();
   // Hide the practice CTA banner while already in a practice flow.
@@ -44,7 +44,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
     <footer role="contentinfo" className="mt-auto bg-slate-900 text-slate-300">
       {!comingSoon && !onPracticePage && (
         <section className="bg-gradient-to-r from-primary-700 to-primary-900 text-white">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center">
+          <div className="mx-auto flex max-w-6x1 flex-col items-start justify-between gap-4 px-4 py-10 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-xl font-bold sm:text-2xl">Ready to raise your {exam.shortName} score?</h2>
               <p className="mt-1 text-sm text-primary-100">Take a full-length, timed simulation and see exactly where you stand.</p>
@@ -55,7 +55,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
           </div>
         </section>
       )}
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <div className="mx-auto max-w-6x1 px-4 py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: brand + tagline + disclaimer */}
           <div>
@@ -154,9 +154,7 @@ export default function BaseExamFooter({ config }: BaseExamFooterProps) {
         <p className="flex items-center gap-1">
           Made with{' '}
           <span aria-hidden className="text-primary-400">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-            </svg>
+            ❤
           </span>{' '}
           {madeInText}
         </p>

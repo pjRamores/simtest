@@ -118,7 +118,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             db.collection('study_plans').countDocuments({ status: 'abandoned' }),
         ]);
 
-        const totalPlans = await db.collection('study_plans').countDocuments({});
+        const totalPlans = await db.collection('study_plans').countDocuments([]);
         const averageCompletionRate = totalPlans ? Math.round((totalCompletedPlans / totalPlans) * 100) : 0;
 
         const failedModules = await db.collection('study_plan_assessments')

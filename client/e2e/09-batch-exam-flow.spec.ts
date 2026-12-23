@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { getSharedTestUser, type TestUser } from './helpers/user';
-import { resetFeatureUsage } from './helpers/db';
+import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 import { apiPost, isApiAvailable } from './helpers/api';
 
@@ -9,9 +8,13 @@ let user: TestUser;
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  // Dedicated dummy reviewer account (never deleted); reset usage quotas.
-  user = await getSharedTestUser();
-  await resetFeatureUsage(user.email);
+  user = await createTestUser();
+});
+
+test.afterAll(async () => {
+  if (user?.email) {
+    await teardownTestUser(user.email);
+  }
 });
 
 async function startExamViaApi(token: string): Promise<string> {

@@ -189,7 +189,7 @@ return (
           <Summary label="Versioned responses" value={data.summary.versionedResponses} hint="Total responses across all versions" />
         </div>
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-          <div className="relative overflow-x-auto">
+          <div className="overflow-x-auto">
             <table className="min-w-[1050px] w-full divide-y divide-slate-200 text-sm">
               <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -234,7 +234,7 @@ function ItemRow({ item, expanded, onToggle }: { item: ItemAnalysisRow; expanded
         <>
             <tr className="align-top">
                 <td className="max-w-md px-4 py-3">
-                    <Link to={`/admin/questions/${item.questionId}`} className="font-medium text-slate-900 hover:text-primary-700">
+                    <Link to={`/admin questions/${item.questionId}`} className="font-medium text-slate-900 hover:text-primary-700">
                         {item.preview || 'Untitled question'}
                     </Link>
                     <p className="mt-1 text-xs text-slate-500">
@@ -323,7 +323,7 @@ function Summary({ label, value, hint }: { label: string; value: number; hint?: 
     return (
         <div className=" rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{value.toLocaleString()}</p>
+            <p className="mt-1 text-2x1 font-semibold tabular-nums text-slate-900">{value.toLocaleString()}</p>
             {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
         </div>
     );

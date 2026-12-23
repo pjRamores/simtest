@@ -6,7 +6,7 @@
  */
 import { expect, test } from '@playwright/test';
 import { isApiAvailable } from './helpers/api';
-import { getSharedTestUser, type TestUser } from './helpers/user';
+import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 
 let user: TestUser;
@@ -14,8 +14,11 @@ let user: TestUser;
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  // Dedicated dummy reviewer account (never deleted).
-  user = await getSharedTestUser();
+  user = await createTestUser();
+});
+
+test.afterAll(async () => {
+  await teardownTestUser(user.email);
 });
 
 // ____________________________________________

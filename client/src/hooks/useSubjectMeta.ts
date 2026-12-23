@@ -14,7 +14,7 @@ export interface SubjectMeta {
  * the legacy UPCAT `getSubjectMeta` map for unknown subjects.
  *
  * This ensures every exam's subjects render their own distinct icons (e.g.
- * QCSHS "English" vs "Aptitude") instead of the generic default that
+ * QCSHS "English" 📖 vs "Aptitude" ⚙) instead of the generic 📓 default that
  * `getSubjectMeta` returns for any non-UPCAT subject.
  */
 export function useSubjectMeta(): (key: string) => SubjectMeta {

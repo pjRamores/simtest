@@ -179,9 +179,8 @@ return (
           {/* Names */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="register-first-name" className="block text-sm font-medium text-gray-700">First name</label>
+              <label className="block text-sm font-medium text-gray-700">First name</label>
               <input
-                id="register-first-name"
                 required
                 className={fieldClass('firstName')}
                 value={form.firstName}
@@ -192,9 +191,8 @@ return (
               {touched.firstName && errors.firstName && <p className="mt-1 text-xs text-amber-500">{errors.firstName}</p>}
             </div>
             <div>
-              <label htmlFor="register-last-name" className="block text-sm font-medium text-gray-700">Last name</label>
+              <label className="block text-sm font-medium text-gray-700">Last name</label>
               <input
-                id="register-last-name"
                 required
                 className={fieldClass('lastName')}
                 value={form.lastName}
@@ -208,9 +206,8 @@ return (
 
           {/* Email */}
           <div>
-            <label htmlFor="register-email" className="block text-sm font-medium text-gray-700">Email</label>
+            <label className="block text-sm font-medium text-gray-700">Email</label>
             <input
-              id="register-email"
               type="email"
               required
               className={fieldClass('email')}
@@ -224,10 +221,9 @@ return (
 
           {/* Password */}
           <div>
-            <label htmlFor="register-password" className="block text-sm font-medium text-gray-700">Password</label>
+            <label className="block text-sm font-medium text-gray-700">Password</label>
             <div className="relative mt-1">
               <input
-                id="register-password"
                 type={showPassword ? 'text' : 'password'}
                 required
                 className={`${fieldClass('password')} pr-10`}
@@ -239,8 +235,8 @@ return (
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                tabIndex={-1}
               >
                 {showPassword ? (
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -272,10 +268,9 @@ return (
 
           {/* Confirm password */}
           <div>
-            <label htmlFor="register-confirm-password" className="block text-sm font-medium text-gray-700">Confirm password</label>
+            <label className="block text-sm font-medium text-gray-700">Confirm password</label>
             <div className="relative mt-1">
               <input
-                id="register-confirm-password"
                 type={showConfirm ? 'text' : 'password'}
                 required
                 className={`${fieldClass('confirmPassword')} pr-10`}
@@ -287,8 +282,8 @@ return (
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
-                aria-label={showConfirm ? 'Hide password' : 'Show password'}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                tabIndex={-1}
               >
                 {showConfirm ? (
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

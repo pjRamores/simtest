@@ -230,13 +230,7 @@ export default function CertificationLinearExamLayout({
                     } ${isPaused ? 'opacity-60' : ''}`}
                     aria-pressed={currentFlagged}
                   >
-                    <span className="inline-flex items-center gap-1.5">
-                      <svg viewBox="0 0 24 24" fill={currentFlagged ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-4 w-4">
-                        <path d="M5 21V4" strokeLinecap="round" />
-                        <path d="M5 4h12l-3 4 3 4H5" strokeLinejoin="round" />
-                      </svg>
-                      {currentFlagged ? 'Marked for review' : 'Mark for review'}
-                    </span>
+                    {currentFlagged ? '✉ Marked for review' : '✉ Mark for review'}
                   </button>
 
                   <div className="flex gap-2">
@@ -443,11 +437,7 @@ function PassagePanel({ title, content, open, onToggle }: { title: string; conte
     <section className="mb-5 rounded-lg border border-amber-200 bg-amber-50/40">
       <button type="button" onClick={onToggle} className="flex w-full items-center justify-between px-4 py-2 text-left text-sm font-semibold text-amber-900" aria-expanded={open}>
         <span className="font-semibold text-amber-900">{title}</span>
-        <span className={`transition-transform ${open ? 'rotate-180' : ''}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-            <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
+        <span className={`transition-transform ${open ? 'rotate-180' : ''}`}>▻</span>
       </button>
       {open && (
         <div className="border-t border-amber-200 px-4 py-3 text-sm leading-relaxed text-amber-950">
@@ -474,7 +464,7 @@ function FinalSubmitModal({
   const unanswered = totalQuestions - answeredCount;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2x1">
         <h2 className="text-lg font-semibold text-slate-900">End the exam?</h2>
         <p className="mt-2 text-sm text-slate-600">
           You've answered <strong>{answeredCount}</strong> of <strong>{totalQuestions}</strong> questions.

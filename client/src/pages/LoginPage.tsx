@@ -91,23 +91,22 @@ return (
     <Seo title="Login | SimTest" description="Log in to your SimTest account to continue practicing." bare />
     <div className="auth-card w-full max-w-md animate-fade-in">
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
+        <h1 className="text-2x1 font-bold text-gray-900">Welcome back</h1>
         <p className="mt-1 text-sm text-gray-500">Sign in to continue your SimTest practice.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         {/* Email */}
         <div>
-          <label htmlFor="login-email" className="block text-sm font-medium text-gray-700">Email</label>
-          <input id="login-email" type="email" required className="input-field mt-1" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="juan@example.com" />
+          <label className="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" required className="input-field mt-1" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="juan@example.com" />
         </div>
 
         {/* Password */}
         <div>
-          <label htmlFor="login-password" className="block text-sm font-medium text-gray-700">Password</label>
+          <label className="block text-sm font-medium text-gray-700">Password</label>
           <div className="relative mt-1">
             <input
-              id="login-password"
               type={showPassword ? 'text' : 'password'}
               required
               className="input-field pr-10"
@@ -118,8 +117,8 @@ return (
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              tabIndex={-1}
             >
               {showPassword ? (
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

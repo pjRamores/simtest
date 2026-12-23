@@ -59,12 +59,7 @@ export default function InstallPwaCard() {
   return (
     <div className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-md rounded-xl border border-primary-200 bg-white p-4 shadow-lg sm:left-auto sm:right-6">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-sm">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-5 w-5">
-            <rect x="7" y="2" width="10" height="20" rx="2" />
-            <path d="M12 18h.01" strokeLinecap="round" />
-          </svg>
-        </div>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 text-lg text-white shadow-sm">📲</div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-slate-900">Install SimTest</p>
           <p className="mt-0.5 text-xs text-slate-600">Add to your home screen for faster access and offline review.</p>
@@ -78,9 +73,7 @@ export default function InstallPwaCard() {
           </div>
         </div>
         <button type="button" onClick={handleClose} aria-label="Dismiss" className="-mt-1 -mr-1 rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-            <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-          </svg>
+          ✕
         </button>
       </div>
     </div>

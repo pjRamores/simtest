@@ -91,7 +91,7 @@ return (
   <div className="mx-auto max-w-xl px-4 py-12">
     <Seo title="Contact support" noindex />
     <header className="mb-6">
-      <h1 className="text-2xl font-bold text-gray-900">Contact support</h1>
+      <h1 className="text-2x1 font-bold text-gray-900">Contact support</h1>
       <p className="mt-1 text-sm text-gray-500">Use this form if you can't sign in. We'll verify your identity manually.</p>
     </header>
 
@@ -115,7 +115,7 @@ return (
         <select value={type} onChange={(e) => setType(e.target.value as SupportTicketType)} className="input-field mt-1">
           {SUPPORT_TICKET_TYPES.map((t) => (
             <option key={t} value={t}>
-              {SUPPORT_TICKET_TYPE_META[t].label}
+              {SUPPORT_TICKET_TYPE_META[t].icon} {SUPPORT_TICKET_TYPE_META[t].label}
             </option>
           ))}
         </select>

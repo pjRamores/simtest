@@ -35,7 +35,6 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Seo from '@/components/Seo';
 import Modal from '@/components/Modal';
-import ConfirmDialog from '@/components/ConfirmDialog';
 import SocialLoginButtons from '@/components/SocialLoginButtons';
 import PasswordStrengthBar from '@/components/PasswordStrengthBar';
 import NotificationsSection from '@/components/NotificationsSection';
@@ -110,7 +109,7 @@ if (loading) {
   );
 }
 return (
-  <div className="mx-auto max-w-3xl space-y-8 px-4 py-10">
+  <div className="mx-auto max-w-3x1 space-y-8 px-4 py-10">
     <Seo title="Settings" description="Manage your account and linked sign-in providers." noindex />
 
     <header>
@@ -128,7 +127,7 @@ return (
       </dl>
       {!hasPassword && emailSignupEnabled &&
         <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
+          ☆ You signed in with a social provider only — set a password below so you don't lose access if that provider becomes unavailable.
         </p>
       }
     </Section>
@@ -485,11 +484,7 @@ function ReplayButton({ flowId, label }: { flowId: string; label: string }) {
       className="rounded-md border border-sky-300 px-3 py-1.5 text-xs font-semibold text-sky-700 hover:bg-sky-50"
       onClick={async () => {
         try {
-          const replay = await helpApi.onboardingFlow(flowId, { manual: true });
-          if (!replay.flow) {
-            addToast('error', 'This tour is not available right now.');
-            return;
-          }
+          await helpApi.onboardingFlow(flowId, { manual: true });
           localStorage.setItem('upcat.onboarding.state.v1', JSON.stringify({ flowId, stepIndex: 0, completedSteps: [] }));
           window.location.href = '/dashboard';
         } catch {
@@ -520,7 +515,6 @@ function RecoveryCodesSection() {
   const [codes, setCodes] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [confirmingRegen, setConfirmingRegen] = useState(false);
 
   const load = async () => {
     try {
@@ -535,6 +529,7 @@ function RecoveryCodesSection() {
   }, []);
 
   const generate = async () => {
+    if (status?.hasRecoveryCodes && !window.confirm('Generating new codes will invalidate your existing recovery codes. Continue?')) return;
     setBusy(true);
     try {
       const r = await recoveryApi.generateCodes();
@@ -576,21 +571,9 @@ function RecoveryCodesSection() {
           ? `${status.unusedCount}/${status.totalCount} codes remaining • generated ${status.generatedAt ? new Date(status.generatedAt).toLocaleDateString() : '-'}`
           : `You have no recovery codes yet. Generate ${RECOVERY_CODE_COUNT} codes you can store securely.`}
       </p>
-      <button onClick={status?.hasRecoveryCodes ? () => setConfirmingRegen(true) : generate} disabled={busy} className="btn-primary">
+      <button onClick={generate} disabled={busy} className="btn-primary">
         {busy ? 'Generating...' : status.hasRecoveryCodes ? 'Regenerate codes' : 'Generate codes'}
       </button>
-      <ConfirmDialog
-        isOpen={confirmingRegen}
-        title="Regenerate recovery codes?"
-        message="Generating new codes will invalidate your existing recovery codes. Continue?"
-        confirmLabel="Regenerate"
-        variant="danger"
-        onConfirm={async () => {
-          setConfirmingRegen(false);
-          await generate();
-        }}
-        onClose={() => setConfirmingRegen(false)}
-      />
 
       <Modal isOpen={!!codes} onClose={() => confirmed && setCodes(null)} title="Save your recovery codes" hideCloseButton={!confirmed}>
         <div className="space-y-3 text-sm">
@@ -821,7 +804,6 @@ function DeletionFlow({ hasPassword, onScheduled, onExecuted }: { hasPassword: b
     const [confirmation, setConfirmation] = useState('');
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
-    const [confirmingCancel, setConfirmingCancel] = useState(false);
 const load = async () => {
   try {
     const r = await deletionApi.current();
@@ -870,6 +852,7 @@ const submit = async (e: React.FormEvent) => {
 
 const cancel = async () => {
   if (!pending) return;
+  if (!window.confirm('Cancel your pending deletion request?')) return;
   try {
     await deletionApi.cancel(pending._id);
     addToast('success', 'Deletion cancelled.');
@@ -901,23 +884,12 @@ if (pending && (pending.status === 'pending' || pending.status === 'processing')
       <div className="mt-2">
         <button
           type="button"
-          onClick={() => setConfirmingCancel(true)}
+          onClick={() => void cancel()}
           className="rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
         >
           Cancel deletion
         </button>
       </div>
-      <ConfirmDialog
-        isOpen={confirmingCancel}
-        title="Cancel your pending deletion request?"
-        message="Your account and data will be kept. You can request deletion again at any time."
-        confirmLabel="Keep my account"
-        onConfirm={async () => {
-          setConfirmingCancel(false);
-          await cancel();
-        }}
-        onClose={() => setConfirmingCancel(false)}
-      />
     </div>
   );
 }

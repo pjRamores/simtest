@@ -2,38 +2,10 @@ import { useEffect, useState } from 'react';
 import type { Announcement } from '@simtest/shared';
 import { getActiveStaticAnnouncements, hasUsableStaticAnnouncements, loadStaticAnnouncements } from '@/lib/staticAnnouncements';
 
-const STYLES: Record<string, { bg: string; border: string; text: string; icon: JSX.Element }> = {
-  info: {
-    bg: 'bg-primary-50',
-    border: 'border-primary-200',
-    text: 'text-primary-800',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v5m0-8v.01" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  warning: {
-    bg: 'bg-amber-50',
-    border: 'border-amber-200',
-    text: 'text-amber-800',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-        <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  maintenance: {
-    bg: 'bg-primary-50',
-    border: 'border-primary-200',
-    text: 'text-primary-800',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden className="h-4 w-4">
-        <path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
+const STYLES: Record<string, { bg: string; border: string; text: string; icon: string }> = {
+  info: { bg: 'bg-primary-50', border: 'border-primary-200', text: 'text-primary-800', icon: ' ☾' },
+  warning: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-800', icon: ' ▲' },
+  maintenance: { bg: 'bg-primary-50', border: 'border-primary-200', text: 'text-primary-800', icon: ' ⚬' },
 };
 
 const DISMISS_KEY = 'dismissed-announcements';

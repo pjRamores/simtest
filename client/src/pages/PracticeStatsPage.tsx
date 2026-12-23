@@ -207,7 +207,6 @@ return (
   <h2 className="mb-3 text-lg font-semibold text-slate-900">Browse cards</h2>
   <div className="mb-3 flex flex-wrap items-center gap-2">
     <select
-      aria-label="Filter by card status"
       value={statusFilter}
       onChange={(e) => {
         setStatusFilter(e.target.value as PracticeCardStatus | '');
@@ -229,7 +228,6 @@ return (
         setPage(1);
       }}
       placeholder="Search question text..."
-      aria-label="Search question text"
       className="flex-1 min-w-[200px] rounded-md border-slate-300 text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500"
     />
   </div>

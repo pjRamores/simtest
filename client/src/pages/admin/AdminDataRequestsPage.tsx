@@ -8,7 +8,6 @@ import { adminDataRequestsApi } from '@/lib/supportApi';
 import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
-import ConfirmDialog from '@/components/ConfirmDialog';
 
 type Tab = 'exports' | 'deletions' | 'log';
 
@@ -59,7 +58,6 @@ function RequestsTable({ type }: { type: 'export' | 'deletion' }) {
   } | null>(null);
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(true);
-  const [pendingAct, setPendingAct] = useState<{ id: string; action: 'cancel' | 'expedite' } | null>(null);
 
   const load = async () => {
     setLoading(true);
@@ -80,6 +78,8 @@ function RequestsTable({ type }: { type: 'export' | 'deletion' }) {
   }, [type, status]);
 
   const act = async (id: string, action: 'cancel' | 'expedite') => {
+    const label = action === 'cancel' ? 'Cancel' : 'Expedite (delete now)';
+    if (!window.confirm(`${label} this request?`)) return;
     try {
       await adminDataRequestsApi.update(id, { action });
       addToast('success', 'Request updated.');
@@ -94,20 +94,6 @@ function RequestsTable({ type }: { type: 'export' | 'deletion' }) {
 
   return (
     <>
-      <ConfirmDialog
-        isOpen={pendingAct !== null}
-        title={pendingAct?.action === 'expedite' ? 'Expedite this request?' : 'Cancel this request?'}
-        message={pendingAct?.action === 'expedite' ? 'The data will be deleted immediately. This cannot be undone.' : 'The request will be cancelled.'}
-        confirmLabel={pendingAct?.action === 'expedite' ? 'Expedite' : 'Cancel request'}
-        variant="danger"
-        onConfirm={async () => {
-          if (!pendingAct) return;
-          const { id, action } = pendingAct;
-          setPendingAct(null);
-          await act(id, action);
-        }}
-        onClose={() => setPendingAct(null)}
-      />
       <div className="flex justify-between">
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="input-field text-sm">
           <option value="">All statuses</option>
@@ -159,8 +145,8 @@ function RequestsTable({ type }: { type: 'export' | 'deletion' }) {
                   <td className="px-3 py-2 text-right">
                     {r.status === 'pending' || r.status === 'processing' ? (
                       <div className="flex justify-end gap-1">
-                        <button onClick={() => setPendingAct({ id: r._id, action: 'expedite' })} className="btn-secondary text-xs">
-                          Expedite
+                        <button onClick={() => act(r._id, 'expedite')} className="btn-secondary text-xs">
+                          Cancel
                         </button>
                       </div>
                     ) : (

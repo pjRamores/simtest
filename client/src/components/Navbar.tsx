@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom';
 import { HUB_BRAND } from '@simtest/shared';
 import { useAuthStore } from '@/stores/authStore';
 import { useOptionalExam, useExamPath } from '@/contexts/ExamContext';
-import NavMenuIcon, { type NavMenuIconName } from '@/components/NavMenuIcon';
 
 /* _____________________________________
  * Top navigation bar
@@ -59,7 +58,7 @@ export default function Navbar() {
   };
   return (
     <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/85 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6x1 items-center justify-between px-4 py-3">
         <Link
           to={isAuthenticated ? (isAdmin ? '/admin' : xp('/dashboard')) : homePath}
           className="group flex items-center gap-2 text-lg font-bold text-primary-600 hover:text-primary-700 transition-colors"
@@ -235,44 +234,40 @@ function UserMenu({
           <div className="py-1">
             {!isAdmin && (
               <>
-                <MenuLink to={xp('/dashboard')} icon="grid">
+                <MenuLink to={xp('/dashboard')} icon="☑">
                   Dashboard
                 </MenuLink>
-                <MenuLink to="/profile" icon="user">
+                <MenuLink to="/profile" icon="♟">
                   Profile & XP
                 </MenuLink>
-                <MenuLink to={xp('/leaderboard')} icon="trophy">
+                <MenuLink to={xp('/leaderboard')} icon="✓">
                   Leaderboard
                 </MenuLink>
-                <MenuLink to={xp('/practice')} icon="book">
+                <MenuLink to={xp('/practice')} icon="☑">
                   Review
                 </MenuLink>
-                <MenuLink to={xp('/practice/stats')} icon="chart">
+                <MenuLink to={xp('/practice/stats')} icon="☑">
                   Review Stats
                 </MenuLink>
-                <MenuLink to={xp('/stats')} icon="chart">
+                <MenuLink to={xp('/stats')} icon="☑">
                   My Statistics
                 </MenuLink>
-                <MenuLink to="/settings" icon="sliders">
+                <MenuLink to="/settings" icon="☑">
                   Settings
                 </MenuLink>
-                <MenuLink to="/help" icon="help">
+                <MenuLink to="/help" icon="♑">
                   Help Center
                 </MenuLink>
               </>
             )}
             {isAdmin && (
-              <>
-                <MenuLink to="/admin" icon="shield">
-                  <span className="font-semibold text-primary-700">Admin Panel</span>
-                </MenuLink>
-                <MenuLink to="/admin/settings" icon="sliders">
-                  Platform Settings
-                </MenuLink>
-                <MenuLink to="/help" icon="help">
-                  Help Center
-                </MenuLink>
-              </>
+              <Link
+                to="/admin"
+                role="menuitem"
+                className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:outline-none"
+              >
+                <span aria-hidden>❌</span> Admin Panel
+              </Link>
             )}
           </div>
           <div className="border-t border-gray-100 py-1">
@@ -280,9 +275,9 @@ function UserMenu({
               type="button"
               role="menuitem"
               onClick={onLogout}
-              className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
+              className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:outline-none"
             >
-              <span aria-hidden className="shrink-0"><NavMenuIcon name="logout" /></span> Logout
+              <span aria-hidden>❌</span> Logout
             </button>
           </div>
         </div>
@@ -291,10 +286,10 @@ function UserMenu({
   );
 }
 
-function MenuLink({ to, icon, children }: { to: string; icon: NavMenuIconName; children: React.ReactNode }) {
+function MenuLink({ to, icon, children }: { to: string; icon: string; children: React.ReactNode }) {
   return (
     <Link to={to} role="menuitem" className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none">
-      <span aria-hidden className="shrink-0"><NavMenuIcon name={icon} /></span> {children}
+      <span aria-hidden>{icon}</span> {children}
     </Link>
   );
 }
@@ -345,7 +340,7 @@ function MobileDrawer({
   return createPortal(
     <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" className="fixed inset-0 z-[80] md:hidden">
       <div onClick={onClose} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
-      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
+      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2x1">
         <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
           <span className="flex items-center gap-2 font-bold text-primary-600">
             <CapIcon className="h-5 w-5" />
@@ -358,7 +353,7 @@ function MobileDrawer({
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6 12 12" />
             </svg>
           </button>
         </div>
@@ -412,14 +407,9 @@ function MobileDrawer({
                 </>
               )}
               {isAdmin && (
-                <>
-                  <NavLink to="/admin" onClick={onClose} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50">
-                    Admin Panel
-                  </NavLink>
-                  <DrawerLink to="/admin/settings" onClick={onClose}>
-                    Platform Settings
-                  </DrawerLink>
-                </>
+                <NavLink to="/admin" onClick={onClose} className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-700 hover:bg-primary-50">
+                  Admin Panel
+                </NavLink>
               )}
             </>
           )}

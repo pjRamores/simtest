@@ -5,7 +5,6 @@ import { EMAIL_PROVIDERS } from '@simtest/shared';
 import { adminApi } from '@/lib/adminApi';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
-import ConfirmDialog from '@/components/ConfirmDialog';
 
 const STATUS_BADGE: Record<string, string> = {
   draft: 'bg-slate-100 text-slate-700',
@@ -25,7 +24,6 @@ export default function AdminEmailCampaignsPage() {
   const [campaigns, setCampaigns] = useState<EmailCampaign[]>([]);
   const [loading, setLoading] = useState(true);
   const [providers, setProviders] = useState<Array<{ id: EmailProviderId; configured: boolean }>>([]);
-  const [pendingRemove, setPendingRemove] = useState<EmailCampaign | null>(null);
   const load = () => {
     setLoading(true);
     Promise.all([adminApi.listCampaigns(), adminApi.emailProviders()])
@@ -40,6 +38,7 @@ export default function AdminEmailCampaignsPage() {
   useEffect(load, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const remove = async (c: EmailCampaign) => {
+    if (!window.confirm(`Delete campaign "${c.name}"? This cannot be undone.`)) return;
     try {
       await adminApi.deleteCampaign(c._id);
       addToast('success', 'Campaign deleted');
@@ -53,20 +52,7 @@ export default function AdminEmailCampaignsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <ConfirmDialog
-          isOpen={pendingRemove !== null}
-          title={`Delete campaign "${pendingRemove?.name ?? ''}"?`}
-          message="This cannot be undone."
-          confirmLabel="Delete"
-          variant="danger"
-          onConfirm={async () => {
-            const c = pendingRemove;
-            setPendingRemove(null);
-            if (c) await remove(c);
-          }}
-          onClose={() => setPendingRemove(null)}
-        />
-        <h1 className="text-xl font-bold text-slate-900">Email Campaigns</h1>
+          <h1 className="text-x1 font-bold text-slate-900">Email Campaigns</h1>
           <p className="text-sm text-slate-500">Compose and send marketing emails to targeted segments.</p>
         </div>
         <Link to="/admin/email-campaigns/new" className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700">
@@ -82,8 +68,7 @@ export default function AdminEmailCampaignsPage() {
               className={`rounded-full px-3 py-1 text-xs font-medium ${p.configured ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}
               title={p.configured ? 'Credentials configured' : 'Not configured'}
             >
-              <span className={`mr-1.5 inline-block h-2 w-2 rounded-full ${p.configured ? 'bg-emerald-500' : 'bg-slate-300'}`} aria-hidden />
-              {providerLabel(p.id)}
+              {providerLabel(p.id)} {p.configured ? '✓' : '-'}
             </span>
           ))}
         </div>
@@ -132,7 +117,7 @@ export default function AdminEmailCampaignsPage() {
                       Edit
                     </Link>
                     {c.status !== 'sending' && (
-                      <button type="button" onClick={() => setPendingRemove(c)} className="ml-3 text-xs font-medium text-rose-600 hover:underline">
+                      <button type="button" onClick={() => void remove(c)} className="ml-3 text-xs font-medium text-rose-600 hover:underline">
                         Delete
                       </button>
                     )}

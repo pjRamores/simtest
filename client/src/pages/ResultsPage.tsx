@@ -11,7 +11,6 @@ import { useAdsConfig } from '@/hooks/useAdsConfig';
 import { API_ROUTES, type GamificationReward, type SessionScore, type SubjectArea } from '@simtest/shared';
 import { useExam } from '@/contexts/ExamContext';
 import { useSubjectMeta } from '@/hooks/useSubjectMeta';
-import SubjectIcon from '@/components/SubjectIcon';
 
 interface ReviewSession {
   _id: string;
@@ -237,9 +236,8 @@ function SubjectBar({ subject, stats }: { subject: SubjectArea; stats: { correct
   return (
     <div>
       <div className="mb-1 flex items-center justify-between text-sm">
-        <span className="inline-flex items-center gap-1.5 font-medium text-gray-800">
-          <SubjectIcon name={meta.label} />
-          {meta.label}
+        <span className="font-medium text-gray-800">
+          {meta.icon} {meta.label}
         </span>
         <span className="text-gray-600">
           {stats.correct}/${stats.total} • <strong>{pct}</strong>

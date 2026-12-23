@@ -7,6 +7,7 @@
  * ___________________________________________________ */
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     /* Generic "SimTest" brand (sky blue). This is the DEFAULT theme used on
        the hub and global pages; ExamProvider overrides these per-exam CSS
@@ -118,6 +119,39 @@ body {
   }
 }
 
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes slideInRight {
   from {
     opacity: 0;
@@ -185,6 +219,18 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.35s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideRight 0.35s ease-out both;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out both;
 }
 
 .animate-scale-in {
@@ -267,6 +313,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
   .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-right,
+  .animate-slide-down,
   .animate-scale-in,
   .animate-toast-in,
   .animate-toast-out,
@@ -278,6 +327,16 @@ body {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+html.hub-snap {
+  scroll-snap-type: none;
+}
+
+[data-panel] [data-panel-item] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* -- Custom utility classes ------------------------------- */

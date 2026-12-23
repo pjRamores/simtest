@@ -93,11 +93,9 @@ return (
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && refresh()}
             placeholder="Search name / email..."
-            aria-label="Search name or email"
             className="rounded-md border border-slate-300 px-3 py-1.5 text-sm"
           />
           <select
-            aria-label="Filter by role"
             value={role}
             onChange={(e) => {
               setRole(e.target.value as '' | 'admin' | 'reviewee');
@@ -110,7 +108,6 @@ return (
             <option value="reviewee">Reviewee</option>
           </select>
           <select
-            aria-label="Filter by account status"
             value={isActive}
             onChange={(e) => {
               setIsActive(e.target.value as '' | 'true' | 'false');

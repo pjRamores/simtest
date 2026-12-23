@@ -120,9 +120,8 @@ return (
       {editingId === feature.id ? (
         <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
           <div>
-            <label htmlFor="feat-free-limit" className="block text-sm font-medium text-slate-700">Free tier limit (blank = unlimited)</label>
+            <label className="block text-sm font-medium text-slate-700">Free tier limit (blank = unlimited)</label>
             <input
-              id="feat-free-limit"
               type="number"
               value={editingData?.freeLimit ?? ''}
               onChange={(e) =>
@@ -141,9 +140,8 @@ return (
           </div>
 
           <div>
-            <label htmlFor="feat-premium-limit" className="block text-sm font-medium text-slate-700">Premium tier limit (blank = unlimited)</label>
+            <label className="block text-sm font-medium text-slate-700">Premium tier limit (blank = unlimited)</label>
             <input
-              id="feat-premium-limit"
               type="number"
               value={editingData?.premiumLimit ?? ''}
               onChange={(e) =>
@@ -162,9 +160,8 @@ return (
           </div>
 
           <div>
-            <label htmlFor="feat-period" className="block text-sm font-medium text-slate-700">Period</label>
+            <label className="block text-sm font-medium text-slate-700">Period</label>
             <select
-              id="feat-period"
               value={editingData?.limitPeriod ?? ''}
               onChange={(e) =>
                 setEditingData((prev) =>

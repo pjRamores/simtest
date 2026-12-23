@@ -8,7 +8,6 @@ import { supportApi } from '@/lib/supportApi';
 import { useToastStore } from '@/stores/toastStore';
 import Seo from '@/components/Seo';
 import Spinner from '@/components/Spinner';
-import StatusBadge from '@/components/support/StatusBadge';
 export default function SupportTicketDetailPage() {
   const { ticketNumber = '' } = useParams<{ ticketNumber: string }>();
   const addToast = useToastStore((s: any) => s.addToast);
@@ -53,7 +52,7 @@ const submitReply = async (e: React.FormEvent) => {
 
 if (missing) {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 text-center">
+    <div className="mx-auto max-w-2x1 px-4 py-10 text-center">
       <h1 className="text-xl font-bold">Ticket not found</h1>
       <Link to="/support" className="btn-primary mt-4 inline-block">
         Back to tickets
@@ -75,7 +74,7 @@ const type = SUPPORT_TICKET_TYPE_META[ticket.type];
 const isClosed = ticket.status === 'resolved' || ticket.status === 'rejected';
 
 return (
-  <div className="mx-auto max-w-3xl px-4 py-10">
+  <div className="mx-auto max-w-3x1 px-4 py-10">
     <Seo title={`Ticket ${ticket.ticketNumber}`} noindex />
     <Link to="/support" className="mb-2 inline-block text-sm text-primary-700 hover:underline">
       ← All tickets
@@ -86,10 +85,10 @@ return (
         <h1 className="text-lg font-bold text-gray-900">
           <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
         </h1>
-        <StatusBadge label={status.label} color={status.color} />
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type.label} · opened {new Date(ticket.createdAt).toLocaleString()}
+        {type.icon}{type.label} · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </header>
 
@@ -129,7 +128,7 @@ function Message({ m }: { m: SupportTicketMessage }) {
   }
   return (
     <div className={`flex ${isAdmin ? 'justify-start' : 'justify-end'}`}>
-      <div className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm shadow-sm ${isAdmin ? 'bg-white text-gray-900' : 'bg-primary-600 text-white'}`}>
+      <div className={`max-w-[75%] rounded-2x1 px-4 py-2 text-sm shadow-sm ${isAdmin ? 'bg-white text-gray-900' : 'bg-primary-600 text-white'}`}>
         <p className="mb-1 text-xs font-semibold opacity-75">{m.senderName}</p>
         <p className="whitespace-pre-wrap break-words">{m.content}</p>
         <p className={`mt-1 text-[10px] ${isAdmin ? 'text-gray-400' : 'text-primary-100'}`}>{new Date(m.createdAt).toLocaleString()}</p>

@@ -27,7 +27,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const [itemsRaw, total] = await Promise.all([
     db
-      .collection('help_articles')
+      .collection('helparticles')
       .find(query)
       .project({
         _id: 0,
@@ -46,7 +46,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .skip(skip)
       .limit(limit)
       .toArray(),
-    db.collection('help_articles').countDocuments(query),
+    db.collection('helparticles').countDocuments(query),
   ]);
 
   const exam = getExam(getExamSlug(req));

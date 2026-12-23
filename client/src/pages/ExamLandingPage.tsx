@@ -2,19 +2,16 @@ import { Link } from 'react-router-dom';
 import { faqSchema, type FaqItem, isExamComingSoon } from '@simtest/shared';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import SEOHead from '@/components/Seo';
-import SubjectIcon from '@/components/SubjectIcon';
-import FeatureGlyph from '@/components/FeatureGlyph';
 import { useAuthStore } from '@/stores/authStore';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 
 /** Fallback feature cards when an exam does not define its own `home.features`. */
 const DEFAULT_FEATURES = [
-  { title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror the real format.' },
-  { title: 'Instant scoring', desc: 'Your score and per-subject breakdown the moment you submit.' },
-  { title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
-  { title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
+  { icon: '🤩', title: 'Realistic simulation', desc: 'Timed, exam-style questions that mirror the real format.' },
+  { icon: '🤩', title: 'Instant scoring', desc: 'Your score and per-subject breakdown the moment you submit.' },
+  { icon: '🤩', title: 'Smart analytics', desc: 'Track progress over time and surface your weak areas.' },
+  { icon: '🤩', title: 'Focused review', desc: 'See the correct answer and explanation for every item.' },
 ];
-
 export default function ExamLandingPage() {
   const exam = useExam();
   const xp = useExamPath();
@@ -29,7 +26,7 @@ export default function ExamLandingPage() {
   // the stale coming-soon one.
   const heroBadge = comingSoon ? 'Coming soon' : home.badge && home.badge.trim().toLowerCase() !== 'coming soon' ? home.badge : null;
   const faqItems: FaqItem[] = home.faq ?? [];
-  const featureCards = home.features && home.features.length > 0 ? home.features.map((f) => ({ title: f.title, desc: f.description })) : DEFAULT_FEATURES;
+  const featureCards = home.features && home.features.length > 0 ? home.features.map((f) => ({ icon: f.icon ?? '*', title: f.title, desc: f.description })) : DEFAULT_FEATURES;
   return (
     <div className="overflow-hidden">
       <SEOHead
@@ -99,10 +96,10 @@ export default function ExamLandingPage() {
           <p className="mt-2 text-gray-600">Everything you need to prepare for the {exam.shortName}</p>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featureCards.map((f, i) => (
+          {featureCards.map((f) => (
             <div key={f.title} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-              <div className="text-primary-600" aria-hidden>
-                <FeatureGlyph index={i} />
+              <div className="text-3xl" aria-hidden>
+                {f.icon}
               </div>
               <h3 className="mt-3 font-semibold text-gray-900">{f.title}</h3>
               <p className="mt-1 text-sm text-gray-600">{f.desc}</p>
@@ -122,8 +119,8 @@ export default function ExamLandingPage() {
         <div className="flex flex-wrap justify-center gap-5">
           {subjects.map((subject) => (
             <div key={subject.key} className="w-full rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-              <div className="text-primary-600" aria-hidden>
-                <SubjectIcon name={subject.label} className="h-8 w-8" />
+              <div className="text-3xl" aria-hidden>
+                {subject.icon}
               </div>
               <h3 className="mt-3 font-semibold text-gray-900">{subject.label}</h3>
               {subject.description && <p className="mt-1 text-sm text-gray-600">{subject.description}</p>}

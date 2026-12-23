@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {isAxiosError} from 'axios';
 import Modal from '@/components/Modal';
 import Badge from '@/components/admin/Badge';
-import ConfirmDialog from '@/components/ConfirmDialog';
+import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import Spinner from '@/components/Spinner';
 import {adminApi} from '@/lib/adminApi';
 import {useToastStore} from '@/stores/toastStore';

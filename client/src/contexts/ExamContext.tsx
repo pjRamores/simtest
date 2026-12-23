@@ -163,8 +163,8 @@ export function useExam(): ExamDefinition {
 
 /** Build an exam-scoped path, e.g. examPath(exam, "/dashboard") -> "/upcat/dashboard". */
 export function examPath(exam: ExamDefinition, path = ''): string {
-  const suffix = path && !path.startsWith('/') ? `/${path}` : path;
-  return `/${exam.slug}${suffix}`;
+  const suffix = path && !path.startsWith('/')? `/${path}` : path;
+  return `${exam.slug}${suffix}`;
 }
 /**
  * Returns a builder that prefixes a path with the current exam slug (or the
@@ -175,7 +175,7 @@ export function useExamPath(): (path?: string) => string {
   const exam = useOptionalExam();
   const slug = exam?.slug ?? getActiveExamSlug();
   return (path = '') => {
-    const suffix = path && !path.startsWith('/') ? `/${path}` : path;
-    return `/${slug}${suffix}`;
+    const suffix = path && !path.startsWith('/') ? `${path}` : path;
+    return `${slug}${suffix}`;
   };
 }

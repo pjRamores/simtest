@@ -6,13 +6,11 @@
  */
 import { useEffect, useState } from 'react';
 import { userSecurityApi, type UserSecurityEvent, type UserSessionRow } from '@/lib/securityApi';
-import ConfirmDialog from '@/components/ConfirmDialog';
 export default function SessionsSection() {
   const [sessions, setSessions] = useState<UserSessionRow[] | null>(null);
   const [activity, setActivity] = useState<UserSecurityEvent[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [confirmingAll, setConfirmingAll] = useState(false);
 async function load() {
   setError(null);
   try {
@@ -41,6 +39,7 @@ async function revoke(id: string) {
 }
 
 async function revokeAll() {
+  if (!confirm('Sign out of every other device?')) return;
   setBusy('all');
   try {
     await userSecurityApi.revokeAll();
@@ -53,25 +52,13 @@ async function revokeAll() {
 }
 return (
   <div className="space-y-6">
-    <ConfirmDialog
-      isOpen={confirmingAll}
-      title="Sign out of every other device?"
-      message="All other sessions will be signed out immediately. You will stay signed in on this device."
-      confirmLabel="Sign out"
-      variant="danger"
-      onConfirm={async () => {
-        setConfirmingAll(false);
-        await revokeAll();
-      }}
-      onClose={() => setConfirmingAll(false)}
-    />
     {error && <p className="text-sm text-red-600">{error}</p>}
 
     <div>
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-gray-700">Active sessions</h3>
         {sessions && sessions.length > 1 && (
-          <button type="button" onClick={() => setConfirmingAll(true)} disabled={busy === 'all'} className="text-xs font-medium text-red-600 hover:underline disabled:opacity-50">
+          <button type="button" onClick={revokeAll} disabled={busy === 'all'} className="text-xs font-medium text-red-600 hover:underline disabled:opacity-50">
             Sign out of all other devices
           </button>
         )}

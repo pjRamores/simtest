@@ -110,7 +110,7 @@ export default function BlogListPage() {
             <ul className="grid gap-6 sm:grid-cols-2">
               {data.posts.map((post) => (
                 <li key={post._id} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-                  {post.heroImage && <img src={post.heroImage} alt={post.title} loading="lazy" className="mb-4 h-40 w-full rounded object-cover" />}
+                  {post.heroImage && <img src={post.heroImage} alt="" loading="lazy" className="mb-4 h-40 w-full rounded object-cover" />}
                   <h2 className="text-lg font-semibold text-slate-900">
                     <Link to={`/blog/${post.slug}`} className="hover:text-primary-700">
                       {post.title}
@@ -122,7 +122,7 @@ export default function BlogListPage() {
                     {post.publishedAt && (
                       <>
                         {' .'}
-                        <time dateTime={post.publishedAt}>{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : ''}</time>
+                        <time dateTime={new Date(post.publishedAt).toLocaleDateString()}></time>
                       </>
                     )}
                   </p>

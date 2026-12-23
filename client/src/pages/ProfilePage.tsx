@@ -19,24 +19,6 @@ import { gamificationApi } from '@/lib/gamificationApi';
 import { useExam } from '@/contexts/ExamContext';
 import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
-
-/** Trophy for unlocked achievements; lock for locked ones (replaces text-glyph placeholders). */
-function AchievementGlyph({ unlocked }: { unlocked: boolean }) {
-  if (!unlocked) {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-6 w-6">
-        <rect x="4" y="10" width="16" height="10" rx="2" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-6 w-6">
-      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M7 6H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 export default function ProfilePage() {
   const exam = useExam();
   const addToast = useToastStore((s) => s.addToast);
@@ -119,12 +101,7 @@ return (
 <section className="mt-6 grid gap-4 md:grid-cols-2" data-help="gm_streak_mult">
   <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
     <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Streak</h2>
-    <div className="mt-2 flex items-center gap-2 text-3xl font-bold text-orange-600">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden className="h-7 w-7">
-        <path d="M12 22c4.4 0 7.5-3 7.5-7 0-3-2-5.5-3.5-7C14.5 6.5 13 5 13 2c-3 2-5 4.5-5 7-1-.5-1.8-1.3-2.3-2.3C4.6 8.4 4.5 10 4.5 11.5 4.5 17 7.6 22 12 22z" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {profile.streak.current} days
-    </div>
+    <div className="mt-2 text-3xl font-bold text-orange-600">☑ {profile.streak.current} days</div>
     <div className="mt-1 text-sm text-slate-600">
       Longest: {profile.streak.longest} days · Multiplier ×{profile.streak.multiplier.toFixed(2)}
     </div>
@@ -280,11 +257,11 @@ function AchievementCard({ achievement }: { achievement: UserAchievement }) {
     <div className={`relative rounded-xl border p-4 transition ${achievement.unlocked ? `${styles.border} ${styles.bg}` : 'border-slate-200 bg-slate-50 opacity-75'}`}>
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-xl ${
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-x1 ${
             achievement.unlocked ? `${styles.iconBg} ${styles.iconText}` : 'bg-slate-200 text-slate-400'
           }`}
         >
-          <AchievementGlyph unlocked={achievement.unlocked} />
+          {achievement.unlocked ? '*' : '🌕'}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">

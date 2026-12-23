@@ -13,7 +13,7 @@
  *   POST /help/onboarding/:flowId/complete -> { data: { recorded: true } }
  */
 import { expect, type Page, test } from '@playwright/test';
-import { getSharedTestUser, type TestUser } from './helpers/user';
+import { createTestUser, teardownTestUser, type TestUser } from './helpers/user';
 import { injectAuthToken, waitForPageReady } from './helpers/ui';
 import { isApiAvailable } from './helpers/api';
 
@@ -168,9 +168,12 @@ let user: TestUser;
 test.beforeAll(async () => {
   const apiUp = await isApiAvailable();
   if (!apiUp) test.skip();
-  user = await getSharedTestUser();
+  user = await createTestUser();
 });
 
+test.afterAll(async () => {
+  await teardownTestUser(user.email);
+});
 
 // ---------------------------------------------------------
 // Tests

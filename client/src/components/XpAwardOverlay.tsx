@@ -45,13 +45,13 @@ export default function XpAwardOverlay({ reward, onClose, durationMs = 4500 }: P
 
   return (
     <div className="fixed inset-x-0 top-6 z-[60] flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
-      <div className="pointer-events-auto w-full max-w-sm overflow-hidden rounded-2xl bg-gradient-to-br from-sky-500 to-sky-700 p-5 text-white shadow-2xl ring-1 ring-white/20
+      <div className="pointer-events-auto w-full max-w-sm overflow-hidden rounded-2x1 bg-gradient-to-br from-sky-500 to-sky-700 p-5 text-white shadow-2x1 ring-1 ring-white/20
       animate-in-down">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-300 text-2xl text-amber-900">◆</div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-300 text-2x1 text-amber-900">◆</div>
           <div className="flex-1">
             <div className="text-xs font-semibold uppercase tracking-wide opacity-80">XP earned</div>
-            <div className="text-2xl font-bold tabular-nums">+{displayedXp.toLocaleString()}</div>
+            <div className="text-2x1 font-bold tabular-nums">+{displayedXp.toLocaleString()}</div>
           </div>
           <button type="button" onClick={onClose} className="rounded-full bg-white/10 px-2 py-1 text-xs hover:bg-white/20" aria-label="Dismiss">
             ×

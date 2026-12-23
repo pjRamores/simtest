@@ -391,7 +391,7 @@ if (loading) {
 if (error) {
   return (
     <div className="mx-auto max-w-xl px-4 py-16 text-center">
-      <h1 className="text-2xl font-semibold text-slate-900">Exam unavailable</h1>
+      <h1 className="text-2x1 font-semibold text-slate-900">Exam unavailable</h1>
       <p className="mt-2 text-sm text-slate-600">{error}</p>
       <button type="button" onClick={() => navigate('/dashboard')} className="mt-6 rounded-md bg-primary-600 px-5 py-2 text-sm font-semibold text-white hover:bg-primary-700">
         Back to Dashboard

@@ -19,7 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const limit = Math.max(1, Math.min(200, Number(req.query.limit) || 100));
 
   const db = await getDb();
-  const entries = await db.collection('activity_log').find({}).sort({ createdAt: -1 }).limit(limit).toArray();
+  const entries = await db.collection('activity_log').find([]).sort({ createdAt: -1 }).limit(limit).toArray();
 
   const actorIds = Array.from(new Set(entries.map((e) => e.actorId).filter((id): id is ObjectId => id instanceof ObjectId)));
   const actors = actorIds.length

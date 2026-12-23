@@ -33,7 +33,7 @@ const PALETTE: Record<ToastType, PaletteEntry> = {
     title: 'Success',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="h-5 w-5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 12.5l5 5L20 6.5" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 1314 4L19 7" />
       </svg>
     ),
   },

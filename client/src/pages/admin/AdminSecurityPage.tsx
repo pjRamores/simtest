@@ -6,7 +6,6 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { type AdminDashboard, adminSecurityApi } from '@/lib/securityApi';
-import ConfirmDialog from '@/components/ConfirmDialog';
 
 type Tab = 'dashboard' | 'events' | 'ips' | 'blocked' | 'config' | 'reports';
 
@@ -180,8 +179,7 @@ function EventsTab() {
         <p className="text-sm text-gray-500">Loading...</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="w-full text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase text-gray-600">
               <tr>
                 <th className="px-2 py-1">Time</th>
@@ -198,7 +196,6 @@ function EventsTab() {
               ))}
             </tbody>
           </table>
-          </div>
           <Pagination page={page} total={data.totalPages} onChange={setPage} />
         </>
       )}
@@ -291,16 +288,15 @@ function IpsTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <label htmlFor="sec-min-score" className="text-sm text-gray-600">Min threat score:</label>
-        <input id="sec-min-score" value={minScore} onChange={(e) => setMinScore(e.target.value.replace(/\D/g, ''))} className="w-20 rounded border border-gray-300 px-2 py-1 text-sm" />
+        <label className="text-sm text-gray-600">Min threat score:</label>
+        <input value={minScore} onChange={(e) => setMinScore(e.target.value.replace(/\D/g, ''))} className="w-20 rounded border border-gray-300 px-2 py-1 text-sm" />
         <BlockRangeForm onDone={reload} />
       </div>
       {!data ? (
         <p className="text-sm text-gray-500">Loading...</p>
       ) : (
         <>
-          <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="w-full text-sm">
             <thead className="bg-gray-50 text-left text-xs uppercase text-gray-600">
               <tr>
                 <th className="px-2 py-1">IP</th>
@@ -335,7 +331,6 @@ function IpsTab() {
               })}
             </tbody>
           </table>
-          </div>
           <Pagination page={page} total={data.totalPages} onChange={setPage} />
         </>
       )}
@@ -426,8 +421,7 @@ function BlockedTab() {
       {!data ? (
         <p className="text-sm text-gray-500">Loading...</p>
       ) : (
-        <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
+        <table className="w-full text-sm">
           <thead className="bg-gray-50 text-left text-xs uppercase text-gray-600">
             <tr>
               <th className="px-2 py-1">Type</th>
@@ -464,7 +458,6 @@ function BlockedTab() {
             ))}
           </tbody>
         </table>
-        </div>
       )}
     </div>
   );
@@ -545,7 +538,6 @@ function LockdownControl() {
   const [busy, setBusy] = useState(false);
   const [password, setPassword] = useState('');
   const [enabled, setEnabled] = useState<boolean | null>(null);
-  const [confirmingToggle, setConfirmingToggle] = useState(false);
 
   useEffect(() => {
     adminSecurityApi
@@ -556,6 +548,7 @@ function LockdownControl() {
 
   async function toggle() {
     if (!password) return;
+    if (!confirm(enabled ? 'Disable lockdown?' : 'ENABLE LOCKDOWN? Non-admin traffic will be blocked.')) return;
     setBusy(true);
     try {
       if (enabled) await adminSecurityApi.disableLockdown(password);
@@ -569,18 +562,6 @@ function LockdownControl() {
 
   return (
     <div className={enabled ? 'rounded border border-red-300 bg-red-50 p-3' : 'rounded border border-gray-200 bg-gray-50 p-3'}>
-      <ConfirmDialog
-        isOpen={confirmingToggle}
-        title={enabled ? 'Disable lockdown?' : 'Enable lockdown?'}
-        message={enabled ? 'All traffic will be allowed again.' : 'Non-admin traffic will be blocked immediately. Only proceed if you understand the impact.'}
-        confirmLabel={enabled ? 'Disable' : 'Enable lockdown'}
-        variant="danger"
-        onConfirm={async () => {
-          setConfirmingToggle(false);
-          await toggle();
-        }}
-        onClose={() => setConfirmingToggle(false)}
-      />
       <div className="flex flex-wrap items-center gap-2">
         <strong className="text-sm">Emergency lockdown: {enabled === null ? '...' : enabled ? 'ENABLED' : 'off'}</strong>
         <input
@@ -592,7 +573,7 @@ function LockdownControl() {
         />
         <button
           type="button"
-          onClick={() => setConfirmingToggle(true)}
+          onClick={toggle}
           disabled={busy || !password || enabled === null}
           className={enabled ? 'rounded bg-gray-700 px-3 py-1 text-sm text-white disabled:opacity-50' : 'rounded bg-red-600 px-3 py-1 text-sm text-white disabled:opacity-50'}
         >

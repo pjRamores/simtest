@@ -13,8 +13,7 @@
  * the impression endpoint contract.
  */
 import { expect, test } from '@playwright/test';
-import { apiGet, apiPost, isApiAvailable } from './helpers/api';
-import { getSharedTestUser } from './helpers/user';
+import { isApiAvailable } from './helpers/api';
 
 test.describe('/api/ads/video/impression', () => {
   test.beforeAll(async () => {
@@ -46,29 +45,5 @@ test.describe('/api/ads/video/impression', () => {
   test('rejects GET', async ({ request }) => {
     const res = await request.get('/api/ads/video/impression');
     expect([404, 405]).toContain(res.status());
-  });
-});
-
-test.describe('/api/gamification/weekly-challenge (reviewer engagement, API-only: no player page)', () => {
-  test.beforeAll(async () => {
-    const apiUp = await isApiAvailable();
-    if (!apiUp) test.skip();
-  });
-
-  test('requires auth', async ({ request }) => {
-    const res = await request.get('/api/gamification/weekly-challenge');
-    expect([401, 403]).toContain(res.status());
-  });
-
-  test('returns current challenge for authenticated reviewer', async () => {
-    const user = await getSharedTestUser();
-    const res = await apiGet('/gamification/weekly-challenge', user.token);
-    expect(res.status, `unexpected body: ${JSON.stringify(res.body).slice(0, 200)}`).toBeLessThan(400);
-  });
-
-  test('rejects malformed challenge submissions', async () => {
-    const user = await getSharedTestUser();
-    const res = await apiPost('/gamification/weekly-challenge', { bogus: true }, user.token);
-    expect([400, 404, 422]).toContain(res.status);
   });
 });

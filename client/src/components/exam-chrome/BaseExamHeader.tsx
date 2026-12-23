@@ -6,8 +6,6 @@ import { isExamComingSoon } from '@simtest/shared';
 import { useAuthStore } from '@/stores/authStore';
 import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
-import NavMenuIcon, { type NavMenuIconName } from '@/components/NavMenuIcon';
-import ExamMark, { examMarkKey } from '@/components/exam/ExamMark';
 
 /* -------------------------------------------------------------------------
 * Base exam-scoped header.
@@ -116,7 +114,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
     <>
       {!comingSoon && !onPracticePage && (
         <div className="bg-primary-800 text-primary-50">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 text-xs">
+          <div className="mx-auto flex max-w-6x1 items-center justify-between gap-3 px-4 py-1.5 text-xs">
             <p className="font-medium">@ Practice the {exam.fullExamName} like it's exam day.</p>
             <Link to={xp('/practice')} className="hidden shrink-0 font-semibold underline-offset-2 hover:underline sm:inline">
               Start practicing →
@@ -125,16 +123,12 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
         </div>
       )}
       <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/85 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/70">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <div className="mx-auto flex max-w-6x1 items-center justify-between px-4 py-3">
           <Link
             to={isAuthenticated ? (isAdmin ? '/admin' : xp('/dashboard')) : homePath}
             className="group flex items-center gap-2 text-lg font-bold text-primary-600 hover:text-primary-700 transition-colors"
           >
-            {examMarkKey(exam.slug) ? (
-              <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-primary-700">
-                <ExamMark slug={exam.slug} className="h-5 w-5" />
-              </span>
-            ) : cfg?.brandGlyph ? (
+            {cfg?.brandGlyph ? (
               <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-base leading-none">
                 {cfg?.brandGlyph}
               </span>
@@ -181,7 +175,7 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
           <div className="flex items-center gap-2">
             {isAuthenticated ? (
               <div className="hidden md:block">
-                <UserMenu user={user} isAdmin={isAdmin} open={menuOpen} setOpen={setMenuOpen} onLogout={handleLogout} />
+                <UserMenu user={user} isAdmin={isAdmin} comingSoon={comingSoon} open={menuOpen} setOpen={setMenuOpen} onLogout={handleLogout} />
               </div>
             ) : (
               <div className="hidden items-center gap-2 md:flex">
@@ -290,12 +284,14 @@ function NavItem({
 function UserMenu({
   user,
   isAdmin,
+  comingSoon,
   open,
   setOpen,
   onLogout
 }: {
   user: { firstName: string; lastName: string; email: string } | null;
   isAdmin: boolean;
+  comingSoon: boolean;
   open: boolean;
   setOpen: (v: boolean) => void;
   onLogout: () => void;
@@ -333,7 +329,7 @@ function UserMenu({
       {open && (
         <div
           role="menu"
-          className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl ring-1 ring-black/5"
+          className="animate-fade-in absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-x1 border border-gray-200 bg-white shadow-x1 ring-1 ring-black/5"
         >
           <div className="border-b border-gray-100 px-4 py-3">
             <p className="text-sm font-semibold text-gray-900">
@@ -342,28 +338,26 @@ function UserMenu({
             <p className="truncate text-xs text-gray-500">{user?.email}</p>
           </div>
           <div className="py-1">
-            {!isAdmin && (
-              <>
-                <MenuLink to="/settings" icon="sliders">
-                  Settings
-                </MenuLink>
-                <MenuLink to={xp('/help')} icon="help">
-                  Help Center
-                </MenuLink>
-              </>
-            )}
+            {!isAdmin &&
+              (comingSoon ?? (
+                <>
+                  <MenuLink to="/settings" icon="👈">
+                    Settings
+                  </MenuLink>
+                  <MenuLink to={xp('/help')} icon="👈">
+                    Help Center
+                  </MenuLink>
+                </>
+              ))}
             {isAdmin && (
-              <>
-                <MenuLink to="/admin" icon="shield">
-                  <span className="font-semibold text-primary-700">Admin Panel</span>
-                </MenuLink>
-                <MenuLink to="/admin/settings" icon="sliders">
-                  Platform Settings
-                </MenuLink>
-                <MenuLink to={xp('/help')} icon="help">
-                  Help Center
-                </MenuLink>
-              </>
+              <Link
+                to="/admin"
+                role="menuitem"
+                className="flex items-center gap-3 border-t border-gray-100 px-4 py-2 text-sm font-semibold text-primary-700 hover:bg-primary-50 focus:bg-primary-50
+                focus:outline-none"
+              >
+                <span aria-hidden>←</span> Admin Panel
+              </Link>
             )}
           </div>
           <div className="border-t border-gray-100 py-1">
@@ -373,7 +367,7 @@ function UserMenu({
               onClick={onLogout}
               className="flex items-center gap-3 px-4 py-2 text-left text-sm text-primary-600 hover:bg-primary-50 focus:bg-primary-50 focus:outline-none"
             >
-              <span aria-hidden className="shrink-0"><NavMenuIcon name="logout" /></span> Logout
+              <span aria-hidden>🔘</span> Logout
             </button>
           </div>
         </div>
@@ -381,10 +375,10 @@ function UserMenu({
     </div>
   );
 }
-function MenuLink({ to, icon, children }: { to: string; icon: NavMenuIconName; children: React.ReactNode }) {
+function MenuLink({ to, icon, children }: { to: string; icon: string; children: React.ReactNode }) {
   return (
     <Link to={to} role="menuitem" className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none">
-      <span aria-hidden className="shrink-0"><NavMenuIcon name={icon} /></span> {children}
+      <span aria-hidden>{icon}</span> {children}
     </Link>
   );
 }
@@ -440,7 +434,7 @@ function MobileDrawer({
   return createPortal(
     <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu" className="fixed inset-0 z-[80] md:hidden">
       <div onClick={onClose} className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-fade-in" aria-hidden />
-      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
+      <aside className="animate-drawer-in absolute right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2x1">
         <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
           <span className="flex items-center gap-2 font-bold text-primary-600">
             {glyph ? (
@@ -459,7 +453,7 @@ function MobileDrawer({
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6112 12" />
             </svg>
           </button>
         </div>

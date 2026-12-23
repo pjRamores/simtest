@@ -23,7 +23,6 @@ import { useToastStore } from '@/stores/toastStore';
 import Spinner from '@/components/Spinner';
 import Modal from '@/components/Modal';
 import Seo from '@/components/Seo';
-import StatusBadge from '@/components/support/StatusBadge';
 export default function AdminSupportTicketDetailPage() {
   const { ticketNumber = '' } = useParams<{ ticketNumber: string }>();
   const addToast = useToastStore((s) => s.addToast);
@@ -118,7 +117,7 @@ const unlockAccount = async () => {
 };
 
 const status = SUPPORT_TICKET_STATUS_META[ticket.status] ?? { label: ticket.status, color: 'slate' };
-const type = SUPPORT_TICKET_TYPE_META[ticket.type] ?? { label: ticket.type };
+const type = SUPPORT_TICKET_TYPE_META[ticket.type] ?? { icon: '🌀', label: ticket.type };
 return (
   <div className="p-6">
 <Seo title={`Ticket ${ticket.ticketNumber}`} noindex={true} />
@@ -129,15 +128,15 @@ return (
 <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
   {/* Thread */}
   <div className="lg:col-span-2">
-    <div className="rounded-t-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <div className="rounded-t-x1 border border-gray-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-lg font-bold">
           <span className="font-mono text-xs text-gray-500">{ticket.ticketNumber}</span> · {ticket.subject}
         </h1>
-        <StatusBadge label={status.label} color={status.color} />
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold bg-${status.color}-50 text-${status.color}-700`}>{status.label}</span>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createdAt).toLocaleString()}
+        {type?.icon} {type?.label} · from <strong>{ticket.requesterEmail}</strong> · opened {new Date(ticket.createdAt).toLocaleString()}
       </p>
     </div>
 
@@ -147,7 +146,7 @@ return (
       ))}
     </div>
 
-    <form onSubmit={submitReply} className="rounded-b-xl border border-gray-200 bg-white p-4 shadow-sm">
+    <form onSubmit={submitReply} className="rounded-b-x1 border border-gray-200 bg-white p-4 shadow-sm">
       <textarea
         required
         rows={3}
@@ -255,7 +254,7 @@ function AdminMessage({ m }: { m: SupportTicketMessage }) {
   return (
     <div className={`flex ${isAdmin ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm shadow-sm ${
+        className={`max-w-[80%] rounded-2x1 px-4 py-2 text-sm shadow-sm ${
           m.isInternal ? 'bg-amber-100 text-amber-900' : isAdmin ? 'bg-primary-600 text-white' : 'bg-white text-gray-900'
         }`}
       >

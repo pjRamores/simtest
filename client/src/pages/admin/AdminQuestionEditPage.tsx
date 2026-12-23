@@ -734,7 +734,7 @@ export default function AdminQuestionEditPage() {
                     >
                         ← Back
                     </button>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex gap-2">
                         <button type="button" onClick={() => setPreview((v) => !v)} className="rounded-md border border-slate-200 px-3 py-1.5 text-sm">
                             {preview ? 'Hide preview' : 'Preview'}
                         </button>
