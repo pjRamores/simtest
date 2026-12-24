@@ -4,6 +4,7 @@ import { type ExamDefinition, EXAM_CATEGORY_DESCRIPTIONS, EXAM_CATEGORY_LABELS, 
 import SEOHead from '@/components/Seo';
 import AdSlot from '@/components/AdSlot';
 import FeatureGlyph from '@/components/FeatureGlyph';
+import ExamMark, { examMarkKey } from '@/components/exam/ExamMark';
 import { usePublicSettingsStore, useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -484,7 +485,11 @@ function ExamCard({ exam }: { exam: ExamDefinition; index: number }) {
           className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-transform duration-150 group-hover:scale-105"
           style={{ backgroundColor: exam.theme.primary[600], color: tileTextColor(exam.theme.primary[600]) }}
         >
-          {exam.shortName.slice(0, 2).toUpperCase()}
+          {examMarkKey(exam.slug) ? (
+            <ExamMark slug={exam.slug} className="h-5 w-5" />
+          ) : (
+            exam.shortName.slice(0, 2).toUpperCase()
+          )}
         </span>
         <span className="text-xs font-medium tabular-nums text-slate-500">
           {exam.examConfig.totalQuestions} items

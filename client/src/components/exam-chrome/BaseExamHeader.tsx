@@ -8,6 +8,7 @@ import { useExam, useExamPath } from '@/contexts/ExamContext';
 import { useExamVisibilityFilter } from '@/stores/publicSettingsStore';
 import NavMenuIcon, { type NavMenuIconName } from '@/components/NavMenuIcon';
 import { accountMenuItemsFor } from '@/components/accountMenuItems';
+import ExamMark, { examMarkKey } from '@/components/exam/ExamMark';
 
 /* -------------------------------------------------------------------------
 * Base exam-scoped header.
@@ -130,7 +131,11 @@ export default function BaseExamHeader({ config }: BaseExamHeaderProps) {
             to={isAuthenticated ? (isAdmin ? '/admin' : xp('/dashboard')) : homePath}
             className="group flex items-center gap-2 text-lg font-bold text-primary-600 hover:text-primary-700 transition-colors"
           >
-            {cfg?.brandGlyph ? (
+            {examMarkKey(exam.slug) ? (
+              <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-primary-700">
+                <ExamMark slug={exam.slug} className="h-5 w-5" />
+              </span>
+            ) : cfg?.brandGlyph ? (
               <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-100 text-base leading-none">
                 {cfg?.brandGlyph}
               </span>
