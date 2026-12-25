@@ -31,6 +31,7 @@ interface Props<T> {
   /** Multi-column sort state; takes precedence over sortBy/sortOrder when provided. */
   sortState?: { key: string; order: 'asc' | 'desc' }[];
 }
+
 export default function DataTable<T>({
   columns,
   rows,
@@ -48,127 +49,198 @@ export default function DataTable<T>({
 }: Props<T>) {
   const allChecked = selectable && rows.length > 0 && rows.every((r) => selectedIds?.has(getRowId(r)));
   const someChecked = selectable && !allChecked && rows.some((r) => selectedIds?.has(getRowId(r)));
-const toggleAll = () => {
-  if (!onSelectionChange) return;
-  const next = new Set(selectedIds ?? []);
-  if (allChecked) {
-    rows.forEach((r) => next.delete(getRowId(r)));
-  } else {
-    rows.forEach((r) => next.add(getRowId(r)));
-  }
-  onSelectionChange(next);
-};
 
-const toggleRow = (id: string) => {
-  if (!onSelectionChange) return;
-  const next = new Set(selectedIds ?? []);
-  if (next.has(id)) next.delete(id);
-  else next.add(id);
-  onSelectionChange(next);
-};
-return (
-  <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-    <div className="overflow-x-auto">
-      <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-        <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-          <tr>
-            {selectable && (
-              <th className="w-10 px-3 py-3">
-                <input
-                  type="checkbox"
-                  aria-label="Select all rows"
-                  ref={(el) => {
-                    if (el) el.indeterminate = !!someChecked;
-                  }}
-                  checked={!!allChecked}
-                  onChange={toggleAll}
-                />
-              </th>
-            )}
-            {columns.map((col) => (
-              <th key={col.key} className={`px-4 py-3 ${col.className ?? ''}`}>
-              {col.sortable ? (
-                <button type="button" onClick={(e) => onSort?.(col.key, e.shiftKey)} className="inline-flex items-center gap-1 hover:text-primary-700">
-                  {col.header}
-                  {sortState ? (
-                    (() => {
-                      const i = sortState.findIndex((s) => s.key === col.key);
-                      if (i < 0) return null;
-                      return (
-                        <span aria-hidden>
-                          {sortState[i]!.order === 'asc' ? '▲' : '▼'}
-                          {sortState.length > 1 ? <sup className="ml-0.5">{i + 1}</sup> : null}
-                        </span>
-                      );
-                    })()
-                  ) : sortBy === col.key && <span aria-hidden>{sortOrder === 'asc' ? '▲' : '▼'}</span>
-                  }
-                </button>
-              ) : (
-                col.header
-              )}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-slate-100 bg-white text-slate-700">
-        {isLoading ? (
-          <tr>
-            <td colSpan={columns.length + (selectable ? 1 : 0)} className="px-4 py-12 text-center text-slate-400">
-              Loading...
-            </td>
-          </tr>
-        ) : rows.length === 0 ? (
-          <tr>
-            <td colSpan={columns.length + (selectable ? 1 : 0)} className="px-4 py-12 text-center text-slate-400">
-              {emptyMessage}
-            </td>
-          </tr>
-        ) : (
-          rows.map((row, i) => {
-            const id = getRowId(row);
-            return (
-              <tr
-                key={id}
-                className={`${onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''} ${selectedIds?.has(id) ? 'bg-primary-50/50' : ''}`}
-                onClick={(e) => {
-                  const target = e.target as HTMLElement;
-                  if (target.closest('input,button,a')) return;
-                  onRowClick?.(row);
-                }}
-              >
-                {selectable && (
-                  <td className="px-3 py-3">
-                    <input type="checkbox" aria-label="Select row" checked={!!selectedIds?.has(id)} onChange={() => toggleRow(id)} />
-                  </td>
-                )}
-                {columns.map((col) => (
-                  <td key={col.key} className={`px-4 py-3 align-top ${col.className ?? ''}`}>
-                    {col.render ? col.render(row, i) : (((row as Record<string, unknown>)[col.key] as ReactNode) ?? '-')}
-                  </td>
-                ))}
-              </tr>
-            );
-          })
-        )}
-      </tbody>
-    </table>
-  </div>
-</div>
-);
-}
-/** Standalone pagination control, designed to pair with DataTable. */
-export function Pagination({ page, totalPages, total, onPageChange }: { page: number; totalPages: number; total: number; onPageChange: (next: number) => void }) {
+  const toggleAll = () => {
+    if (!onSelectionChange) return;
+    const next = new Set(selectedIds ?? []);
+    if (allChecked) {
+      rows.forEach((r) => next.delete(getRowId(r)));
+    } else {
+      rows.forEach((r) => next.add(getRowId(r)));
+    }
+    onSelectionChange(next);
+  };
+
+  const toggleRow = (id: string) => {
+    if (!onSelectionChange) return;
+    const next = new Set(selectedIds ?? []);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    onSelectionChange(next);
+  };
+
+  const colCount = columns.length + (selectable ? 1 : 0);
+
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs">
-      <span className="text-slate-500">
-        Page <span className="font-medium text-slate-700">{page}</span> of {Math.max(1, totalPages)} • {total} record{total === 1 ? '' : 's'}
+    <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white">
+      <div className="overflow-x-auto">
+        <table className="min-w-full divide-y divide-slate-200/80 text-left text-sm">
+          <thead className="bg-slate-50/80">
+            <tr>
+              {selectable && (
+                <th className="w-11 px-4 py-3">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all rows"
+                    className="h-4 w-4 rounded border-slate-300 accent-primary-600"
+                    ref={(el) => {
+                      if (el) el.indeterminate = !!someChecked;
+                    }}
+                    checked={!!allChecked}
+                    onChange={toggleAll}
+                  />
+                </th>
+              )}
+              {columns.map((col) => {
+                const multiIdx = sortState ? sortState.findIndex((s) => s.key === col.key) : -1;
+                const activeOrder = sortState
+                  ? multiIdx >= 0
+                    ? sortState[multiIdx]!.order
+                    : undefined
+                  : sortBy === col.key
+                    ? sortOrder
+                    : undefined;
+
+                return (
+                  <th
+                    key={col.key}
+                    className={`whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-500 ${col.className ?? ''}`}
+                  >
+                    {col.sortable ? (
+                      <button
+                        type="button"
+                        onClick={(e) => onSort?.(col.key, e.shiftKey)}
+                        className={`inline-flex items-center gap-1 transition-colors hover:text-slate-900 ${
+                          activeOrder ? 'text-slate-900' : ''
+                        }`}
+                      >
+                        {col.header}
+                        {activeOrder ? (
+                          <span aria-hidden className="inline-flex items-center font-mono text-[10px] text-primary-600">
+                            {activeOrder === 'asc' ? '↑' : '↓'}
+                            {sortState && sortState.length > 1 && multiIdx >= 0 ? (
+                              <sup className="ml-0.5 text-[9px]">{multiIdx + 1}</sup>
+                            ) : null}
+                          </span>
+                        ) : (
+                          <span aria-hidden className="font-mono text-[10px] text-slate-300">
+                            ↕
+                          </span>
+                        )}
+                      </button>
+                    ) : (
+                      col.header
+                    )}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 bg-white text-slate-700">
+            {isLoading ? (
+              Array.from({ length: 6 }).map((_, rIdx) => (
+                <tr key={`skeleton-${rIdx}`} aria-hidden="true">
+                  {selectable && (
+                    <td className="px-4 py-3.5">
+                      <div className="skeleton h-4 w-4 rounded" />
+                    </td>
+                  )}
+                  {columns.map((col, cIdx) => (
+                    <td key={col.key} className="px-4 py-3.5">
+                      <div
+                        className={`skeleton h-3.5 ${cIdx === 0 ? 'w-3/4' : cIdx === columns.length - 1 ? 'w-12' : 'w-1/2'}`}
+                      />
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : rows.length === 0 ? (
+              <tr>
+                <td colSpan={colCount} className="px-4 py-14 text-center">
+                  <p className="text-sm font-medium text-slate-500">{emptyMessage}</p>
+                </td>
+              </tr>
+            ) : (
+              rows.map((row, i) => {
+                const id = getRowId(row);
+                const isSelected = Boolean(selectedIds?.has(id));
+                return (
+                  <tr
+                    key={id}
+                    className={`transition-colors ${onRowClick ? 'cursor-pointer hover:bg-slate-50/90' : 'hover:bg-slate-50/50'} ${
+                      isSelected ? 'bg-primary-50/60 hover:bg-primary-50/80' : ''
+                    }`}
+                    onClick={(e) => {
+                      const target = e.target as HTMLElement;
+                      if (target.closest('input,button,a')) return;
+                      onRowClick?.(row);
+                    }}
+                  >
+                    {selectable && (
+                      <td className="px-4 py-3 align-middle">
+                        <input
+                          type="checkbox"
+                          aria-label="Select row"
+                          className="h-4 w-4 rounded border-slate-300 accent-primary-600"
+                          checked={isSelected}
+                          onChange={() => toggleRow(id)}
+                        />
+                      </td>
+                    )}
+                    {columns.map((col) => (
+                      <td key={col.key} className={`px-4 py-3 align-middle ${col.className ?? ''}`}>
+                        {col.render ? col.render(row, i) : (((row as Record<string, unknown>)[col.key] as ReactNode) ?? '–')}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/** Standalone pagination control, designed to pair with DataTable. */
+export function Pagination({
+  page,
+  totalPages,
+  total,
+  onPageChange,
+}: {
+  page: number;
+  totalPages: number;
+  total: number;
+  onPageChange: (next: number) => void;
+}) {
+  const safeTotalPages = Math.max(1, totalPages);
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-xs">
+      <span className="text-slate-500 tabular-nums">
+        Page <span className="font-semibold text-slate-800">{page}</span> of{' '}
+        <span className="font-semibold text-slate-800">{safeTotalPages}</span>
+        <span className="mx-1.5 text-slate-300" aria-hidden>
+          ·
+        </span>
+        {total.toLocaleString()} record{total === 1 ? '' : 's'}
       </span>
-      <div className="flex items-center gap-1">
-        <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)} className="rounded-md border border-slate-200 px-2 py-1 disabled:opacity-40">
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          disabled={page <= 1}
+          onClick={() => onPageChange(page - 1)}
+          className="inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+        >
           ← Prev
         </button>
-        <button type="button" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} className="rounded-md border border-slate-200 px-2 py-1 disabled:opacity-40">
+        <button
+          type="button"
+          disabled={page >= safeTotalPages}
+          onClick={() => onPageChange(page + 1)}
+          className="inline-flex items-center whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+        >
           Next →
         </button>
       </div>

@@ -10,29 +10,48 @@ interface Props {
 }
 
 const ACCENTS = {
-  violet: 'border-primary-200 bg-primary-50 text-primary-700',
-  indigo: 'border-primary-200 bg-primary-50 text-primary-700',
-  emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-  amber: 'border-amber-200 bg-amber-50 text-amber-700',
-  rose: 'border-primary-200 bg-primary-50 text-primary-700',
+  violet: 'bg-indigo-50 text-indigo-600',
+  indigo: 'bg-sky-50 text-sky-600',
+  emerald: 'bg-emerald-50 text-emerald-600',
+  amber: 'bg-amber-50 text-amber-600',
+  rose: 'bg-rose-50 text-rose-600',
 };
 
-export default function StatCard({ label, value, hint, trend, icon, accent = 'violet' }: Props) {
+export default function StatCard({ label, value, hint, trend, icon, accent = 'indigo' }: Props) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-slate-500">{label}</p>
-        {icon && <span className={`flex h-10 w-10 items-center justify-center rounded-lg border ${ACCENTS[accent]}`}>{icon}</span>}
+    <div className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-slate-300">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[13px] font-medium text-slate-500">{label}</p>
+        {icon && (
+          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${ACCENTS[accent]}`} aria-hidden>
+            {icon}
+          </span>
+        )}
       </div>
-      <p className="mt-2 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-3 font-display text-[26px] font-bold leading-none tracking-tight text-slate-900 tabular-nums">
+        {value}
+      </p>
       {(trend || hint) && (
-        <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
           {trend && (
-            <span className={trend.direction === 'up' ? 'text-emerald-600' : trend.direction === 'down' ? 'text-primary-600' : 'text-slate-500'}>
-              {trend.direction === 'up' ? '▲' : trend.direction === 'down' ? '▼' : '•'} {trend.label}
+            <span
+              className={`font-medium tabular-nums ${
+                trend.direction === 'up'
+                  ? 'text-emerald-700'
+                  : trend.direction === 'down'
+                    ? 'text-rose-700'
+                    : 'text-slate-500'
+              }`}
+            >
+              {trend.direction === 'up' ? '↑' : trend.direction === 'down' ? '↓' : '–'} {trend.label}
             </span>
           )}
-          {hint && <span>{hint}</span>}
+          {trend && hint && (
+            <span className="text-slate-300" aria-hidden>
+              ·
+            </span>
+          )}
+          {hint && <span className="tabular-nums">{hint}</span>}
         </div>
       )}
     </div>
