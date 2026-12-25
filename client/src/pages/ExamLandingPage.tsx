@@ -121,13 +121,16 @@ export default function ExamLandingPage() {
         </div>
         <div className="flex flex-wrap justify-center gap-5">
           {subjects.map((subject) => (
-            <div key={subject.key} className="w-full rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-              <div className="text-primary-600" aria-hidden>
-                <SubjectIcon name={subject.label} className="h-8 w-8" />
+            <div
+              key={subject.key}
+              className="w-full rounded-xl border border-slate-200/90 bg-white p-6 transition-colors hover:border-slate-300 sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700" aria-hidden>
+                <SubjectIcon name={subject.label} className="h-6 w-6" />
               </div>
-              <h3 className="mt-3 font-semibold text-gray-900">{subject.label}</h3>
-              {subject.description && <p className="mt-1 text-sm text-gray-600">{subject.description}</p>}
-              <p className="mt-3 text-xs font-medium text-primary-700">
+              <h3 className="mt-4 font-display text-base font-semibold text-slate-900">{subject.label}</h3>
+              {subject.description && <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{subject.description}</p>}
+              <p className="mt-3 text-xs font-medium text-primary-700 tabular-nums">
                 {subject.weightPercentage != null ? `${subject.weightPercentage}% of exam` : `${subject.questions} questions`}
               </p>
             </div>
