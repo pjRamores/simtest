@@ -9,13 +9,13 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import crypto from 'node:crypto';
 import { ObjectId } from 'mongodb';
-import { DATA_DELETION_CONFIRM_TTL_HOURS, DATA_DELETION_GRACE_DAYS, type DeletionScope } from '@simtest/shared';
+import { DATA_DELETION_CONFIRM_TTL_HOURS, DATA_DELETION_GRACE_DAYS, defaultAppUrl, type DeletionScope } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
 import { requireUser } from '../../src/auth.js';
 import { logActivity } from '../../src/activityLog.js';
 import { sendDeletionCancelledEmail, sendDeletionConfirmedEmail, sendDeletionRequestedEmail } from '../../src/email.js';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
     const requestId = (req.query.requestId ?? '').toString();

@@ -1,5 +1,6 @@
 export * from './types.js';
 export * from './constants.js';
+export * from './endpoints.js';
 export * from './validation.js';
 export * from './questionScoring.js';
 export * from './scoring.js';

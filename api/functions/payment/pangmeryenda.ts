@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { RATE_WINDOWS } from '@simtest/shared';
+import { RATE_WINDOWS, defaultAppUrl } from '@simtest/shared';
 import { requireUser } from '../../src/auth.js';
 import { getDb } from '../../src/db.js';
 import { getPaymentConfig, getPlanById } from '../../src/paymentConfig.js';
@@ -197,9 +197,9 @@ if (req.method === 'POST' && !transactionId) {
     currency: 'PHP',
     description: `SimTest - ${plan.name}`,
     metadata: { userId: user._id.toHexString(), planId: plan.id },
-    successUrl: `${process.env.APP_URL || 'http://localhost:5173'}/api/payment/pangmeryenda/success`,
-    failureUrl: `${process.env.APP_URL || 'http://localhost:5173'}/api/payment/pangmeryenda/failed`,
-    cancelUrl: `${process.env.APP_URL || 'http://localhost:5173'}/api/payment/pangmeryenda/cancelled`,
+    successUrl: `${defaultAppUrl()}/api/payment/pangmeryenda/success`,
+    failureUrl: `${defaultAppUrl()}/api/payment/pangmeryenda/failed`,
+    cancelUrl: `${defaultAppUrl()}/api/payment/pangmeryenda/cancelled`,
   });
 
   await db.collection('pangmeryenda_transactions').insertOne({

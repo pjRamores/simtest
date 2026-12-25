@@ -9,6 +9,7 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { SecurityConfig } from '@simtest/shared';
+import { defaultAllowedOrigins } from '@simtest/shared';
 
 export function applySecurityHeaders(res: VercelResponse, cfg: SecurityConfig): void {
   const h = cfg.headers;
@@ -86,16 +87,18 @@ export function applyCors(req: VercelRequest, res: VercelResponse, opts: CorsOpt
   return 'ok';
 }
 
-/** Parse FRONTEND_URL (comma-separated permitted) into the origin list. */
+/**
+ * Origin allow-list for API CORS. FRONTEND_URL (comma-separated) wins;
+ * otherwise the shared local-dev defaults apply. Loopback aliases such as
+ * 127.0.0.1 are included in development so the same app served on either
+ * loopback name is not rejected.
+ */
 export function getAllowedOrigins(): string[] {
   const env = process.env.FRONTEND_URL || process.env.PUBLIC_URL || '';
-  const list = env
+  const configured = env
     .split(',')
     .map((s) => s.trim().replace(/\/$/, ''))
     .filter(Boolean);
-  if (list.length === 0) {
-    // Sensible local-dev default.
-    list.push('http://localhost:5173');
-  }
-  return list;
+  if (configured.length > 0) return Array.from(new Set(configured));
+  return defaultAllowedOrigins(process.env.NODE_ENV === 'production');
 }

@@ -19,6 +19,7 @@ import {
   type SupportTicketPriority,
   type SupportTicketStatus,
   type SupportTicketType,
+  defaultAppUrl,
 } from '@simtest/shared';
 import { getDb } from '../../../src/db.js';
 import { requireAdmin } from '../../../src/auth.js';
@@ -26,7 +27,7 @@ import { logActivity } from '../../../src/activityLog.js';
 import { type SupportTicketDoc, systemMessage, toSupportTicketDTO } from '../../../src/support.js';
 import { sendTicketUpdateEmail } from '../../../src/email.js';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const admin = await requireAdmin(req, res);

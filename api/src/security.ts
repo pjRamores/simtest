@@ -29,40 +29,9 @@ export function applySecurityHeaders(res: VercelResponse): void {
 }
 
 /* ------------------------------------------------------------------
- * CORS
+ * CORS lives in ./security/headers.ts (getAllowedOrigins + applyCors) so
+ * there is exactly one origin allow-list. Do not add another one here.
  * ------------------------------------------------------------------ */
-function allowedOrigins(): string[] {
-  const list = [process.env.FRONTEND_URL, process.env.APP_URL].filter((s): s is string => !!s).map((s) => s.replace(/\/$/, ''));
-  // Localhost is allowed in development only.
-  if (process.env.NODE_ENV !== 'production') {
-    list.push('http://localhost:5173', 'http://127.0.0.1:5173');
-  }
-  return Array.from(new Set(list));
-}
-
-/**
- * Sets CORS + security headers and short-circuits OPTIONS preflight.
- * Returns `true` if the request has already been handled (caller must
- * stop processing immediately).
- */
-export function applyCors(req: VercelRequest, res: VercelResponse): boolean {
-  applySecurityHeaders(res);
-  const origin = (req.headers.origin ?? '').toString();
-  const allowed = allowedOrigins();
-  if (origin && allowed.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Credentials', 'true');
-  }
-  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Requested-With');
-  res.setHeader('Access-Control-Max-Age', '86400');
-  if (req.method === 'OPTIONS') {
-    res.status(204).end();
-    return true;
-  }
-  return false;
-}
 
 /* ------------------------------------------------------------------
  * Rate limiting (MongoDB sliding window)

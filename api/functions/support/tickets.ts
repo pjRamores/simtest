@@ -9,7 +9,7 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { SUPPORT_TICKET_PRIORITIES, SUPPORT_TICKET_TYPES, type SupportTicketPriority, type SupportTicketType } from '@simtest/shared';
+import { SUPPORT_TICKET_PRIORITIES, SUPPORT_TICKET_TYPES, defaultAppUrl, type SupportTicketPriority, type SupportTicketType } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
 import { requireUser } from '../../src/auth.js';
 import { logActivity } from '../../src/activityLog.js';
@@ -18,7 +18,7 @@ import { sendTicketReceivedEmail, sendTicketUpdateEmail } from '../../src/email.
 import { getPaymentConfig } from '../../src/paymentConfig.js';
 import { isPremiumActive, normalizeSubscription } from '../../src/subscription.js';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ticketNumber = (req.query.ticketNumber ?? '').toString();

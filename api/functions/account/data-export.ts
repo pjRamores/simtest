@@ -7,14 +7,14 @@
  */
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { ObjectId } from 'mongodb';
-import { DATA_EXPORT_TTL_HOURS, type DataExportOptions, type ExportFormat } from '@simtest/shared';
+import { DATA_EXPORT_TTL_HOURS, defaultAppUrl, type DataExportOptions, type ExportFormat } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
 import { requireUser } from '../../src/auth.js';
 import { logActivity } from '../../src/activityLog.js';
 import { readExportPayload, runDataExport } from '../../src/dataRequests.js';
 import { sendDataExportReadyEmail } from '../../src/email.js';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 const EXPORT_RATE_LIMIT_MS = 24 * 60 * 60_000;
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

@@ -1,4 +1,5 @@
 import { closeDb } from './src/db.js';
+import { defaultApiPort } from '@simtest/shared';
 import { app } from './lambda.js';
 import syncSessionStatus from './functions/sync/session-status.js';
 
@@ -11,7 +12,7 @@ app.get('/api/sync/session-status/:sessionId', (req, res) => {
   });
 });
 
-const port = Number.parseInt(process.env.PORT ?? '3001', 10);
+const port = defaultApiPort();
 
 const server = app.listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);

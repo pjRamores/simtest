@@ -1,7 +1,8 @@
 import { Resend } from 'resend';
+import { defaultAppUrl } from '@simtest/shared';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 const FROM = 'SimTest <noreply@simtest.uk>';
 
 function escape(s: string): string {

@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import * as bcrypt from '@node-rs/bcrypt';
 import type { Db, ObjectId } from 'mongodb';
-import { LOGIN_LOCKOUT, XP_REWARDS } from '@simtest/shared';
+import { LOGIN_LOCKOUT, XP_REWARDS, defaultAppUrl } from '@simtest/shared';
 import { getDb } from '../../src/db.js';
 import { getExamDbForRequest, getOptionalExamSlug } from '../../src/examRequest.js';
 import { signTokenWithSession } from '../../src/security/sessions.js';
@@ -14,7 +14,7 @@ import { isPremiumActive, normalizeSubscription } from '../../src/subscription.j
 import { checkOnboardingTriggers, normalizeContextualPage, normalizeUserHelp } from '../../src/help.js';
 import { withSecurity } from '../../src/security/middleware.js';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 
 /**
  * Updates the user's daily-activity streak and grants the daily-login XP

@@ -5,8 +5,9 @@
  */
 
 import { sanitizeHtml } from './security/sanitize.js';
+import { defaultAppUrl } from '@simtest/shared';
 
-const APP_URL = process.env.APP_URL || 'http://localhost:5173';
+const APP_URL = defaultAppUrl();
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
